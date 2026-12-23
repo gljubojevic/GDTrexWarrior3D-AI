@@ -1,0 +1,33 @@
+# Working on GDTrexWarrior3D-AI
+
+These instructions apply throughout the repository. Read [README.md](README.md) for the creative direction and [project.godot](project.godot) for current engine settings. The proposed match is a design sketch. Implement only the parts relevant to the requested task.
+
+## Design priorities
+
+- Build an original cyberpunk arena game. Use the Amiga reference for broad ideas about movement, positioning, and environmental tactics. Create original layouts, vehicles, names, UI, art, and audio.
+- Test movement and combat in a simple blockout before detailing new spaces. Evaluate sightlines from the moving gameplay camera.
+- Give hazards, pickups, and projectiles distinct silhouettes and timing cues. Check them against bright signs and dark pavement. Reduce distracting bloom, particles, or camera shake when they obscure a target.
+
+## Godot development
+
+- Target Godot 4.8 with Forward+ and Jolt Physics. Preserve project settings unrelated to the task.
+- Prefer typed GDScript. Use snake_case for files, functions, and variables, and PascalCase for classes and node names.
+- Group scenes, scripts, and resources by feature as they appear, for example `res://vehicles/`, `res://arenas/`, and `res://ui/`. Keep reusable scenes independently testable.
+- Define player actions in Input Map. Run physics movement in `_physics_process()` and expose tuning values such as acceleration and shield recharge in the Inspector.
+- Keep match rules separate from presentation. Use signals for events such as shield changes and round completion so the HUD can react without owning combat state.
+- Preserve Godot resource UIDs and import settings. Do not edit generated files under `.godot/` or commit machine-specific tool paths.
+
+## Blender and assets
+
+- Inspect the active Blender scene before editing. Preserve unrelated objects and unsaved work. Use a separate collection for new models.
+- Keep editable Blender sources in a dedicated directory such as `art_source/` with a `.gdignore` file to prevent duplicate imports. Export runtime assets to the relevant Godot feature directory as `.glb`.
+- Use one Godot unit per meter. Verify scale, pivot, forward direction, normals, and materials in Godot. Put gameplay scripts and collision in a wrapper scene so re-exporting the mesh preserves them.
+- Use original or appropriately licensed assets. Record third-party sources, licenses, and required credits in the repository.
+
+## Verification
+
+- For documentation changes, check local links and confirm descriptions of implemented features against the repository.
+- For engine changes, run `godot --headless --path . --import` from the project root using the installed Godot executable. Review import and script errors. Run the affected scene in the editor and exercise the changed behavior.
+- For match changes, check spawning, damage, win and loss conditions, and restart when applicable. Verify that restarting clears old projectiles and resets shields and cooldowns.
+- For visual changes, inspect the rendered scene in motion. Compare frame times on the same hardware and camera route when adding expensive lighting, reflections, or fog.
+- Report what was tested and any checks that could not run. Update the README when setup, controls, or playable features change.

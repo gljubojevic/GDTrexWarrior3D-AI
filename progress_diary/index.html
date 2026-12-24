@@ -36,13 +36,13 @@ button{color:white;background:#18222e;cursor:pointer;border:1px solid #465365;pa
 @media(max-width:780px){.grid{grid-template-columns:1fr}nav{gap:12px}.controls{gap:5px}button{padding:6px}}
 </style>
 <header id="top">GDTrexWarrior3D-AI
-<nav><a href="#concepts">00 Concepts</a><a href="#flight">01 Flight</a><a href="#duel">02 Duel</a></nav>
+<nav><a href="#concepts">00 Concepts</a><a href="#flight">01 Flight</a><a href="#duel">02 Duel</a><a href="#tactics">03 Tactics</a></nav>
 </header>
 <main>
 <div class="intro">
 <small>Development diary</small>
 <h1>Flight record</h1>
-<p>From a rooftop sketch to the first drone duel. Select any frame to enlarge it, then use the arrow keys to step through the project.</p>
+<p>From a rooftop sketch to a duel in the warehouse district. Select any frame to enlarge it, then use the arrow keys to step through the project.</p>
 </div>
 <section id="concepts">
 <small>00 &nbsp; / &nbsp; 24 Dec 2026 · Gallery captures · 5a36f1c</small>
@@ -83,6 +83,21 @@ button{color:white;background:#18222e;cursor:pointer;border:1px solid #465365;pa
 <figcaption><b>Shield impact.</b> The first hit takes 25 points off the shield.</figcaption></figure>
 <figure><a href="02_duel/win.png"><img src="02_duel/win.png" alt="Sentinel down banner with the drone shield at zero"></a>
 <figcaption><b>Victory.</b> In a fresh round, tracking the drone through its dodges ends the duel.</figcaption></figure>
+</div>
+</section>
+<section id="tactics">
+<small>03 &nbsp; / &nbsp; 24 Dec 2026 · Godot gameplay · combat/duel.tscn</small>
+<h2>Risk and recharge</h2>
+<p>Two runs through the same district. Out on the boulevard, the pilot trades cover for shields. Inside the warehouse, a single pulse can turn the Sentinel’s pursuit against it.</p>
+<div class="grid">
+<figure><a href="03_tactics/approach.png"><img src="03_tactics/approach.png" alt="The craft approaches a cyan shield pad with 75 shields while the drone lines up a shot"></a>
+<figcaption><b>Exposed approach.</b> At 75 shields, the pilot heads right for the cyan chevrons.</figcaption></figure>
+<figure><a href="03_tactics/charge.png"><img src="03_tactics/charge.png" alt="A red bolt passes the wing as the unlit pad restores the pilot to 100 shields"></a>
+<figcaption><b>Just in time.</b> The pad restores 25 points and goes dark for 12 seconds. Another bolt is already in flight.</figcaption></figure>
+<figure><a href="03_tactics/fuse.png"><img src="03_tactics/fuse.png" alt="A cyan pulse arms the warehouse cell while the drone is inside its amber ring"></a>
+<figcaption><b>One second to escape.</b> A shot from outside the ring starts the fuse. The drone is still in range.</figcaption></figure>
+<figure><a href="03_tactics/wave.png"><img src="03_tactics/wave.png" alt="An amber shock wave fills the warehouse and leaves the drone with 20 shield points"></a>
+<figcaption><b>Blast radius.</b> The Sentinel loses 80 shield points. The pilot takes no damage.</figcaption></figure>
 </div>
 </section>
 </main>

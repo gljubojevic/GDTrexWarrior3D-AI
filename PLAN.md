@@ -2,13 +2,13 @@
 
 ## Resume here
 
-**24 December 2026 · First duel playable.** Press F5 for [Sentinel combat](combat/duel.tscn) or open the [practice loop](arenas/flight_loop.tscn) and press F6. See [controls](README.md#controls). No known blockers.
+**24 December 2026 · Arena tactics playable.** Press F5 for the [duel](combat/duel.tscn) with a shield pad and explosive cell. The [practice loop](arenas/flight_loop.tscn) is unchanged. See [arena tactics](README.md#arena-tactics) for the routes. No known blockers.
 
-**Next step** — Milestone 3. Add a shield pad on the exposed route with a visible cooldown, then a destructible power cell near cover. Verify restart resets both and compare route choices under fire.
+**Next step** — Milestone 4. Capture baseline frame times on the boulevard-to-warehouse route. Start the visual pass with the attack craft and this stretch of the arena. Use Armored Manta as a working reference. The final hull remains open.
 
 The [work log](WORKLOG.md) records previous steps and checks. The milestones below are proposed work. Adjust them as playtests and user decisions change the design.
 
-**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–02. Add at least two distinct screenshots per new stage. For milestone 3, capture the shield pad and the power cell in use.
+**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–03. Add at least two distinct screenshots per new stage.
 
 ## First playable match
 
@@ -41,8 +41,8 @@ The [work log](WORKLOG.md) records previous steps and checks. The milestones bel
 
 ### 3. Route choices
 
-- [ ] Place a shield pad on the exposed route and a destructible power cell near cover.
-- [ ] Make cooldowns and blast range visible. Test whether both routes are worth taking during a chase.
+- [x] Place a shield pad on the exposed route and a destructible power cell near cover.
+- [x] Make cooldowns and blast range visible. Test whether both routes are worth taking during a chase.
 
 ### 4. First finished stretch
 

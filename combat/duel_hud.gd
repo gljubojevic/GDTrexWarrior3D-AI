@@ -3,6 +3,7 @@ extends Control
 const Duel = preload("res://combat/duel.gd")
 const CYAN := Color("71faff")
 const RED := Color("ff5269")
+const AMBER := Color("ffb64b")
 const INK := Color("081422ee")
 @onready var duel: Duel = get_parent()
 var shields: int
@@ -10,6 +11,8 @@ var armor: int
 var flash := 0.0
 var hit_marker := 0.0
 var outcome := ""
+var charge_time := 0.0
+var gained := 0
 
 
 func _ready() -> void:
@@ -17,6 +20,7 @@ func _ready() -> void:
 	duel.impact.connect(on_impact)
 	duel.round_finished.connect(finish)
 	duel.round_started.connect(reset)
+	duel.recharged.connect(on_recharge)
 
 
 func update_shields(player: int, enemy: int) -> void:
@@ -31,7 +35,13 @@ func on_impact(player_hit: bool) -> void:
 		hit_marker = 0.14
 
 
+func on_recharge(amount: int) -> void:
+	charge_time = 1.25
+	gained = amount
+
+
 func reset() -> void:
+	charge_time = 0
 	outcome = ""
 	flash = 0
 	hit_marker = 0
@@ -44,6 +54,7 @@ func finish(won: bool) -> void:
 
 
 func _process(delta: float) -> void:
+	charge_time = maxf(0, charge_time - delta)
 	flash = maxf(0, flash - delta)
 	hit_marker = maxf(0, hit_marker - delta)
 	queue_redraw()
@@ -57,12 +68,13 @@ func _draw() -> void:
 		draw_rect(Rect2(Vector2.ZERO, size), Color(1, 0.04, 0.1, flash * 2), false, 24)
 	if not outcome.is_empty():
 		draw_rect(Rect2(center - Vector2(220, 65), Vector2(440, 130)), INK)
-		message(outcome, center.y, CYAN if armor == 0 else RED, 32)
+		message(outcome, center.y, CYAN if shields > 0 else RED, 32)
 		message("R   /   RESTART", center.y + 38, Color.WHITE, 18)
 		return
 	if duel.state == Duel.State.READY:
 		draw_rect(Rect2(center.x - 242, 80, 484, 42), INK)
 		message("MOVE TO ENGAGE     /     F OR LEFT CLICK TO FIRE", 107, CYAN, 16)
+	draw_tactics(center)
 	var enemy := duel.drone.position
 	var marker := Vector2(size.x - 104, 139) + Vector2(enemy.x, enemy.z)
 	draw_circle(marker, 6, RED)
@@ -94,3 +106,33 @@ func meter(at: Vector2, title: String, value: int, maximum: int, tint: Color) ->
 
 func message(value: String, y: float, tint: Color, height: int) -> void:
 	draw_string(ThemeDB.fallback_font, Vector2(0, y), value, HORIZONTAL_ALIGNMENT_CENTER, size.x, height, tint)
+
+func draw_tactics(center: Vector2) -> void:
+	var origin := Vector2(size.x - 104, 139)
+	var pad := duel.pad
+	var cell := duel.cell
+	var pad_point := origin + Vector2(pad.position.x, pad.position.z)
+	var tint := CYAN if pad.remaining <= 0 else Color("94a1b3")
+	draw_circle(pad_point, pad.radius, INK)
+	draw_line(pad_point - Vector2(4, 0), pad_point + Vector2(4, 0), tint, 2)
+	draw_line(pad_point - Vector2(0, 4), pad_point + Vector2(0, 4), tint, 2)
+	if pad.remaining > 0 or charge_time > 0:
+		var status := "PAD   %02ds" % ceili(pad.remaining)
+		if charge_time > 0:
+			status = "+%d SHIELD  %02ds" % [gained, ceili(pad.remaining)]
+		draw_rect(Rect2(28, 170, 164, 34), INK)
+		draw_string(ThemeDB.fallback_font, Vector2(40, 193), status, 0, -1, 16, CYAN)
+	if cell.phase == Duel.Cell.Phase.SPENT:
+		return
+	var point := origin + Vector2(cell.position.x, cell.position.z)
+	draw_arc(point, cell.blast_radius, 0, TAU, 48, AMBER, 1.5, true)
+	draw_rect(Rect2(point - Vector2(3, 3), Vector2(6, 6)), AMBER)
+	if cell.phase == Duel.Cell.Phase.ARMED:
+		var warning := "BLAST   %.1f s" % cell.remaining
+		if duel.in_blast:
+			warning = "EVADE   /   " + warning
+		draw_rect(Rect2(center.x - 156, 96, 312, 44), INK)
+		message(warning, 125, AMBER, 20)
+	elif duel.cell_targeted:
+		var aim := duel.craft.camera.unproject_position(duel.aim_point)
+		draw_arc(aim, 15, 0, TAU, 32, AMBER, 3, true)

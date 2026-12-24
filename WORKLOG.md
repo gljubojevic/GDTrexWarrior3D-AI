@@ -146,3 +146,12 @@ Added two muzzle markers under the banking hull and alternated shots in combat/d
 3. Inspected all ten frames. Playwright verified each enlarged image, viewer controls and no horizontal overflow at 1440×900 and 390×844. Checked local links. Capture sessions finished.
 
 **Next** — Shield pad and power cell, with action screenshots for stage 03.
+
+## 24 December 2026 — Milestone 3 arena tactics
+
+1. Started from 0b7102d. Added a 50-point shield pad to the exposed right lane and a one-use power cell to the left inside the warehouse in [the duel](combat/duel.tscn). Both reset with R. Added HUD, world and minimap cues. The practice loop is unchanged.
+2. Tested both routes in the running game. The pad restored 25 points, then another bolt hit during the first test. Moved the test observation to the moment of pickup. Hid nearby world labels to keep the target visible. A shot from outside the ring reduced the Sentinel from 100 to 20 with no self damage.
+3. Passed headless import, default launch, flight, duel and [tactics tests](tests/tactics_test.gd). Covered cooldown and entry rules, blast timing, cover, self-damage, both outcomes and restart during the countdown. Balance values are initial tuning.
+4. Captured four [stage 03 frames](progress_diary/index.html#tactics) in Godot using scripted positions and inputs. Verified the gallery, viewer and navigation at 1440×900 and 390×844 in Chromium. Updated README.md and PLAN.md. Test sessions stopped.
+
+**Next** — Baseline frame times and the first visual pass on the craft and warehouse approach.

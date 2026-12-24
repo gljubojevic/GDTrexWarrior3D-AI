@@ -4,11 +4,14 @@ signal shields_changed(player: int, enemy: int)
 signal impact(player_hit: bool)
 signal round_finished(won: bool)
 signal round_started
+signal recharged(amount: int)
 
 enum State { READY, ACTIVE, WON, LOST }
 
 const Flight = preload("res://vehicles/flight.gd")
 const Sentinel = preload("res://combat/sentinel.gd")
+const Pad = preload("res://combat/shield_pad.gd")
+const Cell = preload("res://combat/power_cell.gd")
 const PULSE := Color(0.1, 3.0, 4.0)
 const BOLT := Color(5.0, 0.18, 0.04)
 
@@ -21,6 +24,8 @@ const BOLT := Color(5.0, 0.18, 0.04)
 
 @onready var craft: Flight = $Craft
 @onready var drone: Sentinel = $Sentinel
+@onready var pad: Pad = $ShieldPad
+@onready var cell: Cell = $PowerCell
 @onready var effects: Node3D = $Effects
 @onready var muzzles: Array[Marker3D] = [$Craft/Hull/LeftMuzzle, $Craft/Hull/RightMuzzle]
 var next_muzzle := 0
@@ -29,6 +34,8 @@ var shields: int
 var armor: int
 var cooldown := 0.0
 var targeted := false
+var cell_targeted := false
+var in_blast := false
 var aim_point := Vector3.ZERO
 var bolts: Array[MeshInstance3D] = []
 var trigger := false
@@ -51,6 +58,10 @@ func restart() -> void:
 	hits = 0
 	next_muzzle = 0
 	trigger = false
+	pad.reset()
+	cell.reset()
+	cell_targeted = false
+	in_blast = false
 	drone.reset()
 	drone.look_at(craft.position + Vector3.UP * 0.65)
 	craft.set_physics_process(true)
@@ -77,8 +88,19 @@ func _physics_process(delta: float) -> void:
 	trigger = false
 	if state == State.READY and (firing or craft.velocity.length() > 0.5):
 		state = State.ACTIVE
-	if state == State.ACTIVE and drone.pursue(craft.position, delta):
-		launch_bolt()
+	if state == State.ACTIVE:
+		var gained := pad.collect(craft.position, player_shield - shields, delta)
+		if gained > 0:
+			shields += gained
+			shields_changed.emit(shields, armor)
+			recharged.emit(gained)
+		in_blast = cell.phase == Cell.Phase.ARMED and cell.reaches(craft.position)
+		if cell.tick(delta):
+			detonate()
+			if state != State.ACTIVE:
+				return
+		if drone.pursue(craft.position, delta):
+			launch_bolt()
 		if state == State.LOST:
 			return
 	var origin := craft.position + Vector3.UP * 0.65
@@ -92,17 +114,40 @@ func _physics_process(delta: float) -> void:
 	step_bolts(delta)
 
 
+func detonate() -> void:
+	# Resolve both targets together. A lethal self-hit loses the round.
+	if cell.reaches(craft.position):
+		shields = maxi(0, shields - cell.damage)
+		impact.emit(true)
+	if cell.reaches(drone.position):
+		armor = maxi(0, armor - cell.damage)
+		impact.emit(false)
+	resolve_damage()
+
+
 func trace_cannon(origin: Vector3) -> void:
 	# Aim follows the craft, independent of chase-camera displacement and roll.
 	var forward := -craft.basis.z
-	var offset := drone.position - origin
-	var distance := offset.dot(forward)
-	if distance > 0.1 and absf(offset.dot(craft.basis.x)) < 3.0:
-		forward = (forward * distance + Vector3.UP * offset.y).normalized()
-	var ray := PhysicsRayQueryParameters3D.create(origin, origin + forward * 150, 3)
+	# Assist vertically only for the nearest target already in the firing lane.
+	var nearest := INF
+	var rise := 0.0
+	for shape: CollisionShape3D in [$Sentinel/HitShape, $PowerCell/Target]:
+		if shape.get_parent() == cell and cell.phase != Cell.Phase.LIVE:
+			continue
+		var offset := shape.global_position - origin
+		var depth := offset.dot(forward)
+		var radius: float = shape.shape.radius
+		if depth > 0.1 and depth < nearest and absf(offset.dot(craft.basis.x)) <= radius:
+			nearest = depth
+			rise = offset.y
+	if is_finite(nearest):
+		forward = (forward * nearest + Vector3.UP * rise).normalized()
+	var ray := PhysicsRayQueryParameters3D.create(origin, origin + forward * 150, 1 | 2 | 8)
+	ray.collide_with_areas = true
 	ray.hit_from_inside = true
 	var hit := get_world_3d().direct_space_state.intersect_ray(ray)
 	targeted = hit.get("collider") == drone
+	cell_targeted = hit.get("collider") == cell
 	aim_point = hit.get("position", ray.to)
 	# Both pods converge on the same sight line, but cover can block one wing.
 	var muzzle := muzzles[next_muzzle].global_position
@@ -112,6 +157,7 @@ func trace_cannon(origin: Vector3) -> void:
 	if not obstruction.is_empty():
 		aim_point = obstruction.position
 		targeted = false
+		cell_targeted = false
 	$Instruments.aim_point = aim_point
 
 
@@ -127,7 +173,9 @@ func pulse() -> void:
 	var fade := beam.create_tween()
 	fade.tween_property(beam, "transparency", 1.0, 0.11)
 	fade.tween_callback(beam.queue_free)
-	if targeted:
+	if cell_targeted:
+		cell.arm()
+	elif targeted:
 		damage(false, pulse_damage)
 
 
@@ -169,11 +217,15 @@ func damage(player_hit: bool, amount: int) -> void:
 		hits += 1
 		if armor > 0 and hits % 2 == 0:
 			drone.evade()
-	shields_changed.emit(shields, armor)
 	impact.emit(player_hit)
+	resolve_damage()
+
+
+func resolve_damage() -> void:
+	shields_changed.emit(shields, armor)
 	if shields > 0 and armor > 0:
 		return
-	state = State.WON if armor == 0 else State.LOST
+	state = State.LOST if shields == 0 else State.WON
 	craft.set_physics_process(false)
 	craft.velocity = Vector3.ZERO
 	drone.visible = armor > 0

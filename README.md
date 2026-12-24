@@ -6,13 +6,21 @@ An original 3D cyberpunk arena combat game in development with Godot. The design
 
 Turn toward the red drone marker. When its brackets turn cyan, hold **F** to fire. Shots alternate between the left and right wing pods, starting on the left each round. Both aim at the same reticle and adjust vertically for jumps and raised platforms. Cover can block an individual pod. Each hit removes 20 points from the drone’s 100 shields. Watch for its sideways dodge after two hits.
 
-A shrinking red ring warns of an incoming shot. Strafe as the drone fires or put a wall between you. Four hits drain your 100 shields. Press **R** to restart at any time.
+A shrinking red ring warns of an incoming shot. Strafe as the drone fires or put a wall between you. Four hits drain a full shield without recharging. Press **R** to restart at any time.
 
 The craft reaches 220 km/h, coasts after thrust, drifts through turns, and rebounds from obstacles. Short jumps let you land on raised surfaces. The arena, ships, and cockpit are placeholders.
 
 ## Progress diary
 
 Open the [progress diary](progress_diary/index.html) locally to browse dated screenshots from each stage. Select a frame, use the arrow keys to compare shots, and press Esc to close. The [concept gallery](art_concept/index.html) holds the original art studies.
+
+## Arena tactics
+
+- **Shield pad** — From spawn, steer right toward the cyan chevrons. Cross at road height to recover up to 50 missing shield points. A full shield leaves the charge intact. After use the pad goes dark for 12 seconds. Leave and cross again to recharge.
+- **Power cell** — Look left inside the warehouse. Fire at the amber cylinder when the amber circle appears on the reticle. The ring on the floor and minimap marks its 16 m radius. One second later the blast deals 80 damage to each exposed craft in range, including yours. Break line of sight behind a wall or column to escape. The cell can explode once per round.
+- **Restart** — Press **R** to restore the pad and cell, even during the countdown. Losing your last shield point ends the round in defeat even if the same blast destroys the drone.
+
+See [the stage 03 captures](progress_diary/index.html#tactics) for both routes. These mechanics are available in the duel. The practice scene remains a flight loop.
 
 ## Controls
 
@@ -45,7 +53,7 @@ The first playable version should answer one question. Does choosing a route fee
 
 1. **Movement** — Connect the boulevard, warehouse, and ruins in a compact loop. Tune banking, lateral thrust, braking, and all three flight views until the player can strafe through a doorway while tracking a drone.
 2. **Combat** — The first duel uses one pursuing drone. Destroy it before it drains your shields.
-3. **Arena tactics** — Add a shield pad with a visible cooldown and a destructible power cell with a readable blast radius. Test whether the chance to recharge is worth leaving cover.
+3. **Arena tactics** — Choose between crossing the exposed pad for shields and drawing the drone into the warehouse blast radius.
 4. **Visual pass** — Finish one stretch of the arena at gameplay quality before expanding the map. Check that the player can still spot an incoming shot at full speed.
 
 ## Flight views
@@ -94,6 +102,7 @@ To repeat the flight and combat checks, run these commands from the project root
 godot --headless --path . --import
 godot --headless --path . --fixed-fps 60 --script tests/flight_test.gd
 godot --headless --path . --fixed-fps 60 --script tests/duel_test.gd
+godot --headless --path . --fixed-fps 60 --script tests/tactics_test.gd
 ```
 
 ## Tools

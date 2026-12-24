@@ -29,3 +29,47 @@ Reconstructed from the earlier sessions and repository history. Connection check
 2. Expanded milestone 1 in PLAN.md with separate implementation and visibility checks. Verified documentation links and whitespace. No Godot scenes or controls were added.
 
 **Next** — Build the urban flight loop and test its scale from all three perspectives.
+
+## 24 December 2026 — Cinematic chase study
+
+1. Used imagegen to reinterpret study 02 as [Blue hour](art_concept/03_blue_hour.png). Preserved both earlier images and added study 03 to the gallery with a comparison link.
+2. Recorded the lighting and material direction in README.md and PLAN.md. No Godot rendering changes.
+3. Playwright loaded all three images at 1440×900 and 390×844 without horizontal overflow. Navigation to study 03 and back to 02 passed at both widths.
+
+**Next** — Build the urban flight loop for all three views. Use study 03 for the later visual pass.
+
+## 24 December 2026 — Sunny chase study
+
+1. Used imagegen with study 03 to make [Clear skies](art_concept/04_clear_skies.png). Preserved Blue hour and linked the two studies in both directions. Documented the sunny reference in README.md and PLAN.md.
+2. Playwright verified all four images, comparison links, and no horizontal overflow at 1440×900 and 390×844. Checked local documentation links and whitespace.
+
+**Next** — Build the urban flight loop for all three views. Studies 03 and 04 are visual references for the later lighting pass.
+
+## 24 December 2026 — Manta hull exploration
+
+1. Used imagegen to adapt study 04 into [Manta](art_concept/05_manta.png), an optional reflective hull with swept, curved wings. Preserved the armored design, linked both gallery entries, and recorded the option in PLAN.md.
+2. Playwright verified the comparison links and all five images without horizontal overflow at 1440×900 and 390×844.
+
+**Next** — Use a placeholder for the flight loop. The final hull design remains open.
+
+## 24 December 2026 — Armored Manta
+
+1. Used imagegen with studies 04 and 05 to explore [Armored Manta](art_concept/06_armored_manta.png). Added the hybrid to the gallery and PLAN.md as a candidate.
+2. Playwright verified links to both earlier designs and six loaded images without horizontal overflow at 1440×900 and 390×844.
+
+**Next** — Use a placeholder for the flight loop. Check the hybrid’s wingspan and target visibility in chase view before choosing the final hull.
+
+## 24 December 2026 — Local ComfyUI comparison
+
+1. Confirmed local ComfyUI 0.50.0 on M4 Pro, MPS, 48 GB. Freed idle model memory and checked available memory again. Uploaded study 06 locally. Validated both API graphs with zero errors, warnings or partner nodes.
+2. Ran Z-Image Turbo BF16 image-to-image at 1216×512 with Qwen 3 4B, ae.safetensors, seed 241206, 8 steps, CFG 1, res_multistep, simple scheduler and shift 3. Only denoise changed. Server execution times include any loading. The second run could reuse cached work.
+3. [07 at 0.55](art_concept/07_manta_api.json) took 68.575 s and added a drone. [08 at 0.30](art_concept/08_manta_api.json) took 44.327 s and kept the composition closer. Both altered weapon details. To repeat, put 06_armored_manta.png in ComfyUI input and load either API graph. ComfyUI arranges the nodes automatically.
+4. Saved both PNGs and workflows in the gallery. Playwright checked both workflow paths, comparison navigation and eight loaded images without overflow at 1440×900 and 390×844.
+
+**Next** — Keep 06 as the hybrid reference. The flight loop remains the next development task.
+
+## 24 December 2026 — Art workflow approved
+
+The user approved OpenAI Image Generation for initial concepts and local ComfyUI for controlled variations and asset production. Updated README.md, AGENTS.md, and PLAN.md. Verified local links and whitespace.
+
+**Next** — Build the urban flight loop with a placeholder craft. The final hull remains open.

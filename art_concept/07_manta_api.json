@@ -1,0 +1,170 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Armored Manta study 06"
+    },
+    "inputs": {
+      "image": "06_armored_manta.png"
+    }
+  },
+  "2": {
+    "class_type": "ImageScale",
+    "_meta": {
+      "title": "Resize reference to cinematic test resolution"
+    },
+    "inputs": {
+      "image": [
+        "1",
+        0
+      ],
+      "width": 1216,
+      "height": 512,
+      "upscale_method": "lanczos",
+      "crop": "center"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load Z-Image autoencoder"
+    },
+    "inputs": {
+      "vae_name": "ae.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "VAEEncode",
+    "_meta": {
+      "title": "Encode reference image"
+    },
+    "inputs": {
+      "pixels": [
+        "2",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "5": {
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Load Qwen text encoder"
+    },
+    "inputs": {
+      "clip_name": "qwen_3_4b.safetensors",
+      "type": "lumina2",
+      "device": "default"
+    }
+  },
+  "6": {
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "Describe the armored spacecraft chase"
+    },
+    "inputs": {
+      "clip": [
+        "5",
+        0
+      ],
+      "text": "Photorealistic widescreen science fiction action film still. Low rear chase camera behind one low flying futuristic manta ray attack spacecraft with long organic crescent wings curving upward at both ends, orange identification stripes, worn satin titanium silver armor plates, dark cockpit canopy, two circular jet engines with bright cyan exhaust and paired underwing weapon pods. It banks just above dry asphalt casting a distinct shadow. Two small red drones ahead fly through a ruined concrete warehouse wall on the right. Brilliant sunny blue sky, neon magenta billboards and glass skyscrapers, elevated rail line in a dense cyberpunk city. Crisp mechanical detail, directional sunlight, realistic reflections and subtle road motion blur."
+    }
+  },
+  "7": {
+    "class_type": "ConditioningZeroOut",
+    "_meta": {
+      "title": "Zero negative conditioning"
+    },
+    "inputs": {
+      "conditioning": [
+        "6",
+        0
+      ]
+    }
+  },
+  "8": {
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Z-Image Turbo"
+    },
+    "inputs": {
+      "unet_name": "z_image_turbo_bf16.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "9": {
+    "class_type": "ModelSamplingAuraFlow",
+    "_meta": {
+      "title": "Apply sampling shift"
+    },
+    "inputs": {
+      "model": [
+        "8",
+        0
+      ],
+      "shift": 3
+    }
+  },
+  "10": {
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "Refine study with a fixed seed"
+    },
+    "inputs": {
+      "model": [
+        "9",
+        0
+      ],
+      "positive": [
+        "6",
+        0
+      ],
+      "negative": [
+        "7",
+        0
+      ],
+      "latent_image": [
+        "4",
+        0
+      ],
+      "seed": 241206,
+      "steps": 8,
+      "cfg": 1,
+      "sampler_name": "res_multistep",
+      "scheduler": "simple",
+      "denoise": 0.55
+    }
+  },
+  "11": {
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "Decode refined chase"
+    },
+    "inputs": {
+      "samples": [
+        "10",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "12": {
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save local comparison"
+    },
+    "inputs": {
+      "images": [
+        "11",
+        0
+      ],
+      "filename_prefix": "Manta_ZIT"
+    }
+  }
+}

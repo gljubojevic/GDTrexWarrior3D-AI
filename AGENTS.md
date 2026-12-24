@@ -28,6 +28,7 @@ These instructions apply throughout the repository. Read [README.md](README.md) 
 
 ## Blender and assets
 
+- Default to OpenAI Image Generation for initial concepts and local ComfyUI for controlled variations and asset production. Preserve the source image, workflow, and seed. Compare each variation with its reference before adopting it.
 - Keep concept art in `art_concept/` and preserve its `.gdignore` so Godot skips the archive. Give each new study a numbered filename. Append an article and navigation link in `art_concept/index.html` with relative paths, descriptive alt text, date, source, and a note on what changed. Preserve earlier studies and distinguish concepts from gameplay captures.
 
 - Inspect the active Blender scene before editing. Preserve unrelated objects and unsaved work. Use a separate collection for new models.

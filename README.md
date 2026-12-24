@@ -31,6 +31,10 @@ The proposed control cycles through the three views during flight. Switching vie
 
 Open the [concept art gallery](art_concept/index.html) locally in a browser to follow the shift from rooftop combat to street-level pursuit. The gallery works offline. Its illustrations are design studies, not Godot screenshots.
 
+Use [Blue hour](art_concept/03_blue_hour.png) as the visual target for cinematic cyberpunk realism. Show the wear on painted metal and the spray kicked up by low flight. Break neon reflections across uneven asphalt. Frame the drones against warm warehouse light so their silhouettes stay clear against the cooler city. Keep motion blur away from targets and flight openings.
+
+For sunny weather, [Clear skies](art_concept/04_clear_skies.png) shows the same chase on dry pavement. Use the craft’s shadow to convey altitude. Keep neon signage vivid in daylight and preserve enough detail in the shaded warehouse to track drones from outside.
+
 ### Attack craft
 
 The hovercraft should read as a compact attack spacecraft even in silhouette. Build around a narrow armored fuselage, a raised cockpit canopy, swept weapon pylons, and twin engine nozzles. Avoid wheel arches, car grilles, and broad automotive windshields.
@@ -86,12 +90,16 @@ These Model Context Protocol (MCP) integrations are optional. Once the first are
 | [Godot MCP by Coding-Solo](https://github.com/Coding-Solo/godot-mcp) | Create scenes, add nodes, run the project, and inspect debug output. |
 | [Godot MCP by OREBRON](https://github.com/OREBRON/godot-mcp) | Simulate player input, step through combat frame by frame, and capture gameplay screenshots. |
 | [Blender MCP with Poly Haven](https://github.com/djeada/blender-mcp-server/blob/main/docs/acquisition.md) | Source PBR textures for worn steel and concrete, and try HDRI lighting in Blender. |
-| [ComfyUI MCP](https://github.com/Comfy-Org/docs/blob/main/agent-tools/mcp.mdx) | Generate concept art, billboard graphics, and vehicle decals with reusable workflows. |
+| [ComfyUI MCP](https://github.com/Comfy-Org/docs/blob/main/agent-tools/mcp.mdx) | Generate controlled variations, billboard graphics, and vehicle decals with reusable workflows. |
 | [Meshy MCP](https://docs.meshy.ai/en/api/remote-mcp) | Prototype drones and industrial props, then review scale, geometry, and materials in Blender before export. |
 
 ### ComfyUI models for game assets
 
-Start with Z-Image Turbo for hovercraft and drone concepts, billboard artwork, and texture references. Install the optional models below as you need them. ComfyUI can run these workflows without MCP.
+Use OpenAI Image Generation for initial concepts. Use local ComfyUI for controlled variations and asset production, including billboard graphics, decals, and textures. Save the workflow, seed, and source image for each variation.
+
+For a close variation of [Armored Manta](art_concept/06_armored_manta.png), start with [study 08’s Z-Image Turbo workflow](art_concept/08_manta_api.json). At 0.30 denoise it preserved the silhouette and composition better than 0.55, though the weapon pods still changed. Check those details against the original.
+
+Install the optional models below as you need them. ComfyUI can run these workflows without MCP.
 
 #### Install Z-Image Turbo
 

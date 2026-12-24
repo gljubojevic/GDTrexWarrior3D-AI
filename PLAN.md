@@ -41,6 +41,12 @@ The [work log](WORKLOG.md) records previous steps and checks. The milestones bel
 
 ### 4. First finished stretch
 
+- [x] Establish [Blue hour](art_concept/03_blue_hour.png) as the lighting and material reference for cinematic cyberpunk realism.
+- [x] Add [Clear skies](art_concept/04_clear_skies.png) as a sunny daylight companion to Blue hour.
+- [x] Explore a reflective, organic hull in [Manta](art_concept/05_manta.png).
+- [x] Combine the curved hull and exposed weapon pods in [Armored Manta](art_concept/06_armored_manta.png). All three hulls remain candidates.
+- [x] Adopt OpenAI Image Generation for initial concepts and local ComfyUI for controlled variations and asset production.
+- [x] Test local ComfyUI variations of study 06. Use 0.30 denoise as a starting point for similar refinements and check weapon details.
 - [ ] Model the attack craft and detail the boulevard-to-warehouse transition.
 - [ ] Check target visibility against wet pavement, neon signs, and shadowed interiors.
 - [ ] Compare frame times along the same route before and after the lighting pass. Archive representative gameplay captures separately from concept studies.

@@ -26,7 +26,7 @@ figcaption { margin-top: 14px; color: #acb0bd }
 </style>
 <header id="top">
   <h1>GDTrexWarrior3D-AI &nbsp; / &nbsp; Concept archive</h1>
-  <nav aria-label="Studies"><a href="#rooftop">01 Rooftop</a><a href="#pursuit">02 Pursuit</a></nav>
+  <nav aria-label="Studies"><a href="#rooftop">01 Rooftop</a><a href="#pursuit">02 Pursuit</a><a href="#blue-hour">03 Blue hour</a><a href="#clear-skies">04 Clear skies</a><a href="#manta">05 Manta</a><a href="#hybrid">06 Armored Manta</a><a href="#variation">07 Variation</a><a href="#refinement">08 Refinement</a></nav>
 </header>
 <main>
   <article id="rooftop">
@@ -49,6 +49,72 @@ figcaption { margin-top: 14px; color: #acb0bd }
       <figcaption>Chase camera study &nbsp; / &nbsp; Attack craft <a href="02_pursuit.png">Full resolution ↗</a></figcaption>
     </figure>
   </article>
+  <article id="blue-hour">
+    <section>
+      <div><small>03 &nbsp; / &nbsp; Cinematic realism</small><h2>Blue hour</h2></div>
+      <p>The same chase, a few feet above the rain. A wider frame gives the drones room to break away. Violet signs catch the edges of scarred armor, while amber light through the roof picks out the way into the warehouse.</p>
+    </section>
+    <figure>
+      <a href="03_blue_hour.png"><img src="03_blue_hour.png" alt="Twin cyan engines scatter spray over wet asphalt as a weathered spacecraft banks toward two drones in an amber-lit warehouse entrance."></a>
+      <figcaption>AI study from 02 · 24 Dec 2026 <a href="03_blue_hour.png">Full resolution ↗</a></figcaption>
+    </figure>
+    <a href="#pursuit">↑ Compare with study 02</a> &nbsp; <a href="#clear-skies">See in daylight ↓</a>
+  </article>
+  <article id="clear-skies">
+    <section>
+      <div><small>04 &nbsp; / &nbsp; Daylight study</small><h2>Clear skies</h2></div>
+      <p>In the morning sun, the gap between the wing and its shadow tells us how low the pilot is flying. The neon signs still burn above the boulevard. Ahead, two red beacons lead the eye into the shade of the warehouse.</p>
+    </section>
+    <figure>
+      <a href="04_clear_skies.png"><img src="04_clear_skies.png" alt="An ivory attack craft casts a sharp shadow on dry asphalt beneath a blue sky, banking after two drones between neon billboards."></a>
+      <figcaption>AI study from 03 · 24 Dec 2026 <a href="04_clear_skies.png">Full resolution ↗</a></figcaption>
+    </figure>
+    <a href="#blue-hour">↑ Compare with Blue hour</a> &nbsp; <a href="#manta">See the Manta variant ↓</a>
+  </article>
+  <article id="manta">
+    <section>
+      <div><small>05 &nbsp; / &nbsp; Hull exploration</small><h2>Manta</h2></div>
+      <p>The wings sweep out from the cockpit in a single curve. A polished silver skin bends the skyline around the engines and catches a streak of pink from the billboard. Thin orange stripes trace the tips so the pilot can judge the wingspan from behind.</p>
+    </section>
+    <figure>
+      <a href="05_manta.png"><img src="05_manta.png" alt="A silver manta-shaped craft with upturned wingtips and cyan engines reflects the blue sky and neon city as it pursues two drones."></a>
+      <figcaption>AI study from 04 · 24 Dec 2026 <a href="05_manta.png">Full resolution ↗</a></figcaption>
+    </figure>
+    <a href="#clear-skies">↑ Compare with the armored craft</a> &nbsp; <a href="#hybrid">See the hybrid ↓</a>
+  </article>
+  <article id="hybrid">
+    <section>
+      <div><small>06 &nbsp; / &nbsp; Hybrid study</small><h2>Armored Manta</h2></div>
+      <p>The crescent wings keep Manta’s silhouette. Satin titanium panels catch a softer reflection of the city, leaving the orange stripes easy to follow out to the tips. Exposed weapon pods and overlapping plates around the engines give the craft the weight of a fighter.</p>
+    </section>
+    <figure>
+      <a href="06_armored_manta.png"><img src="06_armored_manta.png" alt="A silver fighter banks low over a sunny boulevard with orange-trimmed curved wings, twin cyan engines and two triple-tube weapon pods."></a>
+      <figcaption>AI study from 04 and 05 · 24 Dec 2026 <a href="06_armored_manta.png">Full resolution ↗</a></figcaption>
+    </figure>
+    Compare with <a href="#clear-skies">04 Clear skies</a> or <a href="#manta">05 Manta</a>
+  </article>
+  <article id="variation">
+    <section>
+      <div><small>07 &nbsp; / &nbsp; Local ComfyUI · Denoise 0.55</small><h2>New geometry</h2></div>
+      <p>At higher denoise the wing tips stretch outward and the engine housings separate from the hull. A third drone appears and the warehouse entrance narrows.</p>
+    </section>
+    <figure>
+      <a href="07_manta_comfy.png"><img src="07_manta_comfy.png" alt="Long silver wings flank two cyan turbines as three red drones cross a damaged wall."></a>
+      <figcaption>Z-Image Turbo from 06 · 24 Dec 2026 · 68.6 s <a href="07_manta_comfy.png">Full resolution ↗</a></figcaption>
+    </figure>
+    <a href="#hybrid">Compare with study 06</a> · <a href="07_manta_api.json" download>Download workflow</a>
+  </article>
+  <article id="refinement">
+    <section>
+      <div><small>08 &nbsp; / &nbsp; Local ComfyUI · Denoise 0.30</small><h2>Closer to Manta</h2></div>
+      <p>Lower denoise brings back the crescent tips, two drones and the broad opening. Look under the wings to see where the weapon pods still differ from the original.</p>
+    </section>
+    <figure>
+      <a href="08_manta_comfy.png"><img src="08_manta_comfy.png" alt="Curled orange-striped wings frame twin engines in front of two drones and a sunlit warehouse."></a>
+      <figcaption>Z-Image Turbo from 06 · 24 Dec 2026 · 44.3 s <a href="08_manta_comfy.png">Full resolution ↗</a></figcaption>
+    </figure>
+    <a href="#hybrid">Compare with study 06</a> · <a href="08_manta_api.json" download>Download workflow</a>
+  </article>
 </main>
-<footer>Studies 01–02 · AI concept art · 24 Dec 2026 <a href="#top">Back to top ↑</a></footer>
+<footer>Studies 01–08 · AI concept art · 24 Dec 2026 <a href="#top">Back to top ↑</a></footer>
 </html>

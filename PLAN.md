@@ -1,0 +1,42 @@
+# Development plan
+
+## Resume here
+
+**24 December 2026 · Preproduction complete for the first prototype.** The [visual direction](README.md) and [concept gallery](art_concept/index.html) are in place. Godot has no main scene, gameplay scripts, or controls yet. No prototype work is in progress. No known blockers.
+
+**Next step when development resumes** — Build a simple test scene with a straight boulevard, a warehouse opening, and a return path through a broken wall. Use primitive meshes and collision. Check the scale from behind a placeholder attack craft before adding detail.
+
+The [work log](WORKLOG.md) records previous steps and checks. The milestones below are proposed work. Adjust them as playtests and user decisions change the design.
+
+## First playable match
+
+### 0. Foundation
+
+- [x] Establish a Godot 4.8 project with Forward+ and Jolt Physics.
+- [x] Document the attack spacecraft and urban pursuit direction.
+- [x] Archive the rooftop and street-level concept studies and verify the gallery.
+- [x] Set up the development plan and work log.
+
+### 1. Flight and camera
+
+- [ ] Build the test scene described above and set the main scene.
+- [ ] Add a placeholder spacecraft, Input Map actions, thrust, strafing, braking, and collision.
+- [ ] Add a chase camera and visual banking. Document controls in the README.
+- [ ] Fly the loop in both directions at speed. Check doorway clearance, camera clipping, and exit visibility.
+
+### 2. Combat and round flow
+
+- [ ] Add a pursuing drone, one weapon, shields, and hit feedback.
+- [ ] Add a HUD, win and loss conditions, and immediate restart.
+- [ ] Test both outcomes and verify that restart clears projectiles and resets shields and cooldowns.
+
+### 3. Route choices
+
+- [ ] Place a shield pad on the exposed route and a destructible power cell near cover.
+- [ ] Make cooldowns and blast range visible. Test whether both routes are worth taking during a chase.
+
+### 4. First finished stretch
+
+- [ ] Model the attack craft and detail the boulevard-to-warehouse transition.
+- [ ] Check target visibility against wet pavement, neon signs, and shadowed interiors.
+- [ ] Compare frame times along the same route before and after the lighting pass. Archive representative gameplay captures separately from concept studies.

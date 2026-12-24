@@ -2,6 +2,13 @@
 
 These instructions apply throughout the repository. Read [README.md](README.md) for the creative direction and [project.godot](project.godot) for current engine settings. The proposed match is a design sketch. Implement only the parts relevant to the requested task.
 
+## Session continuity
+
+1. At the start of each project task, read [PLAN.md](PLAN.md) and the latest entries in [WORKLOG.md](WORKLOG.md). Check Git status and relevant files for changes since the last checkpoint. Follow the user's latest request. When asked to continue, resume the recorded next step.
+2. Keep PLAN.md current as work progresses. Mark completed steps, identify work in progress, and update the dated resume section with blockers and the next concrete action. Keep proposed features distinct from verified behavior.
+3. Append dated, chronological steps to WORKLOG.md as each meaningful piece of work finishes. Record decisions, files changed, important commands, checks and results, failed attempts, fixes, and outstanding issues. Keep prior entries intact and omit secrets.
+4. Before pausing or handing off, save partial progress, including any running jobs and how to check them. Reconcile the plan and latest log entry with the working tree so another session can resume without chat history.
+
 ## Design priorities
 
 - Build an original cyberpunk arena game. Use the Amiga reference for broad ideas about movement, positioning, and environmental tactics. Create original layouts, vehicles, names, UI, art, and audio.

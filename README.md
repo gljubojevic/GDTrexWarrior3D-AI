@@ -4,6 +4,8 @@ An original 3D cyberpunk arena combat game in development with Godot. The design
 
 **Project status** — The Godot project includes an editor integration. There are no gameplay scenes, gameplay scripts, controls, or playable build yet. The ideas below are a starting point for the prototype.
 
+See the [development plan](PLAN.md) for the next step and the [work log](WORKLOG.md) for completed work, decisions, and test results.
+
 ## Proposed first match
 
 Pilot a low-flying attack craft through a rain-soaked city district. With security drones closing in, skim over a shield pad on the exposed boulevard or bank through the loading doors of an empty warehouse. Cut through the shell of a demolished building to emerge behind your pursuers.

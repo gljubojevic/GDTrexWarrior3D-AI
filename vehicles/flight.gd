@@ -15,7 +15,7 @@ enum View { CHASE, FIRST_PERSON, COCKPIT }
 @export var turn_rate := 145.0
 @export_range(1, 2, 0.05) var high_speed_turn_multiplier := 1.4
 @export var mouse_sensitivity := 0.0029
-@export var chase_offset := Vector3(0, 3.5, 9.0)
+@export var chase_offset := Vector3(0, 3.65, 8.45)
 
 @export_group("Camera bank")
 @export_range(0, 25, 0.5, "suffix:°") var first_person_bank := 8.0

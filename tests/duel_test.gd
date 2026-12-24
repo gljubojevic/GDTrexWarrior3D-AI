@@ -105,16 +105,26 @@ func run() -> void:
 	Input.action_release("fire")
 	check(duel.state == Duel.State.WON and not duel.drone.visible, "Victory")
 	reset_round()
-	for x in [-38, 38]:
-		duel.drone.position = Vector3(x, 3.05, -62)
-		duel.craft.position = Vector3(x, 2.4, 77)
+	for x in [-78, -38, 38, 78]:
+		duel.drone.position = Vector3(x, 3.05, -108 if abs(x) == 78 else -62)
+		duel.craft.position = Vector3(x, 2.4, 120 if abs(x) == 78 else 77)
 		duel.state = Duel.State.ACTIVE
-		for i in 360:
+		var goal := 80 if abs(x) == 78 else 37
+		for i in 480:
 			await physics_frame
-			if duel.drone.position.z >= 37:
+			if duel.drone.position.z >= goal:
 				break
-		check(duel.drone.position.z >= 37, "Pursuit on lane %d" % x)
+		check(duel.drone.position.z >= goal, "Pursuit on lane %d" % x)
 		reset_round()
+	# A drone starting inside the warehouse must go around the long divider.
+	duel.craft.position = Vector3(-78, 2.4, 0)
+	duel.state = Duel.State.ACTIVE
+	for i in 480:
+		await physics_frame
+		if duel.drone.sighted and duel.drone.position.x < -65:
+			break
+	check(duel.drone.sighted and duel.drone.position.x < -65, "Pursuit through cross street")
+	reset_round()
 	if not failed:
 		print("Duel checks passed")
 	quit(1 if failed else 0)

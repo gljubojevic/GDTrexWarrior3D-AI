@@ -8,7 +8,21 @@ Turn toward the red drone marker. When its brackets turn cyan, hold **F** to fir
 
 A shrinking red ring warns of an incoming shot. Strafe as the drone fires or put a wall between you. Four hits drain a full shield without recharging. Press **R** to restart at any time.
 
-The craft reaches 220 km/h, coasts after thrust, drifts through turns, and rebounds from obstacles. Short jumps let you land on raised surfaces. The arena, ships, and cockpit are placeholders.
+The craft reaches 220 km/h, coasts after thrust, drifts through turns, and rebounds from obstacles. Short jumps let you land on raised surfaces. The [Armored Manta](progress_diary/index.html#visuals) now flies through a blue-hour district with wet pavement, neon signs and a floodlit warehouse. The Sentinel, cockpit and ruined buildings still use placeholder geometry.
+
+## Express circuit
+
+The default game resolution is **1920 × 1080**. The [expanded arena](progress_diary/index.html#express) measures 192 × 288 m. From spawn, strafe left with **A** until you line up with the **EXPRESS** gate, then thrust forward with **W**. After **EXIT / 03**, turn right to rejoin the warehouse or continue past the freight depots to take the longer outer circuit. Both circuits are available in practice and in the duel.
+
+## Armored Manta
+
+The latest model adds swept stabilizers, vented engine covers, segmented exhaust rings and status lights on the weapon pods. The chase camera sits slightly closer and higher to show the upper hull.
+
+Godot loads [manta.glb](vehicles/manta.glb) inside [the craft scene](vehicles/attack_craft.tscn). The scene owns collision, camera and firing points. The editable [Blender source](art_source/manta.blend) uses metres and faces +Y in Blender, which becomes −Z in Godot.
+
+To regenerate the original model from [the generator](art_source/manta.py), run `blender --background --factory-startup --python-exit-code 1 --python art_source/manta.py` from the project root using Blender 5.3. This overwrites both the Blender file and GLB. Save manual edits separately first.
+
+For a repeatable frame-time check, run `godot --path . --disable-vsync --fixed-fps 60 --script tests/approach_benchmark.gd` with a graphical display. Keep the viewport and hardware the same across runs. The script flies the practice route four times and reports elapsed frame intervals for the last three passes.
 
 ## Progress diary
 

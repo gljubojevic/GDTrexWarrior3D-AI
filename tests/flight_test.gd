@@ -52,7 +52,8 @@ func run() -> void:
 	await check_jump()
 	for mode in Flight.View.size():
 		for direction in [-1, 1]:
-			await fly_loop(mode, direction)
+			await fly_loop(mode, direction, 38, 65)
+			await fly_loop(mode, direction, 78, 120)
 			if failed:
 				quit(1)
 				return
@@ -113,21 +114,23 @@ func check_bank() -> void:
 func check_impacts() -> void:
 	craft._unhandled_input(key_event(KEY_R))
 	check(craft.transform == craft.spawn and craft.velocity.is_zero_approx(), "Reset")
+	craft.position.x = -76
 	craft.velocity = Vector3(-30, 0, -8)
 	for i in 45:
 		await physics_frame
-		check(craft.position.x >= -56.2, "Passed through outer wall")
+		check(craft.position.x >= -92.2, "Passed through outer wall")
 		if craft.velocity.x > 0:
 			break
 	check(craft.velocity.x > 10 and craft.velocity.z < -5, "Glancing rebound")
 	craft._unhandled_input(key_event(KEY_R))
+	craft.position.z = 111
 	Input.action_press("reverse")
 	for i in 110:
 		await physics_frame
 		if craft.velocity.z < 0:
 			break
 	check(craft.velocity.z < -15, "Rear impact rebound")
-	check(craft.camera.global_position.z < 87 and craft.camera.position.z < 5, "Camera clearance")
+	check(craft.camera.global_position.z < 143 and craft.camera.position.z < 5, "Camera clearance")
 	check(craft.camera.is_position_in_frustum(craft.to_global(Vector3(0, 0, 2.4))), "Engine framing")
 	Input.action_release("reverse")
 	craft._unhandled_input(key_event(KEY_R))
@@ -191,9 +194,9 @@ func key_event(code: Key) -> InputEventKey:
 	return event
 
 
-func fly_loop(mode: int, direction: int) -> void:
+func fly_loop(mode: int, direction: int, lane: float, turn: float) -> void:
 	craft.view = mode as Flight.View
-	craft.position = Vector3(-38, 2.4, 0)
+	craft.position = Vector3(-lane, 2.4, 0)
 	craft.rotation.y = 0 if direction == 1 else PI
 	craft.velocity = -craft.basis.z * craft.top_speed
 	Input.action_press("thrust")
@@ -202,10 +205,10 @@ func fly_loop(mode: int, direction: int) -> void:
 	var turn_lead := craft.top_speed / deg_to_rad(max_rate) + 3.0
 	for leg in 5:
 		var axis := -craft.basis.z
-		var limit := (65.0 if leg % 2 == 0 else 38.0) - turn_lead
+		var limit := (turn if leg % 2 == 0 else lane) - turn_lead
 		if leg == 4:
 			limit = 0
-		for i in 240:
+		for i in 320:
 			if craft.position.dot(axis) >= limit:
 				break
 			await physics_frame

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://vehicles/flight.gd" id="1"]
 [ext_resource type="Script" path="res://vehicles/hull.gd" id="2"]
+[ext_resource type="PackedScene" uid="uid://c48lqa2mkai7k" path="res://vehicles/manta.glb" id="3"]
 
 [sub_resource type="CylinderShape3D" id="Hull"]
 radius = 3.9
@@ -18,6 +19,9 @@ shape = SubResource("Hull")
 
 [node name="Hull" type="Node3D" parent="."]
 script = ExtResource("2")
+
+[node name="Manta" parent="Hull" instance=ExtResource("3")]
+
 
 [node name="LeftMuzzle" type="Marker3D" parent="Hull"]
 position = Vector3(-2.48, -0.29, -0.49)

@@ -1,44 +1,96 @@
 @tool
 extends StaticBody3D
 
-# The two straightaways run along X = +/-38. The end turns are at Z = +/-65.
+# The map and pursuit grid use the same metre coordinates as the colliders.
+const HALF := Vector2i(96, 144)
+const MAP_CENTER := Vector2(-140, 184)
+const DEPOTS := [
+	Rect2(-65, -44, 5, 88), Rect2(60, -44, 5, 88),
+	Rect2(-64, -102, 14, 22), Rect2(50, -102, 14, 22),
+	Rect2(-64, 80, 14, 22), Rect2(50, 80, 14, 22),
+	Rect2(-18, -102, 36, 22), Rect2(-18, 80, 36, 22)
+]
 const ROAD := Color("394452")
 const WALL := Color("526378")
 const DARK := Color("202939")
 const STEEL := Color("91a1ac")
 const ORANGE := Color("fe722c")
-const LIGHT := Color(0.2, 3.0, 3.6)
-const PINK := Color(3.0, 0.12, 1.1)
-const GOLD := Color(3.0, 1.45, 0.36)
+const LIGHT := Color(0.16, 1.58, 1.92)
+const PINK := Color(1.82, 0.12, 0.99)
+const GOLD := Color(1.86, 1.14, 0.38)
 var batches: Dictionary[Color, Array] = {}
 
 
 func _ready() -> void:
-	block(Vector3(0, -0.5, 0), Vector3(120, 1, 176), ROAD)
+	block(Vector3(0, -0.5, 0), Vector3(HALF.x * 2, 1, HALF.y * 2), ROAD)
 	block(Vector3(0, 14, 0), Vector3(32, 28, 84), WALL)
 	for sign_x in [-1, 1]:
-		block(Vector3(61 * sign_x, 10, 0), Vector3(2, 20, 180), DARK)
-		block(Vector3(0, 10, 89 * sign_x), Vector3(120, 20, 2), WALL)
-		for z in range(-80, 81, 10):
+		block(Vector3((HALF.x + 1) * sign_x, 10, 0), Vector3(2, 20, HALF.y * 2 + 4), DARK)
+		block(Vector3(0, 10, (HALF.y + 1) * sign_x), Vector3(HALF.x * 2, 20, 2), WALL)
+		for z in range(-40, 41, 10):
 			box(Vector3(59.6 * sign_x, 9, z), Vector3(0.8, 18, 1), WALL)
 			box(Vector3(59.4 * sign_x, 1, z), Vector3(0.2, 0.22, 8), LIGHT)
+		for z in range(-80, 81, 10):
 			box(Vector3(16.1 * sign_x, 6, z / 2.0), Vector3(0.25, 12, 0.4), DARK)
 		for z in range(-56, 57, 8):
 			box(Vector3(38 * sign_x, 0.012, z), Vector3(0.25, 0.02, 4), STEEL)
 		for x in range(-32, 33, 8):
 			box(Vector3(x, 0.012, 65 * sign_x), Vector3(4, 0.02, 0.25), STEEL)
-		for x in [-55, -21, 21, 55]:
-			box(Vector3(x, 0.01, 0), Vector3(0.18, 0.02, 116), ORANGE)
-		for x in [-38, 38]:
+		for x in [-78, -38, 38, 78]:
 			# Striped turn markers face both travel directions.
 			for i in range(-3, 4):
-				box(Vector3(x + i * 2, 4, sign_x * 87.6), Vector3(1, 5, 0.3), GOLD, 0.45)
+				box(Vector3(x + i * 2, 4, sign_x * (HALF.y - 0.4)), Vector3(1, 5, 0.3), GOLD, 0.45)
 		box(Vector3(0, 1.8, sign_x * 42.2), Vector3(31, 0.22, 0.4), LIGHT)
+	for x in [-55, -21, 21, 55]:
+		box(Vector3(x, 0.01, 0), Vector3(0.18, 0.02, 116), ORANGE)
+	freight_loop()
 	landing_deck()
 	warehouse()
+	boulevard()
 	breach()
 	skyline()
 	build_batches()
+
+
+func freight_loop() -> void:
+	# Leave cross streets at Z = ±65 between the depots and the original loop.
+	for lot: Rect2 in DEPOTS:
+		var center := lot.get_center()
+		var height := 24.0 if lot.size.x > 20 else 18.0
+		block(Vector3(center.x, height / 2, center.y), Vector3(lot.size.x, height, lot.size.y), WALL)
+		var accent := LIGHT if center.x < 0 else PINK
+		for side in [-1, 1]:
+			var edge: float = center.y + side * lot.size.y * 0.5
+			box(Vector3(center.x, 8, edge), Vector3(lot.size.x, 0.22, 0.4), accent)
+			if lot.size.x >= 14:
+				label("C   /   02", Vector3(center.x, 5, edge + side * 0.16), side)
+			var x: float = center.x + side * lot.size.x * 0.5
+			box(Vector3(x, 2, center.y), Vector3(0.35, 0.18, lot.size.y), accent)
+			for i in range(2, int(lot.size.y), 6):
+				box(Vector3(x, 5, lot.position.y + i), Vector3(0.55, 10, 0.65), DARK)
+	for side in [-1, 1]:
+		for z in range(-112, 113, 8):
+			box(Vector3(78 * side, 0.012, z), Vector3(0.25, 0.02, 4), STEEL)
+			box(Vector3(95.7 * side, 4, z), Vector3(0.5, 0.26, 7.5), LIGHT)
+		# Wall recesses and marker lights give a sense of speed on the long runs.
+		for z in range(-120, 121, 16):
+			var x: float = side * 95.75
+			box(Vector3(x, 8, z), Vector3(0.8, 16, 1.5), DARK)
+			box(Vector3(x - side * 0.44, 8, z), Vector3(0.12, 12, 0.28), PINK)
+			for y in range(6, 11):
+				box(Vector3(x, y, z + 8), Vector3(0.6, 0.48, 13), DARK)
+		for x in range(-72, 73, 8):
+			box(Vector3(x, 9, side * 143.8), Vector3(7.5, 0.2, 0.4), LIGHT)
+			box(Vector3(x, 13, side * 143.8), Vector3(0.45, 10, 0.55), DARK)
+			box(Vector3(x, 0.012, 120 * side), Vector3(4, 0.02, 0.25), STEEL)
+		for z in [-42, 0, 42]:
+			block(Vector3(80.5 * side, 15, z), Vector3(31, 4, 4), DARK)
+			for face in [-1, 1]:
+				box(Vector3(80.5 * side, 13, z + face * 2), Vector3(31, 0.18, 0.28), GOLD)
+				var sign_text := "MID   /   02"
+				if z != 0:
+					sign_text = "EXPRESS" if z * face > 0 else "EXIT   /   03"
+				label(sign_text, Vector3(80.5 * side, 15, z + face * 2.1), face)
 
 
 func landing_deck() -> void:
@@ -62,7 +114,7 @@ func warehouse() -> void:
 		block(Vector3(-38, 13, z), Vector3(22, 6, 2), DARK)
 		box(Vector3(-38, 10.2, z), Vector3(22, 0.35, 2.25), GOLD)
 		for face in [-1, 1]:
-			label("B   /   01", Vector3(-38, 13, z + face * 1.1), face)
+			label("B / 01", Vector3(-38, 13, z + face * 1.1), face)
 	for z in range(-36, 4, 6):
 		block(Vector3(-38, 16, z), Vector3(44, 1, 4.8), DARK)
 		box(Vector3(-38, 14, z), Vector3(44, 1, 0.7), ORANGE)
@@ -91,9 +143,9 @@ func breach() -> void:
 func skyline() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 2412
-	for x in range(-156, 157, 26):
-		for z in range(-182, 183, 26):
-			if abs(x) < 78 and abs(z) < 104:
+	for x in range(-182, 183, 26):
+		for z in range(-234, 235, 26):
+			if abs(x) < HALF.x + 12 and abs(z) < HALF.y + 12:
 				continue
 			var h := rng.randf_range(24, 126)
 			box(Vector3(x, h/2, z), Vector3(22, h, 22), WALL if x % 3 else DARK)
@@ -101,13 +153,15 @@ func skyline() -> void:
 			var neon := PINK if z % 3 else LIGHT
 			for y in range(18, int(h), 5):
 				box(Vector3(x, y, z), Vector3(22.2, 1.4, 22.2), DARK)
-			box(Vector3(x, h * 0.7, z), Vector3(22.4, 0.55, 22.4), neon)
-			box(Vector3(x, h * 0.72, z), Vector3(1.3, h * 0.46, 22.5), neon)
+			box(Vector3(x, h * 0.7, z), Vector3(22.4, 0.24, 22.4), neon)
+			box(Vector3(x, h * 0.72, z), Vector3(0.52, h * 0.46, 22.5), neon)
 
 
 func label(value: String, at: Vector3, face: int) -> void:
 	var node := Label3D.new()
 	node.text = value
+	node.modulate = Color(1.7, 2.2, 2.5)
+	node.line_spacing = -24
 	node.font_size = 100
 	node.pixel_size = 0.032
 	node.position = at
@@ -133,13 +187,8 @@ func box(at: Vector3, size: Vector3, color: Color, tilt := 0.0) -> void:
 
 func build_batches() -> void:
 	for color in batches:
-		var material := StandardMaterial3D.new()
-		material.albedo_color = color
-		if color.v > 1:
-			material.emission_enabled = true
-			material.emission = color
 		var mesh := BoxMesh.new()
-		mesh.material = material
+		mesh.material = finish(color)
 		var batch := MultiMesh.new()
 		batch.transform_format = MultiMesh.TRANSFORM_3D
 		batch.mesh = mesh
@@ -150,3 +199,77 @@ func build_batches() -> void:
 		instance.multimesh = batch
 		add_child(instance)
 	batches.clear()
+
+
+func finish(color: Color) -> Material:
+	if color == ROAD:
+		var noise := FastNoiseLite.new()
+		noise.frequency = 0.075
+		var texture := NoiseTexture2D.new()
+		texture.noise = noise
+		texture.seamless = true
+		var asphalt := ShaderMaterial.new()
+		asphalt.shader = preload("res://arenas/pavement.gdshader")
+		asphalt.set_shader_parameter("grain", texture)
+		return asphalt
+	if color == WALL or color == DARK:
+		var facade := ShaderMaterial.new()
+		facade.shader = preload("res://arenas/facade.gdshader")
+		facade.set_shader_parameter("cladding", color)
+		return facade
+	var material := StandardMaterial3D.new()
+	material.albedo_color = color
+	if color.v > 1:
+		material.emission_enabled = true
+		material.emission = color
+	return material
+
+
+func pool(at: Vector3, color: Color, radius: float, power: float) -> void:
+	var lamp := OmniLight3D.new()
+	lamp.light_color = color
+	lamp.light_energy = power
+	lamp.omni_range = radius
+	lamp.position = at
+	add_child(lamp)
+
+
+func boulevard() -> void:
+	for side in [-1, 1]:
+		var x: float = -38 + side * 21.6
+		for z in range(10, 41, 10):
+			box(Vector3(x, 8, z), Vector3(0.65, 16, 1.4), DARK)
+			box(Vector3(x - side * 0.36, 9, z), Vector3(0.1, 11, 0.13), LIGHT)
+			for y in [4, 4.5, 15]:
+				box(Vector3(x, y, z - 5), Vector3(0.8, 0.25, 10), STEEL)
+		for y in [5, 8]:
+			box(Vector3(x, y, 22), Vector3(0.95, 0.1, 36), PINK)
+		# Projecting vertical signs over the street.
+		for z in [12, 36]:
+			var sign_x: float = x - side * 2.4
+			var neon := LIGHT if (z == 12) == (side < 0) else PINK
+			box(Vector3(sign_x, 15, z), Vector3(5, 16, 0.7), DARK)
+			box(Vector3(sign_x + side * 2.2, 15, z), Vector3(0.16, 15.6, 0.8), neon)
+			for i in 3:
+				box(Vector3(sign_x, 9 + i * 0.43, z), Vector3(3.1, 0.22, 0.85), neon)
+			label("A\nX\nI\nS", Vector3(sign_x, 16, z + 0.4), 1)
+			var tint := Color("19ceff") if neon == LIGHT else Color("ff1480")
+			pool(Vector3(sign_x, 5, z + 1), tint, 14, 14)
+		for z in [-39, 3]:
+			for face in [-1, 1]:
+				var front: float = z + face * 1.2
+				var post: float = -38 + side * 16
+				box(Vector3(post, 5, front), Vector3(8, 9, 0.4), DARK)
+				for i in 14:
+					box(Vector3(post, 1 + i * 0.59, front + face * 0.22),
+						Vector3(7.5, 0.12, 0.12), WALL)
+				for i in 4:
+					box(Vector3(-38 + side * (6.6 + i), 13, front),
+						Vector3(0.47, 2.3, 0.18), LIGHT, side * 0.48)
+				box(Vector3(post, 10.1, front), Vector3(7, 0.15, 0.45), GOLD)
+			pool(Vector3(-38 + side * 10, 4, z + 2), Color("27cdff"), 10, 13)
+		for z in range(-36, 4, 6):
+			box(Vector3(-38 + side * 12, 11.6, z), Vector3(0.45, 6.4, 0.6), STEEL, side * 0.78)
+			box(Vector3(-38 + side * 6, 13.4, z), Vector3(6, 0.12, 0.6), GOLD)
+			box(Vector3(-38 + side * 14, 7, z), Vector3(0.2, 0.16, 6), GOLD)
+			pool(Vector3(-38 + side * 11, 5, z), Color("ff8937"), 12, 10)

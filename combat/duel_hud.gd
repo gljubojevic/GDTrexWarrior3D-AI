@@ -1,5 +1,6 @@
 extends Control
 
+const District = preload("res://arenas/district.gd")
 const Duel = preload("res://combat/duel.gd")
 const CYAN := Color("71faff")
 const RED := Color("ff5269")
@@ -63,7 +64,7 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	var center := size / 2
 	meter(Vector2(28, 114), "SHIELD", shields, duel.player_shield, CYAN)
-	meter(Vector2(size.x - 186, 246), "DRONE", armor, duel.drone_shield, RED)
+	meter(Vector2(size.x - 222, 349), "DRONE", armor, duel.drone_shield, RED)
 	if flash > 0:
 		draw_rect(Rect2(Vector2.ZERO, size), Color(1, 0.04, 0.1, flash * 2), false, 24)
 	if not outcome.is_empty():
@@ -76,7 +77,7 @@ func _draw() -> void:
 		message("MOVE TO ENGAGE     /     F OR LEFT CLICK TO FIRE", 107, CYAN, 16)
 	draw_tactics(center)
 	var enemy := duel.drone.position
-	var marker := Vector2(size.x - 104, 139) + Vector2(enemy.x, enemy.z)
+	var marker := Vector2(size.x, 0) + District.MAP_CENTER + Vector2(enemy.x, enemy.z)
 	draw_circle(marker, 6, RED)
 	draw_circle(marker, 2, INK)
 	var camera := duel.craft.camera
@@ -108,7 +109,7 @@ func message(value: String, y: float, tint: Color, height: int) -> void:
 	draw_string(ThemeDB.fallback_font, Vector2(0, y), value, HORIZONTAL_ALIGNMENT_CENTER, size.x, height, tint)
 
 func draw_tactics(center: Vector2) -> void:
-	var origin := Vector2(size.x - 104, 139)
+	var origin := Vector2(size.x, 0) + District.MAP_CENTER
 	var pad := duel.pad
 	var cell := duel.cell
 	var pad_point := origin + Vector2(pad.position.x, pad.position.z)

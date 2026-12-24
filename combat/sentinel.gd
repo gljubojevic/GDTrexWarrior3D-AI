@@ -1,5 +1,6 @@
 extends CharacterBody3D
 
+const District = preload("res://arenas/district.gd")
 @export var speed := 32.0
 @export var attack_distance := 36.0
 @export var fire_interval := 1.75
@@ -16,7 +17,7 @@ var dodge_side := 1
 
 func build_route_map(district: StaticBody3D) -> void:
 	# Rasterize the blockout's axis-aligned colliders at drone height.
-	grid.region = Rect2i(-60, -88, 121, 177)
+	grid.region = Rect2i(-District.HALF, District.HALF * 2 + Vector2i.ONE)
 	grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
 	grid.default_compute_heuristic = AStarGrid2D.HEURISTIC_OCTILE
 	grid.default_estimate_heuristic = AStarGrid2D.HEURISTIC_OCTILE

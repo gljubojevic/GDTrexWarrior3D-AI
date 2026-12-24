@@ -155,3 +155,25 @@ Added two muzzle markers under the banking hull and alternated shots in combat/d
 4. Captured four [stage 03 frames](progress_diary/index.html#tactics) in Godot using scripted positions and inputs. Verified the gallery, viewer and navigation at 1440×900 and 390×844 in Chromium. Updated README.md and PLAN.md. Test sessions stopped.
 
 **Next** — Baseline frame times and the first visual pass on the craft and warehouse approach.
+
+## 24 December 2026 — Milestone 4, Armored Manta and B / 01
+
+1. Started from ab3ae70. Added a [practice route benchmark](tests/approach_benchmark.gd) and recorded the baseline before changing assets. Used Godot 4.8, Metal Forward+, Apple M4 Pro, 1280×720, fixed simulation at 60 Hz with VSync requested off. Each run warmed up for one pass, then measured 468 rendered frame intervals over three passes. Every pass ended at (−38, 2.401, −42.155).
+2. Built the [editable Manta](art_source/manta.blend) in an isolated Blender 5.3.1 session. Exported a joined GLB and kept the existing hull transform, collision and two muzzle markers. Blender could not write a separate thumbnail cache in the sandbox. The blend and GLB saved successfully. Verified the imported mesh spans 7.64 m with nose at −2.87 m, eight material surfaces and normalized vertex normals.
+3. Added a speed-responsive engine light, blue-hour sky, window and pavement shaders, screen-space reflections, FXAA, signs, shutters, braces and warehouse lights. The first captures showed blown-out edges. Reduced glow, lowered neon intensity, cleared windows behind the gate sign and spaced the gate markings apart.
+4. Passed headless import and flight, duel and tactics tests. Flew the duel via Godot Advanced and inspected scripted approaches in all three views. Checked the red target over wet pavement and at the gate, the pad chevrons and the warehouse blast ring. The game reported no runtime errors.
+5. The benchmark median changed from 8.327 to 8.332 ms and p95 from 8.640 to 8.653 ms. These are elapsed frame intervals on this display, clustered around 120 Hz. GPU cost and headroom at higher resolutions remain unmeasured.
+6. Saved four [stage 04 gameplay captures](progress_diary/index.html#visuals) from two scripted runs. Checked all 18 thumbnails, stage navigation and the new frames in the viewer with Chromium at 1440×900 and 390×844. Updated the README and plan.
+
+**Next** — Proposed Sentinel model and visibility tests, followed by the ruined route.
+
+## 24 December 2026 — Milestone 5, express circuit and Manta detailing
+
+1. Expanded the arena from 120 × 176 m to 192 × 288 m. Kept the inner circuit, spawns and pickups. Built a second circuit around freight depots with cross streets, extended the skyline and shared the boundaries between collision, navigation and both HUD layers.
+2. Raised the default viewport to 1920 × 1080. Rebuilt the editable Manta and GLB in a fresh Blender session with swept fins, service panels, vents, exhaust vanes, lock pins and lit pod covers. Blender again failed to cache a thumbnail outside the sandbox. Verified the imported dimensions of 7.64 × 1.75 × 5.111 m, normalized normals and eight material surfaces. Moved the chase camera 0.55 m closer and 0.15 m higher. Kept collision, firing points and flight tuning intact.
+3. Inspected full-speed runs. Removed a leftover boulevard post at the junction and differentiated entrance, midpoint and exit signs. Flew left from spawn into the express lane via Godot Advanced and confirmed the 1920 × 1080 viewport. No runtime errors.
+4. Passed headless import, flight, duel and tactics tests. Flew both circuits in each direction across three views. Checked rebounds against the expanded perimeter, pursuit down all four lanes and a warehouse-to-express pursuit around the divider.
+5. On the M4 Pro, the 1080p warehouse benchmark measured 8.330 ms median and 8.621 ms p95 with the expanded arena before hull detailing. The final pass measured 8.332 ms median and 8.615 ms p95. These frame intervals cluster around the display refresh period and do not establish maximum GPU throughput.
+6. Saved four [stage 05 captures](progress_diary/index.html#express) using scripted gameplay inputs and starting positions. Verified all 22 thumbnails, the new full-size images and viewer controls in Chromium at 1440 × 900 and 390 × 844. Checked local links. Updated README.md and PLAN.md. Deferred the proposed Sentinel and ruins pass to milestone 6.
+
+**Next** — Refine the Sentinel and verify its firing cue along the longer sightlines.

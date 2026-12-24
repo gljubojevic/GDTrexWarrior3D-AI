@@ -2,13 +2,13 @@
 
 ## Resume here
 
-**24 December 2026 · Arena tactics playable.** Press F5 for the [duel](combat/duel.tscn) with a shield pad and explosive cell. The [practice loop](arenas/flight_loop.tscn) is unchanged. See [arena tactics](README.md#arena-tactics) for the routes. No known blockers.
+**24 December 2026 · Expanded district playable at 1920 × 1080.** Press F5 and strafe left from spawn to enter the new express lane. See [stage 05](progress_diary/index.html#express) for the revised Manta and outer route.
 
-**Next step** — Milestone 4. Capture baseline frame times on the boulevard-to-warehouse route. Start the visual pass with the attack craft and this stretch of the arena. Use Armored Manta as a working reference. The final hull remains open.
+**Next step** — Proposed milestone 6. Start with the Sentinel. Keep its red aiming cue readable at range and its weapon visible up close. Check both ends of the warehouse before detailing the ruins.
 
 The [work log](WORKLOG.md) records previous steps and checks. The milestones below are proposed work. Adjust them as playtests and user decisions change the design.
 
-**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–03. Add at least two distinct screenshots per new stage.
+**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–05. Add at least two distinct screenshots per new stage.
 
 ## First playable match
 
@@ -52,6 +52,17 @@ The [work log](WORKLOG.md) records previous steps and checks. The milestones bel
 - [x] Combine the curved hull and exposed weapon pods in [Armored Manta](art_concept/06_armored_manta.png). All three hulls remain candidates.
 - [x] Adopt OpenAI Image Generation for initial concepts and local ComfyUI for controlled variations and asset production.
 - [x] Test local ComfyUI variations of study 06. Use 0.30 denoise as a starting point for similar refinements and check weapon details.
-- [ ] Model the attack craft and detail the boulevard-to-warehouse transition.
-- [ ] Check target visibility against wet pavement, neon signs, and shadowed interiors.
-- [ ] Compare frame times along the same route before and after the lighting pass. Archive representative gameplay captures separately from concept studies.
+- [x] Model the attack craft and detail the boulevard-to-warehouse transition.
+- [x] Check target visibility against wet pavement, neon signs, and shadowed interiors.
+- [x] Compare frame times along the same route before and after the lighting pass. Archive representative gameplay captures separately from concept studies.
+
+### 5. Express circuit and Manta detailing
+
+- [x] Expand the district, minimap and pursuit grid. Test both circuits at full speed and pursuit through a cross street.
+- [x] Refine the craft in Blender, adjust the chase view and raise the default resolution to 1920 × 1080.
+- [x] Capture the new route and ship in the progress diary.
+
+### 6. Sentinel and ruins (proposed)
+
+- [ ] Model the Sentinel around its existing collision and firing point. Check the warning ring in all three views.
+- [ ] Detail the ruined route while preserving jump clearance, cover and sightlines. Repeat the performance check and add at least two diary captures.

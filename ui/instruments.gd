@@ -1,5 +1,6 @@
 extends Control
 
+const District = preload("res://arenas/district.gd")
 const Flight = preload("res://vehicles/flight.gd")
 const CYAN := Color("71faff")
 const INK := Color("0d1624")
@@ -41,9 +42,12 @@ func _draw() -> void:
 	for side in [-1, 1]:
 		draw_line(aim + Vector2(9 * side, 0), aim + Vector2(24 * side, 0), CYAN, 2)
 	# North-up diagram in world metres.
-	var origin := Vector2(size.x - 104, 139)
-	draw_rect(Rect2(origin - Vector2(72, 100), Vector2(144, 200)), PANEL)
-	draw_rect(Rect2(origin - Vector2(60, 88), Vector2(120, 176)), Color("7a99af"), false, 2)
+	var origin := Vector2(size.x, 0) + District.MAP_CENTER
+	var extent := Vector2(District.HALF)
+	draw_rect(Rect2(origin - extent, extent * 2).grow(12), PANEL)
+	draw_rect(Rect2(origin - extent, extent * 2), Color("7a99af"), false, 2)
+	for lot: Rect2 in District.DEPOTS:
+		draw_rect(Rect2(origin + lot.position, lot.size), Color("546576"))
 	draw_rect(Rect2(origin - Vector2(16, 42), Vector2(32, 84)), Color("546576"))
 	draw_rect(Rect2(origin + Vector2(-57, 13), Vector2(14, 22)), Color("ffaf46"))
 	for z in [-39, 3]:

@@ -184,6 +184,20 @@ func check_jump() -> void:
 	await physics_frame
 	Input.action_release("hop")
 	check(craft.is_on_floor(), "Held jump repeated")
+	craft._unhandled_input(key_event(KEY_R))
+	craft.position = Vector3(38, 2.4, 34)
+	await physics_frame
+	craft.velocity = Vector3.FORWARD * craft.top_speed
+	Input.action_press("thrust")
+	Input.action_press("hop")
+	var peak := 0.0
+	for i in 70:
+		await physics_frame
+		peak = maxf(peak, craft.position.y)
+		check(not craft.is_on_wall() and not craft.is_on_ceiling(), "Ruins jump clearance")
+	Input.action_release("hop")
+	Input.action_release("thrust")
+	check(peak > 6 and craft.position.z < -26 and craft.is_on_floor(), "Jump through ruins")
 
 
 func key_event(code: Key) -> InputEventKey:

@@ -83,12 +83,16 @@ func _draw() -> void:
 	var camera := duel.craft.camera
 	if not camera.is_position_behind(enemy) and (duel.drone.sighted or duel.state == Duel.State.READY):
 		var point := camera.unproject_position(enemy)
-		var radius := clampf(2.0 * size.y / maxf(camera.global_position.distance_to(enemy), 0.1), 18, 75)
+		var edge := camera.unproject_position(enemy + camera.global_basis.x * 2.2)
+		var radius := clampf(point.distance_to(edge) + 6.0, 18, size.y * 0.4)
 		# A shrinking ring warns the pilot before each hostile shot.
 		if duel.drone.cooldown < 0.5:
-			draw_arc(point, radius + duel.drone.cooldown * 48, 0, TAU, 48, RED, 2, true)
+			var warning := radius + duel.drone.cooldown * size.y * 0.12
+			draw_arc(point, warning, 0, TAU, 96, INK, 9, true)
+			draw_arc(point, warning, 0, TAU, 96, RED, 5, true)
 		for i in 4:
 			var start := i * PI / 2 + 0.5
+			draw_arc(point, radius, start, start + 0.57, 8, INK, 7, true)
 			draw_arc(point, radius, start, start + 0.57, 8, CYAN if duel.targeted else RED, 3, true)
 	if hit_marker > 0:
 		var aim := camera.unproject_position(duel.aim_point)

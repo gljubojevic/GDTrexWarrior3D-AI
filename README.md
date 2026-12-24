@@ -6,9 +6,15 @@ An original 3D cyberpunk arena combat game in development with Godot. The design
 
 Turn toward the red drone marker. When its brackets turn cyan, hold **F** to fire. Shots alternate between the left and right wing pods, starting on the left each round. Both aim at the same reticle and adjust vertically for jumps and raised platforms. Cover can block an individual pod. Each hit removes 20 points from the drone’s 100 shields. Watch for its sideways dodge after two hits.
 
-A shrinking red ring warns of an incoming shot. Strafe as the drone fires or put a wall between you. Four hits drain a full shield without recharging. Press **R** to restart at any time.
+During the last half-second before a shot, the Sentinel’s red lens expands and a red warning ring closes around its targeting brackets. Strafe as the drone fires or put a wall between you. Four hits drain a full shield without recharging. Press **R** to restart at any time.
 
-The craft reaches 220 km/h, coasts after thrust, drifts through turns, and rebounds from obstacles. Short jumps let you land on raised surfaces. The [Armored Manta](progress_diary/index.html#visuals) now flies through a blue-hour district with wet pavement, neon signs and a floodlit warehouse. The Sentinel, cockpit and ruined buildings still use placeholder geometry.
+The craft reaches 220 km/h, coasts after thrust, drifts through turns, and rebounds from obstacles. Short jumps let you land on raised surfaces. The [Armored Manta](progress_diary/index.html#visuals) now flies through a blue-hour district with wet pavement, neon signs and a floodlit warehouse. The cockpit still uses a placeholder overlay.
+
+## Sentinel and eastern ruins
+
+From spawn, strafe right across the intersection with **D** and brake with **Space** to line up with the pink markers and amber stripes. Fly straight through the [ruined buildings](progress_diary/index.html#sentinel) or use the pillars to break line of sight.
+
+The [Sentinel scene](combat/sentinel.tscn) pairs an [armored shell](combat/sentinel.glb) with a separate animated weapon lens. Its collision radius remains 2.2 m. The [editable model](art_source/sentinel.blend) and [generator](art_source/sentinel.py) use the same axes and [Blender export tools](art_source/model_tools.py) as the Manta. Substitute `art_source/sentinel.py` in the Blender command below to regenerate the Sentinel source and GLB.
 
 ## Express circuit
 
@@ -22,7 +28,7 @@ Godot loads [manta.glb](vehicles/manta.glb) inside [the craft scene](vehicles/at
 
 To regenerate the original model from [the generator](art_source/manta.py), run `blender --background --factory-startup --python-exit-code 1 --python art_source/manta.py` from the project root using Blender 5.3. This overwrites both the Blender file and GLB. Save manual edits separately first.
 
-For a repeatable frame-time check, run `godot --path . --disable-vsync --fixed-fps 60 --script tests/approach_benchmark.gd` with a graphical display. Keep the viewport and hardware the same across runs. The script flies the practice route four times and reports elapsed frame intervals for the last three passes.
+For a repeatable frame-time check, run `godot --path . --disable-vsync --fixed-fps 60 --script tests/approach_benchmark.gd` with a graphical display. Keep the viewport and hardware the same across runs. The script flies the practice route four times and reports elapsed frame intervals for the last three passes. Append `-- --ruins` to benchmark a duel through the eastern ruins instead.
 
 ## Progress diary
 

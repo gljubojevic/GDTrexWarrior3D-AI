@@ -2,13 +2,13 @@
 
 ## Resume here
 
-**24 December 2026 · Expanded district playable at 1920 × 1080.** Press F5 and strafe left from spawn to enter the new express lane. See [stage 05](progress_diary/index.html#express) for the revised Manta and outer route.
+**25 December 2026 · Sentinel and eastern ruins playable.** Press F5 and strafe right across the intersection toward the pink markers. See [stage 06](progress_diary/index.html#sentinel) for both warehouse approaches and a run through the ruins.
 
-**Next step** — Proposed milestone 6. Start with the Sentinel. Keep its red aiming cue readable at range and its weapon visible up close. Check both ends of the warehouse before detailing the ruins.
+**Next step** — Proposed milestone 7. Refine the cockpit while preserving the open first-person view and chase camera. Start with canopy framing and instrument readability during banking.
 
 The [work log](WORKLOG.md) records previous steps and checks. The milestones below are proposed work. Adjust them as playtests and user decisions change the design.
 
-**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–05. Add at least two distinct screenshots per new stage.
+**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–06. Add at least two distinct screenshots per new stage.
 
 ## First playable match
 
@@ -62,7 +62,12 @@ The [work log](WORKLOG.md) records previous steps and checks. The milestones bel
 - [x] Refine the craft in Blender, adjust the chase view and raise the default resolution to 1920 × 1080.
 - [x] Capture the new route and ship in the progress diary.
 
-### 6. Sentinel and ruins (proposed)
+### 6. Sentinel and ruins
 
-- [ ] Model the Sentinel around its existing collision and firing point. Check the warning ring in all three views.
-- [ ] Detail the ruined route while preserving jump clearance, cover and sightlines. Repeat the performance check and add at least two diary captures.
+- [x] Model the Sentinel around its existing collision and firing point. Check the warning ring in all three views.
+- [x] Detail the ruined route while preserving jump clearance, cover and sightlines. Repeat the performance check and add at least two diary captures.
+
+### 7. Cockpit (proposed)
+
+- [ ] Refine the cockpit frame and instruments. Check the reticle, incoming shots and landing visibility while turning and jumping.
+- [ ] Verify all three camera modes, benchmark the cockpit and record at least two gameplay frames.

@@ -1,13 +1,15 @@
 extends SceneTree
 
 # Run with --fixed-fps 60 --disable-vsync. Sample real elapsed time, not
-# simulation delta. Each pass applies identical input to the practice scene.
+# simulation delta. Each pass applies identical input to the practice scene or, with -- --ruins, the eastern duel lane.
 func _initialize() -> void:
 	run.call_deferred()
 
 
 func run() -> void:
-	var scene := preload("res://arenas/flight_loop.tscn").instantiate()
+	var ruins := "--ruins" in OS.get_cmdline_user_args()
+	var route := preload("res://combat/duel.tscn") if ruins else preload("res://arenas/flight_loop.tscn")
+	var scene := route.instantiate()
 	root.add_child(scene)
 	var craft: CharacterBody3D = scene.get_node("Craft")
 	await physics_frame
@@ -18,6 +20,11 @@ func run() -> void:
 		reset.action = "reset_flight"
 		reset.pressed = true
 		craft._unhandled_input(reset)
+		if ruins:
+			craft.position.x = 38
+			var drone: Node3D = scene.get_node("Sentinel")
+			drone.position = Vector3(44, 3.05, -18)
+			drone.look_at(craft.position + Vector3.UP * 0.65)
 		await RenderingServer.frame_post_draw
 		Input.action_press("thrust")
 		var last := Time.get_ticks_usec()

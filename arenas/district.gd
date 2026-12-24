@@ -10,6 +10,7 @@ const DEPOTS := [
 	Rect2(-64, 80, 14, 22), Rect2(50, 80, 14, 22),
 	Rect2(-18, -102, 36, 22), Rect2(-18, 80, 36, 22)
 ]
+const CONCRETE := Color("928d84")
 const ROAD := Color("394452")
 const WALL := Color("526378")
 const DARK := Color("202939")
@@ -18,10 +19,15 @@ const ORANGE := Color("fe722c")
 const LIGHT := Color(0.16, 1.58, 1.92)
 const PINK := Color(1.82, 0.12, 0.99)
 const GOLD := Color(1.86, 1.14, 0.38)
+var grain := NoiseTexture2D.new()
 var batches: Dictionary[Color, Array] = {}
 
 
 func _ready() -> void:
+	var noise := FastNoiseLite.new()
+	noise.frequency = 0.075
+	grain.noise = noise
+	grain.seamless = true
 	block(Vector3(0, -0.5, 0), Vector3(HALF.x * 2, 1, HALF.y * 2), ROAD)
 	block(Vector3(0, 14, 0), Vector3(32, 28, 84), WALL)
 	for sign_x in [-1, 1]:
@@ -124,20 +130,52 @@ func warehouse() -> void:
 
 
 func breach() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 603
 	for z in [-22, 26]:
 		for side in [-1, 1]:
-			for i in range(4):
+			for i in 4:
 				var height: int = 7 + i * 3 + side * 2
-				block(Vector3(38 + side * (11.5 + 3 * i), height * 0.5, z),
-					Vector3(3, height, 4), WALL if i % 2 else STEEL)
-				box(Vector3(38 + side * (11.5 + 3 * i), height + 1, z),
-					Vector3(0.25, 3, 0.25), DARK, i * 0.2)
-			box(Vector3(38 + side * 10.1, 2, z), Vector3(0.3, 3, 4.2), PINK)
+				var x: float = 38 + side * (11.5 + 3 * i)
+				block(Vector3(x, height * 0.5, z), Vector3(3, height, 4), CONCRETE)
+				# Broken caps and exposed reinforcement sit above the solid wall.
+				for j in 5:
+					var offset := rng.randf_range(-1, 1)
+					box(Vector3(x + offset, height + 0.6, z + rng.randf_range(-1.6, 1.6)),
+						Vector3(0.09, rng.randf_range(1.7, 3.8), 0.09), DARK, rng.randf_range(-0.45, 0.45))
+				for face in [-1, 1]:
+					var front: float = z + face * 2
+					box(Vector3(x, height, front - face * 0.72), Vector3(2.45, 0.84, 1.6),
+						CONCRETE, rng.randf_range(-0.4, 0.4))
+					for j in 6:
+						box(Vector3(x + rng.randf_range(-1, 1), rng.randf_range(0.05, 0.46), front),
+							Vector3(rng.randf_range(0.3, 1.1), 0.6, 0.9), CONCRETE, rng.randf_range(-1, 1))
+					if i == 1:
+						box(Vector3(x, 4, front), Vector3(2.6, 6, 0.24), DARK)
+						for j in 4:
+							box(Vector3(x, 2.4 + j, front + face * 0.14),
+								Vector3(1.7, 0.34, 0.14), GOLD, -side * 0.43)
+			for i in 3:
+				box(Vector3(38 + side * 10, 2 + i * 0.55, z), Vector3(0.22, 0.19, 4.2), PINK)
+			pool(Vector3(38 + side * 9, 3.8, z), Color("ff427e"), 9, 8)
 	for side in [-1, 1]:
 		for y in [9, 15, 21]:
-			block(Vector3(38 + side * 16, y, 2), Vector3(12, 1, 44), WALL)
+			block(Vector3(38 + side * 16, y, 2), Vector3(12, 1, 44), CONCRETE)
+			for z in range(-19, 24, 3):
+				var x: float = 38 + side * 10
+				box(Vector3(x, y, z), Vector3(0.4, rng.randf_range(0.4, 1.25), 2.65),
+					CONCRETE, rng.randf_range(-0.4, 0.4))
+				box(Vector3(x, y + 0.8, z), Vector3(0.08, 2, 0.08), DARK, rng.randf_range(-0.8, 0.8))
+				if rng.randf() > 0.56:
+					box(Vector3(x + side, y - 0.54, z), Vector3(1.75, 0.14, 0.28), GOLD)
 		for z in [-13, 0, 13]:
-			block(Vector3(38 + side * 15, 10, z), Vector3(2, 20, 2), DARK)
+			var x: float = 38 + side * 15
+			block(Vector3(x, 10, z), Vector3(2, 20, 2), DARK)
+			for y in [8, 14, 20]:
+				box(Vector3(x, y, z), Vector3(9, 0.52, 0.62), STEEL)
+				box(Vector3(x - side * 1.9, y - 1.5, z), Vector3(0.32, 4.1, 0.42), ORANGE, side * 0.76)
+			box(Vector3(x - side, 4, z), Vector3(0.18, 4.2, 0.3), PINK)
+			pool(Vector3(x - side * 3, 6, z), Color("ffc083"), 12, 15)
 
 
 func skyline() -> void:
@@ -202,16 +240,14 @@ func build_batches() -> void:
 
 
 func finish(color: Color) -> Material:
-	if color == ROAD:
-		var noise := FastNoiseLite.new()
-		noise.frequency = 0.075
-		var texture := NoiseTexture2D.new()
-		texture.noise = noise
-		texture.seamless = true
-		var asphalt := ShaderMaterial.new()
-		asphalt.shader = preload("res://arenas/pavement.gdshader")
-		asphalt.set_shader_parameter("grain", texture)
-		return asphalt
+	if color == ROAD or color == CONCRETE:
+		var surface := ShaderMaterial.new()
+		if color == ROAD:
+			surface.shader = preload("res://arenas/pavement.gdshader")
+		else:
+			surface.shader = preload("res://arenas/concrete.gdshader")
+		surface.set_shader_parameter("grain", grain)
+		return surface
 	if color == WALL or color == DARK:
 		var facade := ShaderMaterial.new()
 		facade.shader = preload("res://arenas/facade.gdshader")

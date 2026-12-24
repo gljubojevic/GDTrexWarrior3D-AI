@@ -177,3 +177,14 @@ Added two muzzle markers under the banking hull and alternated shots in combat/d
 6. Saved four [stage 05 captures](progress_diary/index.html#express) using scripted gameplay inputs and starting positions. Verified all 22 thumbnails, the new full-size images and viewer controls in Chromium at 1440 × 900 and 390 × 844. Checked local links. Updated README.md and PLAN.md. Deferred the proposed Sentinel and ruins pass to milestone 6.
 
 **Next** — Refine the Sentinel and verify its firing cue along the longer sightlines.
+
+## 25 December 2026 — Milestone 6, Sentinel and eastern ruins
+
+1. Started from b5e4dde. Added the `-- --ruins` option to the [benchmark](tests/approach_benchmark.gd). Measured the original eastern duel route at 1920 × 1080 on the M4 Pro, Godot 4.8 Metal Forward+. Used one warmup and three measured passes of 156 frames each.
+2. Built the [Sentinel](art_source/sentinel.blend) in an isolated Blender session. Shared the generator tools with the Manta and confirmed a byte-identical Manta GLB in a temporary directory. Blender could not cache an external thumbnail. Both model exports succeeded. Godot reported five material surfaces, normalized normals and a maximum vertex radius of 2.1904 m within the existing 2.2 m sphere. Kept firing origin, collision and charge timing.
+3. Sized the brackets from the projected hit radius. Inspected the charging lens and ring in all three views across the two warehouse entrances. Added concrete wear, exposed reinforcement, broken slab edges, supports and lights along the eastern route without changing collision. Softened the concrete contrast and thickened the red warning ring after the first run.
+4. Passed headless import, flight including a new full-speed jump through the ruins, duel and tactics tests. Flew the route via Godot Advanced with no runtime errors. The first strafe overshot to the express lane, a shorter strafe reached the ruins. Test sessions stopped.
+5. The same eastern route ended at (38, 2.401, −42.155) each time. Median frame interval changed from 8.332 to 8.329 ms and p95 from 8.430 to 8.507 ms. These intervals cluster near 120 Hz and do not measure GPU headroom.
+6. Saved four [stage 06 gameplay frames](progress_diary/index.html#sentinel) from scripted positions and inputs. Checked all 26 thumbnails, new enlarged frames and navigation in Chromium at 1440 × 900 and 390 × 844. Updated README.md and PLAN.md.
+
+**Next** — Proposed cockpit framing and instrument pass.

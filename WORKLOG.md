@@ -22,3 +22,10 @@ Reconstructed from the earlier sessions and repository history. Connection check
 3. Checked local Markdown links, checkpoint references, and whitespace. No game files changed.
 
 **Next** — Start milestone 1 with a simple urban flight loop. No unfinished implementation or known blockers.
+
+## 24 December 2026 — Flight view requirements
+
+1. Recorded the requested first-person, cockpit, and chase views in README.md and AGENTS.md. Proposed cycling views in flight. The default view and binding remain open.
+2. Expanded milestone 1 in PLAN.md with separate implementation and visibility checks. Verified documentation links and whitespace. No Godot scenes or controls were added.
+
+**Next** — Build the urban flight loop and test its scale from all three perspectives.

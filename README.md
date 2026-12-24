@@ -12,10 +12,20 @@ Pilot a low-flying attack craft through a rain-soaked city district. With securi
 
 The first playable version should answer one question. Does choosing a route feel as important as aiming a shot?
 
-1. **Movement** — Connect the boulevard, warehouse, and ruins in a compact loop. Tune banking, lateral thrust, braking, and the chase camera until the player can strafe through a doorway while tracking a drone.
+1. **Movement** — Connect the boulevard, warehouse, and ruins in a compact loop. Tune banking, lateral thrust, braking, and all three flight views until the player can strafe through a doorway while tracking a drone.
 2. **Combat** — Add one weapon, a pursuing drone, shields, and clear hit feedback. Destroy all drones to win. Lose the craft to end the round. Allow an immediate restart.
 3. **Arena tactics** — Add a shield pad with a visible cooldown and a destructible power cell with a readable blast radius. Test whether the chance to recharge is worth leaving cover.
 4. **Visual pass** — Finish one stretch of the arena at gameplay quality before expanding the map. Check that the player can still spot an incoming shot at full speed.
+
+## Planned flight views
+
+| View | What the pilot sees |
+| --- | --- |
+| First person | An unobstructed forward view. Hide the entire player craft, including the nose, weapons, canopy, and cockpit. |
+| Cockpit | The view from the pilot’s seat, with the canopy frame and instrument panel visible around the flight path. |
+| Chase | A view from behind and slightly above the craft, showing its wings, twin engines, and banking motion. |
+
+The proposed control cycles through the three views during flight. Switching views should preserve speed, heading, and weapon aim.
 
 ## Visual direction
 

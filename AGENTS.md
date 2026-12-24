@@ -14,7 +14,7 @@ These instructions apply throughout the repository. Read [README.md](README.md) 
 - Build an original cyberpunk arena game. Use the Amiga reference for broad ideas about movement, positioning, and environmental tactics. Create original layouts, vehicles, names, UI, art, and audio.
 - Design hovercraft as low-flying attack spacecraft. Check the silhouette from behind for distinct engines and weapon pylons. Avoid automotive bodywork.
 - Build chase routes through city streets, empty warehouses, and demolished buildings. Test doorway clearance, camera clipping, and exit visibility at full speed.
-- Test movement and combat in a simple blockout before detailing new spaces. Evaluate sightlines from the moving gameplay camera.
+- Test movement and combat in a simple blockout before detailing new spaces. Evaluate sightlines in all three flight views. Hide the entire player craft in first person, show the cabin in cockpit view, and keep the craft visible from behind in chase view.
 - Give hazards, pickups, and projectiles distinct silhouettes and timing cues. Check them against bright signs and dark pavement. Reduce distracting bloom, particles, or camera shake when they obscure a target.
 
 ## Godot development

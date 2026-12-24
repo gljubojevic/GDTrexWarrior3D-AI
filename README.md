@@ -17,6 +17,8 @@ The first playable version should answer one question. Does choosing a route fee
 
 ## Visual direction
 
+Open the [concept art gallery](art_concept/index.html) locally in a browser to follow the shift from rooftop combat to street-level pursuit. The gallery works offline. Its illustrations are design studies, not Godot screenshots.
+
 ### Attack craft
 
 The hovercraft should read as a compact attack spacecraft even in silhouette. Build around a narrow armored fuselage, a raised cockpit canopy, swept weapon pylons, and twin engine nozzles. Avoid wheel arches, car grilles, and broad automotive windshields.
@@ -40,6 +42,28 @@ Reserve cyan chevrons for usable pads and pulsing amber rings for imminent blast
 ## Tools
 
 Godot 4.8 is the only tool required to open the project. Blender is optional for modeling. Export game-ready models as glTF binary files (`.glb`) so teammates can work in Godot without installing Blender.
+
+### Playwright for gallery previews
+
+[Playwright](https://playwright.dev/docs/library) is an optional browser automation tool for checking the [concept art gallery](art_concept/index.html) at different screen sizes. You can open the gallery directly without installing it.
+
+With Node.js and npm installed, run these commands from the project root on macOS or Linux. They keep the browser tools outside the Godot project.
+
+```sh
+gallery="file://$PWD/art_concept/index.html"
+mkdir -p "$HOME/.local/share/gallery-preview"
+cd "$HOME/.local/share/gallery-preview"
+npm init -y
+npm install --save-dev playwright
+npx playwright install chromium
+```
+
+In the same terminal, capture the full gallery at desktop and phone widths. Open the two PNG files in the `gallery-preview` folder to check image scaling, captions, and navigation.
+
+```sh
+npx playwright screenshot --full-page --viewport-size="1440,900" "$gallery" desktop.png
+npx playwright screenshot --full-page --viewport-size="390,844" "$gallery" phone.png
+```
 
 ### Recommended MCP servers
 

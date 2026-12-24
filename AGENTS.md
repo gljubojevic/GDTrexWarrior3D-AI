@@ -21,6 +21,8 @@ These instructions apply throughout the repository. Read [README.md](README.md) 
 
 ## Blender and assets
 
+- Keep concept art in `art_concept/` and preserve its `.gdignore` so Godot skips the archive. Give each new study a numbered filename. Append an article and navigation link in `art_concept/index.html` with relative paths, descriptive alt text, date, source, and a note on what changed. Preserve earlier studies and distinguish concepts from gameplay captures.
+
 - Inspect the active Blender scene before editing. Preserve unrelated objects and unsaved work. Use a separate collection for new models.
 - Keep editable Blender sources in a dedicated directory such as `art_source/` with a `.gdignore` file to prevent duplicate imports. Export runtime assets to the relevant Godot feature directory as `.glb`.
 - Use one Godot unit per meter. Verify scale, pivot, forward direction, normals, and materials in Godot. Put gameplay scripts and collision in a wrapper scene so re-exporting the mesh preserves them.
@@ -29,6 +31,7 @@ These instructions apply throughout the repository. Read [README.md](README.md) 
 ## Verification
 
 - For documentation changes, check local links and confirm descriptions of implemented features against the repository.
+- For gallery changes, resolve `art_concept/index.html` from the project root before switching to `$HOME/.local/share/gallery-preview`. Run `./node_modules/.bin/playwright` or Node scripts from that directory to check desktop and phone layouts. Keep dependencies and preview screenshots outside the repository. See [README.md](README.md) for setup.
 - For engine changes, run `godot --headless --path . --import` from the project root using the installed Godot executable. Review import and script errors. Run the affected scene in the editor and exercise the changed behavior.
 - For match changes, check spawning, damage, win and loss conditions, and restart when applicable. Verify that restarting clears old projectiles and resets shields and cooldowns.
 - For visual changes, inspect the rendered scene in motion. Compare frame times on the same hardware and camera route when adding expensive lighting, reflections, or fog.

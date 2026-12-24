@@ -1,23 +1,33 @@
 # GDTrexWarrior3D-AI
 
-An original 3D cyberpunk arena combat game in development with Godot. The design takes inspiration from the Amiga game [Trex Warrior](https://en.wikipedia.org/wiki/Trex_Warrior#Gameplay), particularly the way driving over pads and firing at scenery can change the outcome of a fight.
+An original 3D cyberpunk arena combat game in development with Godot. The design takes inspiration from the Amiga game [Trex Warrior](https://en.wikipedia.org/wiki/Trex_Warrior#Gameplay), particularly the way skimming over pads and firing at scenery can change the outcome of a fight.
 
-**Project status** — The repository contains the Godot project settings and default icon. There are no gameplay scenes, scripts, controls, or playable build yet. The ideas below are a starting point for the prototype.
+**Project status** — The Godot project includes an editor integration. There are no gameplay scenes, gameplay scripts, controls, or playable build yet. The ideas below are a starting point for the prototype.
 
 ## Proposed first match
 
-Pilot a fast hovercraft through a rooftop freight yard above a rain-soaked city. A pack of security drones closes in. You can cut through the exposed center to recharge your shields or draw the drones down a narrow loading lane and detonate a power cell behind you.
+Pilot a low-flying attack craft through a rain-soaked city district. With security drones closing in, skim over a shield pad on the exposed boulevard or bank through the loading doors of an empty warehouse. Cut through the shell of a demolished building to emerge behind your pursuers.
 
 The first playable version should answer one question. Does choosing a route feel as important as aiming a shot?
 
-1. **Movement** — Build one compact arena with a central crossing and a covered outer route. Tune steering, strafing, braking, and the camera until a player can circle a target without losing sight of it.
+1. **Movement** — Connect the boulevard, warehouse, and ruins in a compact loop. Tune banking, lateral thrust, braking, and the chase camera until the player can strafe through a doorway while tracking a drone.
 2. **Combat** — Add one weapon, a pursuing drone, shields, and clear hit feedback. Destroy all drones to win. Lose the craft to end the round. Allow an immediate restart.
-3. **Arena tactics** — Add a shield pad with a visible cooldown and a destructible power cell with a readable blast radius. Test whether both routes are worth taking.
+3. **Arena tactics** — Add a shield pad with a visible cooldown and a destructible power cell with a readable blast radius. Test whether the chance to recharge is worth leaving cover.
 4. **Visual pass** — Finish one stretch of the arena at gameplay quality before expanding the map. Check that the player can still spot an incoming shot at full speed.
 
 ## Visual direction
 
-Give the freight yard a recognizable skyline of suspended cargo, gantry cranes, and distant tower lights. Keep the driving surface dark enough for luminous lane markings to guide the eye. Use wet metal, worn paint, and pools of reflected light to distinguish surfaces.
+### Attack craft
+
+The hovercraft should read as a compact attack spacecraft even in silhouette. Build around a narrow armored fuselage, a raised cockpit canopy, swept weapon pylons, and twin engine nozzles. Avoid wheel arches, car grilles, and broad automotive windshields.
+
+From the chase camera, the player should see the craft bank into turns and short bursts from side thrusters as it strafes. Keep the exhaust trails short enough to see incoming fire.
+
+### Urban chase arena
+
+- **City streets** give pilots long sightlines and room to accelerate. Reflections from neon signs stretch across wet asphalt toward the next intersection.
+- **Empty warehouses** break the line of sight. Shafts of light from roof openings pick out columns, and daylight or street glow frames the far exit.
+- **Demolished buildings** open shortcuts across city blocks. Use broken floor slabs and exposed rebar to frame flyable gaps. Keep loose rubble below the flight path.
 
 Reserve cyan chevrons for usable pads and pulsing amber rings for imminent blasts. Pair color with shape and motion. Keep the brightest highlights on threats and opportunities, with softer signage and haze beyond the arena walls.
 
@@ -60,7 +70,7 @@ Locate the `models/` directory in your ComfyUI workspace, outside the Godot proj
 To test the installation, follow these steps.
 
 1. Restart ComfyUI. Download the [Z-Image Turbo workflow JSON](https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_z_image_turbo.json) using **Download raw file** and drag it onto the ComfyUI canvas.
-2. Check that the loader nodes show the three filenames above. Enter a test prompt such as “Side view of a compact industrial hovercraft with worn steel panels and cyan running lights on a plain gray background” and click **Run**.
+2. Check that the loader nodes show the three filenames above. Enter a test prompt such as “Rear three-quarter view of a compact cyberpunk attack spacecraft hovering above a gray studio floor, narrow armored fuselage, raised cockpit canopy, swept weapon pylons, twin glowing engines” and click **Run**.
 
 #### Optional models
 

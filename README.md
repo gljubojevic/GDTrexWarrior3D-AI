@@ -2,7 +2,27 @@
 
 An original 3D cyberpunk arena combat game in development with Godot. The design takes inspiration from the Amiga game [Trex Warrior](https://en.wikipedia.org/wiki/Trex_Warrior#Gameplay), particularly the way skimming over pads and firing at scenery can change the outcome of a fight.
 
-**Project status** — The Godot project includes an editor integration. There are no gameplay scenes, gameplay scripts, controls, or playable build yet. The ideas below are a starting point for the prototype.
+**Playable flight prototype** — Press **F5** in Godot 4.8 to fly the [urban loop](arenas/flight_loop.tscn). The craft reaches 220 km/h, coasts after thrust, drifts through turns, and rebounds from obstacles. Short jumps let you land on raised surfaces. The arena, Armored Manta hull, and cockpit overlay are placeholders. Combat and round objectives are planned.
+
+## Controls
+
+| Input | Action |
+| --- | --- |
+| W / S | Forward / reverse |
+| A / D | Strafe left / right |
+| Q / E or left / right arrows | Turn left / right |
+| Left click, then move mouse horizontally | Capture the pointer and steer |
+| Esc | Release the pointer |
+| Space | Brake, including while airborne |
+| Shift | Short jump from the road or a deck |
+| V | Cycle chase → first person → cockpit |
+| R | Reset position, heading, and speed |
+
+Steering stays at its base sensitivity through 66 km/h, then increases smoothly to 1.4× at 220 km/h. Keyboard turning rises from 145°/s to 203°/s. Forward thrust also gives more grip at speed. Set **High Speed Turn Multiplier** to 1 in the Craft Inspector for constant steering.
+
+**Try a jump** — From spawn, strafe left to line up with the amber platform and brake. Accelerate forward, tap Shift at the first amber stripe, then brake over the deck. The height display measures elevation above normal road hover. Look for DECK at 2.5 m. Fly off the edge to drop back to road height.
+
+For a first lap, fly through the cyan warehouse gates. Brake before turning right after the exit, cross the end of the block and turn right again to pass through the pink breach markers. Follow the center dashes back around the block. The map stays north-up.
 
 See the [development plan](PLAN.md) for the next step and the [work log](WORKLOG.md) for completed work, decisions, and test results.
 
@@ -17,7 +37,7 @@ The first playable version should answer one question. Does choosing a route fee
 3. **Arena tactics** — Add a shield pad with a visible cooldown and a destructible power cell with a readable blast radius. Test whether the chance to recharge is worth leaving cover.
 4. **Visual pass** — Finish one stretch of the arena at gameplay quality before expanding the map. Check that the player can still spot an incoming shot at full speed.
 
-## Planned flight views
+## Flight views
 
 | View | What the pilot sees |
 | --- | --- |
@@ -25,7 +45,9 @@ The first playable version should answer one question. Does choosing a route fee
 | Cockpit | The view from the pilot’s seat, with the canopy frame and instrument panel visible around the flight path. |
 | Chase | A view from behind and slightly above the craft, showing its wings, twin engines, and banking motion. |
 
-The proposed control cycles through the three views during flight. Switching views should preserve speed, heading, and weapon aim.
+Steering banks the first-person camera up to 8° and the cockpit camera up to 13°. Both level out within about a quarter second after steering stops. The instruments stay fixed and the chase camera stays level. In the Craft Inspector, adjust **Camera Bank** for each pilot view or set either angle to zero to disable tilt. Bank Response controls how quickly the camera leans into turns. Level Response controls how quickly the camera and hull straighten after release.
+
+Switching views preserves velocity and heading. The cockpit uses a canopy overlay with a working speed display.
 
 ## Visual direction
 
@@ -53,7 +75,14 @@ Reserve cyan chevrons for usable pads and pulsing amber rings for imminent blast
 
 1. Open Godot 4.8 and import [project.godot](project.godot) in the Project Manager.
 2. Open the project in the editor. It uses Forward+ rendering and Jolt Physics.
-3. Once a playable scene exists, open it and press **F6** to run it. **F5** runs the project after a main scene has been assigned.
+3. Press **F5** to launch the project or open the flight loop and press **F6**.
+
+To repeat the flight checks, run these commands from the project root with Godot 4.8 on your PATH.
+
+```sh
+godot --headless --path . --import
+godot --headless --path . --fixed-fps 60 --script tests/flight_test.gd
+```
 
 ## Tools
 

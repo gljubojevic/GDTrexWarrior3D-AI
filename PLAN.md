@@ -2,9 +2,9 @@
 
 ## Resume here
 
-**24 December 2026 · Preproduction complete for the first prototype.** The [visual direction](README.md) and [concept gallery](art_concept/index.html) are in place. Godot has no main scene, gameplay scripts, or controls yet. No prototype work is in progress. No known blockers.
+**24 December 2026 · Flight prototype playable.** Press F5 and follow the [controls](README.md#controls). The route, placeholder craft and three views are in place. No known gameplay blockers for the next milestone.
 
-**Next step when development resumes** — Build a simple test scene with a straight boulevard, a warehouse opening, and a return path through a broken wall. Use primitive meshes and collision. Check the scale in all three views with a placeholder attack craft before adding detail.
+**Next step** — Start milestone 2 with one pursuing drone and a forward weapon. Test aiming across view changes and drone movement through both openings before adding round flow.
 
 The [work log](WORKLOG.md) records previous steps and checks. The milestones below are proposed work. Adjust them as playtests and user decisions change the design.
 
@@ -19,18 +19,20 @@ The [work log](WORKLOG.md) records previous steps and checks. The milestones bel
 
 ### 1. Flight and camera views
 
-- [ ] Build the test scene described above and set the main scene.
-- [ ] Add a placeholder spacecraft, Input Map actions, thrust, strafing, braking, and collision.
-- [x] Define the [three flight views](README.md#planned-flight-views).
-- [ ] First person — hide all player craft geometry, including the cockpit, even while banking.
-- [ ] Cockpit — place the camera at seated eye level and block out the canopy frame and instruments.
-- [ ] Chase — frame the craft from behind, show its bank, and keep the camera clear of walls.
-- [ ] Add an Input Map action to cycle views in flight. Document the binding and verify that switching preserves motion and aim.
-- [ ] Fly the loop in both directions at speed in each view. Check doorway clearance, camera clipping, and exit visibility.
+- [x] Build the test scene described above and set the main scene.
+- [x] Add a placeholder spacecraft, Input Map actions, thrust, strafing, braking, and collision.
+- [x] Define the [three flight views](README.md#flight-views).
+- [x] First person — hide all player craft geometry, including the cockpit, even while banking.
+- [x] Cockpit — place the camera at seated eye level and block out the canopy frame and instruments.
+- [x] Chase — frame the craft from behind, show its bank, and keep the camera clear of walls.
+- [x] Add an Input Map action to cycle views in flight. Document the binding and verify that switching preserves velocity and heading.
+- [x] Verify speed-sensitive steering and fly the loop at full thrust in both directions at the 220 km/h speed setting in each view. Check doorway clearance, camera clipping, and exit visibility.
+- [x] Add inertial coasting, glancing rebounds and short jumps. Verify landing on the amber platform and dropping back to the road.
+- [x] Prototype adjustable turn banking in first person and cockpit view. Keep the chase horizon level. Verify faster turns and recovery within 1° after 0.25 s.
 
 ### 2. Combat and round flow
 
-- [ ] Add a pursuing drone, one weapon, shields, and hit feedback.
+- [ ] Add a pursuing drone, one weapon, shields, and hit feedback. Verify weapon aim across all three views.
 - [ ] Add a HUD, win and loss conditions, and immediate restart.
 - [ ] Test both outcomes and verify that restart clears projectiles and resets shields and cooldowns.
 

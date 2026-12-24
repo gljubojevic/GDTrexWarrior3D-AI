@@ -73,3 +73,53 @@ Reconstructed from the earlier sessions and repository history. Connection check
 The user approved OpenAI Image Generation for initial concepts and local ComfyUI for controlled variations and asset production. Updated README.md, AGENTS.md, and PLAN.md. Verified local links and whitespace.
 
 **Next** — Build the urban flight loop with a placeholder craft. The final hull remains open.
+
+## 24 December 2026 — Milestone 1 flight prototype
+
+1. Started from 5a36f1c. Set the main scene and Input Map in project.godot. Built [the loop](arenas/flight_loop.tscn) with a static collision blockout, warehouse gates and an open breach. Used a daylight sky and simple batched geometry.
+2. Added [flight movement](vehicles/flight.gd), a temporary curved-wing craft, chase collision probe, first-person view and [cockpit overlay](ui/instruments.gd). Chose chase as default, fixed altitude, optional mouse steering and V to cycle. Documented controls in README.md.
+3. Fixed a type inference error in the breach geometry. Render checks showed hidden exhausts, excessive glow and a wall marker clipping the chase camera. Corrected cylinder length, reduced glow and widened the view near walls. Based speed on actual travel.
+4. Synced settings to the open editor. The existing advanced MCP session reported a stale main scene when launching without a path. Explicitly launching res://arenas/flight_loop.tscn worked. Native Godot launched the project with no scene argument on Metal Forward+ and exited cleanly after 90 frames.
+5. The final headless import passed. [Flight tests](tests/flight_test.gd) passed at fixed 60 FPS with six full laps, braking, strafing, collision, reset, view transitions and wall clearance. Inspected rendered views during motion. Mouse capture was not manually tested. No combat or weapon aim tests yet.
+
+**Next** — Add the first drone and weapon to the existing blockout. No running test sessions.
+
+## 24 December 2026 — Inertia, impacts and jumps
+
+1. Changed the craft to grounded movement with a collision volume extending below the hull. Reduced acceleration and turn grip, added coasting drag, and reflected 52% of normal impact speed above 2 m/s. Brake affects horizontal travel only.
+2. Bound Shift to a grounded hop (about 4 m high). Added a 2.5 m amber deck left of spawn, approach stripes, map marker, road-relative height display and upward camera clearance check.
+3. Adjusted the test timing for slower acceleration and Godot’s simulated key press timing. Headless import and flight tests passed, including six laps, wall and deck rebounds, coasting, jump limits, deck landing, drop and overhead clearance.
+4. In the rendered scene, verified reverse impact, Shift jump, platform landing and cockpit height readout. No runtime errors. Updated README.md and PLAN.md. Test game stopped.
+
+**Next** — Add the pursuing drone and forward weapon. Account for elevation when aiming.
+
+## 24 December 2026 — Turn banking
+
+1. Added smooth yaw-driven roll in vehicles/flight.gd with trial limits of 6° in first person and 10° in cockpit view. Both limits and response are adjustable. HUD and cockpit frame stay fixed. Strafing alone keeps the horizon level.
+2. Inspected both pilot views in the rendered scene and verified the headless import and flight suite. New tests cover direction, limits, forward alignment, recovery, simulated mouse steering, switching to chase and reset. All six laps passed. Updated README.md and PLAN.md.
+
+**Next** — Playtest the bank settings for comfort. Combat remains the next milestone.
+
+## 24 December 2026 — Turn tuning
+
+Raised keyboard yaw from 125 to 145°/s, mouse sensitivity by 16%, and pilot tilt limits to 8° and 13°. Added separate leveling response for camera and hull. Preserved drift. Updated flight tests for the new rate and checked recovery within 1° at 0.25 seconds. Headless import, six laps, and rendered pilot view checks passed. Test game stopped.
+
+**Next** — Combat prototype after handling feedback.
+
+## 24 December 2026 — Top speed
+
+Raised top_speed from 38 to 48 m/s. Kept acceleration, braking and steering unchanged. The old automated turn points clipped the breach at the new speed. Updated the test to lead turns by the turning radius plus 7 m for drift and to check speed and braking against the controller settings. Import and six laps passed, including jump and collision checks. Confirmed 48 m/s and 173 km/h on the live HUD. Test game stopped.
+
+**Next** — Combat prototype after handling feedback.
+
+## 24 December 2026 — 220 km/h
+
+Set the cap to 220 / 3.6 m/s. The previous automated route hit the breach and a later attempt grazed the deck. Adjusted test braking and turn entry only. Headless import, flight checks and six laps passed. Confirmed 61.11111 m/s and 220 km/h on the live HUD. Updated the README and plan. Test game stopped.
+
+**Next** — Combat prototype after handling feedback.
+
+## 24 December 2026 — Speed-sensitive steering
+
+Added smooth scaling to keyboard and mouse steering from 66 to 220 km/h. Forward grip rises with the same multiplier. Updated the test pilot to enter at full speed and maintain thrust. The first turn timing cut inside the breach, so reduced the drift allowance from 10 m to 3 m. All six laps and keyboard and simulated mouse response checks passed. Verified 50.75° in 0.25 s at 220 km/h in the rendered game. Import passed and test game stopped.
+
+**Next** — Combat prototype after handling feedback.

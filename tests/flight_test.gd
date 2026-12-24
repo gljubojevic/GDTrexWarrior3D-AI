@@ -1,0 +1,223 @@
+extends SceneTree
+
+const Flight = preload("res://vehicles/flight.gd")
+var craft: Flight
+var failed := false
+
+
+func _initialize() -> void:
+	run.call_deferred()
+
+
+func check(condition: bool, message: String) -> void:
+	if not condition and not failed:
+		push_error(message)
+		failed = true
+
+
+func run() -> void:
+	var scene := preload("res://arenas/flight_loop.tscn").instantiate()
+	root.add_child(scene)
+	craft = scene.get_node("Craft")
+	await physics_frame
+	await physics_frame
+	check(InputMap.action_has_event("yaw_left", key_event(KEY_LEFT)), "Left arrow")
+	check(InputMap.action_has_event("yaw_right", key_event(KEY_RIGHT)), "Right arrow")
+	Input.action_press("thrust")
+	var ticks := Engine.physics_ticks_per_second
+	for i in ceili(craft.top_speed / craft.acceleration * ticks) + 3:
+		await physics_frame
+	check(is_equal_approx(-craft.velocity.z, craft.top_speed), "Maximum forward speed")
+	for i in 3:
+		var before := craft.velocity
+		var heading := craft.basis
+		craft._unhandled_input(key_event(KEY_V))
+		await physics_frame
+		check(craft.view == (i+1)%3, "View order")
+		check(craft.hull.visible == (i == 2), "Hull visibility")
+		check(before.distance_to(craft.velocity) < 0.01 and heading == craft.basis, "View changed flight")
+	Input.action_release("thrust")
+	for i in 30:
+		await physics_frame
+	var expected := craft.top_speed - craft.coast_drag * 30.0 / ticks
+	check(absf(-craft.velocity.z - expected) < 0.1, "Coast after releasing thrust")
+	Input.action_press("brake")
+	for i in ceili(expected / craft.braking * ticks) + 2:
+		await physics_frame
+	check(craft.velocity.length() < 0.01, "Brake")
+	Input.action_release("brake")
+	await check_steering()
+	await check_bank()
+	await check_impacts()
+	await check_jump()
+	for mode in Flight.View.size():
+		for direction in [-1, 1]:
+			await fly_loop(mode, direction)
+			if failed:
+				quit(1)
+				return
+	print("Flight checks passed")
+	quit()
+
+
+func check_steering() -> void:
+	for mouse in [false, true]:
+		var previous := 0.0
+		for fraction in [0.2, 0.65, 1.0]:
+			craft._unhandled_input(key_event(KEY_R))
+			craft.velocity = Vector3.FORWARD * craft.top_speed * fraction
+			if mouse:
+				craft.mouse_turn = deg_to_rad(craft.turn_rate) / Engine.physics_ticks_per_second
+			else:
+				Input.action_press("yaw_right")
+			await physics_frame
+			Input.action_release("yaw_right")
+			var rate := -rad_to_deg(craft.rotation.y) * Engine.physics_ticks_per_second
+			check(rate > previous, "Steering did not increase with speed")
+			if fraction == 0.2:
+				check(is_equal_approx(rate, craft.turn_rate), "Low-speed steering changed")
+			if fraction == 1.0:
+				check(is_equal_approx(rate, craft.turn_rate * craft.high_speed_turn_multiplier), "Maximum yaw")
+			previous = rate
+	craft._unhandled_input(key_event(KEY_R))
+
+
+func check_bank() -> void:
+	for mode in [Flight.View.FIRST_PERSON, Flight.View.COCKPIT]:
+		craft.view = mode
+		var limit := craft.first_person_bank if mode == Flight.View.FIRST_PERSON else craft.cockpit_bank
+		for action in ["yaw_right", "yaw_left"]:
+			Input.action_press(action)
+			for i in 25:
+				await physics_frame
+			Input.action_release(action)
+			var direction := -1 if action == "yaw_right" else 1
+			var roll := rad_to_deg(craft.camera.rotation.z) * direction
+			check(roll > limit * 0.9 and roll <= limit, "Bank direction or limit")
+			check(craft.camera.global_basis.z.is_equal_approx(craft.global_basis.z), "Bank changed aim")
+			# After a quarter second, both should be within one degree of level.
+			for i in 15:
+				await physics_frame
+			check(absf(craft.camera.rotation.z) < deg_to_rad(1), "Camera did not level")
+			check(absf(craft.hull.rotation.z) < deg_to_rad(1), "Hull did not level")
+	craft.mouse_turn = 0.4
+	await physics_frame
+	check(craft.camera.rotation.z < 0, "Mouse bank")
+	craft._unhandled_input(key_event(KEY_V))
+	await physics_frame
+	check(is_zero_approx(craft.camera.rotation.z), "Chase inherited roll")
+	craft._unhandled_input(key_event(KEY_R))
+	check(is_zero_approx(craft.turn_bank), "Reset retained bank")
+
+
+func check_impacts() -> void:
+	craft._unhandled_input(key_event(KEY_R))
+	check(craft.transform == craft.spawn and craft.velocity.is_zero_approx(), "Reset")
+	craft.velocity = Vector3(-30, 0, -8)
+	for i in 45:
+		await physics_frame
+		check(craft.position.x >= -56.2, "Passed through outer wall")
+		if craft.velocity.x > 0:
+			break
+	check(craft.velocity.x > 10 and craft.velocity.z < -5, "Glancing rebound")
+	craft._unhandled_input(key_event(KEY_R))
+	Input.action_press("reverse")
+	for i in 110:
+		await physics_frame
+		if craft.velocity.z < 0:
+			break
+	check(craft.velocity.z < -15, "Rear impact rebound")
+	check(craft.camera.global_position.z < 87 and craft.camera.position.z < 5, "Camera clearance")
+	check(craft.camera.is_position_in_frustum(craft.to_global(Vector3(0, 0, 2.4))), "Engine framing")
+	Input.action_release("reverse")
+	craft._unhandled_input(key_event(KEY_R))
+	craft.position.x = -50
+	Input.action_press("thrust")
+	for i in 80:
+		await physics_frame
+		if craft.velocity.z > 0:
+			break
+	check(craft.velocity.z > 10 and craft.position.z > 38, "Platform face rebound")
+	Input.action_release("thrust")
+
+
+func check_jump() -> void:
+	check(InputMap.action_has_event("hop", key_event(KEY_SHIFT)), "Jump binding")
+	craft._unhandled_input(key_event(KEY_R))
+	craft.position.x = -50
+	Input.action_press("thrust")
+	for i in 50:
+		await physics_frame
+	Input.action_press("hop")
+	await physics_frame
+	await physics_frame
+	Input.action_release("hop")
+	check(craft.velocity.y > 15, "Jump launch")
+	for i in 17:
+		await physics_frame
+	Input.action_press("hop")
+	await physics_frame
+	await physics_frame
+	Input.action_release("hop")
+	check(craft.velocity.y < 9, "Midair jump")
+	Input.action_release("thrust")
+	Input.action_press("brake")
+	for i in 40:
+		await physics_frame
+	Input.action_release("brake")
+	check(craft.is_on_floor() and absf(craft.position.y - 4.9) < 0.02, "Deck landing at %s" % craft.position)
+	Input.action_press("strafe_right")
+	for i in 84:
+		await physics_frame
+	Input.action_release("strafe_right")
+	check(craft.is_on_floor() and absf(craft.position.y - 2.4) < 0.02, "Return to ground")
+	craft._unhandled_input(key_event(KEY_R))
+	craft.position.z = 3
+	await physics_frame
+	Input.action_press("hop")
+	for i in 70:
+		await physics_frame
+		check(craft.camera.global_position.y < 10, "Lintel clipping")
+	await physics_frame
+	Input.action_release("hop")
+	check(craft.is_on_floor(), "Held jump repeated")
+
+
+func key_event(code: Key) -> InputEventKey:
+	var event := InputEventKey.new()
+	event.physical_keycode = code
+	event.keycode = code
+	event.pressed = true
+	return event
+
+
+func fly_loop(mode: int, direction: int) -> void:
+	craft.view = mode as Flight.View
+	craft.position = Vector3(-38, 2.4, 0)
+	craft.rotation.y = 0 if direction == 1 else PI
+	craft.velocity = -craft.basis.z * craft.top_speed
+	Input.action_press("thrust")
+	# Enter at full speed. Allow for drift beyond the geometric turning radius.
+	var max_rate := craft.turn_rate * craft.high_speed_turn_multiplier
+	var turn_lead := craft.top_speed / deg_to_rad(max_rate) + 3.0
+	for leg in 5:
+		var axis := -craft.basis.z
+		var limit := (65.0 if leg % 2 == 0 else 38.0) - turn_lead
+		if leg == 4:
+			limit = 0
+		for i in 240:
+			if craft.position.dot(axis) >= limit:
+				break
+			await physics_frame
+			check(not craft.is_on_wall(), "Hit on leg %d at %s" % [leg, craft.position])
+			check(craft.hull.visible == (mode == Flight.View.CHASE), "Visibility during flight")
+		check(craft.position.dot(axis) >= limit, "Stalled on leg %d" % leg)
+		if leg < 4:
+			var frames := ceili(90.0 * Engine.physics_ticks_per_second / max_rate)
+			for i in frames:
+				var speed := Vector2(craft.velocity.x, craft.velocity.z).length()
+				craft.mouse_turn = direction * PI / (2 * frames * craft.steering_scale(speed))
+				await physics_frame
+				check(not craft.is_on_wall(), "Turn collision at %s" % craft.position)
+	Input.action_release("thrust")
+	print("View %d, direction %d, finish %s" % [mode, direction, craft.position])

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flight record · GDTrexWarrior3D-AI</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--cyan:#76f6ea;--line:#303843}
+body{margin:0 auto;width:min(92%,1450px);background:#0b1017;color:#f1f5fb;font:16px/1.5 system-ui,sans-serif}
+header,nav,footer,.controls{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header,footer{padding:24px 0}
+nav{gap:24px}
+header,footer,small,.controls,button{font:600 13px/1.6 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em}
+a{color:inherit;text-decoration:none}
+a:hover,small,button:hover{color:var(--cyan)}
+h1,h2{line-height:1.04;letter-spacing:-.05em;margin:12px 0}
+h1{font-size:clamp(48px,7vw,100px)}
+h2{font-size:clamp(32px,4vw,60px)}
+p,figcaption{color:#bdc9d8;margin:0;max-width:71ch}
+section,.intro{border-top:1px solid var(--line);padding:clamp(30px,4vw,60px) 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px;margin-top:26px}
+figure{margin:0}
+figure a{display:grid;align-items:center;cursor:zoom-in;background:#080b10}
+figure a:hover{outline:2px solid var(--cyan)}
+img{display:block;width:100%}
+figcaption{margin-top:10px;font-size:15px}
+b{color:#fff}
+#concepts figure a{aspect-ratio:1.4}
+#concepts img{max-height:100%;object-fit:contain}
+footer{border-top:1px solid var(--line)}
+dialog{background:#0b1017;border:1px solid var(--line);color:white;width:min(96vw,1500px);padding:16px}
+dialog::backdrop{background:#03060bef}
+dialog img{max-height:70dvh;object-fit:contain}
+dialog p{margin:12px 0}
+button{color:white;background:#18222e;cursor:pointer;border:1px solid #465365;padding:7px 12px}
+@media(max-width:780px){.grid{grid-template-columns:1fr}nav{gap:12px}.controls{gap:5px}button{padding:6px}}
+</style>
+<header id="top">GDTrexWarrior3D-AI
+<nav><a href="#concepts">00 Concepts</a><a href="#flight">01 Flight</a><a href="#duel">02 Duel</a></nav>
+</header>
+<main>
+<div class="intro">
+<small>Development diary</small>
+<h1>Flight record</h1>
+<p>From a rooftop sketch to the first drone duel. Select any frame to enlarge it, then use the arrow keys to step through the project.</p>
+</div>
+<section id="concepts">
+<small>00 &nbsp; / &nbsp; 24 Dec 2026 · Gallery captures · 5a36f1c</small>
+<h2>Finding the shape</h2>
+<p>Two browser screenshots from the archived concept gallery. The early arena focused on route choices. The later study gave the pilot a recognizable silhouette to follow through the city.</p>
+<div class="grid">
+<figure><a href="00_concepts/rooftop.png"><img src="00_concepts/rooftop.png" alt="Concept gallery showing a freight yard around a cyan shield pad"></a>
+<figcaption><b>Above the city.</b> Containers shelter pilots approaching the exposed center.</figcaption></figure>
+<figure><a href="00_concepts/hybrid.png"><img src="00_concepts/hybrid.png" alt="Concept gallery showing the silver Armored Manta pursuing drones"></a>
+<figcaption><b>Armored Manta.</b> Curved wings meet twin engines and exposed weapon pods.</figcaption></figure>
+</div>
+</section>
+<section id="flight">
+<small>01 &nbsp; / &nbsp; 24 Dec 2026 · Godot replay · 79f6ed9</small>
+<h2>First flight</h2>
+<p>Replayed the committed flight prototype to capture the same city loop from three perspectives. The blockout let us test speed, jumps and visibility before detailing the streets.</p>
+<div class="grid">
+<figure><a href="01_flight/jump.png"><img src="01_flight/jump.png" alt="Chase camera looking over the craft airborne above the amber platform"></a>
+<figcaption><b>Chase.</b> The shadow separates from the hull as the pilot jumps onto the raised deck.</figcaption></figure>
+<figure><a href="01_flight/warehouse.png"><img src="01_flight/warehouse.png" alt="Cockpit speed display reads 220 km/h inside the warehouse"></a>
+<figcaption><b>Cockpit.</b> Crossing the warehouse at 220 km/h with the exit framed by cyan strips.</figcaption></figure>
+<figure><a href="01_flight/breach.png"><img src="01_flight/breach.png" alt="Unobstructed first-person view between pink breach markers"></a>
+<figcaption><b>First person.</b> The pink gates mark the return through the broken wall.</figcaption></figure>
+</div>
+</section>
+<section id="duel">
+<small>02 &nbsp; / &nbsp; 24 Dec 2026 · Godot gameplay · Duel prototype</small>
+<h2>First contact</h2>
+<p>The Sentinel turns the practice route into a fight. Compare the first two frames to see the pulse cannon switch wings while the reticle stays on the same line.</p>
+<div class="grid">
+<figure><a href="02_duel/left.png"><img src="02_duel/left.png" alt="A cyan beam fires from the left wing"></a>
+<figcaption><b>First pulse.</b> The opening shot leaves the left pod.</figcaption></figure>
+<figure><a href="02_duel/right.png"><img src="02_duel/right.png" alt="A cyan beam fires from the right wing"></a>
+<figcaption><b>Second pulse.</b> The next shot converges from the right.</figcaption></figure>
+<figure><a href="02_duel/incoming.png"><img src="02_duel/incoming.png" alt="The Sentinel closes on the cockpit with a glowing red core"></a>
+<figcaption><b>Incoming.</b> The pilot switches to the cockpit as the Sentinel returns fire.</figcaption></figure>
+<figure><a href="02_duel/hit.png"><img src="02_duel/hit.png" alt="A red damage flash surrounds the cockpit and shields read 75"></a>
+<figcaption><b>Shield impact.</b> The first hit takes 25 points off the shield.</figcaption></figure>
+<figure><a href="02_duel/win.png"><img src="02_duel/win.png" alt="Sentinel down banner with the drone shield at zero"></a>
+<figcaption><b>Victory.</b> In a fresh round, tracking the drone through its dodges ends the duel.</figcaption></figure>
+</div>
+</section>
+</main>
+<footer><a href="../art_concept/index.html">Concept gallery ↗</a><a href="#top">Back to top ↑</a></footer>
+<dialog aria-label="Screenshot viewer">
+<img alt=""><p aria-live="polite"></p>
+<div class="controls"><button id="prev">← Prev</button><span></span><button id="next">Next →</button><button id="close">Close</button></div>
+</dialog>
+<script>
+const frames = [...document.querySelectorAll('figure a')];
+const viewer = document.querySelector('dialog');
+let index = 0;
+function show(i) {
+  index = (i + frames.length) % frames.length;
+  const frame = frames[index];
+  viewer.querySelector('img').src = frame.href;
+  viewer.querySelector('img').alt = frame.firstElementChild.alt;
+  viewer.querySelector('p').textContent = frame.nextElementSibling.textContent;
+  viewer.querySelector('span').textContent = (index + 1) + ' / ' + frames.length;
+}
+frames.forEach((frame,i) => frame.addEventListener('click', event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  show(i);
+  viewer.showModal();
+}));
+document.querySelector('#prev').onclick = () => show(index - 1);
+document.querySelector('#next').onclick = () => show(index + 1);
+document.querySelector('#close').onclick = () => viewer.close();
+viewer.onkeydown = event => {
+  if (event.key === 'ArrowLeft') show(index - 1);
+  if (event.key === 'ArrowRight') show(index + 1);
+};
+</script>
+</html>

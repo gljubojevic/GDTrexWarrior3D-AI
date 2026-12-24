@@ -2,11 +2,13 @@
 
 ## Resume here
 
-**24 December 2026 · Flight prototype playable.** Press F5 and follow the [controls](README.md#controls). The route, placeholder craft and three views are in place. No known gameplay blockers for the next milestone.
+**24 December 2026 · First duel playable.** Press F5 for [Sentinel combat](combat/duel.tscn) or open the [practice loop](arenas/flight_loop.tscn) and press F6. See [controls](README.md#controls). No known blockers.
 
-**Next step** — Start milestone 2 with one pursuing drone and a forward weapon. Test aiming across view changes and drone movement through both openings before adding round flow.
+**Next step** — Milestone 3. Add a shield pad on the exposed route with a visible cooldown, then a destructible power cell near cover. Verify restart resets both and compare route choices under fire.
 
 The [work log](WORKLOG.md) records previous steps and checks. The milestones below are proposed work. Adjust them as playtests and user decisions change the design.
+
+**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–02. Add at least two distinct screenshots per new stage. For milestone 3, capture the shield pad and the power cell in use.
 
 ## First playable match
 
@@ -32,9 +34,10 @@ The [work log](WORKLOG.md) records previous steps and checks. The milestones bel
 
 ### 2. Combat and round flow
 
-- [ ] Add a pursuing drone, one weapon, shields, and hit feedback. Verify weapon aim across all three views.
-- [ ] Add a HUD, win and loss conditions, and immediate restart.
-- [ ] Test both outcomes and verify that restart clears projectiles and resets shields and cooldowns.
+- [x] Add a pursuing drone, one weapon, shields, and hit feedback. Verify weapon aim across all three views.
+- [x] Add a HUD, win and loss conditions, and immediate restart.
+- [x] Test both outcomes and verify that restart clears projectiles and resets shields and cooldowns.
+- [x] Alternate left and right pulse shots and verify both origins and hits in each view.
 
 ### 3. Route choices
 

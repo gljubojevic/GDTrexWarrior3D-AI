@@ -123,3 +123,26 @@ Set the cap to 220 / 3.6 m/s. The previous automated route hit the breach and a 
 Added smooth scaling to keyboard and mouse steering from 66 to 220 km/h. Forward grip rises with the same multiplier. Updated the test pilot to enter at full speed and maintain thrust. The first turn timing cut inside the breach, so reduced the drift allowance from 10 m to 3 m. All six laps and keyboard and simulated mouse response checks passed. Verified 50.75° in 0.25 s at 220 km/h in the rendered game. Import passed and test game stopped.
 
 **Next** — Combat prototype after handling feedback.
+
+## 24 December 2026 — Milestone 2 Sentinel duel
+
+1. Started from flight commit 79f6ed9. Set [duel.tscn](combat/duel.tscn) as the main scene and kept the original scene for practice. Added F and left mouse fire, a flight reset signal, and distinct collision layers for cover, drone and player.
+2. Built the Sentinel route grid from the district’s static box colliders. Fixed a type inference error and tested pursuit through both lanes and around the central block. The grid assumes the current district bounds and axis-aligned geometry.
+3. Added a forward pulse cannon with vertical assistance, incoming bolts, hit markers, shield meters, warning ring, win/loss and R restart. The first AI crossed the line of fire too predictably. Preserving its approach angle and dodging after shots and pairs of hits resolved the stationary opening volley test.
+4. Ran headless import, default launch, [flight tests](tests/flight_test.gd) and [duel tests](tests/duel_test.gd). All passed, including all views from the deck, cover, both outcomes, active projectile cleanup and cooldown reset. Checked the rendered fight with keyboard and mouse controls and inspected warning and damage feedback. Stopped the test game. Updated README.md and PLAN.md.
+
+**Next** — Add the shield pad and power cell to the blockout. The duel uses placeholder visuals and has no audio.
+
+## 24 December 2026 — Alternating pulse pods
+
+Added two muzzle markers under the banking hull and alternated shots in combat/duel.gd, including misses. A round starts on the left. Both pods converge on the reticle and check for cover from their own muzzle. Fire interval and damage are unchanged. Verified consecutive left and right shots in rendered chase view. Duel tests check both origins and hits in all views, misses and reset.
+
+**Next** — Shield pad and power cell.
+
+## 24 December 2026 — Progress diary
+
+1. Captured two archived gallery articles from 5a36f1c in Chromium and replayed the flight scene from 79f6ed9 in a temporary copy. Captured three Godot views and five current duel frames, including both muzzle origins, shield damage and a win. No gameplay files changed for the recordings.
+2. Created the [offline diary](progress_diary/index.html) with a .gdignore. Added the minimum of two captures per stage to AGENTS.md and PLAN.md. Linked the diary in README.md.
+3. Inspected all ten frames. Playwright verified each enlarged image, viewer controls and no horizontal overflow at 1440×900 and 390×844. Checked local links. Capture sessions finished.
+
+**Next** — Shield pad and power cell, with action screenshots for stage 03.

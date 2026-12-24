@@ -2,7 +2,17 @@
 
 An original 3D cyberpunk arena combat game in development with Godot. The design takes inspiration from the Amiga game [Trex Warrior](https://en.wikipedia.org/wiki/Trex_Warrior#Gameplay), particularly the way skimming over pads and firing at scenery can change the outcome of a fight.
 
-**Playable flight prototype** — Press **F5** in Godot 4.8 to fly the [urban loop](arenas/flight_loop.tscn). The craft reaches 220 km/h, coasts after thrust, drifts through turns, and rebounds from obstacles. Short jumps let you land on raised surfaces. The arena, Armored Manta hull, and cockpit overlay are placeholders. Combat and round objectives are planned.
+**Playable duel** — Press **F5** in Godot 4.8 to fight one Sentinel in the [urban arena](combat/duel.tscn). Move or fire to start. For flight practice without an opponent, open [flight_loop.tscn](arenas/flight_loop.tscn) and press **F6**.
+
+Turn toward the red drone marker. When its brackets turn cyan, hold **F** to fire. Shots alternate between the left and right wing pods, starting on the left each round. Both aim at the same reticle and adjust vertically for jumps and raised platforms. Cover can block an individual pod. Each hit removes 20 points from the drone’s 100 shields. Watch for its sideways dodge after two hits.
+
+A shrinking red ring warns of an incoming shot. Strafe as the drone fires or put a wall between you. Four hits drain your 100 shields. Press **R** to restart at any time.
+
+The craft reaches 220 km/h, coasts after thrust, drifts through turns, and rebounds from obstacles. Short jumps let you land on raised surfaces. The arena, ships, and cockpit are placeholders.
+
+## Progress diary
+
+Open the [progress diary](progress_diary/index.html) locally to browse dated screenshots from each stage. Select a frame, use the arrow keys to compare shots, and press Esc to close. The [concept gallery](art_concept/index.html) holds the original art studies.
 
 ## Controls
 
@@ -11,12 +21,13 @@ An original 3D cyberpunk arena combat game in development with Godot. The design
 | W / S | Forward / reverse |
 | A / D | Strafe left / right |
 | Q / E or left / right arrows | Turn left / right |
-| Left click, then move mouse horizontally | Capture the pointer and steer |
+| F or left mouse button | Hold to fire the pulse cannon in a duel |
+| Left click, then move mouse horizontally | Capture the pointer and steer. The click also fires in a duel. |
 | Esc | Release the pointer |
 | Space | Brake, including while airborne |
 | Shift | Short jump from the road or a deck |
 | V | Cycle chase → first person → cockpit |
-| R | Reset position, heading, and speed |
+| R | Restart the duel or reset flight practice |
 
 Steering stays at its base sensitivity through 66 km/h, then increases smoothly to 1.4× at 220 km/h. Keyboard turning rises from 145°/s to 203°/s. Forward thrust also gives more grip at speed. Set **High Speed Turn Multiplier** to 1 in the Craft Inspector for constant steering.
 
@@ -26,14 +37,14 @@ For a first lap, fly through the cyan warehouse gates. Brake before turning righ
 
 See the [development plan](PLAN.md) for the next step and the [work log](WORKLOG.md) for completed work, decisions, and test results.
 
-## Proposed first match
+## Match design
 
 Pilot a low-flying attack craft through a rain-soaked city district. With security drones closing in, skim over a shield pad on the exposed boulevard or bank through the loading doors of an empty warehouse. Cut through the shell of a demolished building to emerge behind your pursuers.
 
 The first playable version should answer one question. Does choosing a route feel as important as aiming a shot?
 
 1. **Movement** — Connect the boulevard, warehouse, and ruins in a compact loop. Tune banking, lateral thrust, braking, and all three flight views until the player can strafe through a doorway while tracking a drone.
-2. **Combat** — Add one weapon, a pursuing drone, shields, and clear hit feedback. Destroy all drones to win. Lose the craft to end the round. Allow an immediate restart.
+2. **Combat** — The first duel uses one pursuing drone. Destroy it before it drains your shields.
 3. **Arena tactics** — Add a shield pad with a visible cooldown and a destructible power cell with a readable blast radius. Test whether the chance to recharge is worth leaving cover.
 4. **Visual pass** — Finish one stretch of the arena at gameplay quality before expanding the map. Check that the player can still spot an incoming shot at full speed.
 
@@ -77,11 +88,12 @@ Reserve cyan chevrons for usable pads and pulsing amber rings for imminent blast
 2. Open the project in the editor. It uses Forward+ rendering and Jolt Physics.
 3. Press **F5** to launch the project or open the flight loop and press **F6**.
 
-To repeat the flight checks, run these commands from the project root with Godot 4.8 on your PATH.
+To repeat the flight and combat checks, run these commands from the project root with Godot 4.8 on your PATH.
 
 ```sh
 godot --headless --path . --import
 godot --headless --path . --fixed-fps 60 --script tests/flight_test.gd
+godot --headless --path . --fixed-fps 60 --script tests/duel_test.gd
 ```
 
 ## Tools

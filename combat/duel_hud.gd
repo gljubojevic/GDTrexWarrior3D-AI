@@ -1,0 +1,96 @@
+extends Control
+
+const Duel = preload("res://combat/duel.gd")
+const CYAN := Color("71faff")
+const RED := Color("ff5269")
+const INK := Color("081422ee")
+@onready var duel: Duel = get_parent()
+var shields: int
+var armor: int
+var flash := 0.0
+var hit_marker := 0.0
+var outcome := ""
+
+
+func _ready() -> void:
+	duel.shields_changed.connect(update_shields)
+	duel.impact.connect(on_impact)
+	duel.round_finished.connect(finish)
+	duel.round_started.connect(reset)
+
+
+func update_shields(player: int, enemy: int) -> void:
+	shields = player
+	armor = enemy
+
+
+func on_impact(player_hit: bool) -> void:
+	if player_hit:
+		flash = 0.3
+	else:
+		hit_marker = 0.14
+
+
+func reset() -> void:
+	outcome = ""
+	flash = 0
+	hit_marker = 0
+	$"../Instruments".show_help = true
+
+
+func finish(won: bool) -> void:
+	$"../Instruments".show_help = false
+	outcome = "SENTINEL DOWN" if won else "SHIELD LOST"
+
+
+func _process(delta: float) -> void:
+	flash = maxf(0, flash - delta)
+	hit_marker = maxf(0, hit_marker - delta)
+	queue_redraw()
+
+
+func _draw() -> void:
+	var center := size / 2
+	meter(Vector2(28, 114), "SHIELD", shields, duel.player_shield, CYAN)
+	meter(Vector2(size.x - 186, 246), "DRONE", armor, duel.drone_shield, RED)
+	if flash > 0:
+		draw_rect(Rect2(Vector2.ZERO, size), Color(1, 0.04, 0.1, flash * 2), false, 24)
+	if not outcome.is_empty():
+		draw_rect(Rect2(center - Vector2(220, 65), Vector2(440, 130)), INK)
+		message(outcome, center.y, CYAN if armor == 0 else RED, 32)
+		message("R   /   RESTART", center.y + 38, Color.WHITE, 18)
+		return
+	if duel.state == Duel.State.READY:
+		draw_rect(Rect2(center.x - 242, 80, 484, 42), INK)
+		message("MOVE TO ENGAGE     /     F OR LEFT CLICK TO FIRE", 107, CYAN, 16)
+	var enemy := duel.drone.position
+	var marker := Vector2(size.x - 104, 139) + Vector2(enemy.x, enemy.z)
+	draw_circle(marker, 6, RED)
+	draw_circle(marker, 2, INK)
+	var camera := duel.craft.camera
+	if not camera.is_position_behind(enemy) and (duel.drone.sighted or duel.state == Duel.State.READY):
+		var point := camera.unproject_position(enemy)
+		var radius := clampf(2.0 * size.y / maxf(camera.global_position.distance_to(enemy), 0.1), 18, 75)
+		# A shrinking ring warns the pilot before each hostile shot.
+		if duel.drone.cooldown < 0.5:
+			draw_arc(point, radius + duel.drone.cooldown * 48, 0, TAU, 48, RED, 2, true)
+		for i in 4:
+			var start := i * PI / 2 + 0.5
+			draw_arc(point, radius, start, start + 0.57, 8, CYAN if duel.targeted else RED, 3, true)
+	if hit_marker > 0:
+		var aim := camera.unproject_position(duel.aim_point)
+		for i in 4:
+			var axis := Vector2.ONE.rotated(i * PI / 2)
+			draw_line(aim + axis * 5, aim + axis * 11, Color.WHITE, 3)
+
+
+func meter(at: Vector2, title: String, value: int, maximum: int, tint: Color) -> void:
+	draw_rect(Rect2(at, Vector2(164, 52)), INK)
+	draw_string(ThemeDB.fallback_font, at + Vector2(12, 24), title, 0, -1, 16, tint)
+	draw_string(ThemeDB.fallback_font, at + Vector2(98, 24), str(value), HORIZONTAL_ALIGNMENT_RIGHT, 54, 16)
+	draw_rect(Rect2(at + Vector2(12, 34), Vector2(140, 6)), Color("394657"))
+	draw_rect(Rect2(at + Vector2(12, 34), Vector2(140.0 * value / maximum, 6)), tint)
+
+
+func message(value: String, y: float, tint: Color, height: int) -> void:
+	draw_string(ThemeDB.fallback_font, Vector2(0, y), value, HORIZONTAL_ALIGNMENT_CENTER, size.x, height, tint)

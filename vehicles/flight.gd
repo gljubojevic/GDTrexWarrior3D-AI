@@ -1,5 +1,7 @@
 extends CharacterBody3D
 
+signal flight_reset
+
 enum View { CHASE, FIRST_PERSON, COCKPIT }
 
 @export var top_speed := 220.0 / 3.6
@@ -49,6 +51,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		mouse_turn = 0
 		turn_bank = 0.0
 		chase_fraction = 1.0
+		flight_reset.emit()
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if event.is_action_pressed("ui_cancel"):

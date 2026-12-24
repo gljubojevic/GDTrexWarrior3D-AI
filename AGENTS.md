@@ -36,6 +36,12 @@ These instructions apply throughout the repository. Read [README.md](README.md) 
 - Use one Godot unit per meter. Verify scale, pivot, forward direction, normals, and materials in Godot. Put gameplay scripts and collision in a wrapper scene so re-exporting the mesh preserves them.
 - Use original or appropriately licensed assets. Record third-party sources, licenses, and required credits in the repository.
 
+## Progress diary
+
+- For each new development stage or significant visual or gameplay change, capture at least two distinct screenshots before moving on. Use the actual running Godot build for gameplay. Show different moments that demonstrate the change, such as approach and impact. For nonplayable stages, identify the source explicitly.
+- Preserve earlier entries. Save PNGs in a numbered stage directory under `progress_diary/`, keep its `.gdignore`, and append dated, captioned figures and navigation to [the offline diary](progress_diary/index.html). Record the scene or build and label later replays. Keep concept studies in their own gallery.
+- Verify image content, links, enlarged views and mobile layout using the Playwright setup below. Record the captures in WORKLOG.md. If rendering is unavailable, mark the missing captures in PLAN.md until they can be taken.
+
 ## Verification
 
 - For documentation changes, check local links and confirm descriptions of implemented features against the repository.

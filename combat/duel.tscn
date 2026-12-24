@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bb1ri51uctbvq"]
+
+[ext_resource type="PackedScene" uid="uid://gujnitmkd6bl" path="res://arenas/flight_loop.tscn" id="1"]
+[ext_resource type="Script" uid="uid://e3htf0e27prt" path="res://combat/duel.gd" id="2"]
+[ext_resource type="PackedScene" path="res://combat/sentinel.tscn" id="3"]
+[ext_resource type="Script" uid="uid://coobi8rpyipwm" path="res://combat/duel_hud.gd" id="4"]
+
+[node name="Duel" unique_id=4167926 instance=ExtResource("1")]
+process_physics_priority = 1
+script = ExtResource("2")
+
+[node name="Sentinel" parent="." index="5" unique_id=1930386533 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32, 3.05, -18)
+
+[node name="Effects" type="Node3D" parent="." index="6" unique_id=1035711752]
+
+[node name="DuelHUD" type="Control" parent="." index="7" unique_id=23732887]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4")

@@ -5,6 +5,7 @@ const CYAN := Color("71faff")
 const INK := Color("0d1624")
 const PANEL := Color("081422dc")
 var show_help := true
+var aim_point := Vector3.INF
 @onready var craft: Flight = $"../Craft"
 
 
@@ -14,7 +15,7 @@ func _process(_delta: float) -> void:
 
 func _draw() -> void:
 	var center := size / 2
-	var travel := craft.get_real_velocity()
+	var travel := craft.get_real_velocity() if craft.is_physics_processing() else Vector3.ZERO
 	var speed := roundi(Vector2(travel.x, travel.z).length() * 3.6)
 	if craft.view == Flight.View.COCKPIT:
 		cockpit(center, speed)
@@ -34,7 +35,8 @@ func _draw() -> void:
 	if show_help and size.x >= 1240:
 		draw_rect(Rect2(center.x-317, 28, 634, 42), PANEL)
 		write(Vector2(center.x-302, 55), "WS Thrust   AD Strafe   QE Turn   Shift Jump   Space Brake   R Reset", 16)
-	var aim := craft.camera.unproject_position(craft.to_global(Vector3(0, 0.65, -90)))
+	var point := aim_point if aim_point.is_finite() else craft.to_global(Vector3(0, 0.65, -90))
+	var aim := craft.camera.unproject_position(point)
 	draw_circle(aim, 2.5, CYAN)
 	for side in [-1, 1]:
 		draw_line(aim + Vector2(9 * side, 0), aim + Vector2(24 * side, 0), CYAN, 2)

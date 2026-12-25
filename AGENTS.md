@@ -8,6 +8,7 @@ These instructions apply throughout the repository. Read [README.md](README.md) 
 2. Keep PLAN.md current as work progresses. Mark completed steps, identify work in progress, and update the dated resume section with blockers and the next concrete action. Keep proposed features distinct from verified behavior.
 3. Append dated, chronological steps to WORKLOG.md as each meaningful piece of work finishes. Record decisions, files changed, important commands, checks and results, failed attempts, fixes, and outstanding issues. Keep prior entries intact and omit secrets.
 4. Before pausing or handing off, save partial progress, including any running jobs and how to check them. Reconcile the plan and latest log entry with the working tree so another session can resume without chat history.
+5. After each finished step, include a proposed Git commit message in the completion update.
 
 ## Design priorities
 

@@ -1,11 +1,14 @@
 @tool
-extends CollisionShape3D
+extends Node3D
 
 const FINISH := preload("res://arenas/industrial_waterfront/bay_finish.gdshader")
 
+@export_node_path("MeshInstance3D") var mesh_path := NodePath("Structure/Backing")
+@export var bridge := false
+
 
 func _ready() -> void:
-	var model: MeshInstance3D = $Structure/Backing
+	var model: MeshInstance3D = get_node(mesh_path)
 	var grain: NoiseTexture2D = preload("res://arenas/industrial_waterfront/grain.tres")
 	for i in model.mesh.get_surface_count():
 		var base := model.mesh.surface_get_material(i) as StandardMaterial3D
@@ -14,6 +17,7 @@ func _ready() -> void:
 		var surface := ShaderMaterial.new()
 		surface.shader = FINISH
 		surface.set_shader_parameter("grain", grain)
+		surface.set_shader_parameter("bridge", bridge)
 		surface.set_shader_parameter("tint", base.albedo_color)
 		surface.set_shader_parameter("metal", base.metallic)
 		surface.set_shader_parameter("base_roughness", base.roughness)

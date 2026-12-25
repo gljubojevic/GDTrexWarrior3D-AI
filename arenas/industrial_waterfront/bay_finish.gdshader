@@ -6,6 +6,7 @@ uniform float metal;
 uniform float base_roughness;
 uniform bool painted;
 uniform bool concrete;
+uniform bool bridge;
 varying vec3 location;
 varying vec3 face;
 
@@ -34,6 +35,14 @@ void fragment() {
 	float edge = 1.0 - smoothstep(0.0, 0.085, abs(column - 0.82));
 	float ring = 1.0 - smoothstep(0.22, 0.36, length(vec2(dx, dy)));
 	float rust = joint * ring * smoothstep(0.28, 0.61, stain + grit * 0.22);
+	if (bridge) {
+		// Rust follows the six splice plates and the lower flange.
+		float seam = abs(mod(location.x, 16.0) - 8.0);
+		float flange = 1.0 - smoothstep(0.0, 0.26, abs(location.y - 23.88));
+		joint = step(3.8, abs(location.z)) * step(23.5, location.y) * step(location.y, 27.5);
+		edge = 1.0 - smoothstep(0.0, 0.25, abs(seam - 0.72));
+		rust = joint * max(edge, flange) * smoothstep(0.3, 0.73, stain + grit * 0.16);
+	}
 	float damage = smoothstep(0.67, 0.76, flakes * 0.67 + stain * 0.23 + grit * 0.10
 			+ joint * edge * 0.22 + rust * 0.15);
 	float wear = painted ? damage : 0.0;

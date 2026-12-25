@@ -40,7 +40,30 @@ func run() -> void:
 	var ray := PhysicsRayQueryParameters3D.create(Vector3(-45, 3, 224), Vector3(-54, 3, 224), 1)
 	var hit := pilot.get_world_3d().direct_space_state.intersect_ray(ray)
 	check(not hit.is_empty() and is_equal_approx(hit.position.x, -49.9), "Bay collision face")
+	var bridge: MeshInstance3D = duel.get_node("District/OverheadCrane/Structure/RoofChord")
+	var span := bridge.global_transform * bridge.get_aabb()
+	check(absf(span.get_center().z - bounds.get_center().z) < 0.01, "Bearing alignment")
+	check(absf(span.position.y - 17.8) < 0.01 and absf(span.end.y - 36) < 0.01, "Hook and roof height")
+	var overhead := PhysicsRayQueryParameters3D.create(Vector3(-16, 2, 224), Vector3(-16, 36, 224), 1)
+	var hook := pilot.get_world_3d().direct_space_state.intersect_ray(overhead)
+	check(not hook.is_empty() and absf(hook.position.y - span.position.y) < 0.01, "Hook collision")
 	for mode in Duel.Flight.View.size():
+		reset()
+		pilot.view = mode as Duel.Flight.View
+		pilot.position = Vector3(-16, 2.4, 264)
+		pilot.velocity = Vector3.FORWARD * pilot.top_speed
+		Input.action_press("thrust")
+		for i in 80:
+			if i == 11:
+				Input.action_press("hop")
+			if i == 12:
+				Input.action_release("hop")
+			await physics_frame
+			if absf(pilot.position.z - 224) < 1:
+				check(pilot.position.y > 6, "Jump apex beneath hook")
+			check(not pilot.is_on_ceiling() and pilot.chase_fraction > 0.99, "Hook clearance")
+		Input.action_release("thrust")
+		check(pilot.position.z < 190 and pilot.is_on_floor(), "Landing beyond crane")
 		# The hull radius is 3.9 m. Leave one metre between it and the bay.
 		reset()
 		pilot.view = mode as Duel.Flight.View

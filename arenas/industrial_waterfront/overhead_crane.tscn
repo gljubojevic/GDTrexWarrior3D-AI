@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://arenas/industrial_waterfront/overhead_crane.glb" id="1"]
+[ext_resource type="Script" path="res://arenas/industrial_waterfront/crane_bay.gd" id="2"]
+
+[sub_resource type="BoxShape3D" id="Girder"]
+size = Vector3(96, 4.2, 1.34)
+
+[sub_resource type="BoxShape3D" id="Trolley"]
+size = Vector3(11.6, 1, 9.5)
+
+[sub_resource type="BoxShape3D" id="Drum"]
+size = Vector3(9.52, 2.26, 2.26)
+
+[sub_resource type="BoxShape3D" id="LoadBlock"]
+size = Vector3(4.52, 1.35, 2.14)
+
+[sub_resource type="BoxShape3D" id="Hook"]
+size = Vector3(1.4, 1.18, 0.5)
+
+[node name="OverheadCrane" type="StaticBody3D"]
+script = ExtResource("2")
+bridge = true
+mesh_path = NodePath("Structure/RoofChord")
+
+[node name="Structure" parent="." instance=ExtResource("1")]
+
+[node name="NorthGirder" type="CollisionShape3D" parent="."]
+position = Vector3(0, 25.4, -3.65)
+shape = SubResource("Girder")
+
+[node name="SouthGirder" type="CollisionShape3D" parent="."]
+position = Vector3(0, 25.4, 3.65)
+shape = SubResource("Girder")
+
+[node name="Carriage" type="CollisionShape3D" parent="."]
+position = Vector3(-16, 22.83, 0)
+shape = SubResource("Trolley")
+
+[node name="Drum" type="CollisionShape3D" parent="."]
+position = Vector3(-16, 21.64, 0)
+shape = SubResource("Drum")
+
+[node name="LoadBlock" type="CollisionShape3D" parent="."]
+position = Vector3(-16, 19.65, 0)
+shape = SubResource("LoadBlock")
+
+[node name="Hook" type="CollisionShape3D" parent="."]
+position = Vector3(-16, 18.39, 0)
+shape = SubResource("Hook")

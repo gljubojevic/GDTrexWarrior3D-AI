@@ -1,6 +1,7 @@
 @tool
 extends "res://arenas/shared/arena_base.gd"
 
+const BAY_Z := 224
 const CELL := 4
 const END := HALF.y * CELL
 const AMBER := Color("ea8126")
@@ -27,7 +28,7 @@ func _ready() -> void:
 		for z in [-172, 172]:
 			pier(side * 72, z, 40, 168, 38)
 		for z in range(-256, 257, 32):
-			if abs(z) < 88 or (side == -1 and z == 224):
+			if abs(z) < 88 or (side == -1 and z == BAY_Z):
 				continue
 			box(Vector3(side * 52, 4, z), Vector3(0.4, 6, 1), WORKLIGHT)
 	crane_hall()
@@ -63,12 +64,14 @@ func pier(x: int, z: int, width: int, depth: int, height: int) -> void:
 func crane_hall() -> void:
 	var bay: CollisionShape3D = preload("res://arenas/industrial_waterfront/crane_bay.tscn").instantiate()
 	var size: Vector3 = bay.shape.size
-	bay.position = Vector3(-52 + size.x / 2, size.y / 2, 224)
+	bay.position = Vector3(-52 + size.x / 2, size.y / 2, BAY_Z)
 	add_child(bay)
 	map_blocks.append(Rect2(-52, bay.position.z - size.z / 2, size.x, size.z))
-	pool(Vector3(-46, 5, 224), Color("ffbe7a"), 19, 3.2)
+	pool(Vector3(-46, 5, BAY_Z), Color("ffbe7a"), 19, 3.2)
 	block(Vector3(0, 37, 0), Vector3(104, 2, 512), IRON)
 	for z in range(-256, 257, 32):
+		if z == BAY_Z:
+			continue
 		truss(0, 34, z, 26)
 		for side in [-1, 1]:
 			box(Vector3(side * 36, 32, z), Vector3(14, 0.5, 2), WORKLIGHT)
@@ -76,16 +79,25 @@ func crane_hall() -> void:
 		box(Vector3(side * 50, 29, 0), Vector3(4, 3, 512), PLATE)
 		box(Vector3(side * 48, 29, 0), Vector3(0.3, 0.4, 512), GOLD)
 		for z in range(-256, 257, 32):
-			if abs(z) >= 96 and not (side == -1 and z == 224):
+			if abs(z) >= 96 and not (side == -1 and z == BAY_Z):
 				box(Vector3(side * 52, 18, z), Vector3(0.5, 28, 4), IRON)
-	for z in [-220, 220]:
-		box(Vector3(0, 26, z), Vector3(104, 5, 8), AMBER)
-		for face in [-1, 1]:
-			truss(0, 26, z + face * 4.3, 26)
-			box(Vector3(0, 23.6, z + face * 4.3), Vector3(104, 0.45, 0.4), GOLD)
-		box(Vector3(-16, 21, z), Vector3(14, 6, 11), IRON)
-		box(Vector3(-16, 18, z), Vector3(12, 0.4, 10), GOLD)
-		pool(Vector3(0, 18, z), Color("ffac60"), 60, 6)
+	var crane: StaticBody3D = preload("res://arenas/industrial_waterfront/overhead_crane.tscn").instantiate()
+	crane.position.z = BAY_Z
+	add_child(crane)
+	for side in [-1, 1]:
+		pool(Vector3(side * 29, 29, BAY_Z + 13), Color("ffce93"), 42, 4.5)
+	pool(Vector3(0, 18, BAY_Z), Color("ffac60"), 60, 6)
+	far_crane(-220)
+
+
+func far_crane(z: int) -> void:
+	box(Vector3(0, 26, z), Vector3(104, 5, 8), AMBER)
+	for face in [-1, 1]:
+		truss(0, 26, z + face * 4.3, 26)
+		box(Vector3(0, 23.6, z + face * 4.3), Vector3(104, 0.45, 0.4), GOLD)
+	box(Vector3(-16, 21, z), Vector3(14, 6, 11), IRON)
+	box(Vector3(-16, 18, z), Vector3(12, 0.4, 10), GOLD)
+	pool(Vector3(0, 18, z), Color("ffac60"), 60, 6)
 
 
 func high_flank() -> void:

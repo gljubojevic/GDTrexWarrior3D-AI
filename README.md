@@ -26,7 +26,7 @@ To retire an optional arena, close its scenes and remove its folder. If it is th
 
 ## Industrial Waterfront
 
-Open [waterfront.tscn](arenas/industrial_waterfront/waterfront.tscn) and press **F6**. Fly straight through the crane hall, line up to the left for the elevated route or go right along the quay. Tap **Shift** just before the railway arch to jump the crest. The [first flight captures](progress_diary/index.html#waterfront-flight) show all three views. Look left as you enter the hall for [Bay 01](progress_diary/index.html#crane-bay), the first detailed crane support and maintenance walkway.
+Open [waterfront.tscn](arenas/industrial_waterfront/waterfront.tscn) and press **F6**. Fly straight through the crane hall, line up to the left for the elevated route or go right along the quay. Tap **Shift** just before the railway arch to jump the crest. The [first flight captures](progress_diary/index.html#waterfront-flight) show all three views. Look left as you enter the hall for [Bay 01](progress_diary/index.html#crane-bay), the first detailed crane support and maintenance walkway. The [entrance crane](progress_diary/index.html#overhead-crane) spans the hall above it.
 
 ## Terminal scale test
 

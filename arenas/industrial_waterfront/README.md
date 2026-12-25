@@ -12,6 +12,14 @@ The [local generator](waterfront.gd) uses the [shared duel](../shared/duel_base.
 
 The [route test](tests/waterfront_test.gd) enters each lane at 220 km/h in all three views and checks for wall strikes, camera retraction, landing and pursuit after braking. The arch supports narrow the ridge to 96 m at the summit.
 
+## Entrance crane
+
+The [overhead crane](overhead_crane.tscn) is a static module centered at Z = 224 m above Bay 01. Its pivot sits on the floor beneath the middle of the bridge. The roof truss reaches 36 m. The hook hangs 17.8 m above the road at X = −16 m. The wrapper uses simple collision boxes for the girders, trolley, drum, block and hook. The roof lattice and fittings are decorative. The [flight test](tests/waterfront_test.gd) checks the hook collision height and jumps beneath it in all three views. The far crane remains a blockout.
+
+The [Blender source](art_source/overhead_crane.blend), [generator](art_source/overhead_crane.py) and [GLB](overhead_crane.glb) are original project assets at one metre per unit. Both generators use [shared Blender helpers](art_source/bay_parts.py). To rebuild only the bridge, run `blender --background --factory-startup --python-exit-code 1 --python arenas/industrial_waterfront/art_source/overhead_crane.py` from the project root. This replaces the bridge source and GLB. Preserve any manual edits first. Keep the RoofChord mesh name for the wrapper and reimport in Godot.
+
+Compare the [inspection views](../../progress_diary/index.html#overhead-crane) with the [hall concept](../../art_concept/19_crane_hall.png). The bridge uses the bay finish with additional wear along the flange and splice plates.
+
 ## First material test
 
 [Bay 01](crane_bay.tscn) sits on the west wall at Z = 224 m, beneath the entrance crane. Its 2.1 m deep collision box leaves 101.9 m between collision faces. The [route test](tests/waterfront_test.gd) also flies past the bay at X = −45 m with one metre of clearance in each view.

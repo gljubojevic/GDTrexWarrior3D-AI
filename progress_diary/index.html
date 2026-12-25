@@ -36,7 +36,7 @@ button{color:white;background:#18222e;cursor:pointer;border:1px solid #465365;pa
 @media(max-width:780px){.grid{grid-template-columns:1fr}nav{gap:12px}.controls{gap:5px}button{padding:6px}}
 </style>
 <header id="top">GDTrexWarrior3D-AI
-<nav><a href="#concepts">00 Concepts</a><a href="#flight">01 Flight</a><a href="#duel">02 Duel</a><a href="#tactics">03 Tactics</a><a href="#visuals">04 Blue hour</a><a href="#express">05 Express</a><a href="#sentinel">06 Sentinel</a></nav>
+<nav><a href="#concepts">00 Concepts</a><a href="#flight">01 Flight</a><a href="#duel">02 Duel</a><a href="#tactics">03 Tactics</a><a href="#visuals">04 Blue hour</a><a href="#express">05 Express</a><a href="#sentinel">06 Sentinel</a><a href="#cockpit">07 Cockpit</a><a href="#impacts">08 Impacts</a><a href="#holograms">09 Head-up display</a><a href="#forward">10 Forward seat</a><a href="#cabin">11 Cabin</a><a href="#dials">12 Dials</a><a href="#projection">13 Manta</a><a href="#flash">14 Hit flash</a></nav>
 </header>
 <main>
 <div class="intro">
@@ -143,6 +143,122 @@ button{color:white;background:#18222e;cursor:pointer;border:1px solid #465365;pa
 <figcaption><b>Eastern breach.</b> The Sentinel lines up a shot between the broken floors.</figcaption></figure>
 <figure><a href="06_sentinel/ruin5.png"><img src="06_sentinel/ruin5.png" alt="The craft flies past illuminated supports toward the northern cross street"></a>
 <figcaption><b>Beyond the pillars.</b> At 220 km/h the pilot clears the last supports with 75 shields left.</figcaption></figure>
+</div>
+</section>
+<section id="cockpit">
+<small>07 &nbsp; / &nbsp; 25 Dec 2026 · Godot gameplay · combat/duel.tscn · 1920 × 1080</small>
+<h2>From the pilot’s seat</h2>
+<p>The Manta’s instruments stay level as the city rolls outside the canopy. These frames follow a warehouse run and a jump onto the loading deck using scripted starts and flight inputs.</p>
+<div class="grid">
+<figure><a href="07_cockpit/target.png"><img src="07_cockpit/target.png" alt="A red warning ring closes around the Sentinel beside the reticle at the warehouse entrance"></a>
+<figcaption><b>On approach.</b> At 160 km/h the Sentinel is charging a shot just right of the gunsight.</figcaption></figure>
+<figure><a href="07_cockpit/bank.png"><img src="07_cockpit/bank.png" alt="The bank gauge reads ten degrees right and the compass shows a heading of 041 degrees"></a>
+<figcaption><b>Turning north-east.</b> The speed bar reaches 220 km/h as the pilot banks away from the warehouse.</figcaption></figure>
+<figure><a href="07_cockpit/jump.png"><img src="07_cockpit/jump.png" alt="The Manta rises over the lit edge of the loading deck with AIR on the right display"></a>
+<figcaption><b>Clearing the lip.</b> The pilot is 3.6 m above road height and still climbing at 6.8 m/s.</figcaption></figure>
+<figure><a href="07_cockpit/incoming.png"><img src="07_cockpit/incoming.png" alt="A red bolt crosses the right side of the windscreen while the Manta sits on the platform"></a>
+<figcaption><b>Incoming fire.</b> The deck is 2.5 m above the road. The Manta has stopped and the Sentinel has a clear shot.</figcaption></figure>
+</div>
+</section>
+<section id="impacts">
+<small>08 &nbsp; / &nbsp; 25 Dec 2026 · Godot gameplay · combat/duel.tscn · 1920 × 1080</small>
+<h2>Where the pulse lands</h2>
+<p>Two shots at the warehouse entrance from scripted starting positions. Watch the end of the beam and the drone’s shield meter.</p>
+<div class="grid">
+<figure><a href="08_impacts/shield.png"><img src="08_impacts/shield.png" alt="A cyan ripple spreads around the red Sentinel as the left cannon fires"></a>
+<figcaption><b>Direct hit.</b> The pulse reaches the shield and drops its charge to 80.</figcaption></figure>
+<figure><a href="08_impacts/cover.png"><img src="08_impacts/cover.png" alt="Amber sparks fly from the shutter beside the warehouse door in cockpit view"></a>
+<figcaption><b>Blocked by cover.</b> The pulse hits the shutter. The Sentinel keeps all 100 shield points.</figcaption></figure>
+</div>
+</section>
+<section id="holograms">
+<small>09 &nbsp; / &nbsp; 25 Dec 2026 · Godot gameplay · combat/duel.tscn · 1920 × 1080</small>
+<h2>Above the dashboard</h2>
+<p>A 3D canopy surrounds the pilot. Speed and height float over the illuminated controls, leaving the view ahead open. These scripted runs repeat the <a href="#cockpit">stage 07 approach and landing</a> for comparison.</p>
+<div class="grid">
+<figure><a href="09_hud/target.png"><img src="09_hud/target.png" alt="A red warning ring appears between the projected speed and height dials"></a>
+<figcaption><b>Through the gate.</b> The pilot approaches at 160 km/h with the Sentinel just to the right of the gunsight.</figcaption></figure>
+<figure><a href="09_hud/bank.png"><img src="09_hud/bank.png" alt="The horizon tilts and the final segments of the speed arc turn amber"></a>
+<figcaption><b>Full throttle.</b> The compass reads 041° and the city rolls through a 10° bank.</figcaption></figure>
+<figure><a href="09_hud/jump.png"><img src="09_hud/jump.png" alt="The right dial shows AIR and a climb rate of 6.8 metres per second"></a>
+<figcaption><b>Above the deck.</b> Height is measured from the normal hover position on the road.</figcaption></figure>
+<figure><a href="09_hud/incoming.png"><img src="09_hud/incoming.png" alt="A red bolt shines through the right display after the Manta lands"></a>
+<figcaption><b>Under fire.</b> The glass dims over bright scenery while letting the incoming bolt show through.</figcaption></figure>
+</div>
+</section>
+<section id="forward">
+<small>10 &nbsp; / &nbsp; 25 Dec 2026 · Godot gameplay · combat/duel.tscn · 1920 × 1080</small>
+<h2>Closer to the glass</h2>
+<p>The cockpit from <a href="../art_concept/index.html#forward-seat">study 11</a> takes the same scripted flights as <a href="#holograms">stage 09</a>. A low ceramic console leaves the skyline open. The tiny Manta above the projector banks with the craft.</p>
+<div class="grid">
+<figure><a href="10_forward/target.png"><img src="10_forward/target.png" alt="A charging Sentinel ahead between projected speed and altitude gauges above an ivory dashboard"></a>
+<figcaption><b>Forward view.</b> The Manta approaches the warehouse at 160 km/h, hovering 2.4 m above the road.</figcaption></figure>
+<figure><a href="10_forward/bank.png"><img src="10_forward/bank.png" alt="The miniature Manta banks above the lens as the city tilts beyond the windshield"></a>
+<figcaption><b>At the turn.</b> The heading moves from north toward north-east as speed reaches 220 km/h.</figcaption></figure>
+<figure><a href="10_forward/jump.png"><img src="10_forward/jump.png" alt="The right arc reads 6.0 m with the climbing rate underneath"></a>
+<figcaption><b>Over the lip.</b> The height gauge now uses the road as its datum. The climb rate appears in flight.</figcaption></figure>
+<figure><a href="10_forward/incoming.png"><img src="10_forward/incoming.png" alt="A red bolt crosses behind the right gauge over the landing deck"></a>
+<figcaption><b>On the deck.</b> The raised platform adds 2.5 m to the normal hover height. The gauge reads 4.9 m.</figcaption></figure>
+</div>
+</section>
+<section id="cabin">
+<small>11 &nbsp; / &nbsp; 25 Dec 2026 · Godot gameplay · combat/duel.tscn · 1920 × 1080</small>
+<h2>Glass, ceramic and rain</h2>
+<p>Compare the <a href="#forward">previous approach</a> at 160 km/h. Each lamp now sits between two ceramic panels. The dials wrap around the pilot, leaving the center open for targeting. This scripted run switches rain on just before the warehouse.</p>
+<div class="grid">
+<figure><a href="11_cabin/dry.png"><img src="11_cabin/dry.png" alt="The charging Sentinel between curved cyan gauges above recessed amber lamps"></a>
+<figcaption><b>Dry approach.</b> The miniature Manta floats above a ringed projector between the two switch guards.</figcaption></figure>
+<figure><a href="11_cabin/rain.png"><img src="11_cabin/rain.png" alt="Rain streaks against the warehouse entrance at 175 km/h"></a>
+<figcaption><b>Rain begins.</b> Small drops gather near the edges of the windshield.</figcaption></figure>
+<figure><a href="11_cabin/cover.png"><img src="11_cabin/cover.png" alt="Clear glass beneath the orange beams of warehouse B / 01"></a>
+<figcaption><b>Under cover.</b> Rain stays on, but the roof shelters the pilot.</figcaption></figure>
+<figure><a href="11_cabin/bank.png"><img src="11_cabin/bank.png" alt="Rain against the skyline as the Manta banks at 220 km/h"></a>
+<figcaption><b>Back outside.</b> Rain returns as the craft turns toward the towers.</figcaption></figure>
+</div>
+</section>
+<section id="dials">
+<small>12 &nbsp; / &nbsp; 25 Dec 2026 · Godot gameplay · combat/duel.tscn · 1920 × 1080</small>
+<h2>Compact flight instruments</h2>
+<p>Compare the <a href="#cabin">previous cockpit</a> on the same scripted approach. Both dials now have half the diameter. The left groups flight data together, leaving the right for shield energy.</p>
+<div class="grid">
+<figure><a href="12_dials/approach.png"><img src="12_dials/approach.png" alt="A clear view of the Sentinel between two smaller cyan dials"></a>
+<figcaption><b>Approach.</b> The left dial reads 160 km/h and 2.4 m. All four shield segments are lit.</figcaption></figure>
+<figure><a href="12_dials/bank.png"><img src="12_dials/bank.png" alt="Three of four shield segments illuminated during a bank in rain"></a>
+<figcaption><b>After a hit.</b> The right dial shows 75% shield energy as speed reaches 220 km/h.</figcaption></figure>
+<figure><a href="12_dials/jump.png"><img src="12_dials/jump.png" alt="The left dial shows altitude and amber climb rate on a jump"></a>
+<figcaption><b>Climbing.</b> The pilot reaches 6.0 m above the road.</figcaption></figure>
+<figure><a href="12_dials/deck.png"><img src="12_dials/deck.png" alt="A red bolt crosses the right shield dial as the Manta hovers above the platform"></a>
+<figcaption><b>On the deck.</b> The speed drops to zero and the altitude settles at 4.9 m.</figcaption></figure>
+</div>
+</section>
+<section id="projection">
+<small>13 &nbsp; / &nbsp; 25 Dec 2026 · Godot gameplay · combat/duel.tscn · 1920 × 1080</small>
+<h2>A Manta in miniature</h2>
+<p>Compare the <a href="#dials">previous approach</a>. The sill sweeps toward the nose and the instruments sit farther apart. The projection uses the same hull as the flight model. The first two frames follow the scripted flight route. The last two use scripted damage on the deck to show the warning colors.</p>
+<div class="grid">
+<figure><a href="13_projection/approach.png"><img src="13_projection/approach.png" alt="A cyan Manta floats in front of the pointed sill between widely spaced gauges"></a>
+<figcaption><b>Full charge.</b> The twin engines, cooling slats and raised wingtips are visible above the projector.</figcaption></figure>
+<figure><a href="13_projection/bank.png"><img src="13_projection/bank.png" alt="The miniature banks in a rainy turn at 220 km/h"></a>
+<figcaption><b>First hit.</b> At 75% the projection and shield dial take on a pale green tint.</figcaption></figure>
+<figure><a href="13_projection/low.png"><img src="13_projection/low.png" alt="An amber Manta above the projector and a single amber segment on the right dial"></a>
+<figcaption><b>One segment left.</b> The dial and miniature turn amber at 25%.</figcaption></figure>
+<figure><a href="13_projection/empty.png"><img src="13_projection/empty.png" alt="A red projected ship and depleted shield gauge below the defeat banner"></a>
+<figcaption><b>Shields depleted.</b> The red projection stays visible until restart.</figcaption></figure>
+</div>
+</section>
+<section id="flash">
+<small>14 &nbsp; / &nbsp; 25 Dec 2026 · Godot gameplay · combat/duel.tscn · 1920 × 1080</small>
+<h2>One hit through the warehouse</h2>
+<p>Four frames from a single scripted approach. Compare the translucent hull with <a href="#projection">stage 13</a>. A Sentinel bolt takes a quarter of the shield just before the doorway.</p>
+<div class="grid">
+<figure><a href="14_flash/approach.png"><img src="14_flash/approach.png" alt="A translucent cyan ship above the center projector"></a>
+<figcaption><b>Approach.</b> The bright twin engines stand out against the transparent hull.</figcaption></figure>
+<figure><a href="14_flash/impact.png"><img src="14_flash/impact.png" alt="A red projected ship under the compass at the warehouse entrance"></a>
+<figcaption><b>Impact.</b> The Manta flashes red. The dial already shows 75%.</figcaption></figure>
+<figure><a href="14_flash/fade.png"><img src="14_flash/fade.png" alt="The Manta fades from red under the warehouse beams"></a>
+<figcaption><b>Midway.</b> The cockpit edge has cleared while the miniature is still changing color.</figcaption></figure>
+<figure><a href="14_flash/after.png"><img src="14_flash/after.png" alt="The projected Manta and 75% shield dial glow pale green"></a>
+<figcaption><b>Exit.</b> The hologram matches the remaining shield charge.</figcaption></figure>
 </div>
 </section>
 </main>

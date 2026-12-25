@@ -4,11 +4,11 @@ An original 3D cyberpunk arena combat game in development with Godot. The design
 
 **Playable duel** — Press **F5** in Godot 4.8 to fight one Sentinel in the [urban arena](combat/duel.tscn). Move or fire to start. For flight practice without an opponent, open [flight_loop.tscn](arenas/flight_loop.tscn) and press **F6**.
 
-Turn toward the red drone marker. When its brackets turn cyan, hold **F** to fire. Shots alternate between the left and right wing pods, starting on the left each round. Both aim at the same reticle and adjust vertically for jumps and raised platforms. Cover can block an individual pod. Each hit removes 20 points from the drone’s 100 shields. Watch for its sideways dodge after two hits.
+Turn toward the red drone marker. When its brackets turn cyan, hold **F** to fire. Shots alternate between the left and right wing pods, starting on the left each round. Both aim at the same reticle and adjust vertically for jumps and raised platforms. Cover can block an individual pod. A [cyan ripple](progress_diary/index.html#impacts) spreads across the Sentinel’s shield on a hit. Amber sparks mark a pulse that hits scenery. Each hit removes 20 points from the drone’s 100 shields. Watch for its sideways dodge after two hits.
 
 During the last half-second before a shot, the Sentinel’s red lens expands and a red warning ring closes around its targeting brackets. Strafe as the drone fires or put a wall between you. Four hits drain a full shield without recharging. Press **R** to restart at any time.
 
-The craft reaches 220 km/h, coasts after thrust, drifts through turns, and rebounds from obstacles. Short jumps let you land on raised surfaces. The [Armored Manta](progress_diary/index.html#visuals) now flies through a blue-hour district with wet pavement, neon signs and a floodlit warehouse. The cockpit still uses a placeholder overlay.
+The craft reaches 220 km/h, coasts after thrust, drifts through turns, and rebounds from obstacles. Short jumps let you land on raised surfaces. The [Armored Manta](progress_diary/index.html#visuals) now flies through a blue-hour district with wet pavement, neon signs and a floodlit warehouse. Press **V** twice from chase view to try the [3D cockpit](progress_diary/index.html#cabin).
 
 ## Sentinel and eastern ruins
 
@@ -28,7 +28,7 @@ Godot loads [manta.glb](vehicles/manta.glb) inside [the craft scene](vehicles/at
 
 To regenerate the original model from [the generator](art_source/manta.py), run `blender --background --factory-startup --python-exit-code 1 --python art_source/manta.py` from the project root using Blender 5.3. This overwrites both the Blender file and GLB. Save manual edits separately first.
 
-For a repeatable frame-time check, run `godot --path . --disable-vsync --fixed-fps 60 --script tests/approach_benchmark.gd` with a graphical display. Keep the viewport and hardware the same across runs. The script flies the practice route four times and reports elapsed frame intervals for the last three passes. Append `-- --ruins` to benchmark a duel through the eastern ruins instead.
+For a repeatable frame-time check, run `godot --path . --disable-vsync --fixed-fps 60 --script tests/approach_benchmark.gd` with a graphical display. Keep the viewport and hardware the same across runs. The script flies the practice route four times and reports elapsed frame intervals for the last three passes. Append `-- --ruins` to benchmark a duel through the eastern ruins instead. Use `-- --cockpit` for the cockpit practice run or `-- --ruins --cockpit` to combine both options.
 
 ## Progress diary
 
@@ -55,11 +55,12 @@ See [the stage 03 captures](progress_diary/index.html#tactics) for both routes. 
 | Space | Brake, including while airborne |
 | Shift | Short jump from the road or a deck |
 | V | Cycle chase → first person → cockpit |
+| T | Toggle rain in practice or the duel (off by default) |
 | R | Restart the duel or reset flight practice |
 
 Steering stays at its base sensitivity through 66 km/h, then increases smoothly to 1.4× at 220 km/h. Keyboard turning rises from 145°/s to 203°/s. Forward thrust also gives more grip at speed. Set **High Speed Turn Multiplier** to 1 in the Craft Inspector for constant steering.
 
-**Try a jump** — From spawn, strafe left to line up with the amber platform and brake. Accelerate forward, tap Shift at the first amber stripe, then brake over the deck. The height display measures elevation above normal road hover. Look for DECK at 2.5 m. Fly off the edge to drop back to road height.
+**Try a jump** — From spawn, strafe left to line up with the amber platform and brake. Accelerate forward, tap Shift at the first amber stripe, then brake over the deck. In chase or first person, look for DECK at 2.5 m above normal hover. The cockpit shows 4.9 m above the road. Fly off the edge to drop back to road height.
 
 For a first lap, fly through the cyan warehouse gates. Brake before turning right after the exit, cross the end of the block and turn right again to pass through the pink breach markers. Follow the center dashes back around the block. The map stays north-up.
 
@@ -84,11 +85,23 @@ The first playable version should answer one question. Does choosing a route fee
 | Cockpit | The view from the pilot’s seat, with the canopy frame and instrument panel visible around the flight path. |
 | Chase | A view from behind and slightly above the craft, showing its wings, twin engines, and banking motion. |
 
-Steering banks the first-person camera up to 8° and the cockpit camera up to 13°. Both level out within about a quarter second after steering stops. The instruments stay fixed and the chase camera stays level. In the Craft Inspector, adjust **Camera Bank** for each pilot view or set either angle to zero to disable tilt. Bank Response controls how quickly the camera leans into turns. Level Response controls how quickly the camera and hull straighten after release.
+Steering banks the first-person camera up to 8° and the cockpit camera up to 13°. Both level out within about a quarter second after steering stops. The cockpit moves slightly during turns and jumps. The chase camera stays level. In the Craft Inspector, adjust **Camera Bank** for each pilot view or set either angle to zero to disable tilt. Bank Response controls how quickly the camera leans into turns. Level Response controls how quickly the camera and hull straighten after release.
 
-Switching views preserves velocity and heading. The cockpit uses a canopy overlay with a working speed display.
+Switching views preserves velocity and heading. The [cockpit](ui/cockpit.gd) attaches a [3D cabin](vehicles/cockpit.glb) to the pilot camera. A curved transparent surface with [compact dials](progress_diary/index.html#dials) carries the [head-up display](ui/hologram.gdshader). It adjusts the tint over bright signs and lets red bolts show through.
+
+- **Left** shows ground speed in km/h and altitude above the road in metres. Normal hover reads 2.4 m. Vertical speed appears while airborne.
+- **Center** shows compass heading. The [projected Manta](ui/manta_projection.gd) uses the [flight mesh](vehicles/manta.glb) with scan lines and glowing engines. The translucent ship banks and pitches above the swept sill. When you take damage it [flashes red](progress_diary/index.html#flash) for 80 ms, then fades to the current shield color over 550 ms.
+- **Right** shows shield energy as a percentage and a four-part bar. The [shield dial](progress_diary/index.html#projection) tracks charge throughout the flash. Cyan means full, yellow means half, amber marks 25% and red means empty. Practice shows full charge. In chase and first person, the shield meter stays in the upper left.
+
+The [Forward seat artwork](art_concept/11_forward_cockpit.png) guides the shape of the modeled ceramic panels, recessed lamps, switches, hoses and projector. Godot applies [procedural textures](ui/coaming.gdshader) for carbon weave, brush marks and surface grain. The gauges follow the arc of the glass, so their outer edges curve away from the center of the display.
+
+Press **T** outdoors to see [rain](arenas/weather.gd). The [windshield](ui/windscreen.gdshader) shows sparse drops near the edges while the craft is exposed. Flying under a solid roof clears the glass and pauses the local shower. The wet road stays reflective in either setting.
+
+The [Blender cabin](art_source/cockpit.blend) uses the pilot’s eye as its origin. To rebuild both cabin files from the [generator](art_source/cockpit.py), use the Manta export command above with `art_source/cockpit.py`. Save manual edits separately before regenerating.
 
 ## Visual direction
+
+Three cockpit concepts led to the [playable cabin](progress_diary/index.html#cabin). [Freight approach](art_concept/index.html#cockpit-dusk) focuses on worn controls and wet glass. [Sunlit bank](art_concept/index.html#cockpit-day) explores a sculpted canopy and a projected miniature Manta. [Forward seat](art_concept/index.html#forward-seat) combines both approaches and moves the pilot closer to the windshield.
 
 Open the [concept art gallery](art_concept/index.html) locally in a browser to follow the shift from rooftop combat to street-level pursuit. The gallery works offline. Its illustrations are design studies, not Godot screenshots.
 

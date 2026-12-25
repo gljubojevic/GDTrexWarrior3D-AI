@@ -27,11 +27,13 @@ func _ready() -> void:
 func update_shields(player: int, enemy: int) -> void:
 	shields = player
 	armor = enemy
+	$"../Instruments".cabin.shield_fraction = clampf(float(player) / maxi(1, duel.player_shield), 0, 1)
 
 
 func on_impact(player_hit: bool) -> void:
 	if player_hit:
 		flash = 0.3
+		$"../Instruments".cabin.miniature.flash_hit()
 	else:
 		hit_marker = 0.14
 
@@ -45,6 +47,7 @@ func reset() -> void:
 	charge_time = 0
 	outcome = ""
 	flash = 0
+	$"../Instruments".cabin.miniature.clear_hit()
 	hit_marker = 0
 	$"../Instruments".show_help = true
 
@@ -63,7 +66,8 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	var center := size / 2
-	meter(Vector2(28, 114), "SHIELD", shields, duel.player_shield, CYAN)
+	if duel.craft.view != Duel.Flight.View.COCKPIT:
+		meter(Vector2(28, 114), "SHIELD", shields, duel.player_shield, CYAN)
 	meter(Vector2(size.x - 222, 349), "DRONE", armor, duel.drone_shield, RED)
 	if flash > 0:
 		draw_rect(Rect2(Vector2.ZERO, size), Color(1, 0.04, 0.1, flash * 2), false, 24)
@@ -85,6 +89,10 @@ func _draw() -> void:
 		var point := camera.unproject_position(enemy)
 		var edge := camera.unproject_position(enemy + camera.global_basis.x * 2.2)
 		var radius := clampf(point.distance_to(edge) + 6.0, 18, size.y * 0.4)
+		# Keep the close-range indicator above the cockpit console.
+		if duel.craft.view == Duel.Flight.View.COCKPIT:
+			var clearance := size.y * 0.78 - point.y
+			radius = minf(radius, maxf(18, clearance - size.y * 0.06))
 		# A shrinking ring warns the pilot before each hostile shot.
 		if duel.drone.cooldown < 0.5:
 			var warning := radius + duel.drone.cooldown * size.y * 0.12

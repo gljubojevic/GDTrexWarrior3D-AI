@@ -2,13 +2,13 @@
 
 ## Resume here
 
-**25 December 2026 · Sentinel and eastern ruins playable.** Press F5 and strafe right across the intersection toward the pink markers. See [stage 06](progress_diary/index.html#sentinel) for both warehouse approaches and a run through the ruins.
+**25 December 2026 · Hologram hit feedback playable.** Press F5 and tap V twice. Fly straight toward the warehouse and watch the [first hit](progress_diary/index.html#flash) fade back to the remaining shield color.
 
-**Next step** — Proposed milestone 7. Refine the cockpit while preserving the open first-person view and chase camera. Start with canopy framing and instrument readability during banking.
+**Next step** — Proposed milestone 15, Sentinel destruction and restart checks.
 
 The [work log](WORKLOG.md) records previous steps and checks. The milestones below are proposed work. Adjust them as playtests and user decisions change the design.
 
-**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–06. Add at least two distinct screenshots per new stage.
+**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–14. Add at least two distinct screenshots per new stage.
 
 ## First playable match
 
@@ -67,7 +67,48 @@ The [work log](WORKLOG.md) records previous steps and checks. The milestones bel
 - [x] Model the Sentinel around its existing collision and firing point. Check the warning ring in all three views.
 - [x] Detail the ruined route while preserving jump clearance, cover and sightlines. Repeat the performance check and add at least two diary captures.
 
-### 7. Cockpit (proposed)
+### 7. Cockpit
 
-- [ ] Refine the cockpit frame and instruments. Check the reticle, incoming shots and landing visibility while turning and jumping.
-- [ ] Verify all three camera modes, benchmark the cockpit and record at least two gameplay frames.
+- [x] Refine the cockpit frame and instruments. Check the reticle, incoming shots and landing visibility while turning and jumping.
+- [x] Verify all three camera modes, benchmark the cockpit and record at least two gameplay frames.
+
+### 8. Combat feedback
+
+- [x] Distinguish shield hits and scenery impacts while keeping the reticle and warning ring visible.
+- [x] Test effect cleanup on restart, check all three views and capture at least two gameplay frames.
+
+### 9. 3D cockpit and head-up display
+
+- [x] Build an editable Blender cabin, attach it to the pilot camera and project larger instruments onto curved glass.
+- [x] Check visibility across views, compare the ruins benchmark and repeat the stage 07 captures.
+
+### 10. Forward seat
+
+- [x] Rebuild the console around study 11 with open gauges, glass droplets, a compass and a banking miniature Manta.
+- [x] Verify altitude, speed, switching views, the eastern benchmark and gameplay comparisons.
+
+### 11. Physical cabin and weather
+
+- [x] Model the cockpit parts in Blender, texture them in Godot and wrap the gauges around curved glass.
+- [x] Add optional rain and gate sparse drops on exposure to the sky.
+- [x] Test the warehouse transition, compare frame times and record four gameplay frames.
+
+### 12. Compact cockpit dials
+
+- [x] Halve both dial diameters and combine speed and altitude on the left.
+- [x] Show shield energy on the right and verify damage, recharge, defeat and reset.
+
+### 13. Swept cockpit and Manta projection
+
+- [x] Sweep the sill and ceramic panels forward, then move both dials and their reflections outward.
+- [x] Project the full flight mesh, synchronize its tint with the shield gauge and verify damage and reset.
+
+### 14. Hologram hit feedback
+
+- [x] Make the hull translucent and keep engine cores visible.
+- [x] Flash red on player damage and fade to the live shield color. Verify repeated hits and restart.
+
+### 15. Round finish (proposed)
+
+- [ ] Add a brief Sentinel destruction effect. Check the win banner and restart during the burst.
+- [ ] Verify defeat and simultaneous blast outcomes. Record two or more gameplay frames.

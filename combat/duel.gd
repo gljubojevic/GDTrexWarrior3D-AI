@@ -12,6 +12,7 @@ const Flight = preload("res://vehicles/flight.gd")
 const Sentinel = preload("res://combat/sentinel.gd")
 const Pad = preload("res://combat/shield_pad.gd")
 const Cell = preload("res://combat/power_cell.gd")
+const Impact = preload("res://combat/pulse_impact.gd")
 const PULSE := Color(0.1, 3.0, 4.0)
 const BOLT := Color(5.0, 0.18, 0.04)
 
@@ -36,6 +37,7 @@ var cooldown := 0.0
 var targeted := false
 var cell_targeted := false
 var in_blast := false
+var cover_normal := Vector3.ZERO
 var aim_point := Vector3.ZERO
 var bolts: Array[MeshInstance3D] = []
 var trigger := false
@@ -149,6 +151,7 @@ func trace_cannon(origin: Vector3) -> void:
 	targeted = hit.get("collider") == drone
 	cell_targeted = hit.get("collider") == cell
 	aim_point = hit.get("position", ray.to)
+	cover_normal = hit.get("normal", Vector3.ZERO) if not targeted and not cell_targeted else Vector3.ZERO
 	# Both pods converge on the same sight line, but cover can block one wing.
 	var muzzle := muzzles[next_muzzle].global_position
 	var cover := PhysicsRayQueryParameters3D.create(muzzle, aim_point, 1)
@@ -156,6 +159,7 @@ func trace_cannon(origin: Vector3) -> void:
 	var obstruction := get_world_3d().direct_space_state.intersect_ray(cover)
 	if not obstruction.is_empty():
 		aim_point = obstruction.position
+		cover_normal = obstruction.normal
 		targeted = false
 		cell_targeted = false
 	$Instruments.aim_point = aim_point
@@ -166,6 +170,13 @@ func pulse() -> void:
 	next_muzzle = (next_muzzle + 1) % muzzles.size()
 	if start.is_equal_approx(aim_point):
 		return
+	if targeted or not cover_normal.is_zero_approx():
+		var flash := Impact.new()
+		effects.add_child(flash)
+		if targeted:
+			flash.ripple(drone, aim_point)
+		else:
+			flash.sparks(aim_point, cover_normal)
 	var length := start.distance_to(aim_point)
 	var beam := light_mesh(PULSE, Vector3(0.085, 0.085, length))
 	beam.position = start.lerp(aim_point, 0.5)

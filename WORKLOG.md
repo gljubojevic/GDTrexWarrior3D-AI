@@ -188,3 +188,90 @@ Added two muzzle markers under the banking hull and alternated shots in combat/d
 6. Saved four [stage 06 gameplay frames](progress_diary/index.html#sentinel) from scripted positions and inputs. Checked all 26 thumbnails, new enlarged frames and navigation in Chromium at 1440 × 900 and 390 × 844. Updated README.md and PLAN.md.
 
 **Next** — Proposed cockpit framing and instrument pass.
+
+## 25 December 2026 — Milestone 7, cockpit
+
+1. Started from 22b1c43. Added `--cockpit` to the approach benchmark. With `-- --ruins --cockpit`, the existing overlay measured 8.333 ms median and 8.619 ms p95 over 468 frames at 1920 × 1080 on the M4 Pro.
+2. Added a cached canopy and three live displays in [cockpit.gd](ui/cockpit.gd). Kept existing camera physics. Improved reticle contrast and limited the close-range indicator after seeing the ring overlap the instrument panel.
+3. Passed headless import, flight, duel and tactics tests, including speed, bank, heading, jump, deck height and view visibility assertions. Flew the cockpit via Godot Advanced and inspected scripted approaches, incoming fire, a bank and a deck landing. The same cockpit route measured 8.333 ms median and 8.473 ms p95. These are elapsed frame intervals, not GPU timings.
+4. Saved four [stage 07 frames](progress_diary/index.html#cockpit) from scripted runs. Verified 30 thumbnails, enlarged images and controls at 1440 × 900 and 390 × 844 in Chromium. Updated README.md and PLAN.md. Test sessions stopped.
+
+## 25 December 2026 — Milestone 8, combat feedback
+
+1. Continued after the cockpit pass with shield and cover feedback. Preserve existing damage and firing rules.
+2. Added a 0.24 s cyan ripple on the Sentinel and short amber spark trails at scenery contacts. The duel uses the final cannon ray, including wing obstructions. Both effects live under Effects for round cleanup. Widened the sparks after checking them against neon in the rendered game.
+3. Passed import, flight, duel and tactics tests. Checked ripple targeting in all views, spark creation and expiry, clear misses, damage and reset. Fired and restarted via Godot Advanced without runtime errors. Test sessions stopped.
+4. Captured shield and scenery hits in each view with scripted positions. Saved two [stage 08 screenshots](progress_diary/index.html#impacts). Verified the 32 thumbnails, full-size images and navigation at 1440 × 900 and 390 × 844. Updated README.md and PLAN.md.
+
+**Next** — Proposed Sentinel destruction effect and round finish tests.
+
+## 25 December 2026 — Milestone 9, 3D cockpit and head-up display
+
+1. Prioritized a 3D cockpit at the user’s request. Measured the previous cockpit on the eastern duel route at 8.330 ms median and 8.606 ms p95. Built the Blender interior in an isolated background scene. Blender could not cache the external thumbnail but saved the source and GLB.
+2. Attached the [3D cabin](vehicles/cockpit.glb) to the camera. Added cabin-only lighting and a curved, transparent HUD driven by a SubViewport. Moved the large readouts outward to clear the gunsight. Removed a doubled halo, adjusted the dashboard depth and tuned glass tint to distinguish bright pad markings from red bolts.
+3. Passed headless import, flight, duel and tactics tests, including HUD curvature, near-plane clearance and visibility. Inspected turning, jumping, incoming fire and view changes in rendered runs and flew via Godot Advanced. The 1080p eastern route measured 8.333 ms median and 8.650 ms p95 before the final red colour threshold adjustment. Frame intervals are display dependent.
+4. Saved four [stage 09 captures](progress_diary/index.html#holograms) with the stage 07 inputs. Verified 36 thumbnails and new full-size frames with Playwright at 1440 × 900 and 390 × 844. Updated README.md and PLAN.md. Test sessions stopped.
+
+**Next** — Proposed round finish pass.
+
+## 25 December 2026 — Cockpit concept art
+
+1. Created [Freight approach](art_concept/09_cockpit_dusk.png) and [Sunlit bank](art_concept/10_cockpit_day.png) with built-in OpenAI Image Generation. Preserved original PNGs and [prompts](art_concept/cockpit_prompts.md) under the existing .gdignore. The tool supplied no seeds.
+2. Added both studies to the concept archive and linked the playable cockpit for comparison. Playwright verified ten images, navigation, full-resolution links and no overflow at 1440 and 390 px. Updated README.md and PLAN.md. No gameplay changes.
+
+**Next** — Both designs remain candidates. Milestone 10 remains proposed.
+
+## 25 December 2026 — Forward seat concept
+
+1. Combined studies 09 and 10 using built-in OpenAI Image Generation. Saved [study 11](art_concept/11_forward_cockpit.png) and the [prompt](art_concept/cockpit_prompts.md). The viewpoint is closer to the windshield and the dashboard occupies the bottom sixth of the image.
+2. Updated the concept gallery, README and plan. Verified all eleven images, section links and the full-size study at 1440 and 390 px in Chromium. The playable cockpit remains unchanged.
+
+## 25 December 2026 — Milestone 10, Forward seat
+
+1. Used study 11 as the modeling reference. The stage 09 cockpit baseline with the ruins benchmark was 8.332 ms median and 8.610 ms p95 on the M4 Pro at 1080p.
+2. Built the low ceramic shell, latches, cable sections and lens in an isolated Blender session using [projected UVs](art_source/cockpit.py) and the study 11 image. Godot extracted the embedded runtime texture. Blender could not cache an external thumbnail but saved the editable scene and GLB. Verified imported bounds (1.278 × 0.318 × 0.629 m), normalized normals and the forward view.
+3. Replaced the gauges with live cyan arcs and custom numerals. Added the amber sight, compass and glass droplets. Fixed a shader return type and checked the logs after import. A test with the full Manta mesh obscured the lens, so a separate simplified 3D wireframe now pitches and banks over the emitter. Kept the minimap and combat indicators. The camera and weapon origins are unchanged.
+4. Passed headless import, flight, duel and tactics tests, with new cockpit altitude checks at 2.4 and 4.9 m. Checked the final scene using Godot Advanced and repeated the scripted bank, jump and landing. The same 1080p eastern run measured 8.333 ms median and 8.605 ms p95. These elapsed intervals are close to the display refresh period.
+5. Added four [stage 10 screenshots](progress_diary/index.html#forward). Checked all 40 thumbnails, enlarged images and navigation at 1440 × 900 and 390 × 844. Linked the artwork and playable comparison, updated README.md and PLAN.md. Test sessions stopped.
+
+**Next** — Proposed milestone 11, Sentinel destruction and restart checks.
+
+## 25 December 2026 — Milestone 11, physical cabin and weather
+
+1. Confirmed the projection in stage 10 cancelled the curvature at the pilot’s eye. The district had wet asphalt and no actual rain. Measured the stage 10 1080p cockpit benchmark at 8.334 ms median and 8.539 ms p95.
+2. Rebuilt the editable Blender cabin with solid panels, switches, hoses, lamp cartridges and projector rings. Exported nine material groups. Removed the extracted concept texture and added object-space grain, brushed finishes and carbon weave. An early Blender thumbnail cache write failed, but the model saved and subsequent exports completed. A stale texture UID warning cleared on reimport.
+3. Mapped the live gauges by angular distance across the curved glass and added faint lens reflections. Adjusted the panel spacing, illumination and guard shapes after checking the first rendered approach.
+4. Added T for optional local rain. A roof ray clears the windshield immediately under cover. An 80 ms exposure delay prevents brief gaps between beams from restarting the shower at speed.
+5. Godot 4.8 headless import and flight, duel and tactics tests passed. Added coverage for dry spawn, rain, shelter, returning outside and switching rain off. Flew the duel with V, V, T and W via Godot Advanced and saw no runtime errors.
+6. Repeated the dry eastern ruins cockpit benchmark on the M4 Pro at 1920 × 1080. The final 468 intervals measured 8.335 ms median and 8.664 ms p95. This comparison excludes the optional shower.
+7. Saved four [stage 11 captures](progress_diary/index.html#cabin). Playwright checked all 44 thumbnails, the new full-size images, navigation and layout at 1440 and 390 px.
+
+**Next** — Proposed milestone 12, Sentinel destruction and restart checks.
+
+## 25 December 2026 — Milestone 12, compact cockpit dials
+
+1. Halved the diameter of both scales and their glass reflections. Kept the compass in place and grouped speed, altitude and airborne climb rate on the left.
+2. Connected the right dial to the duel shield signal. Replaced an initial ten-step display with four continuously filled segments so a 25-point hit removes exactly one segment. Practice assumes full shields. Only the cockpit hides the duplicate corner meter.
+3. Godot import and flight, duel and tactics tests passed, including shield damage, recharge, defeat and reset assertions. Flew the duel via Godot Advanced and checked the approach, turn, jump and landing on the scripted route.
+4. Saved four [stage 12 frames](progress_diary/index.html#dials). Playwright verified the gallery and viewer at 1440 and 390 px.
+
+**Next** — Proposed milestone 13, Sentinel destruction and restart checks.
+
+## 25 December 2026 — Milestone 13, swept cockpit and Manta projection
+
+1. Reshaped the sill and ceramic blades in the Blender generator around a rounded forward apex. Rebuilt the editable model and GLB. Increased each dial’s distance from center from 478 to 540 texture pixels and passed that offset to the glass shader.
+2. Replaced the simplified symbol with a scaled instance of the flight GLB. Adjusted scan lines, material contrast, scale and pitch after inspecting the engine clearance. Resolved an initial name collision with Godot’s Projection type.
+3. Shared one shield tint between the right instrument and all projected surfaces. Godot 4.8 headless import, flight, duel and tactics tests passed. Checked every hit and reset in the duel test and flew a banked approach via Godot Advanced without runtime errors.
+4. Compared 468 measured frames per run at 1080p on the M4 Pro, eastern ruins cockpit route. Median and p95 were 8.337 and 8.593 ms before, 8.334 and 8.606 ms after. The second warmup ended early. All measured passes reached the same endpoint.
+5. Added four [stage 13 captures](progress_diary/index.html#projection), including two scripted damage states. Checked the gallery and viewer at 1440 and 390 px with Playwright.
+
+**Next** — Proposed milestone 14, Sentinel destruction and restart checks.
+
+## 25 December 2026 — Milestone 14, hologram hit feedback
+
+1. Lowered hull opacity and drew engine cores after transparent surfaces to keep them distinct.
+2. Connected player impacts to an 80 ms red hold and a 550 ms smooth fade. The live shield tint remains independent. A second impact restarts the flash and round reset clears it.
+3. Godot 4.8 import, flight, duel and tactics tests passed. Checked drone-only damage, repeated hits, recharge during the fade and restart. Confirmed the hit in a live Godot Advanced duel.
+4. Saved [four frames of one hit](progress_diary/index.html#flash) and verified the gallery and viewer at 1440 and 390 px with Playwright.
+
+**Next** — Proposed milestone 15, Sentinel destruction and restart checks.

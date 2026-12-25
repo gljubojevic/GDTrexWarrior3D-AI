@@ -15,6 +15,14 @@ func check(condition: bool, message: String) -> void:
 		failed = true
 
 
+func check_projection() -> void:
+	var cabin = duel.get_node("Instruments").cabin
+	check(not cabin.miniature.materials.is_empty(), "Projected Manta surfaces")
+	for film: ShaderMaterial in cabin.miniature.materials:
+		check(cabin.shield_tint.is_equal_approx(film.get_shader_parameter("tint")),
+			"Projected Manta matches the shield dial")
+
+
 func reset_round() -> void:
 	var event := InputEventAction.new()
 	event.action = "reset_flight"
@@ -22,6 +30,7 @@ func reset_round() -> void:
 	duel.craft._unhandled_input(event)
 	check(duel.state == Duel.State.READY and duel.drone.visible, "Round reset")
 	check(duel.armor == 100 and duel.shields == 100, "Shield reset")
+	check(duel.get_node("Instruments").cabin.shield_fraction == 1.0, "Shield dial reset")
 	check(duel.cooldown == 0 and duel.drone.cooldown == duel.drone.fire_interval, "Cooldown reset")
 	check(duel.effects.get_child_count() == 0 and duel.bolts.is_empty(), "Effects reset")
 	check(duel.craft.transform == duel.craft.spawn and duel.drone.transform.origin == duel.drone.spawn.origin, "Spawn")
@@ -36,6 +45,30 @@ func run() -> void:
 	await physics_frame
 	check(duel.state == Duel.State.READY, "Wait for input")
 	check(duel.drone.position.distance_to(duel.craft.position) > 60, "Spawn separation")
+	# Exercise the presentation independently of the AI's shot interval.
+	var projection = duel.get_node("Instruments").cabin.miniature
+	duel.damage(false, 10)
+	check(not projection.is_processing(), "Drone damage leaves the Manta clear")
+	duel.damage(true, 25)
+	check_projection()
+	for film: ShaderMaterial in projection.materials:
+		check(film.get_shader_parameter("hit") == 1.0, "Immediate red flash")
+	for i in 18:
+		await physics_frame
+	var strength: float = projection.materials[0].get_shader_parameter("hit")
+	check(strength > 0 and strength < 1, "Flash fades gradually")
+	duel.damage(true, 25)
+	check(projection.materials[0].get_shader_parameter("hit") == 1.0, "Second hit restarts flash")
+	duel.shields = 75
+	duel.shields_changed.emit(duel.shields, duel.armor)
+	for i in 45:
+		await physics_frame
+	check_projection()
+	check(projection.materials[0].get_shader_parameter("hit") == 0.0, "Fade ends at live tint")
+	duel.damage(true, 25)
+	reset_round()
+	check(not projection.is_processing() and projection.materials[0].get_shader_parameter("hit") == 0.0,
+		"Restart clears a pending flash")
 	# Show the same stationary target to all views, including from the deck.
 	for mode in 3:
 		reset_round()
@@ -50,11 +83,19 @@ func run() -> void:
 				if duel.next_muzzle != shot:
 					break
 			check(duel.armor == 80 - shot * 20, "Pod %d in view %d" % [shot, mode])
+			var impact := duel.effects.get_child(-2) as Duel.Impact
+			check(impact != null and impact.target == duel.drone, "Shield ripple in view %d" % mode)
 			var beam := duel.effects.get_child(-1) as MeshInstance3D
 			var start: Vector3 = beam.position + beam.basis.z * beam.mesh.size.z * 0.5
 			var expected := duel.muzzles[shot].global_position
 			check(start.distance_to(expected) < 0.001, "Beam origin in view %d" % mode)
 		Input.action_release("fire")
+	# A ray ending in open air must not generate a wall impact.
+	reset_round()
+	duel.craft.position = Vector3(-78, 2.4, 110)
+	await physics_frame
+	duel.pulse()
+	check(duel.effects.get_child_count() == 1, "Only the beam should spawn on a clear miss")
 	# Opposite sides of the central block. Shots must strike the building.
 	reset_round()
 	duel.craft.position = Vector3(-38, 2.4, 0)
@@ -65,10 +106,13 @@ func run() -> void:
 	Input.action_press("fire")
 	await physics_frame
 	check(duel.next_muzzle == 1, "Miss should also alternate")
+	var sparks := duel.effects.get_child(-2) as Duel.Impact
+	check(sparks != null and not sparks.trails.is_empty(), "Cover impact sparks")
 	for i in 45:
 		await physics_frame
 	Input.action_release("fire")
 	check(duel.armor == 100 and duel.shields == 100 and duel.bolts.is_empty(), "Cover blocks both weapons")
+	check(not is_instance_valid(sparks), "Sparks expire")
 	for i in 480:
 		await physics_frame
 		if duel.drone.sighted and duel.drone.position.distance_to(duel.craft.position) < duel.drone.attack_distance + 2:
@@ -88,12 +132,23 @@ func run() -> void:
 	check(not duel.bolts.is_empty(), "Live enemy projectile")
 	reset_round()
 	duel.state = Duel.State.ACTIVE
+	var cabin = duel.get_node("Instruments").cabin
+	var previous_color: Color = cabin.shield_tint
+	var previous_charge: int = duel.shields
 	for i in 600:
 		await physics_frame
+		if duel.shields != previous_charge:
+			check_projection()
+			check(cabin.shield_tint != previous_color, "Each hit changes the projection")
+			previous_charge = duel.shields
+			previous_color = cabin.shield_tint
 		if duel.state == Duel.State.LOST:
 			break
 	check(duel.state == Duel.State.LOST and duel.shields == 0, "Defeat")
+	check(duel.get_node("Instruments").cabin.shield_fraction == 0.0, "Empty shield dial")
 	reset_round()
+	check_projection()
+	check(cabin.shield_tint == cabin.LIGHT, "Reset restores cyan")
 	Input.action_press("fire")
 	for i in 240:
 		var target := duel.drone.position

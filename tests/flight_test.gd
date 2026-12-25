@@ -1,6 +1,9 @@
 extends SceneTree
 
 const Flight = preload("res://vehicles/flight.gd")
+const Cockpit = preload("res://ui/cockpit.gd")
+const Weather = preload("res://arenas/weather.gd")
+var cabin: Cockpit
 var craft: Flight
 var failed := false
 
@@ -19,10 +22,34 @@ func run() -> void:
 	var scene := preload("res://arenas/flight_loop.tscn").instantiate()
 	root.add_child(scene)
 	craft = scene.get_node("Craft")
+	cabin = scene.get_node("Instruments").cabin
 	await physics_frame
 	await physics_frame
 	check(InputMap.action_has_event("yaw_left", key_event(KEY_LEFT)), "Left arrow")
 	check(InputMap.action_has_event("yaw_right", key_event(KEY_RIGHT)), "Right arrow")
+	var weather: Weather = scene.get_node("Weather")
+	craft.view = Flight.View.COCKPIT
+	await physics_frame
+	await physics_frame
+	check(not weather.raining and not cabin.windshield.visible, "Dry glass at spawn")
+	weather._unhandled_input(key_event(KEY_T))
+	for i in 9:
+		await physics_frame
+	check(weather.shower.emitting and cabin.windshield.is_visible_in_tree(), "Rain reaches cockpit")
+	craft.position = Vector3(-38, 2.4, -12)
+	for i in 3:
+		await physics_frame
+	check(weather.raining and not weather.shower.emitting and not cabin.windshield.visible,
+		"Warehouse roof shelters the cabin")
+	craft._unhandled_input(key_event(KEY_R))
+	for i in 9:
+		await physics_frame
+	check(cabin.windshield.is_visible_in_tree(), "Rain resumes outside")
+	weather._unhandled_input(key_event(KEY_T))
+	for i in 3:
+		await physics_frame
+	check(not cabin.windshield.visible and not weather.shower.emitting, "Rain toggle clears glass")
+	craft.view = Flight.View.CHASE
 	Input.action_press("thrust")
 	var ticks := Engine.physics_ticks_per_second
 	for i in ceili(craft.top_speed / craft.acceleration * ticks) + 3:
@@ -34,6 +61,14 @@ func run() -> void:
 		craft._unhandled_input(key_event(KEY_V))
 		await physics_frame
 		check(craft.view == (i+1)%3, "View order")
+		check(cabin.visible == (craft.view == Flight.View.COCKPIT), "Cockpit visibility")
+		if cabin.visible:
+			check(absf(cabin.altitude - 2.4) < 0.02, "Windshield altitude at hover")
+			check(cabin.get_parent() == craft.camera, "Cabin follows pilot camera")
+			var pane := cabin.get_node("Combiner") as MeshInstance3D
+			check(pane.get_aabb().size.z > 0.2 and pane.get_aabb().end.z < -craft.camera.near,
+				"Curved HUD stays beyond the near plane")
+			check(absf(cabin.speed - 220) < 0.1 and cabin.surface == "ROAD", "Cruise instruments")
 		check(craft.hull.visible == (i == 2), "Hull visibility")
 		check(before.distance_to(craft.velocity) < 0.01 and heading == craft.basis, "View changed flight")
 	Input.action_release("thrust")
@@ -95,6 +130,9 @@ func check_bank() -> void:
 			var direction := -1 if action == "yaw_right" else 1
 			var roll := rad_to_deg(craft.camera.rotation.z) * direction
 			check(roll > limit * 0.9 and roll <= limit, "Bank direction or limit")
+			if mode == Flight.View.COCKPIT:
+				check(absf(cabin.bank + direction * roll) < 0.1, "Bank instrument")
+				check(absf(cabin.heading - fposmod(-craft.rotation_degrees.y, 360)) < 0.1, "Heading")
 			check(craft.camera.global_basis.z.is_equal_approx(craft.global_basis.z), "Bank changed aim")
 			# After a quarter second, both should be within one degree of level.
 			for i in 15:
@@ -145,6 +183,7 @@ func check_impacts() -> void:
 
 
 func check_jump() -> void:
+	craft.view = Flight.View.COCKPIT
 	check(InputMap.action_has_event("hop", key_event(KEY_SHIFT)), "Jump binding")
 	craft._unhandled_input(key_event(KEY_R))
 	craft.position.x = -50
@@ -156,6 +195,7 @@ func check_jump() -> void:
 	await physics_frame
 	Input.action_release("hop")
 	check(craft.velocity.y > 15, "Jump launch")
+	check(cabin.surface == "AIR" and cabin.climb > 15, "Climb instrument")
 	for i in 17:
 		await physics_frame
 	Input.action_press("hop")
@@ -169,11 +209,14 @@ func check_jump() -> void:
 		await physics_frame
 	Input.action_release("brake")
 	check(craft.is_on_floor() and absf(craft.position.y - 4.9) < 0.02, "Deck landing at %s" % craft.position)
+	check(cabin.surface == "DECK" and absf(cabin.elevation - 2.5) < 0.02, "Deck instrument")
+	check(absf(cabin.altitude - 4.9) < 0.02, "Deck altitude above road")
 	Input.action_press("strafe_right")
 	for i in 84:
 		await physics_frame
 	Input.action_release("strafe_right")
 	check(craft.is_on_floor() and absf(craft.position.y - 2.4) < 0.02, "Return to ground")
+	craft.view = Flight.View.CHASE
 	craft._unhandled_input(key_event(KEY_R))
 	craft.position.z = 3
 	await physics_frame

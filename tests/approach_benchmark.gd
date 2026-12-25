@@ -2,6 +2,9 @@ extends SceneTree
 
 # Run with --fixed-fps 60 --disable-vsync. Sample real elapsed time, not
 # simulation delta. Each pass applies identical input to the practice scene or, with -- --ruins, the eastern duel lane.
+const Flight = preload("res://vehicles/flight.gd")
+
+
 func _initialize() -> void:
 	run.call_deferred()
 
@@ -11,7 +14,9 @@ func run() -> void:
 	var route := preload("res://combat/duel.tscn") if ruins else preload("res://arenas/flight_loop.tscn")
 	var scene := route.instantiate()
 	root.add_child(scene)
-	var craft: CharacterBody3D = scene.get_node("Craft")
+	var craft: Flight = scene.get_node("Craft")
+	if "--cockpit" in OS.get_cmdline_user_args():
+		craft.view = Flight.View.COCKPIT
 	await physics_frame
 	var samples: Array[float] = []
 	for lap in 4:

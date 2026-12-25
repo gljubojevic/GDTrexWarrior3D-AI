@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" path="res://vehicles/attack_craft.tscn" id="2"]
 [ext_resource type="Script" uid="uid://b62uwvrrcx3bh" path="res://ui/instruments.gd" id="3"]
 
+[ext_resource type="Script" path="res://arenas/weather.gd" id="4"]
+
 [sub_resource type="ProceduralSkyMaterial" id="Dusk"]
 sky_top_color = Color(0.055, 0.089, 0.23, 1)
 sky_horizon_color = Color(0.78, 0.55, 0.75, 1)
@@ -56,3 +58,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("3")
+
+[node name="Weather" type="Node3D" parent="."]
+script = ExtResource("4")

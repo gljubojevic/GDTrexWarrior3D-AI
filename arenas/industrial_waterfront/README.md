@@ -1,16 +1,16 @@
 # Industrial Waterfront
 
-Concept stage, 25 December 2026. Start with the [dry and rainy approach](../../art_concept/index.html#waterfront-rain). This arena has no playable scene yet. Keep the existing district and Terminal available for comparison.
+Playable blockout, 25 December 2026. Open [waterfront.tscn](waterfront.tscn) and press **F6**. Compare the [first flights](../../progress_diary/index.html#waterfront-flight) with the [weather studies](../../art_concept/index.html#waterfront-rain).
 
 ## First flight test
 
-Inherit [duel_base.tscn](../shared/duel_base.tscn) here. Attach a local generator extending [arena_base.gd](../shared/arena_base.gd) to District. Set the craft, opponent, shield pad and power cell positions in this arena. Begin with the Terminal scale of four metres per navigation cell. Check the three routes at 220 km/h from all camera views before detailing the warehouse.
+The [local generator](waterfront.gd) uses the [shared duel](../shared/duel_base.tscn) with four metres per navigation cell. The playable strip is 392 × 1,152 m. The three lanes are 104 m wide between walls, with 320 m of turning room beyond either end of the hall.
 
-- Follow the center line into the [crane hall](../../art_concept/19_crane_hall.png). Keep the bridge visible through the far opening and leave room to turn out through a missing side bay.
-- Climb the [high flank](../../art_concept/20_high_flank.png). Frame the lower road through a broken railway arch. The crest should reveal the next landing.
-- Sweep around the quay. Keep the freighter across the water as a landmark and leave the sightline to the skyline open.
+- Fly straight into the [crane hall](../../art_concept/19_crane_hall.png). Pass over the shield pad on the left. The central 176 m opening on the right leads to the quay and power cell.
+- Line up 144 m left of spawn for the [high flank](../../art_concept/20_high_flank.png). Tap Shift just before the arch to jump the 24 m crest. Without a jump the craft follows the slope. The fixed-height drone must go around.
+- Line up 144 m right of spawn to follow the freighter along the quay. Turn left past the last pier and follow the curved stripe toward the hall.
 
-Start with clear routes 90–120 m across and a turning apron at least 160 m wide. The sketches compress some distances. Measure playable widths in the blockout.
+The [route test](tests/waterfront_test.gd) enters each lane at 220 km/h in all three views and checks for wall strikes, camera retraction, landing and pursuit after braking. The arch supports narrow the ridge to 96 m at the summit.
 
 ## First material test
 

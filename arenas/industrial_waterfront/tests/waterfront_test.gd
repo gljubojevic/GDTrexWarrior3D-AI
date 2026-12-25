@@ -1,0 +1,88 @@
+extends SceneTree
+
+const Duel = preload("res://combat/duel.gd")
+var duel: Duel
+var failed := false
+
+
+func _initialize() -> void:
+	run.call_deferred()
+
+
+func check(condition: bool, message: String) -> void:
+	if not condition and not failed:
+		push_error(message)
+		failed = true
+
+
+func reset() -> void:
+	var event := InputEventAction.new()
+	event.action = "reset_flight"
+	event.pressed = true
+	duel.craft._unhandled_input(event)
+
+
+func run() -> void:
+	duel = preload("res://arenas/industrial_waterfront/waterfront.tscn").instantiate()
+	root.add_child(duel)
+	await physics_frame
+	await physics_frame
+	var pilot := duel.craft
+	check(pilot.position.z == 460 and duel.pad.radius == 7, "Spawn and pad")
+	check(duel.drone.cell(pilot.position) == Vector2i(0, 115), "Grid scale")
+	check(duel.drone.grid.is_point_solid(Vector2i(-36, 0)), "Ridge blocks low flight")
+	for mode in Duel.Flight.View.size():
+		for lane in [-144, 0, 144]:
+			reset()
+			pilot.view = mode as Duel.Flight.View
+			pilot.position = Vector3(lane, 2.4, 340)
+			duel.drone.position = Vector3(lane, 4.05, 420)
+			pilot.velocity = Vector3.FORWARD * pilot.top_speed
+			Input.action_press("thrust")
+			var peak := 0.0
+			var airborne := false
+			var jumped := false
+			var turning := false
+			for i in 840:
+				await physics_frame
+				check(not pilot.is_on_wall() and pilot.chase_fraction > 0.99, "Obstruction at %s" % pilot.position)
+				peak = maxf(peak, pilot.position.y)
+				if lane == -144 and pilot.position.z < 5 and not jumped:
+					Input.action_press("hop")
+					jumped = true
+				else:
+					Input.action_release("hop")
+				if pilot.position.y > 25 and not pilot.is_on_floor():
+					airborne = true
+				if lane == 144 and pilot.position.z < -280 and not turning:
+					turning = true
+					Input.action_press("yaw_left", 0.25)
+				if turning and pilot.rotation.y >= PI / 2:
+					Input.action_release("yaw_left")
+				if (turning and pilot.position.x < 0) or (not turning and pilot.position.z < -320):
+					break
+			Input.action_release("thrust")
+			Input.action_release("yaw_left")
+			check(pilot.position.z < -310 and pilot.is_on_floor(), "Landing on lane %d" % lane)
+			check(lane != 144 or pilot.position.x < 0, "Quay turn")
+			check(lane != -144 or (peak > 26 and airborne), "Crest jump")
+			check(duel.drone.position.z < 210, "Pursuit on lane %d" % lane)
+			Input.action_press("brake")
+			for i in 1500:
+				await physics_frame
+				if duel.drone.sighted and duel.drone.position.distance_to(pilot.position) < 40:
+					break
+			Input.action_release("brake")
+			check(duel.drone.sighted and duel.drone.position.distance_to(pilot.position) < 40,
+				"Failed to reacquire %s from %s" % [pilot.position, duel.drone.position])
+	duel.damage(true, 100)
+	check(duel.state == Duel.State.LOST, "Defeat")
+	reset()
+	check(duel.shields == 100 and duel.bolts.is_empty() and duel.cooldown == 0, "Reset")
+	duel.damage(false, 100)
+	check(duel.state == Duel.State.WON, "Victory")
+	reset()
+	check(duel.armor == 100 and duel.effects.get_child_count() == 0, "Clean restart")
+	if not failed:
+		print("Waterfront checks passed")
+	quit(1 if failed else 0)

@@ -18,11 +18,15 @@ Work on the current branch. Each arena owns its scenes, scripts, local shaders, 
 |---|---|---|
 | B / 01 district | [duel.tscn](arenas/district/duel.tscn) and [flight_loop.tscn](arenas/district/flight_loop.tscn) | Default duel and practice |
 | Terminal | [terminal.tscn](arenas/terminal/terminal.tscn) | Playable scale test |
-| Industrial Waterfront | [Design brief](arenas/industrial_waterfront/README.md) and [weather comparison](art_concept/index.html#waterfront-rain) | Concept studies only |
+| Industrial Waterfront | [waterfront.tscn](arenas/industrial_waterfront/waterfront.tscn) and [route guide](arenas/industrial_waterfront/README.md) | Playable duel blockout |
 
 Start a new arena by inheriting [duel_base.tscn](arenas/shared/duel_base.tscn) or [flight_base.tscn](arenas/shared/flight_base.tscn) in its own folder. Assign a local [arena generator](arenas/shared/arena_base.gd) subclass to District and place the spawns and pickups there. Keep editable sources in the arena’s `art_source/` with a `.gdignore`. Only shared code and resources belong in `arenas/shared/`.
 
 To retire an optional arena, close its scenes and remove its folder. If it is the default, first set another playable scene as the main scene. Update documentation links and rerun the remaining tests. Keep concept studies and diary entries for comparison.
+
+## Industrial Waterfront
+
+Open [waterfront.tscn](arenas/industrial_waterfront/waterfront.tscn) and press **F6**. Fly straight through the crane hall, line up to the left for the elevated route or go right along the quay. Tap **Shift** just before the railway arch to jump the crest. The [first flight captures](progress_diary/index.html#waterfront-flight) show all three views.
 
 ## Terminal scale test
 
@@ -193,6 +197,7 @@ godot --headless --path . --fixed-fps 60 --script arenas/district/tests/flight_t
 godot --headless --path . --fixed-fps 60 --script arenas/district/tests/duel_test.gd
 godot --headless --path . --fixed-fps 60 --script arenas/district/tests/tactics_test.gd
 godot --headless --path . --fixed-fps 60 --script arenas/terminal/tests/terminal_test.gd
+godot --headless --path . --fixed-fps 60 --script arenas/industrial_waterfront/tests/waterfront_test.gd
 ```
 
 ## Tools

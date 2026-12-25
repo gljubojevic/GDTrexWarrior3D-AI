@@ -360,3 +360,10 @@ Added two muzzle markers under the banking hull and alternated shots in combat/d
 2. Updated PLAN.md to test rolling terrain and hover response in the first blockout. Added a banked bend, sloping ruins and daylight ramps as later design options. Planning only. Terrain and flight physics are unchanged.
 
 **Next** — Compare the B / 01 approach with Blue hour, then prototype the crest, descent and lower loading lane in milestone 22.
+
+## 25 December 2026 — Title screen roadmap
+
+1. Added milestones 27 and 28 to PLAN.md. Compare garage and open pit stop concepts with the full menu visible before building the 3D bay and 2D interface.
+2. Included a visible Manta, controls guide, pilot name entry, level previews, launch and return flow. Both concept art and implementation remain planned.
+
+**Next** — Continue with the milestone 22 arena blockout.

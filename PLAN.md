@@ -176,3 +176,17 @@ The current district is a playable prototype. Its flat façades, repeated neon g
 - [ ] Explore [Clear skies](art_concept/04_clear_skies.png) as a separate selectable battle arena. Keep Blue hour playable. Sketch a distinct layout with elevated sunlit streets, descending ramps and shaded industrial interiors.
 - [ ] Test the new layout in blockout before detailing it. Use dry weathered asphalt, crisp ship shadows and bright signage. Check the transition from sunlight to deep shade in all three views.
 - [ ] Verify drone indicators, radar, holograms and projectiles against bright and shadowed backgrounds. Record gameplay captures and frame times along a repeatable route.
+
+## Title screen and preflight
+
+### 27. Title screen concept art
+
+- [ ] Create two cinematic 16:9 studies for a hybrid 3D and 2D title screen. Explore a sheltered hovercraft garage with overhead service arms and an open pit stop overlooking the neon district. Use the [Armored Manta](art_concept/06_armored_manta.png) and [Blue hour](art_concept/03_blue_hour.png) as visual references.
+- [ ] Frame the hovering ship in a three-quarter view. Use work lights to pick out the reflective hull, swept wings and weapon pods. Leave space beside the ship for the game title, player name, level selector and launch button, with a readable controls guide along the bottom.
+- [ ] Compare both layouts at gameplay resolution with the menu text in place. Archive the numbered studies in the [concept gallery](art_concept/index.html) and select a composition before modeling the bay.
+
+### 28. Playable title screen
+
+- [ ] Build the chosen bay in Godot with the [3D Manta](vehicles/manta.glb) hovering at idle. Layer a 2D menu over the scene so the ship stays visible while the player sets up a flight.
+- [ ] Show the game title and [flight controls](README.md#controls). Let the player enter a pilot name, select a playable level by name and preview image, then launch into that arena.
+- [ ] Verify keyboard and mouse navigation, name entry without triggering flight controls, loading the selected level and returning to the title screen. Check the layout at multiple aspect ratios and capture the menu and level selection in the progress diary.

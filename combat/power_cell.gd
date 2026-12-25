@@ -51,7 +51,7 @@ func _ready() -> void:
 	light.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	light.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	light.cull_mode = BaseMaterial3D.CULL_DISABLED
-	light.albedo_color = Color(4, 1.2, 0.12, 0.52)
+	light.albedo_color = Color(2.4, 0.72, 0.08, 0.21)
 	flash.material = light
 	shock.mesh = flash
 	shock.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

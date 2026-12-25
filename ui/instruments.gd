@@ -8,6 +8,7 @@ const INK := Color("0d1624")
 const PANEL := Color("081422dc")
 var cabin := Cockpit.new()
 var show_help := true
+var show_reticle := true
 var aim_point := Vector3.INF
 const Weather = preload("res://arenas/weather.gd")
 @onready var weather: Weather = $"../Weather"
@@ -49,6 +50,26 @@ func _draw() -> void:
 	if show_help and size.x >= 1240:
 		draw_rect(Rect2(center.x-317, 28, 634, 42), PANEL)
 		write(Vector2(center.x-302, 55), "WS Thrust   AD Strafe   QE Turn   Shift Jump   Space Brake   R Reset", 16)
+	if show_reticle:
+		draw_reticle(seated)
+	# North-up diagram in world metres.
+	var origin := Vector2(size.x, 0) + District.MAP_CENTER
+	var extent := Vector2(District.HALF)
+	draw_rect(Rect2(origin - extent, extent * 2).grow(12), Color("03152177") if seated else PANEL)
+	draw_rect(Rect2(origin - extent, extent * 2), Color("7a99af"), false, 2)
+	for lot: Rect2 in District.DEPOTS:
+		draw_rect(Rect2(origin + lot.position, lot.size), Color("546576"))
+	draw_rect(Rect2(origin - Vector2(16, 42), Vector2(32, 84)), Color("546576"))
+	draw_rect(Rect2(origin + Vector2(-57, 13), Vector2(14, 22)), Color("ffaf46"))
+	for z in [-39, 3]:
+		gate(origin + Vector2(-38, z), CYAN)
+	for z in [-22, 26]:
+		gate(origin + Vector2(38, z), Color("ff74be"))
+	draw_set_transform(origin + Vector2(craft.position.x, craft.position.z), -craft.rotation.y)
+	draw_colored_polygon([Vector2(0,-8), Vector2(6,6), Vector2(0,3), Vector2(-6,6)], Color.WHITE)
+
+
+func draw_reticle(seated: bool) -> void:
 	var point := aim_point if aim_point.is_finite() else craft.to_global(Vector3(0, 0.65, -90))
 	var aim := craft.camera.unproject_position(point)
 	if seated:
@@ -66,21 +87,6 @@ func _draw() -> void:
 			var end := aim + Vector2(24 * side, 0)
 			draw_line(start, end, INK, 7)
 			draw_line(start, end, CYAN, 3)
-	# North-up diagram in world metres.
-	var origin := Vector2(size.x, 0) + District.MAP_CENTER
-	var extent := Vector2(District.HALF)
-	draw_rect(Rect2(origin - extent, extent * 2).grow(12), Color("03152177") if seated else PANEL)
-	draw_rect(Rect2(origin - extent, extent * 2), Color("7a99af"), false, 2)
-	for lot: Rect2 in District.DEPOTS:
-		draw_rect(Rect2(origin + lot.position, lot.size), Color("546576"))
-	draw_rect(Rect2(origin - Vector2(16, 42), Vector2(32, 84)), Color("546576"))
-	draw_rect(Rect2(origin + Vector2(-57, 13), Vector2(14, 22)), Color("ffaf46"))
-	for z in [-39, 3]:
-		gate(origin + Vector2(-38, z), CYAN)
-	for z in [-22, 26]:
-		gate(origin + Vector2(38, z), Color("ff74be"))
-	draw_set_transform(origin + Vector2(craft.position.x, craft.position.z), -craft.rotation.y)
-	draw_colored_polygon([Vector2(0,-8), Vector2(6,6), Vector2(0,3), Vector2(-6,6)], Color.WHITE)
 
 
 func gate(at: Vector2, color: Color) -> void:

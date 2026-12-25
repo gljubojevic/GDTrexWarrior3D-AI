@@ -6,7 +6,7 @@ An original 3D cyberpunk arena combat game in development with Godot. The design
 
 Turn toward the red drone marker. When its brackets turn cyan, hold **F** to fire. Shots alternate between the left and right wing pods, starting on the left each round. Both aim at the same reticle and adjust vertically for jumps and raised platforms. Cover can block an individual pod. A [cyan ripple](progress_diary/index.html#impacts) spreads across the Sentinel’s shield on a hit. Amber sparks mark a pulse that hits scenery. Each hit removes 20 points from the drone’s 100 shields. Watch for its sideways dodge after two hits.
 
-During the last half-second before a shot, the Sentinel’s red lens expands and a red warning ring closes around its targeting brackets. Strafe as the drone fires or put a wall between you. Four hits drain a full shield without recharging. Press **R** to restart at any time.
+During the last half-second before a shot, the Sentinel’s red lens expands and a red warning ring closes around its targeting brackets. Strafe as the drone fires or put a wall between you. Four hits drain a full shield without recharging. When the Sentinel loses its last shield point, its [armor breaks apart](progress_diary/index.html#finish). The result appears above the action. Press **R** to restart at any time, even while the debris is flying.
 
 The craft reaches 220 km/h, coasts after thrust, drifts through turns, and rebounds from obstacles. Short jumps let you land on raised surfaces. The [Armored Manta](progress_diary/index.html#visuals) now flies through a blue-hour district with wet pavement, neon signs and a floodlit warehouse. Press **V** twice from chase view to try the [3D cockpit](progress_diary/index.html#cabin).
 
@@ -15,6 +15,12 @@ The craft reaches 220 km/h, coasts after thrust, drifts through turns, and rebou
 From spawn, strafe right across the intersection with **D** and brake with **Space** to line up with the pink markers and amber stripes. Fly straight through the [ruined buildings](progress_diary/index.html#sentinel) or use the pillars to break line of sight.
 
 The [Sentinel scene](combat/sentinel.tscn) pairs an [armored shell](combat/sentinel.glb) with a separate animated weapon lens. Its collision radius remains 2.2 m. The [editable model](art_source/sentinel.blend) and [generator](art_source/sentinel.py) use the same axes and [Blender export tools](art_source/model_tools.py) as the Manta. Substitute `art_source/sentinel.py` in the Blender command below to regenerate the Sentinel source and GLB.
+
+To rebuild the [destruction effect](combat/sentinel_burst.tscn) after changing the armor, save the Sentinel source and run `blender --background --factory-startup --python-exit-code 1 --python art_source/sentinel_debris.py`. The [exporter](art_source/sentinel_debris.py) reads the saved Blender file and writes [individual pieces](combat/sentinel_debris.glb) with separate pivots. Debris is cosmetic and deals no damage.
+
+The [Sentinel explosion](progress_diary/index.html#plume) plays once over 0.85 seconds. Its 25 frames share a 9 m square facing the camera. The [shader](combat/flipbook/explosion.gdshader) uses a flow map to interpolate between frames. The smoke fades behind the sparks while the shockwave and armor move independently.
+
+The two textures and shader adaptation come from [Arnklit’s Godot Particle Flipbook Smoothing](https://github.com/Arnklit/godot_particle_flipbook_smoothing/tree/27a378247e7689b6f276ba2f1a1cb2ef97de33bb). The [explosion frames](combat/flipbook/explosion_flipbook_alb.png) originated in [Unity’s free VFX collection](https://unity.com/blog/engine-platform/free-vfx-image-sequences-flipbooks). Arnklit generated the [flow map](combat/flipbook/explosion_flipbook_flowmap.png) with FaceDownFX. The assets and example are [CC0 1.0](combat/flipbook/LICENSE.txt). No extra plugin or attribution is required.
 
 ## Express circuit
 

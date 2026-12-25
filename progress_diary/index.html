@@ -36,7 +36,7 @@ button{color:white;background:#18222e;cursor:pointer;border:1px solid #465365;pa
 @media(max-width:780px){.grid{grid-template-columns:1fr}nav{gap:12px}.controls{gap:5px}button{padding:6px}}
 </style>
 <header id="top">GDTrexWarrior3D-AI
-<nav><a href="#concepts">00 Concepts</a><a href="#flight">01 Flight</a><a href="#duel">02 Duel</a><a href="#tactics">03 Tactics</a><a href="#visuals">04 Blue hour</a><a href="#express">05 Express</a><a href="#sentinel">06 Sentinel</a><a href="#cockpit">07 Cockpit</a><a href="#impacts">08 Impacts</a><a href="#holograms">09 Head-up display</a><a href="#forward">10 Forward seat</a><a href="#cabin">11 Cabin</a><a href="#dials">12 Dials</a><a href="#projection">13 Manta</a><a href="#flash">14 Hit flash</a></nav>
+<nav><a href="#concepts">00 Concepts</a><a href="#flight">01 Flight</a><a href="#duel">02 Duel</a><a href="#tactics">03 Tactics</a><a href="#visuals">04 Blue hour</a><a href="#express">05 Express</a><a href="#sentinel">06 Sentinel</a><a href="#cockpit">07 Cockpit</a><a href="#impacts">08 Impacts</a><a href="#holograms">09 Head-up display</a><a href="#forward">10 Forward seat</a><a href="#cabin">11 Cabin</a><a href="#dials">12 Dials</a><a href="#projection">13 Manta</a><a href="#flash">14 Hit flash</a><a href="#finish">15 Round finish</a><a href="#flipbook">16 Fire &amp; smoke</a><a href="#plume">17 Larger burst</a></nav>
 </header>
 <main>
 <div class="intro">
@@ -259,6 +259,51 @@ button{color:white;background:#18222e;cursor:pointer;border:1px solid #465365;pa
 <figcaption><b>Midway.</b> The cockpit edge has cleared while the miniature is still changing color.</figcaption></figure>
 <figure><a href="14_flash/after.png"><img src="14_flash/after.png" alt="The projected Manta and 75% shield dial glow pale green"></a>
 <figcaption><b>Exit.</b> The hologram matches the remaining shield charge.</figcaption></figure>
+</div>
+</section>
+<section id="finish">
+<small>15 &nbsp; / &nbsp; 25 Dec 2026 · Godot gameplay · combat/duel.tscn · 1920 × 1080</small>
+<h2>The last pulse</h2>
+<p>Two scripted firing runs follow the Sentinel as it dodges outside the warehouse. The last two frames come from a separate test inside B / 01, with both craft weakened before the power cell detonates.</p>
+<div class="grid">
+<figure><a href="15_finish/core.png"><img src="15_finish/core.png" alt="The reactor flares orange inside a cyan shock ring above the cockpit console"></a>
+<figcaption><b>From the seat.</b> The fifth hit breaks the Sentinel apart. The result appears above the blast.</figcaption></figure>
+<figure><a href="15_finish/armor.png"><img src="15_finish/armor.png" alt="The Manta faces a cloud of red armor plates and orange sparks"></a>
+<figcaption><b>Chase replay.</b> The talons tumble away as the reactor cools.</figcaption></figure>
+<figure><a href="15_finish/mutual.png"><img src="15_finish/mutual.png" alt="The red SHIELD LOST banner over a shattered drone inside the warehouse"></a>
+<figcaption><b>Both shields gone.</b> The power cell destroys both craft. Losing the last shield point takes priority.</figcaption></figure>
+<figure><a href="15_finish/reset.png"><img src="15_finish/reset.png" alt="Both gauges restored and the Sentinel visible down the boulevard"></a>
+<figcaption><b>Immediate restart.</b> Pressing R during the burst clears the debris and brings both craft back to full charge.</figcaption></figure>
+</div>
+</section>
+<section id="flipbook">
+<small>16 &nbsp; / &nbsp; 25 Dec 2026 · Godot gameplay · combat/duel.tscn · 1920 × 1080</small>
+<h2>Fire inside the shockwave</h2>
+<p>Scripted replays of a five-hit duel on the Express route. Compare the reactor in <a href="#finish">stage 15</a>. A 25-frame animation now carries the fire into smoke, leaving room for the original sparks, shockwave and tumbling armor.</p>
+<div class="grid">
+<figure><a href="16_flipbook/ignition.png"><img src="16_flipbook/ignition.png" alt="A compact orange fireball in a circle of red armor and gold sparks inside the cyan shockwave"></a>
+<figcaption><b>Ignition.</b> The shockwave expands past the talons while the reactor burns at the center.</figcaption></figure>
+<figure><a href="16_flipbook/chase.png"><img src="16_flipbook/chase.png" alt="The Manta beneath the Express sign facing a burst of sparks and flying metal"></a>
+<figcaption><b>Chase replay.</b> The ring and sparks remain distinct at a greater viewing distance.</figcaption></figure>
+<figure><a href="16_flipbook/embers.png"><img src="16_flipbook/embers.png" alt="A small black plume with orange embers between the falling armor plates"></a>
+<figcaption><b>First-person replay.</b> Fire still shows through the center as smoke rises between the fragments.</figcaption></figure>
+<figure><a href="16_flipbook/smoke.png"><img src="16_flipbook/smoke.png" alt="A fading plume above the road and red fragments tumbling away from it"></a>
+<figcaption><b>Cooling.</b> The last wisps stay close to the impact point as the debris falls away.</figcaption></figure>
+</div>
+</section>
+<section id="plume">
+<small>17 &nbsp; / &nbsp; 25 Dec 2026 · Godot gameplay · combat/duel.tscn · 1920 × 1080</small>
+<h2>A larger fireball</h2>
+<p>These scripted Express replays match the cameras and timing of <a href="#flipbook">stage 16</a>. The fire and smoke now span twice the width and height. Follow the cyan ring and red armor to compare the scale.</p>
+<div class="grid">
+<figure><a href="17_plume/ignition.png"><img src="17_plume/ignition.png" alt="A larger fireball between red talons and the cyan shockwave"></a>
+<figcaption><b>Cockpit.</b> The fire reaches the inner armor as the sparks fly outward.</figcaption></figure>
+<figure><a href="17_plume/chase.png"><img src="17_plume/chase.png" alt="The Manta facing a bright fireball inside the cyan ring on the Express route"></a>
+<figcaption><b>Chase replay.</b> The wider flash is easier to see from behind the Manta.</figcaption></figure>
+<figure><a href="17_plume/embers.png"><img src="17_plume/embers.png" alt="Red armor breaking away around a dark cloud lit by orange fire"></a>
+<figcaption><b>First-person replay.</b> The smoke expands while the last sparks cross its edges.</figcaption></figure>
+<figure><a href="17_plume/smoke.png"><img src="17_plume/smoke.png" alt="Smoke drifting above the road as the red plates scatter"></a>
+<figcaption><b>Cooling.</b> The larger plume fades on the same 0.85-second clock.</figcaption></figure>
 </div>
 </section>
 </main>

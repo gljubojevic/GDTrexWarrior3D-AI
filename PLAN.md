@@ -2,13 +2,13 @@
 
 ## Resume here
 
-**25 December 2026 · Hologram hit feedback playable.** Press F5 and tap V twice. Fly straight toward the warehouse and watch the [first hit](progress_diary/index.html#flash) fade back to the remaining shield color.
+**25 December 2026 · Larger Sentinel explosion playable.** Compare [stage 16](progress_diary/index.html#flipbook) and [stage 17](progress_diary/index.html#plume) at the same moments in the Express duel.
 
-**Next step** — Proposed milestone 15, Sentinel destruction and restart checks.
+**Next step** — Proposed milestone 18, a clear daylight lighting option based on [Clear skies](art_concept/04_clear_skies.png).
 
 The [work log](WORKLOG.md) records previous steps and checks. The milestones below are proposed work. Adjust them as playtests and user decisions change the design.
 
-**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–14. Add at least two distinct screenshots per new stage.
+**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–17. Add at least two distinct screenshots per new stage.
 
 ## First playable match
 
@@ -108,7 +108,21 @@ The [work log](WORKLOG.md) records previous steps and checks. The milestones bel
 - [x] Make the hull translucent and keep engine cores visible.
 - [x] Flash red on player damage and fade to the live shield color. Verify repeated hits and restart.
 
-### 15. Round finish (proposed)
+### 15. Round finish
 
-- [ ] Add a brief Sentinel destruction effect. Check the win banner and restart during the burst.
-- [ ] Verify defeat and simultaneous blast outcomes. Record two or more gameplay frames.
+- [x] Add a brief Sentinel destruction effect. Check the win banner and restart during the burst.
+- [x] Verify defeat and simultaneous blast outcomes. Record two or more gameplay frames.
+
+### 16. Flipbook explosion
+
+- [x] Integrate the requested fire and smoke animation with the existing destruction effect.
+- [x] Check the three camera views, restart, lighting and smoke size. Record comparative captures.
+
+### 17. Larger fire and smoke
+
+- [x] Double the plume size and check all three views on the Express route.
+
+### 18. Clear daylight (proposed)
+
+- [ ] Add a selectable sunny lighting preset while keeping blue hour as the default.
+- [ ] Check combat cues and hologram readability in all three views. Compare the same camera route and capture both conditions.

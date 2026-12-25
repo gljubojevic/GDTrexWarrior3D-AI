@@ -13,6 +13,7 @@ const Sentinel = preload("res://combat/sentinel.gd")
 const Pad = preload("res://combat/shield_pad.gd")
 const Cell = preload("res://combat/power_cell.gd")
 const Impact = preload("res://combat/pulse_impact.gd")
+const BURST := preload("res://combat/sentinel_burst.tscn")
 const PULSE := Color(0.1, 3.0, 4.0)
 const BOLT := Color(5.0, 0.18, 0.04)
 
@@ -243,6 +244,10 @@ func resolve_damage() -> void:
 	drone.collision_layer = 0
 	targeted = false
 	clear_effects()
+	if armor == 0:
+		var burst := BURST.instantiate() as Node3D
+		burst.transform = effects.global_transform.affine_inverse() * drone.global_transform
+		effects.add_child(burst)
 	round_finished.emit(state == State.WON)
 
 

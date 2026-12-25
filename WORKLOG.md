@@ -275,3 +275,35 @@ Added two muzzle markers under the banking hull and alternated shots in combat/d
 4. Saved [four frames of one hit](progress_diary/index.html#flash) and verified the gallery and viewer at 1440 and 390 px with Playwright.
 
 **Next** — Proposed milestone 15, Sentinel destruction and restart checks.
+
+## 25 December 2026 — Milestone 15, round finish
+
+1. Started from clean commit 5b174ef. Traced pulse and cell damage to the shared round resolution. Keep simultaneous lethal damage as a defeat. Move the result banner off the target and attach the short-lived burst to the existing effects container so restart clears it.
+2. Exported 20 independently pivoted parts with Blender 5.3 in a fresh background session using art_source/sentinel_debris.py. Blender printed a cache-line warning but exported the selection and Godot imported the GLB cleanly.
+3. Added the Sentinel burst scene, shader and animation. Measured the pre-change 1080p cockpit finish at 8.334 ms median and 8.591 ms p95 over 240 frames. First three-view renders showed the reticle over the hot core. Hid it during results, moved the banner up and varied the sparks and armor speeds.
+4. Added duel and tactics coverage for a cannon win, power cell victory, survival of the Sentinel on pilot defeat, mutual lethal damage, effect expiry and immediate restart. The simultaneous blast initially washed out the center of the image. Reduced the cell sphere opacity and brightness in combat/power_cell.gd and repeated the capture.
+5. Godot 4.8 headless import and fixed 60 fps flight, duel and tactics tests passed. Godot Advanced script checks passed. In a live duel, positioned the Sentinel ahead with 20 armor, fired one pulse and pressed R during the burst. Both shields and aiming returned with no runtime errors.
+6. Repeated the 1920 × 1080 cockpit finish on the M4 Pro with one warmup and four measured 60-frame runs. With a drone 18 m ahead and damage applied directly at the start of each sample, the new median was 8.330 ms and p95 was 8.612 ms. This measures a warmed finish only.
+7. Inspected scripted cannon runs in all three views and saved [four stage 15 frames](progress_diary/index.html#finish), including simultaneous loss and restart. Playwright checked the 60 thumbnails, new 1080p images, navigation, viewer and layout at 1440 and 390 px. Updated README and PLAN.
+
+**Next** — Proposed milestone 16, an optional clear daylight preset for comparison against blue hour.
+
+## 25 December 2026 — Milestone 16, flipbook explosion
+
+1. Preserved the uncommitted stage 15 changes. Reviewed Arnklit’s CC0 example at commit 27a378247e7689b6f276ba2f1a1cb2ef97de33bb and Unity’s original CC0 release. Copied the two unchanged PNGs and license. Inspected the 5 × 5 frame layout and initial ignition point.
+2. Kept the stage 15 ring and flare on their original quad. Replaced only procedural fire and smoke with the requested flow-map interpolation on a smaller quad behind the sparks. Reused the 0.85 s burst clock, clamped the last tile and aligned the first ignition with the center of the drone.
+3. Compared cockpit images at 58% and 69% maximum smoke opacity. The latter held up better over a bright warehouse pillar and retained a clear view of the fragments. Kept the 4.5 m quad and the fade during the last third of playback.
+4. Compared a bright warehouse approach with the darker Express route in chase, first person and cockpit. Verified the textures match the upstream files byte for byte. Documented provenance, CC0 terms and shader adaptation in README.
+5. Godot 4.8 headless import and fixed 60 fps flight, duel and tactics tests passed. Added checks for both shader textures and cleanup during restart. Godot Advanced script checks passed. In a separate live duel, set up a 20-armor Sentinel, fired a pulse and restarted during the burst without errors.
+6. Repeated the 240-frame 1080p cockpit finish benchmark on the M4 Pro. Median was 8.437 ms and p95 was 9.203 ms, compared with 8.330 and 8.612 ms in stage 15. The editor also reported a running duel during this session, so background load may differ.
+7. Added four [Express replay captures](progress_diary/index.html#flipbook). Verified the 64 thumbnails, full-size shots, navigation and viewer at desktop and phone widths with Playwright.
+
+**Next** — Proposed milestone 17, clear daylight as an alternative to blue hour.
+
+## 25 December 2026 — Milestone 17, larger fire and smoke
+
+1. Increased the Plume quad in combat/sentinel_burst.tscn from 4.5 × 4.5 m to 9 × 9 m. Left the 0.85-second animation, ignition alignment, opacity, sparks, shockwave and debris unchanged.
+2. Godot 4.8 headless import and fixed 60 fps flight, duel and tactics tests passed. Checked all three cameras on the same Express route. Fired the final shot and restarted during the burst in a live Godot Advanced duel with no runtime errors.
+3. Repeated the 240-frame 1080p cockpit finish benchmark on the M4 Pro. Median was 8.337 ms and p95 was 8.621 ms. Saved four [stage 17 frames](progress_diary/index.html#plume) matching stage 16. Playwright checked the 68 thumbnails, new 1080p images, navigation and viewer at desktop and phone widths.
+
+**Next** — Proposed milestone 18, optional clear daylight.

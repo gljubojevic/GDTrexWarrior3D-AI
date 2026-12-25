@@ -50,10 +50,12 @@ func reset() -> void:
 	$"../Instruments".cabin.miniature.clear_hit()
 	hit_marker = 0
 	$"../Instruments".show_help = true
+	$"../Instruments".show_reticle = true
 
 
 func finish(won: bool) -> void:
 	$"../Instruments".show_help = false
+	$"../Instruments".show_reticle = false
 	outcome = "SENTINEL DOWN" if won else "SHIELD LOST"
 
 
@@ -72,9 +74,12 @@ func _draw() -> void:
 	if flash > 0:
 		draw_rect(Rect2(Vector2.ZERO, size), Color(1, 0.04, 0.1, flash * 2), false, 24)
 	if not outcome.is_empty():
-		draw_rect(Rect2(center - Vector2(220, 65), Vector2(440, 130)), INK)
-		message(outcome, center.y, CYAN if shields > 0 else RED, 32)
-		message("R   /   RESTART", center.y + 38, Color.WHITE, 18)
+		var tint := CYAN if shields > 0 else RED
+		var panel := Rect2(center.x - 206, size.y * 0.09, 412, 108)
+		draw_rect(panel, INK)
+		draw_rect(Rect2(panel.position, Vector2(panel.size.x, 3)), tint)
+		message(outcome, panel.position.y + 49, tint, 32)
+		message("R   /   RESTART", panel.position.y + 84, Color.WHITE, 18)
 		return
 	if duel.state == Duel.State.READY:
 		draw_rect(Rect2(center.x - 242, 80, 484, 42), INK)

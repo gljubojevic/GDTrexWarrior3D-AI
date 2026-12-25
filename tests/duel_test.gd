@@ -36,6 +36,9 @@ func reset_round() -> void:
 	check(duel.craft.transform == duel.craft.spawn and duel.drone.transform.origin == duel.drone.spawn.origin, "Spawn")
 	check(duel.craft.is_physics_processing(), "Pilot reactivated")
 	check(duel.next_muzzle == 0, "Restart on left pod")
+	check(duel.get_node("DuelHUD").outcome.is_empty() and duel.get_node("Instruments").show_reticle,
+		"Restart clears result and restores aim")
+	check(duel.drone.collision_layer == 2, "Restart restores drone collision")
 
 
 func run() -> void:
@@ -145,6 +148,8 @@ func run() -> void:
 		if duel.state == Duel.State.LOST:
 			break
 	check(duel.state == Duel.State.LOST and duel.shields == 0, "Defeat")
+	check(duel.drone.visible and duel.effects.get_child_count() == 0, "Surviving drone stays intact")
+	check(duel.get_node("DuelHUD").outcome == "SHIELD LOST", "Defeat banner")
 	check(duel.get_node("Instruments").cabin.shield_fraction == 0.0, "Empty shield dial")
 	reset_round()
 	check_projection()
@@ -159,7 +164,24 @@ func run() -> void:
 			break
 	Input.action_release("fire")
 	check(duel.state == Duel.State.WON and not duel.drone.visible, "Victory")
+	check(duel.get_node("DuelHUD").outcome == "SENTINEL DOWN" and not duel.get_node("Instruments").show_reticle,
+		"Victory clears the sight line")
+	check(duel.drone.collision_layer == 0 and duel.bolts.is_empty(), "Victory stops combat")
+	var burst := duel.effects.get_node("SentinelBurst") as Node3D
+	check(burst.global_transform.is_equal_approx(duel.drone.global_transform), "Burst follows final pose")
+	var plume := burst.get_node("Plume") as MeshInstance3D
+	var fire := plume.get_active_material(0) as ShaderMaterial
+	check(fire.get_shader_parameter("frames") is Texture2D and fire.get_shader_parameter("flow_map") is Texture2D,
+		"Fire and motion textures are bound")
+	var piece := burst.get_node("Armor").get_child(0) as MeshInstance3D
+	var start_pose := piece.transform
+	for i in 8:
+		await physics_frame
+	check(not piece.transform.is_equal_approx(start_pose), "Armor moves during victory")
 	reset_round()
+	await physics_frame
+	check(not is_instance_valid(burst) and not is_instance_valid(piece) and not is_instance_valid(plume),
+		"Restart frees fire, smoke and debris")
 	for x in [-78, -38, 38, 78]:
 		duel.drone.position = Vector3(x, 3.05, -108 if abs(x) == 78 else -62)
 		duel.craft.position = Vector3(x, 2.4, 120 if abs(x) == 78 else 77)

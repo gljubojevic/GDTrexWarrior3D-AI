@@ -97,11 +97,31 @@ func run() -> void:
 	duel.damage(false, 20)
 	duel.detonate()
 	check(duel.state == Duel.State.WON, "Blast victory")
+	check(duel.effects.has_node("SentinelBurst"), "Power cell breaks the Sentinel")
+	await advance(60)
+	check(duel.effects.get_child_count() == 0 and duel.state == Duel.State.WON, "Burst expires before restart")
 	reset_round()
 	duel.craft.position = Vector3(-38, 2.4, -12)
 	duel.damage(true, 25)
 	duel.detonate()
 	check(duel.state == Duel.State.LOST, "Self damage defeat")
+	check(not duel.effects.has_node("SentinelBurst"), "No burst for surviving Sentinel")
+	reset_round()
+	duel.craft.position = Vector3(-38, 2.4, -12)
+	duel.damage(true, 25)
+	duel.damage(false, 20)
+	duel.state = Duel.State.ACTIVE
+	duel.cell.arm()
+	await advance(62)
+	check(duel.shields == 0 and duel.armor == 0 and duel.state == Duel.State.LOST,
+		"Simultaneous lethal blast counts as defeat")
+	check(duel.get_node("DuelHUD").outcome == "SHIELD LOST" and not duel.drone.visible,
+		"Mutual destruction shows defeat")
+	check(duel.cell.shock.visible and duel.effects.has_node("SentinelBurst"), "Both bursts play")
+	reset_round()
+	await advance(65)
+	check(duel.effects.get_child_count() == 0 and duel.state == Duel.State.READY,
+		"Restart cancels both bursts without delayed effects")
 	if not failed:
 		print("Tactics checks passed")
 	quit(1 if failed else 0)

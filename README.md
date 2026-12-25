@@ -229,6 +229,7 @@ These Model Context Protocol (MCP) integrations are optional. Once the first are
 | --- | --- |
 | [Godot MCP by Coding-Solo](https://github.com/Coding-Solo/godot-mcp) | Create scenes, add nodes, run the project, and inspect debug output. |
 | [Godot MCP by OREBRON](https://github.com/OREBRON/godot-mcp) | Simulate player input, step through combat frame by frame, and capture gameplay screenshots. |
+| [Poly Haven MCP](https://github.com/UgurInanc12/Poly-Haven-MCP) | Browse and preview Poly Haven assets, then download and verify files before importing them into Godot. |
 | [Blender MCP with Poly Haven](https://github.com/djeada/blender-mcp-server/blob/main/docs/acquisition.md) | Source PBR textures for worn steel and concrete, and try HDRI lighting in Blender. |
 | [ComfyUI MCP](https://github.com/Comfy-Org/docs/blob/main/agent-tools/mcp.mdx) | Generate controlled variations, billboard graphics, and vehicle decals with reusable workflows. |
 | [Meshy MCP](https://docs.meshy.ai/en/api/remote-mcp) | Prototype drones and industrial props, then review scale, geometry, and materials in Blender before export. |

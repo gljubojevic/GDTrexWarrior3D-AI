@@ -419,3 +419,7 @@ Added two muzzle markers under the banking hull and alternated shots in combat/d
 7. Captured the weather comparison and elevated route from the gallery for [diary entry 23b](progress_diary/index.html#waterfront). Playwright verified the images, five full-resolution links, comparison controls and diary viewer at 1440 and 390 px. Checked local links, arena dependencies and Git whitespace.
 
 **Next** — Milestone 24. Block out the three routes in arenas/industrial_waterfront and test pursuit, sightlines and ridge clearance before building a detailed crane bay. Industrial Waterfront is at concept stage.
+
+## 25 December 2026 — Poly Haven MCP
+
+Added the standalone server to the [recommended MCP servers](README.md#recommended-mcp-servers) alongside Blender MCP. Verified the upstream repository and capabilities, local README and plan link targets, and `git diff --check`. Milestone 24 remains next.

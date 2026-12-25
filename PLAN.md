@@ -2,7 +2,7 @@
 
 ## Resume here
 
-**25 December 2026 · Milestone 23 complete.** The [Industrial Waterfront studies](art_concept/index.html#waterfront-dry) combine Ironworks, Rain Market and Leviathan. Compare [dry and rainy surfaces](art_concept/index.html#waterfront-rain) with the [playable scale test](progress_diary/index.html#terminal). F5 starts the [district](arenas/district/duel.tscn). Open [Terminal](arenas/terminal/terminal.tscn) for the 768 × 1,152 m duel.
+**25 December 2026 · Milestone 23 complete.** Added Poly Haven MCP to the [recommended tools](README.md#recommended-mcp-servers). The [Industrial Waterfront studies](art_concept/index.html#waterfront-dry) combine Ironworks, Rain Market and Leviathan. Compare [dry and rainy surfaces](art_concept/index.html#waterfront-rain) with the [playable scale test](progress_diary/index.html#terminal). F5 starts the [district](arenas/district/duel.tscn). Open [Terminal](arenas/terminal/terminal.tscn) for the 768 × 1,152 m duel.
 
 **Next step** — Start milestone 24 in [arenas/industrial_waterfront/](arenas/industrial_waterfront/README.md) on the current branch. Block out the hall, elevated shortcut and quay using the shared duel template. Test pursuit and full-speed clearances in all three views before detailing one structural bay. Preserve the two playable arenas as independent references.
 

@@ -32,11 +32,12 @@ func reset_round() -> void:
 
 
 func run() -> void:
-	duel = preload("res://combat/duel.tscn").instantiate()
+	duel = preload("res://arenas/district/duel.tscn").instantiate()
 	root.add_child(duel)
 	await advance(3)
 	var display = duel.get_node("Instruments").display
 	var pad := duel.pad
+	check(pad.radius == 6.0, "District shield pad radius")
 	var road := pad.position + Vector3.UP * 2.4
 	check(pad.collect(road, 0, 0) == 0 and pad.remaining == 0, "Preserve charge at full shield")
 	check(pad.collect(road + Vector3.UP * 4, 80, 0) == 0, "Jump over pickup")

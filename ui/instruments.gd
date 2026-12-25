@@ -1,10 +1,9 @@
 extends Control
 
-const Arena = preload("res://arenas/arena_base.gd")
-const District = preload("res://arenas/district.gd")
+const Arena = preload("res://arenas/shared/arena_base.gd")
 const FlightDisplay = preload("res://ui/flight_display.gd")
 const Flight = preload("res://vehicles/flight.gd")
-const Weather = preload("res://arenas/weather.gd")
+const Weather = preload("res://arenas/shared/weather.gd")
 const CYAN := Color("71faff")
 const INK := Color("0d1624")
 const PANEL := Color("081422dc")
@@ -50,26 +49,9 @@ func _draw() -> void:
 	var extent := Vector2(Arena.HALF)
 	draw_rect(Rect2(origin - extent, extent * 2).grow(12), Color("03152177"))
 	draw_rect(Rect2(origin - extent, extent * 2), Color("7a99af"), false, 2)
-	if district.map_blocks.is_empty():
-		draw_boulevard(origin)
-	else:
-		for footprint in district.map_blocks:
-			draw_rect(Rect2(origin + footprint.position / district.cell_metres,
-				footprint.size / district.cell_metres), Color("7393a4"))
+	district.draw_map(self, origin)
 	draw_set_transform(origin + Vector2(craft.position.x, craft.position.z) / district.cell_metres, -craft.rotation.y)
 	draw_colored_polygon([Vector2(0,-8), Vector2(6,6), Vector2(0,3), Vector2(-6,6)], Color.WHITE)
-
-
-func draw_boulevard(origin: Vector2) -> void:
-	for lot: Rect2 in District.DEPOTS:
-		draw_rect(Rect2(origin + lot.position, lot.size), Color("546576"))
-	draw_rect(Rect2(origin - Vector2(16, 42), Vector2(32, 84)), Color("546576"))
-	draw_rect(Rect2(origin + Vector2(-57, 13), Vector2(14, 22)), Color("ffaf46"))
-	for z in [-39, 3]:
-		draw_line(origin + Vector2(-60, z), origin + Vector2(-50, z), CYAN, 3)
-		draw_line(origin + Vector2(-18, z), origin + Vector2(-16, z), CYAN, 3)
-	for z in [-22, 26]:
-		gate(origin + Vector2(38, z), Color("ff74be"))
 
 
 func draw_reticle() -> void:
@@ -81,11 +63,6 @@ func draw_reticle() -> void:
 	draw_arc(aim, 12, 0, TAU, 48, amber, 2, true)
 	for axis in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
 		draw_line(aim + axis * 10, aim + axis * 24, amber, 2)
-
-
-func gate(at: Vector2, color: Color) -> void:
-	for side in [-1, 1]:
-		draw_line(at + Vector2(11 * side, 0), at + Vector2(22 * side, 0), color, 3)
 
 
 func write(at: Vector2, value: String, height: int, color := Color.WHITE) -> void:

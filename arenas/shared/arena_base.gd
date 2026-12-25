@@ -28,6 +28,12 @@ func _init(metres_per_cell := 1) -> void:
 	cell_metres = metres_per_cell
 
 
+func draw_map(canvas: Control, origin: Vector2) -> void:
+	for footprint in map_blocks:
+		canvas.draw_rect(Rect2(origin + footprint.position / cell_metres,
+			footprint.size / cell_metres), Color("7393a4"))
+
+
 func prepare_grain() -> void:
 	var noise := FastNoiseLite.new()
 	noise.frequency = 0.075
@@ -67,18 +73,19 @@ func build_batches() -> void:
 	batches.clear()
 
 
+func surface_material(shader: Shader) -> ShaderMaterial:
+	var surface := ShaderMaterial.new()
+	surface.shader = shader
+	surface.set_shader_parameter("grain", grain)
+	return surface
+
+
 func finish(color: Color) -> Material:
-	if color == ROAD or color == CONCRETE:
-		var surface := ShaderMaterial.new()
-		if color == ROAD:
-			surface.shader = preload("res://arenas/pavement.gdshader")
-		else:
-			surface.shader = preload("res://arenas/concrete.gdshader")
-		surface.set_shader_parameter("grain", grain)
-		return surface
+	if color == CONCRETE:
+		return surface_material(preload("res://arenas/shared/concrete.gdshader"))
 	if color == WALL or color == DARK:
 		var facade := ShaderMaterial.new()
-		facade.shader = preload("res://arenas/facade.gdshader")
+		facade.shader = preload("res://arenas/shared/facade.gdshader")
 		facade.set_shader_parameter("cladding", color)
 		return facade
 	var material := StandardMaterial3D.new()

@@ -76,11 +76,11 @@ The user approved OpenAI Image Generation for initial concepts and local ComfyUI
 
 ## 24 December 2026 — Milestone 1 flight prototype
 
-1. Started from 5a36f1c. Set the main scene and Input Map in project.godot. Built [the loop](arenas/flight_loop.tscn) with a static collision blockout, warehouse gates and an open breach. Used a daylight sky and simple batched geometry.
+1. Started from 5a36f1c. Set the main scene and Input Map in project.godot. Built [the loop](arenas/district/flight_loop.tscn) with a static collision blockout, warehouse gates and an open breach. Used a daylight sky and simple batched geometry.
 2. Added [flight movement](vehicles/flight.gd), a temporary curved-wing craft, chase collision probe, first-person view and [cockpit overlay](ui/instruments.gd). Chose chase as default, fixed altitude, optional mouse steering and V to cycle. Documented controls in README.md.
 3. Fixed a type inference error in the breach geometry. Render checks showed hidden exhausts, excessive glow and a wall marker clipping the chase camera. Corrected cylinder length, reduced glow and widened the view near walls. Based speed on actual travel.
 4. Synced settings to the open editor. The existing advanced MCP session reported a stale main scene when launching without a path. Explicitly launching res://arenas/flight_loop.tscn worked. Native Godot launched the project with no scene argument on Metal Forward+ and exited cleanly after 90 frames.
-5. The final headless import passed. [Flight tests](tests/flight_test.gd) passed at fixed 60 FPS with six full laps, braking, strafing, collision, reset, view transitions and wall clearance. Inspected rendered views during motion. Mouse capture was not manually tested. No combat or weapon aim tests yet.
+5. The final headless import passed. [Flight tests](arenas/district/tests/flight_test.gd) passed at fixed 60 FPS with six full laps, braking, strafing, collision, reset, view transitions and wall clearance. Inspected rendered views during motion. Mouse capture was not manually tested. No combat or weapon aim tests yet.
 
 **Next** — Add the first drone and weapon to the existing blockout. No running test sessions.
 
@@ -126,10 +126,10 @@ Added smooth scaling to keyboard and mouse steering from 66 to 220 km/h. Forward
 
 ## 24 December 2026 — Milestone 2 Sentinel duel
 
-1. Started from flight commit 79f6ed9. Set [duel.tscn](combat/duel.tscn) as the main scene and kept the original scene for practice. Added F and left mouse fire, a flight reset signal, and distinct collision layers for cover, drone and player.
+1. Started from flight commit 79f6ed9. Set [duel.tscn](arenas/district/duel.tscn) as the main scene and kept the original scene for practice. Added F and left mouse fire, a flight reset signal, and distinct collision layers for cover, drone and player.
 2. Built the Sentinel route grid from the district’s static box colliders. Fixed a type inference error and tested pursuit through both lanes and around the central block. The grid assumes the current district bounds and axis-aligned geometry.
 3. Added a forward pulse cannon with vertical assistance, incoming bolts, hit markers, shield meters, warning ring, win/loss and R restart. The first AI crossed the line of fire too predictably. Preserving its approach angle and dodging after shots and pairs of hits resolved the stationary opening volley test.
-4. Ran headless import, default launch, [flight tests](tests/flight_test.gd) and [duel tests](tests/duel_test.gd). All passed, including all views from the deck, cover, both outcomes, active projectile cleanup and cooldown reset. Checked the rendered fight with keyboard and mouse controls and inspected warning and damage feedback. Stopped the test game. Updated README.md and PLAN.md.
+4. Ran headless import, default launch, [flight tests](arenas/district/tests/flight_test.gd) and [duel tests](arenas/district/tests/duel_test.gd). All passed, including all views from the deck, cover, both outcomes, active projectile cleanup and cooldown reset. Checked the rendered fight with keyboard and mouse controls and inspected warning and damage feedback. Stopped the test game. Updated README.md and PLAN.md.
 
 **Next** — Add the shield pad and power cell to the blockout. The duel uses placeholder visuals and has no audio.
 
@@ -149,16 +149,16 @@ Added two muzzle markers under the banking hull and alternated shots in combat/d
 
 ## 24 December 2026 — Milestone 3 arena tactics
 
-1. Started from 0b7102d. Added a 50-point shield pad to the exposed right lane and a one-use power cell to the left inside the warehouse in [the duel](combat/duel.tscn). Both reset with R. Added HUD, world and minimap cues. The practice loop is unchanged.
+1. Started from 0b7102d. Added a 50-point shield pad to the exposed right lane and a one-use power cell to the left inside the warehouse in [the duel](arenas/district/duel.tscn). Both reset with R. Added HUD, world and minimap cues. The practice loop is unchanged.
 2. Tested both routes in the running game. The pad restored 25 points, then another bolt hit during the first test. Moved the test observation to the moment of pickup. Hid nearby world labels to keep the target visible. A shot from outside the ring reduced the Sentinel from 100 to 20 with no self damage.
-3. Passed headless import, default launch, flight, duel and [tactics tests](tests/tactics_test.gd). Covered cooldown and entry rules, blast timing, cover, self-damage, both outcomes and restart during the countdown. Balance values are initial tuning.
+3. Passed headless import, default launch, flight, duel and [tactics tests](arenas/district/tests/tactics_test.gd). Covered cooldown and entry rules, blast timing, cover, self-damage, both outcomes and restart during the countdown. Balance values are initial tuning.
 4. Captured four [stage 03 frames](progress_diary/index.html#tactics) in Godot using scripted positions and inputs. Verified the gallery, viewer and navigation at 1440×900 and 390×844 in Chromium. Updated README.md and PLAN.md. Test sessions stopped.
 
 **Next** — Baseline frame times and the first visual pass on the craft and warehouse approach.
 
 ## 24 December 2026 — Milestone 4, Armored Manta and B / 01
 
-1. Started from ab3ae70. Added a [practice route benchmark](tests/approach_benchmark.gd) and recorded the baseline before changing assets. Used Godot 4.8, Metal Forward+, Apple M4 Pro, 1280×720, fixed simulation at 60 Hz with VSync requested off. Each run warmed up for one pass, then measured 468 rendered frame intervals over three passes. Every pass ended at (−38, 2.401, −42.155).
+1. Started from ab3ae70. Added a [practice route benchmark](arenas/district/tests/approach_benchmark.gd) and recorded the baseline before changing assets. Used Godot 4.8, Metal Forward+, Apple M4 Pro, 1280×720, fixed simulation at 60 Hz with VSync requested off. Each run warmed up for one pass, then measured 468 rendered frame intervals over three passes. Every pass ended at (−38, 2.401, −42.155).
 2. Built the [editable Manta](art_source/manta.blend) in an isolated Blender 5.3.1 session. Exported a joined GLB and kept the existing hull transform, collision and two muzzle markers. Blender could not write a separate thumbnail cache in the sandbox. The blend and GLB saved successfully. Verified the imported mesh spans 7.64 m with nose at −2.87 m, eight material surfaces and normalized vertex normals.
 3. Added a speed-responsive engine light, blue-hour sky, window and pavement shaders, screen-space reflections, FXAA, signs, shutters, braces and warehouse lights. The first captures showed blown-out edges. Reduced glow, lowered neon intensity, cleared windows behind the gate sign and spaced the gate markings apart.
 4. Passed headless import and flight, duel and tactics tests. Flew the duel via Godot Advanced and inspected scripted approaches in all three views. Checked the red target over wet pavement and at the gate, the pad chevrons and the warehouse blast ring. The game reported no runtime errors.
@@ -180,7 +180,7 @@ Added two muzzle markers under the banking hull and alternated shots in combat/d
 
 ## 25 December 2026 — Milestone 6, Sentinel and eastern ruins
 
-1. Started from b5e4dde. Added the `-- --ruins` option to the [benchmark](tests/approach_benchmark.gd). Measured the original eastern duel route at 1920 × 1080 on the M4 Pro, Godot 4.8 Metal Forward+. Used one warmup and three measured passes of 156 frames each.
+1. Started from b5e4dde. Added the `-- --ruins` option to the [benchmark](arenas/district/tests/approach_benchmark.gd). Measured the original eastern duel route at 1920 × 1080 on the M4 Pro, Godot 4.8 Metal Forward+. Used one warmup and three measured passes of 156 frames each.
 2. Built the [Sentinel](art_source/sentinel.blend) in an isolated Blender session. Shared the generator tools with the Manta and confirmed a byte-identical Manta GLB in a temporary directory. Blender could not cache an external thumbnail. Both model exports succeeded. Godot reported five material surfaces, normalized normals and a maximum vertex radius of 2.1904 m within the existing 2.2 m sphere. Kept firing origin, collision and charge timing.
 3. Sized the brackets from the projected hit radius. Inspected the charging lens and ring in all three views across the two warehouse entrances. Added concrete wear, exposed reinforcement, broken slab edges, supports and lights along the eastern route without changing collision. Softened the concrete contrast and thickened the red warning ring after the first run.
 4. Passed headless import, flight including a new full-speed jump through the ruins, duel and tactics tests. Flew the route via Godot Advanced with no runtime errors. The first strafe overshot to the express lane, a shorter strafe reached the ruins. Test sessions stopped.
@@ -405,5 +405,17 @@ Added two muzzle markers under the banking hull and alternated shots in combat/d
 
 1. Reproduced an empty viewport in the open Godot editor. Its output showed a compile failure at arenas/terminal.gd line 13 on the inherited cell_metres field. Fresh Godot processes could load the scene, which explains why the runtime tests missed this.
 2. Extracted the shared procedural geometry and navigation settings into arenas/arena_base.gd. Terminal and the original district now inherit independently. The terminal passes its 4 m cell size to the base constructor.
-3. Passed the headless import, six script checks and the flight, duel, tactics and terminal tests. Reloaded the project in Godot 4.8 and confirmed that [Terminal](combat/terminal.tscn) renders in the editor with 28 mapped obstacles, 4 m grid cells and its own fog settings. The editor reported zero errors and warnings.
+3. Passed the headless import, six script checks and the flight, duel, tactics and terminal tests. Reloaded the project in Godot 4.8 and confirmed that [Terminal](arenas/terminal/terminal.tscn) renders in the editor with 28 mapped obstacles, 4 m grid cells and its own fog settings. The editor reported zero errors and warnings.
 4. Could not confirm an F6 launch through desktop automation. Ran the scene through Godot Advanced and accelerated to 129 km/h with no runtime errors. Stopped the test and left the Terminal tab open.
+
+## 25 December 2026 — Independent arenas and Industrial Waterfront studies
+
+1. Confirmed checkpoint `0bb5907` on main. Recorded the decision to stay on the current branch in AGENTS.md. Inspected scene and script references before moving files. Closed the saved Terminal tab before relocating it.
+2. Created [shared flight](arenas/shared/flight_base.tscn) and [duel](arenas/shared/duel_base.tscn) templates. Moved the playable scenes, generators, arena-specific shaders, tests and benchmark to the district and terminal folders, preserving existing UIDs. The HUD asks the active arena for map details. Each arena defines its own road markings over the common asphalt shader. Updated the main scene and documented the new paths.
+3. Fixed a stale weather resource path found on first import. The tactics test then caught an early shield pickup difference. Compared the running checkpoint with the new scene in a temporary project. The old pad used its script default of 6 m although the scene listed 4 m before assigning the script. Set 6 m explicitly and added a regression check.
+4. Passed Godot 4.8 headless import, six script checks and the flight, duel, tactics and terminal tests at fixed 60 fps. Imported and launched two fresh copies containing only shared resources and one arena each, selecting Terminal as main in its copy. All tests passed independently. Checked flight in the three playable scenes through Godot Advanced and stopped each run.
+5. The open editor showed plain pavement after the shader move and marked Terminal modified. Left that tab untouched. A clean headless editor copy confirmed the Terminal mesh loaded its local pavement shader and grain texture. The graphical game showed the wet surface and lane markings correctly. Save any local edits before reloading the project if the preview remains stale.
+6. Generated [studies 17–21](art_concept/index.html#waterfront-dry) using built-in OpenAI Image Generation. Combined Ironworks, Rain Market and Leviathan. Edited the dry view for rain and used that result to guide the hall, high flank and detail sheet. Archived [the prompts](art_concept/arena_prompts.md), added the comparison slider and recorded geometry, material and decal decisions in the [arena brief](arenas/industrial_waterfront/README.md).
+7. Captured the weather comparison and elevated route from the gallery for [diary entry 23b](progress_diary/index.html#waterfront). Playwright verified the images, five full-resolution links, comparison controls and diary viewer at 1440 and 390 px. Checked local links, arena dependencies and Git whitespace.
+
+**Next** — Milestone 24. Block out the three routes in arenas/industrial_waterfront and test pursuit, sightlines and ridge clearance before building a detailed crane bay. Industrial Waterfront is at concept stage.

@@ -2,7 +2,7 @@ extends SceneTree
 
 const Flight = preload("res://vehicles/flight.gd")
 const FlightDisplay = preload("res://ui/flight_display.gd")
-const Weather = preload("res://arenas/weather.gd")
+const Weather = preload("res://arenas/shared/weather.gd")
 var display: FlightDisplay
 var craft: Flight
 var failed := false
@@ -19,7 +19,7 @@ func check(condition: bool, message: String) -> void:
 
 
 func run() -> void:
-	var scene := preload("res://arenas/flight_loop.tscn").instantiate()
+	var scene := preload("res://arenas/district/flight_loop.tscn").instantiate()
 	root.add_child(scene)
 	craft = scene.get_node("Craft")
 	display = scene.get_node("Instruments").display

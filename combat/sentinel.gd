@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-const Arena = preload("res://arenas/arena_base.gd")
+const Arena = preload("res://arenas/shared/arena_base.gd")
 @export var speed := 32.0
 @export var attack_distance := 36.0
 @export var fire_interval := 1.75

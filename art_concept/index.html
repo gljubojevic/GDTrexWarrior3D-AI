@@ -23,10 +23,21 @@ figure { margin: 0 }
 img { width: 100%; height: auto; display: block }
 figcaption { margin-top: 14px; color: #acb0bd }
 @media(max-width: 820px) { section { grid-template-columns: 1fr } }
+.weather { position: relative; --split: 50%; isolation: isolate }
+.weather img + img { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--split)) }
+.weather::after { content: ""; position: absolute; inset: 0 auto 0 var(--split); width: 2px; background: #fff; pointer-events: none }
+.weather input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; cursor: ew-resize; appearance: none; background: transparent; z-index: 1 }
+.weather input:focus-visible { outline: 3px solid #74eee7; outline-offset: 3px }
+.weather input::-webkit-slider-thumb { appearance: none; width: 34px; height: 34px; background: #0c0e14; border: 3px solid white; border-radius: 50% }
+.weather input::-moz-range-thumb { width: 30px; height: 30px; background: #0c0e14; border: 3px solid white; border-radius: 50% }
+.weather input::-moz-range-track { background: transparent }
+.weather-labels { display: flex; align-items: center; gap: .75em; margin: 1em 0; font: bold 13px ui-monospace, monospace }
+.weather-labels button { background: #191f2a; color: #74eee7; padding: 9px 16px; border: 1px solid #465365; font: inherit; cursor: pointer }
+.weather-labels button:hover { border-color: #74eee7 }
 </style>
 <header id="top">
   <h1>GDTrexWarrior3D-AI &nbsp; / &nbsp; Concept archive</h1>
-  <nav aria-label="Studies"><a href="#rooftop">01 Rooftop</a><a href="#pursuit">02 Pursuit</a><a href="#blue-hour">03 Blue hour</a><a href="#clear-skies">04 Clear skies</a><a href="#manta">05 Manta</a><a href="#hybrid">06 Armored Manta</a><a href="#variation">07 Variation</a><a href="#refinement">08 Refinement</a><a href="#cockpit-dusk">09 Freight approach</a><a href="#cockpit-day">10 Sunlit bank</a><a href="#forward-seat">11 Forward seat</a><a href="#rain-market">12 Rain Market</a><a href="#ironworks">13 Ironworks</a><a href="#sunspire">14 Sunspire</a><a href="#launch-tide">15 Launch Tide</a><a href="#leviathan">16 Leviathan Terminal</a></nav>
+  <nav aria-label="Studies"><a href="#rooftop">01 Rooftop</a><a href="#pursuit">02 Pursuit</a><a href="#blue-hour">03 Blue hour</a><a href="#clear-skies">04 Clear skies</a><a href="#manta">05 Manta</a><a href="#hybrid">06 Armored Manta</a><a href="#variation">07 Variation</a><a href="#refinement">08 Refinement</a><a href="#cockpit-dusk">09 Freight approach</a><a href="#cockpit-day">10 Sunlit bank</a><a href="#forward-seat">11 Forward seat</a><a href="#rain-market">12 Rain Market</a><a href="#ironworks">13 Ironworks</a><a href="#sunspire">14 Sunspire</a><a href="#launch-tide">15 Launch Tide</a><a href="#leviathan">16 Leviathan Terminal</a><a href="#waterfront-dry">17 Dry dockside</a><a href="#waterfront-rain">18 Rain front</a><a href="#crane-hall">19 Crane hall</a><a href="#high-flank">20 High flank</a><a href="#waterfront-materials">21 Surface details</a></nav>
 </header>
 <main>
   <article id="rooftop">
@@ -203,6 +214,82 @@ figcaption { margin-top: 14px; color: #acb0bd }
     </figure>
     <a href="#rooftop">Compare with study 01</a> · <a href="arena_prompts.md" download>Download prompts</a>
   </article>
+  <article id="waterfront-dry">
+    <section>
+      <div><small>17 &nbsp; / &nbsp; Industrial Waterfront · Dry</small><h2>Dry dockside</h2></div>
+      <p>The left ramp climbs around the mill. The center line leads under the crane, while the quay curves toward the freighter. The Manta’s shadow shows the gap between the engines and the dry road.</p>
+    </section>
+    <figure>
+      <a href="17_waterfront_dry.png"><img src="17_waterfront_dry.png" width="1672" height="941" alt="Manta above dry gray asphalt between a broken B / 01 assembly hall and a six-engine freighter across the water"></a>
+      <figcaption>OpenAI Image Generation · 25 Dec 2026 <a href="17_waterfront_dry.png">Full resolution ↗</a></figcaption>
+    </figure>
+    <a href="#ironworks">Ironworks</a> · <a href="#rain-market">Rain Market</a> · <a href="#leviathan">Leviathan</a> · <a href="#waterfront-rain">Compare the weather ↓</a>
+  </article>
+  <article id="waterfront-rain">
+    <section>
+      <div><small>18 &nbsp; / &nbsp; Industrial Waterfront · Rain</small><h2>Rain front</h2></div>
+      <p>Drag the divider to compare the same approach in rain. Follow the light from the two red drones down to the road. The reflections break up over coarse asphalt and sharpen near the drains.</p>
+    </section>
+    <figure>
+      <div class="weather">
+        <img src="17_waterfront_dry.png" width="1672" height="941" alt="Dry approach to the assembly hall at blue hour">
+        <img src="18_waterfront_rain.png" width="1672" height="941" alt="Rain streaks over the same quay with amber reflections near the drains and cyan spray behind the Manta">
+        <input type="range" min="0" max="100" value="50" aria-label="Dry portion of the waterfront comparison">
+      </div>
+      <div class="weather-labels"><button data-split="100">Dry</button><button data-split="50">Split</button><button data-split="0">Rain</button></div>
+      <figcaption>OpenAI Image Generation · Weather edit of 17 · 25 Dec 2026 <a href="18_waterfront_rain.png">Full resolution ↗</a></figcaption>
+    </figure>
+    <a href="#waterfront-dry">Dry approach ↑</a> · <a href="arena_prompts.md" download>Download prompts</a>
+  </article>
+  <article id="crane-hall">
+    <section>
+      <div><small>19 &nbsp; / &nbsp; Industrial Waterfront</small><h2>Crane hall</h2></div>
+      <p>The bridge crane runs along beams carried by the columns. Straight ahead, the skyline marks the end of the dry aisle. To the right, missing wall panels expose the wet edge of the floor and a way out toward the quay.</p>
+    </section>
+    <figure>
+      <a href="19_crane_hall.png"><img src="19_crane_hall.png" width="1672" height="941" alt="Two drones below a yellow bridge crane inside a tall trussed hall, with open bays on the right and a tower framed by the exit"></a>
+      <figcaption>OpenAI Image Generation · 25 Dec 2026 <a href="19_crane_hall.png">Full resolution ↗</a></figcaption>
+    </figure>
+    <a href="#waterfront-rain">Compare with study 18</a> · <a href="arena_prompts.md" download>Download prompts</a>
+  </article>
+  <article id="high-flank">
+    <section>
+      <div><small>20 &nbsp; / &nbsp; Industrial Waterfront</small><h2>High flank</h2></div>
+      <p>A breach in the railway opens a high route above the mill. From the crest, a pilot can see the lower chase along the quay before committing to the descent. Water runs into the curb drain and pours out below the seawall.</p>
+    </section>
+    <figure>
+      <a href="20_high_flank.png"><img src="20_high_flank.png" width="1672" height="941" alt="The Manta banks through a broken railway arch above the illuminated mill, a waterfront road and a distant city"></a>
+      <figcaption>OpenAI Image Generation · 25 Dec 2026 <a href="20_high_flank.png">Full resolution ↗</a></figcaption>
+    </figure>
+    <a href="#waterfront-rain">Compare with study 18</a> · <a href="arena_prompts.md" download>Download prompts</a>
+  </article>
+  <article id="waterfront-materials">
+    <section>
+      <div><small>21 &nbsp; / &nbsp; Industrial Waterfront</small><h2>Surface details</h2></div>
+      <p>Model the drain slots, flange edges and lamp bezel. Use normal and roughness maps for the smaller pits, welds and plastic grain. Place chipped paint and rust streaks with decals where water collects around fasteners.</p>
+    </section>
+    <figure>
+      <a href="21_waterfront_materials.png"><img src="21_waterfront_materials.png" width="1672" height="941" alt="Three close-ups of rain pooling beside a drain, a worn yellow crane joint and a cyan lamp in a black plastic housing"></a>
+      <figcaption>OpenAI Image Generation · 25 Dec 2026 <a href="21_waterfront_materials.png">Full resolution ↗</a></figcaption>
+    </figure>
+    <a href="#waterfront-rain">Compare with study 18</a> · <a href="arena_prompts.md" download>Download prompts</a>
+  </article>
 </main>
-<footer>Studies 01–16 · AI concept art · 24–25 Dec 2026 <a href="#top">Back to top ↑</a></footer>
+<script>
+const comparison = document.querySelector('.weather');
+const split = comparison.querySelector('input');
+function updateSplit() {
+  comparison.style.setProperty('--split', split.value + '%');
+  split.setAttribute('aria-valuetext', split.value + '% dry, ' + (100 - split.value) + '% rain');
+}
+split.addEventListener('input', updateSplit);
+document.querySelectorAll('[data-split]').forEach(button => {
+  button.onclick = () => {
+    split.value = button.dataset.split;
+    updateSplit();
+  };
+});
+updateSplit();
+</script>
+<footer>Studies 01–21 · AI concept art · 24–25 Dec 2026 <a href="#top">Back to top ↑</a></footer>
 </html>

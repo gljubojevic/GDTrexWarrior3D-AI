@@ -2,7 +2,7 @@
 
 An original 3D cyberpunk arena combat game in development with Godot. The design takes inspiration from the Amiga game [Trex Warrior](https://en.wikipedia.org/wiki/Trex_Warrior#Gameplay), particularly the way skimming over pads and firing at scenery can change the outcome of a fight.
 
-**Playable duel** — Press **F5** in Godot 4.8 to fight one Sentinel in the [urban arena](combat/duel.tscn). Move or fire to start. For flight practice without an opponent, open [flight_loop.tscn](arenas/flight_loop.tscn) and press **F6**.
+**Playable duel** — Press **F5** in Godot 4.8 to fight one Sentinel in the [urban arena](arenas/district/duel.tscn). Move or fire to start. For flight practice without an opponent, open [flight_loop.tscn](arenas/district/flight_loop.tscn) and press **F6**.
 
 Turn toward the red drone marker. When its brackets turn cyan, hold **F** to fire. Shots alternate between the left and right wing pods, starting on the left each round. Both aim at the same reticle and adjust vertically for jumps and raised platforms. Cover can block an individual pod. A [cyan ripple](progress_diary/index.html#impacts) spreads across the Sentinel’s shield on a hit. Amber sparks mark a pulse that hits scenery. Each hit removes 20 points from the drone’s 100 shields. Watch for its sideways dodge after two hits.
 
@@ -10,9 +10,23 @@ During the last half-second before a shot, the Sentinel’s red lens expands and
 
 The craft reaches 220 km/h, coasts after thrust, drifts through turns, and rebounds from obstacles. Short jumps let you land on raised surfaces. The [Armored Manta](progress_diary/index.html#visuals) now flies through a blue-hour district with wet pavement, neon signs and a floodlit warehouse. Press **V** twice from chase view to try the [3D cockpit](progress_diary/index.html#cabin).
 
+## Arena folders
+
+Work on the current branch. Each arena owns its scenes, scripts, local shaders, assets and tests in one folder.
+
+| Arena | Entry point | Status |
+|---|---|---|
+| B / 01 district | [duel.tscn](arenas/district/duel.tscn) and [flight_loop.tscn](arenas/district/flight_loop.tscn) | Default duel and practice |
+| Terminal | [terminal.tscn](arenas/terminal/terminal.tscn) | Playable scale test |
+| Industrial Waterfront | [Design brief](arenas/industrial_waterfront/README.md) and [weather comparison](art_concept/index.html#waterfront-rain) | Concept studies only |
+
+Start a new arena by inheriting [duel_base.tscn](arenas/shared/duel_base.tscn) or [flight_base.tscn](arenas/shared/flight_base.tscn) in its own folder. Assign a local [arena generator](arenas/shared/arena_base.gd) subclass to District and place the spawns and pickups there. Keep editable sources in the arena’s `art_source/` with a `.gdignore`. Only shared code and resources belong in `arenas/shared/`.
+
+To retire an optional arena, close its scenes and remove its folder. If it is the default, first set another playable scene as the main scene. Update documentation links and rerun the remaining tests. Keep concept studies and diary entries for comparison.
+
 ## Terminal scale test
 
-Open [terminal.tscn](combat/terminal.tscn) in Godot and press **F6** to fight the Sentinel in a separate **768 × 1,152 m** arena. **F5** still starts B / 01. The [terminal prototype](progress_diary/index.html#terminal) keeps the Manta, camera positions and speed unchanged. At 220 km/h the long axis takes about 19 seconds to cross, compared with 4.7 seconds in the original district.
+Open [terminal.tscn](arenas/terminal/terminal.tscn) in Godot and press **F6** to fight the Sentinel in a separate **768 × 1,152 m** arena. **F5** still starts B / 01. The [terminal prototype](progress_diary/index.html#terminal) keeps the Manta, camera positions and speed unchanged. At 220 km/h the long axis takes about 19 seconds to cross, compared with 4.7 seconds in the original district.
 
 - **Left** — Line up with the freighter engines. The shield pad is on the approach and the piers provide cover.
 - **Center** — Hold W across the open apron. Watch for the power cell on the right.
@@ -50,7 +64,7 @@ Godot loads [manta.glb](vehicles/manta.glb) inside [the craft scene](vehicles/at
 
 To regenerate the original model from [the generator](art_source/manta.py), run `blender --background --factory-startup --python-exit-code 1 --python art_source/manta.py` from the project root using Blender 5.3. This overwrites both the Blender file and GLB. Save manual edits separately first.
 
-For a repeatable frame-time check, run `godot --path . --disable-vsync --fixed-fps 60 --script tests/approach_benchmark.gd` with a graphical display. Keep the viewport and hardware the same across runs. The script flies the practice route four times and reports elapsed frame intervals for the last three passes. Append `-- --ruins` to benchmark a duel through the eastern ruins instead. Use `-- --cockpit` for the cockpit practice run or `-- --ruins --cockpit` to combine both options.
+For a repeatable frame-time check, run `godot --path . --disable-vsync --fixed-fps 60 --script arenas/district/tests/approach_benchmark.gd` with a graphical display. Keep the viewport and hardware the same across runs. The script flies the practice route four times and reports elapsed frame intervals for the last three passes. Append `-- --ruins` to benchmark a duel through the eastern ruins instead. Use `-- --cockpit` for the cockpit practice run or `-- --ruins --cockpit` to combine both options.
 
 ## Progress diary
 
@@ -119,7 +133,7 @@ The [cockpit](ui/cockpit.gd) attaches a [3D cabin](vehicles/cockpit.glb) to the 
 
 The [Forward seat artwork](art_concept/11_forward_cockpit.png) guides the shape of the modeled ceramic panels, recessed lamps, switches, hoses and projector. Godot applies [procedural textures](ui/coaming.gdshader) for carbon weave, brush marks and surface grain. The gauges follow the arc of the glass, so their outer edges curve away from the center of the display.
 
-Press **T** outdoors to see [rain](arenas/weather.gd). The [windshield](ui/windscreen.gdshader) shows sparse drops near the edges while the craft is exposed. Flying under a solid roof clears the glass and pauses the local shower. The wet road stays reflective in either setting.
+Press **T** outdoors to see [rain](arenas/shared/weather.gd). The [windshield](ui/windscreen.gdshader) shows sparse drops near the edges while the craft is exposed. Flying under a solid roof clears the glass and pauses the local shower. The wet road stays reflective in either setting.
 
 The [Blender cabin](art_source/cockpit.blend) uses the pilot’s eye as its origin. To rebuild both cabin files from the [generator](art_source/cockpit.py), use the Manta export command above with `art_source/cockpit.py`. Save manual edits separately before regenerating.
 
@@ -175,10 +189,10 @@ To repeat the flight and combat checks, run these commands from the project root
 
 ```sh
 godot --headless --path . --import
-godot --headless --path . --fixed-fps 60 --script tests/flight_test.gd
-godot --headless --path . --fixed-fps 60 --script tests/duel_test.gd
-godot --headless --path . --fixed-fps 60 --script tests/tactics_test.gd
-godot --headless --path . --fixed-fps 60 --script tests/terminal_test.gd
+godot --headless --path . --fixed-fps 60 --script arenas/district/tests/flight_test.gd
+godot --headless --path . --fixed-fps 60 --script arenas/district/tests/duel_test.gd
+godot --headless --path . --fixed-fps 60 --script arenas/district/tests/tactics_test.gd
+godot --headless --path . --fixed-fps 60 --script arenas/terminal/tests/terminal_test.gd
 ```
 
 ## Tools

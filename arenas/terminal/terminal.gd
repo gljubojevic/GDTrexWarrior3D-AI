@@ -1,5 +1,5 @@
 @tool
-extends "res://arenas/arena_base.gd"
+extends "res://arenas/shared/arena_base.gd"
 
 # A separate full-speed scale test. Keep the fighter, cameras and weapon ranges 1:1.
 const CELL_SIZE := 4
@@ -59,12 +59,10 @@ func support(x: int, z: int, width: int, depth: int, height: int) -> void:
 
 func finish(color: Color) -> Material:
 	if color == ROAD:
-		var asphalt := super.finish(color) as ShaderMaterial
-		asphalt.set_shader_parameter("terminal", true)
-		return asphalt
+		return surface_material(preload("res://arenas/terminal/pavement.gdshader"))
 	if color == ALLOY:
 		var plates := ShaderMaterial.new()
-		plates.shader = preload("res://arenas/shipyard.gdshader")
+		plates.shader = preload("res://arenas/terminal/shipyard.gdshader")
 		plates.set_shader_parameter("grain", grain)
 		return plates
 	return super.finish(color)

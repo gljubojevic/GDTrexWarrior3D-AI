@@ -2,15 +2,15 @@
 
 ## Resume here
 
-**25 December 2026 · Milestone 23 in progress.** Compare [five environment concepts](art_concept/index.html#rain-market) with the [playable scale test](progress_diary/index.html#terminal). Open [terminal.tscn](combat/terminal.tscn) and press F6 for the 768 × 1,152 m duel. F5 retains the 192 × 288 m district.
+**25 December 2026 · Milestone 23 complete.** The [Industrial Waterfront studies](art_concept/index.html#waterfront-dry) combine Ironworks, Rain Market and Leviathan. Compare [dry and rainy surfaces](art_concept/index.html#waterfront-rain) with the [playable scale test](progress_diary/index.html#terminal). F5 starts the [district](arenas/district/duel.tscn). Open [Terminal](arenas/terminal/terminal.tscn) for the 768 × 1,152 m duel.
 
-**Editor check** — Terminal now builds its geometry in the Godot 4.8 viewport. Flight was verified through Godot Advanced. If the editor shows the old `cell_metres` error, save your work and use **Project → Reload Current Project**.
+**Next step** — Start milestone 24 in [arenas/industrial_waterfront/](arenas/industrial_waterfront/README.md) on the current branch. Block out the hall, elevated shortcut and quay using the shared duel template. Test pursuit and full-speed clearances in all three views before detailing one structural bay. Preserve the two playable arenas as independent references.
 
-**Next step** — Make matched dry and rainy studies of a larger B / 01 approach. Combine the open waterfront from [Rain Market](art_concept/12_rain_market.png) with the broad industrial entrance and rising flank from [Ironworks](art_concept/13_ironworks.png). Keep the close chase camera, human-scale props and long views beyond cover. Use [Blue hour](art_concept/03_blue_hour.png) as the lighting target.
+**Editor note** — If an open scene still shows the old road material or a `cell_metres` error, save work and use **Project → Reload Current Project**.
 
 The [work log](WORKLOG.md) records previous steps and checks. The milestones below are proposed work. Adjust them as playtests and user decisions change the design.
 
-**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–23. Add at least two distinct screenshots per new stage.
+**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–23b. Add at least two distinct screenshots per new stage.
 
 ## First playable match
 
@@ -159,17 +159,18 @@ The current district is a playable prototype. Its flat façades, repeated neon g
 
 Keep the stage 22 blockout available for movement, combat and performance comparisons. Build the detailed replacement one stretch at a time. Review the [rendering targets](README.md#environment-rendering-targets) from moving gameplay cameras before extending the work to other routes.
 
-### 23. Environment concept art and material studies (in progress)
+### 23. Environment concept art and material studies
 
 - [x] Compare the [rooftop](art_concept/01_rooftop.png) and [street pursuit](art_concept/02_pursuit.png) proportions with B / 01. Explore [five larger settings](art_concept/index.html#rain-market) with open horizons, longer sightlines and islands of cover.
 - [x] Prototype a larger arena separately from B / 01. Compare room to maneuver at 220 km/h using the same ship, camera and flight settings.
 
-- [ ] Frame the same boulevard and broken warehouse entrance in dry weather and rain. Keep the camera, time of day and geometry fixed so the change in surface response is easy to judge.
-- [ ] Study the interior under the crane, the ruined shortcut and the wider city skyline. Show how beams carry the roof, where masonry has collapsed and how streets drain. Keep both warehouse approaches legible.
-- [ ] Produce close-ups of asphalt, cracked concrete, bare and painted steel, corrosion, molded plastic and neon fixtures. Identify which details need geometry, textures or decals. Archive the numbered studies in the [concept gallery](art_concept/index.html).
+- [x] Compare the same [approach in dry weather and rain](art_concept/index.html#waterfront-rain) at blue hour. The images are concept references. Small details vary between frames.
+- [x] Study the [crane hall](art_concept/index.html#crane-hall), broken railway, high shortcut, harbor drains and [skyline](art_concept/index.html#high-flank).
+- [x] Capture [surface details](art_concept/index.html#waterfront-materials) and separate geometry, texture and decal work in the [arena brief](arenas/industrial_waterfront/README.md).
 
 ### 24. Modular architecture and PBR materials
 
+- [ ] Verify the three Industrial Waterfront routes in a removable blockout. Begin at four metres per navigation cell, with 90–120 m clear routes and a turning apron at least 160 m wide. Check the crane opening, shortcut crest and quay turn with a moving pilot and a pursuing drone.
 - [ ] Build reusable Blender assets for structural bays, damaged concrete edges, roof trusses, crane machinery, ducts, conduits, catwalks and signs. Model silhouette changes and bevels. Keep simplified collision separate from render meshes.
 - [ ] Create a physically based rendering (PBR) material library from original or licensed high-resolution sources. Record source, license and real-world scale. Set up base color, normal, roughness, metallic and ambient occlusion maps where appropriate, plus emission masks for lights and signs.
 - [ ] Compare materials on actual mesh sections in neutral light and under the blue street and warm warehouse lights. Test near the ground and at flight speed for obvious tiling, texture stretching, shimmer and lost detail.
@@ -177,7 +178,7 @@ Keep the stage 22 blockout available for movement, combat and performance compar
 ### 25. Cinematic playable boulevard and warehouse
 
 - [ ] Carry the terminal scale test into the rolling terrain. Start with 90–120 m clear routes and turning aprons at least 160 m across. Compare them against the narrower B / 01 route at 220 km/h. Keep long horizons open between distinct landmarks, with short covered shortcuts and enough cover for a pilot to break pursuit.
-- [ ] Assemble both B / 01 lanes with the new assets. Preserve the crest jump, shield pad, entry clearance and pursuit routes. Check the buildings in neutral light before adding effects.
+- [ ] Assemble the Industrial Waterfront approaches with the new assets. Preserve the crest jump, shield pad, entry clearance and pursuit routes. Check the buildings in neutral light before adding effects.
 - [ ] Link rain, local exposure and surface wetness. Start with rough dry asphalt. Darken exposed pavement and concrete, reduce roughness unevenly and collect water in low spots. Let surfaces dry gradually after rain stops. Test dry sheltered areas, roof openings and runoff at the entrance.
 - [ ] Drive rain impacts, ripples, spray and windshield drops from local conditions. Tie spray to speed, hover height and water on the road. Place steam at vents and drifting dust in interior light shafts.
 - [ ] Tune lighting and reflections, then color grading and bloom. Test depth of field on deliberate focus shots and adjustable motion blur at speed. Keep HUD text, drones, projectiles, openings and landing edges readable in all three views.

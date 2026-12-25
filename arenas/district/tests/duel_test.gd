@@ -42,7 +42,7 @@ func reset_round() -> void:
 
 
 func run() -> void:
-	duel = preload("res://combat/duel.tscn").instantiate()
+	duel = preload("res://arenas/district/duel.tscn").instantiate()
 	root.add_child(duel)
 	await physics_frame
 	await physics_frame

@@ -1,10 +1,9 @@
-[gd_scene format=3 uid="uid://gujnitmkd6bl"]
+[gd_scene format=3]
 
-[ext_resource type="Script" uid="uid://wtyb0yen1ojn" path="res://arenas/district.gd" id="1"]
 [ext_resource type="PackedScene" path="res://vehicles/attack_craft.tscn" id="2"]
 [ext_resource type="Script" uid="uid://b62uwvrrcx3bh" path="res://ui/instruments.gd" id="3"]
 
-[ext_resource type="Script" path="res://arenas/weather.gd" id="4"]
+[ext_resource type="Script" uid="uid://bsuntds4w7l3e" path="res://arenas/shared/weather.gd" id="4"]
 
 [sub_resource type="ProceduralSkyMaterial" id="Dusk"]
 sky_top_color = Color(0.055, 0.089, 0.23, 1)
@@ -48,10 +47,8 @@ shadow_enabled = true
 directional_shadow_max_distance = 145.0
 
 [node name="District" type="StaticBody3D" parent="." unique_id=1924727672]
-script = ExtResource("1")
 
 [node name="Craft" parent="." unique_id=1061148712 instance=ExtResource("2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 2.4, 55)
 
 [node name="Instruments" type="Control" parent="." unique_id=606387641]
 layout_mode = 3

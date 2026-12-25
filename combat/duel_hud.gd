@@ -1,7 +1,7 @@
 extends Control
 
 const Instruments = preload("res://ui/instruments.gd")
-const Arena = preload("res://arenas/arena_base.gd")
+const Arena = preload("res://arenas/shared/arena_base.gd")
 const Duel = preload("res://combat/duel.gd")
 const CYAN := Color("71faff")
 const RED := Color("ff5269")

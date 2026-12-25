@@ -1,7 +1,7 @@
 @tool
-extends "res://arenas/arena_base.gd"
+extends "res://arenas/shared/arena_base.gd"
 
-const Road = preload("res://arenas/boulevard_road.gd")
+const Road = preload("res://arenas/district/boulevard_road.gd")
 const DEPOTS := [
 	Rect2(-65, -44, 5, 88), Rect2(60, -44, 5, 88),
 	Rect2(-64, -102, 14, 22), Rect2(50, -102, 14, 22),
@@ -10,11 +10,25 @@ const DEPOTS := [
 ]
 
 
+func draw_map(canvas: Control, origin: Vector2) -> void:
+	for lot: Rect2 in DEPOTS:
+		canvas.draw_rect(Rect2(origin + lot.position, lot.size), Color("546576"))
+	canvas.draw_rect(Rect2(origin - Vector2(16, 42), Vector2(32, 84)), Color("546576"))
+	canvas.draw_rect(Rect2(origin + Vector2(-57, 13), Vector2(14, 22)), Color("ffaf46"))
+	for z in [-39, 3]:
+		canvas.draw_line(origin + Vector2(-60, z), origin + Vector2(-50, z), Color("71faff"), 3)
+		canvas.draw_line(origin + Vector2(-18, z), origin + Vector2(-16, z), Color("71faff"), 3)
+	for z in [-22, 26]:
+		var at := origin + Vector2(38, z)
+		for side in [-1, 1]:
+			canvas.draw_line(at + Vector2(11 * side, 0), at + Vector2(22 * side, 0), Color("ff74be"), 3)
+
+
 func _ready() -> void:
 	prepare_grain()
 	var road := Road.new()
 	add_child(road)
-	road.build(self, HALF, finish(ROAD))
+	road.build(self, HALF, surface_material(preload("res://arenas/district/pavement.gdshader")))
 	block(Vector3(0, 13, 0), Vector3(32, 30, 84), WALL)
 	for sign_x in [-1, 1]:
 		block(Vector3((HALF.x + 1) * sign_x, 10, 0), Vector3(2, 20, HALF.y * 2 + 4), DARK)

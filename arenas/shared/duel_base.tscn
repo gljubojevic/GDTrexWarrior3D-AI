@@ -1,6 +1,6 @@
-[gd_scene format=3 uid="uid://bb1ri51uctbvq"]
+[gd_scene format=3]
 
-[ext_resource type="PackedScene" uid="uid://gujnitmkd6bl" path="res://arenas/flight_loop.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://arenas/shared/flight_base.tscn" id="1"]
 [ext_resource type="Script" uid="uid://e3htf0e27prt" path="res://combat/duel.gd" id="2"]
 [ext_resource type="PackedScene" path="res://combat/sentinel.tscn" id="3"]
 [ext_resource type="Script" uid="uid://coobi8rpyipwm" path="res://combat/duel_hud.gd" id="4"]
@@ -17,7 +17,6 @@ process_physics_priority = 1
 script = ExtResource("2")
 
 [node name="Sentinel" parent="." index="5" unique_id=1930386533 instance=ExtResource("3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32, 4.05, -18)
 
 [node name="Effects" type="Node3D" parent="." index="6" unique_id=1035711752]
 
@@ -32,12 +31,9 @@ mouse_filter = 2
 script = ExtResource("4")
 
 [node name="ShieldPad" type="Node3D" parent="."]
-position = Vector3(-24, -1.5, 29)
-radius = 4.0
 script = ExtResource("5")
 
 [node name="PowerCell" type="Area3D" parent="."]
-position = Vector3(-45, 3.05, -12)
 collision_layer = 8
 collision_mask = 0
 monitoring = false

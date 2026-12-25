@@ -23,7 +23,7 @@ func reset() -> void:
 
 
 func run() -> void:
-	duel = preload("res://combat/terminal.tscn").instantiate()
+	duel = preload("res://arenas/terminal/terminal.tscn").instantiate()
 	root.add_child(duel)
 	await physics_frame
 	await physics_frame

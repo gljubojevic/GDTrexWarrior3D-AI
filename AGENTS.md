@@ -19,6 +19,8 @@ These instructions apply throughout the repository. Read [README.md](README.md) 
 
 ## Godot development
 
+- Work on the current branch. Do not create feature branches. Use one self-contained `arenas/<arena_name>/` folder for each arena, including its playable scenes, scripts, meshes, materials, textures, shaders, tests and local licenses. Keep arena-specific editable sources in its `art_source/` subfolder with a `.gdignore`.
+- Inherit from `arenas/shared/flight_base.tscn` or `arenas/shared/duel_base.tscn`. Keep common resources in `arenas/shared/` and let each arena own its layout, spawns and map. Never preload another arena from an arena or shared code. Check that removing an optional arena leaves the others playable. Switch the project main scene first if retiring the default.
 - Target Godot 4.8 with Forward+ and Jolt Physics. Preserve project settings unrelated to the task.
 - Prefer typed GDScript. Use snake_case for files, functions, and variables, and PascalCase for classes and node names.
 - Group scenes, scripts, and resources by feature as they appear, for example `res://vehicles/`, `res://arenas/`, and `res://ui/`. Keep reusable scenes independently testable.

@@ -11,7 +11,7 @@ func _initialize() -> void:
 
 func run() -> void:
 	var ruins := "--ruins" in OS.get_cmdline_user_args()
-	var route := preload("res://combat/duel.tscn") if ruins else preload("res://arenas/flight_loop.tscn")
+	var route := preload("res://arenas/district/duel.tscn") if ruins else preload("res://arenas/district/flight_loop.tscn")
 	var scene := route.instantiate()
 	root.add_child(scene)
 	var craft: Flight = scene.get_node("Craft")

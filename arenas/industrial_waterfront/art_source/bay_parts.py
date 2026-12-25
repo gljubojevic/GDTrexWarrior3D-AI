@@ -47,7 +47,7 @@ def xyz(x, y, z):
     return Vector((x, -z, y))
 
 
-def part(name, mat, pos, size, bevel=.015, angle=0, sides=0, chip=False):
+def part(name, mat, pos, size, bevel=.015, angle=0, sides=0, chip=0.0):
     mesh = bpy.data.meshes.new(name)
     bm = bmesh.new()
     if sides:
@@ -59,9 +59,18 @@ def part(name, mat, pos, size, bevel=.015, angle=0, sides=0, chip=False):
         if sides:
             v.co = Vector((v.co.z, v.co.y, -v.co.x))
         v.co = Vector((v.co.x*size[0], v.co.y*size[2], v.co.z*size[1]))
-        if chip and v.co.x > 0 and v.co.z > 0 and v.co.y < 0:
-            v.co.x -= .09
-            v.co.z -= .085
+    if chip:
+        # Fracture the exposed top corner before rounding the remaining edges.
+        # The sign selects the end of the slab. The depth is in metres.
+        corner = next(v for v in bm.verts if v.co.x > 0 and v.co.z > 0 and v.co.y*chip < 0)
+        origin = corner.co.copy()
+        cut = bmesh.ops.bevel(bm, geom=[corner], affect='VERTICES',
+                              offset=abs(chip), segments=1)
+        for v in cut["verts"]:
+            if v.co.y != origin.y:
+                v.co.y = origin.y + 1.65*(v.co.y-origin.y)
+            if v.co.x != origin.x:
+                v.co.x = origin.x + .68*(v.co.x-origin.x)
     if bevel:
         bmesh.ops.bevel(bm, geom=list(bm.edges), offset=bevel, segments=2, clamp_overlap=True)
     bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))

@@ -2,6 +2,7 @@
 extends "res://arenas/shared/arena_base.gd"
 
 const BAY_Z := 224
+const BAY_WALL := -52.0
 const CELL := 4
 const END := HALF.y * CELL
 const AMBER := Color("ea8126")
@@ -46,7 +47,9 @@ func draw_map(canvas: Control, origin: Vector2) -> void:
 
 func finish(color: Color) -> Material:
 	if color == ROAD:
-		return surface_material(preload("res://arenas/industrial_waterfront/waterfront.gdshader"))
+		var asphalt := surface_material(preload("res://arenas/industrial_waterfront/waterfront.gdshader"))
+		asphalt.set_shader_parameter("drain_center", Vector2(BAY_WALL + 1.983, BAY_Z))
+		return asphalt
 	return super.finish(color)
 
 
@@ -64,9 +67,11 @@ func pier(x: int, z: int, width: int, depth: int, height: int) -> void:
 func crane_hall() -> void:
 	var bay: CollisionShape3D = preload("res://arenas/industrial_waterfront/crane_bay.tscn").instantiate()
 	var size: Vector3 = bay.shape.size
-	bay.position = Vector3(-52 + size.x / 2, size.y / 2, BAY_Z)
+	bay.position = Vector3(BAY_WALL + size.x / 2, size.y / 2, BAY_Z)
 	add_child(bay)
-	map_blocks.append(Rect2(-52, bay.position.z - size.z / 2, size.x, size.z))
+	map_blocks.append(Rect2(BAY_WALL, bay.position.z - size.z / 2, size.x, size.z))
+	for offset in [-6, 6]:
+		pool(Vector3(BAY_WALL + 1.86, 1.1, BAY_Z + offset), Color("55dfff"), 2.8, 0.72)
 	pool(Vector3(-46, 5, BAY_Z), Color("ffbe7a"), 19, 3.2)
 	block(Vector3(0, 37, 0), Vector3(104, 2, 512), IRON)
 	for z in range(-256, 257, 32):

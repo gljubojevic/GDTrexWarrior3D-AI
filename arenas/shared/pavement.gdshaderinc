@@ -11,6 +11,9 @@ void fragment() {
 	float wear = texture(grain, road * .076).r;
 	float pools = texture(grain, road * vec2(.014, .022)).r;
 	float wet = smoothstep(.44, .56, pools * .7 + wear * .3 + (grit - .5) * .12);
+#ifdef LOCAL_WETNESS
+	wet = max(wet, local_wetness(road, grit, wear, aggregate));
+#endif
 	vec2 edge = abs(fract(road / vec2(5., 8.)) - .5);
 	float joint = smoothstep(.493, .499, max(edge.x, edge.y));
 	float paint = lane_markings(road);

@@ -5,7 +5,7 @@ import sys
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).parent))
-from bay_parts import begin, export, part, paint, iron, rim, stone, black, cyan, white, amber
+from bay_parts import begin, export, material, part, paint, iron, rim, stone, black, cyan, white, amber
 
 begin("Quay crane | 32 m")
 
@@ -86,13 +86,22 @@ for z in (-6, 6):
                 part("Stencil", white, (.93, 12.85+v, z+offset+h),
                      (.04, .27, 1.6) if not h else (.04, 1.23, .27), .012)
 
+# The drain is a shallow trough above the existing road plane.
+grate = material("DrainSteel", (.19, .145, .109), .44, .75)
+fractures = {0: .19, 2: -.12, 3: .24, 6: .16, 8: -.21, 10: .23, 12: -.14, 14: .18}
 for i in range(16):
     z = i*2-15
-    part("Kerb", stone, (.69, .88, z), (1.38, 1.76, 1.986), .044, chip=i%3 == 0)
-    part("Safety stripe", paint, (1.387, .32, z), (.02, .12, 1.96), .005)
-    part("Sill", stone, (1.59, .083, z), (.49, .17, 1.984), .035)
-    part("Drain", black, (1.6, .17, z), (.38, .025, 1.81), .008)
+    part("Kerb", stone, (.69, .88, z), (1.38, 1.76, 1.986), .025,
+         chip=fractures.get(i, 0))
+    part("Drain bed", black, (1.683, .007, z), (.6, .012, 1.985), .003)
+    for side in (-1, 1):
+        part("Frame", grate, (1.683 + side*.267, .03, z), (.066, .06, 1.985), .009)
+        part("End cap", grate, (1.683, .03, z+side*.94), (.48, .06, .105), .009)
+        for dx in (-.18, .18):
+            head = part("Anchor", rim, (1.683+dx, .063, z+side*.94),
+                        (.014, .061, .061), .003, sides=6)
+            head.rotation_euler.y = pi/2
     for j in range(12):
-        part("Grate", iron, (1.6, .195, z-.825+j*.15), (.41, .045, .062), .01)
+        part("Grate", grate, (1.683, .038, z-.825+j*.15), (.48, .048, .064), .009)
 
 export("crane_bay")

@@ -5,7 +5,6 @@ uniform vec3 tint : source_color;
 uniform float metal;
 uniform float base_roughness;
 uniform bool painted;
-uniform bool concrete;
 uniform bool bridge;
 varying vec3 location;
 varying vec3 face;
@@ -52,12 +51,10 @@ void fragment() {
 		ALBEDO = mix(ALBEDO, vec3(0.18, 0.034, 0.004), rust * 0.83);
 	}
 	METALLIC = mix(metal, 0.84, wear);
-	float damp = concrete ? 1.0 - smoothstep(0.1, 0.62, location.y + 0.24 * stain) : 0.0;
-	ROUGHNESS = clamp(base_roughness + 0.34 * (grit - 0.5) - 0.42 * damp, 0.15, 0.96);
-	ALBEDO *= 1.0 - 0.35 * damp;
+	ROUGHNESS = clamp(base_roughness + 0.34 * (grit - 0.5), 0.15, 0.96);
 	AO = 0.78 + 0.22 * smoothstep(0.12, 0.56, grit);
 	vec2 slope = vec2(grit - grain_x, grit - grain_y);
 	vec3 bump = axis.y > max(axis.x, axis.z) ? vec3(slope.x, 0.0, slope.y) :
 			(axis.x > axis.z ? vec3(0.0, slope.y, slope.x) : vec3(slope, 0.0));
-	NORMAL = normalize(NORMAL + mat3(VIEW_MATRIX * MODEL_MATRIX) * bump * (concrete ? 1.15 : 0.38));
+	NORMAL = normalize(NORMAL + mat3(VIEW_MATRIX * MODEL_MATRIX) * bump * 0.38);
 }

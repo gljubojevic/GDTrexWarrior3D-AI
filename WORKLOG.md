@@ -457,3 +457,12 @@ Added the standalone server to the [recommended MCP servers](README.md#recommend
 ## 25 December 2026 — Commit message preference
 
 Recorded the request in AGENTS.md to propose a Git commit message after each finished step. Checked local links and Git whitespace. The planned curb and drain work remains next.
+
+## 25 December 2026 — Bay 01 curb and drain
+
+1. Resumed from clean checkpoint `f64a23d`. Reviewed the surface reference and inspected a fresh Blender factory scene. The old grate stood about 20 cm high. Rebuilt it with a lower bed, steel frames, anchor bolts and 62 mm high bars. Cut corner facets on eight concrete slabs and removed the separate solid paint strips. Blender reported a thumbnail cache write error but exported the editable collection and GLB.
+2. Added an arena-local curb shader for aggregate relief, stripe wear, steel corrosion and damp concrete. The Waterfront pavement supplies a local wetness mask through an optional shared shader hook. The Jolt collision shape is unchanged. Initial Godot 4.8 import and the nine-surface mesh inspection passed.
+3. Reopened crane_bay.blend in Blender 5.3.1, checked the cut vertices and confirmed 690 editable objects. The first inspection showed speckled rust. Reduced its contrast and added localized cyan lamp lighting. Rendered matching close views and 220 km/h passes under neutral and evening lighting. Added six [24d frames](progress_diary/index.html#curb) to the diary.
+4. Extended tests/waterfront_test.gd to verify the two curb surfaces, shader selection, 62 mm grate profile and width inside the collision box. Godot 4.8 headless import and Waterfront tests passed in the working project and in a Waterfront-only copy. Opened the isolated scene in the editor. Both older arenas launched graphically without shader errors. Flight, duel, tactics and Terminal tests passed in a separate clean copy containing the updated shared code and no Waterfront.
+5. Compared the same 1920 × 1080 Forward+ benchmark on Apple M4 Pro with VSync disabled, fixed 60 fps simulation and 336 samples after warmup. Median / p95 times were 8.333 / 8.487 ms on f64a23d and 8.335 / 8.603 ms after the changes. Single runs on one path.
+6. Updated both READMEs and PLAN.md. Playwright checked both galleries at 1440 and 390 px, including 286 links, images, enlarged views and comparison controls. Checked Markdown file paths and Git whitespace. Next up are weld relief, corrosion streaks and lamp finishes.

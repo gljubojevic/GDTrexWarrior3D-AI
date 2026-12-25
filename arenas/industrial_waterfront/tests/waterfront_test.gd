@@ -36,7 +36,24 @@ func run() -> void:
 	var bounds := model.global_transform * model.get_aabb()
 	check(bounds.position.distance_to(Vector3(-52, 0, 208)) < 0.1, "Bay floor pivot")
 	check(bounds.size.distance_to(Vector3(2.46, 28, 32)) < 0.15, "Bay scale")
-	check(model.mesh.get_surface_count() == 8, "Bay material slots")
+	check(model.mesh.get_surface_count() == 9, "Bay material slots")
+	var curb_surfaces := 0
+	for i in model.mesh.get_surface_count():
+		var slot := model.mesh.surface_get_material(i).resource_name
+		if slot not in ["Aggregate", "DrainSteel"]:
+			continue
+		curb_surfaces += 1
+		var finish := model.get_active_material(i) as ShaderMaterial
+		check(finish != null and finish.shader == preload("res://arenas/industrial_waterfront/curb.gdshader")
+			and finish.get_shader_parameter("drain") == (slot == "DrainSteel"), "Curb finish " + slot)
+		if slot == "DrainSteel":
+			var bars: PackedVector3Array = model.mesh.surface_get_arrays(i)[Mesh.ARRAY_VERTEX]
+			var grate := AABB(bars[0], Vector3.ZERO)
+			for point in bars:
+				grate = grate.expand(point)
+			check(absf(grate.end.y - 0.062) < 0.003 and grate.size.z > 31.9, "Grate profile")
+			check(grate.end.x < bay.shape.size.x, "Grate inside bay collision")
+	check(curb_surfaces == 2, "Concrete and drain surfaces")
 	var ray := PhysicsRayQueryParameters3D.create(Vector3(-45, 3, 224), Vector3(-54, 3, 224), 1)
 	var hit := pilot.get_world_3d().direct_space_state.intersect_ray(ray)
 	check(not hit.is_empty() and is_equal_approx(hit.position.x, -49.9), "Bay collision face")

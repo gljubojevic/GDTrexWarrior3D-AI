@@ -27,13 +27,22 @@ void fragment() {
 	// The columns repeat every 12 m. Corrosion collects below the two
 	// bolt rows on each splice plate and chips expose the rolled edge.
 	float column = abs(mod(location.z + 6.0, 12.0) - 6.0);
-	float row = mod(location.y - 2.4 + 0.4, 2.25) - 0.4;
+	float row = location.y - (location.y < 3.94 ? 2.4 : 4.65);
 	float dy = min(abs(row), abs(row - 0.8));
 	float dx = abs(column - 0.51);
 	float joint = step(1.70, location.x) * step(1.85, location.y) * step(location.y, 5.98);
 	float edge = 1.0 - smoothstep(0.0, 0.085, abs(column - 0.82));
 	float ring = 1.0 - smoothstep(0.22, 0.36, length(vec2(dx, dy)));
 	float rust = joint * ring * smoothstep(0.28, 0.61, stain + grit * 0.22);
+	if (painted && !bridge) {
+		// Gravity streaks start under each washer and stop at the seat.
+		float fall = row > 0.0 ? 0.8 - row : -row;
+		float run = smoothstep(0.13, 0.24, fall) * (1.0 - smoothstep(0.34, row > 0.0 ? 0.73 : 0.53, fall));
+		float trails = texture(grain, location.zy / vec2(0.71, 8.0)).r;
+		float width = 0.14 - 0.1 * clamp(fall, 0.0, 0.75);
+		float drip = 1.0 - smoothstep(width * 0.36, width, dx + 0.065 * (stain - 0.5));
+		rust = max(rust, joint * run * drip * smoothstep(0.24, 0.67, trails + 0.1 * flakes));
+	}
 	if (bridge) {
 		// Rust follows the six splice plates and the lower flange.
 		float seam = abs(mod(location.x, 16.0) - 8.0);
@@ -50,8 +59,8 @@ void fragment() {
 	if (painted) {
 		ALBEDO = mix(ALBEDO, vec3(0.18, 0.034, 0.004), rust * 0.83);
 	}
-	METALLIC = mix(metal, 0.84, wear);
-	ROUGHNESS = clamp(base_roughness + 0.34 * (grit - 0.5), 0.15, 0.96);
+	METALLIC = mix(metal, 0.84, wear) * (1.0 - 0.74 * rust);
+	ROUGHNESS = clamp(base_roughness + 0.34 * (grit - 0.5) + 0.19 * rust, 0.15, 0.96);
 	AO = 0.78 + 0.22 * smoothstep(0.12, 0.56, grit);
 	vec2 slope = vec2(grit - grain_x, grit - grain_y);
 	vec3 bump = axis.y > max(axis.x, axis.z) ? vec3(slope.x, 0.0, slope.y) :

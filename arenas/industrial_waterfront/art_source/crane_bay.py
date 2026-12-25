@@ -8,6 +8,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 from bay_parts import begin, export, material, part, paint, iron, rim, stone, black, cyan, white, amber
 
 begin("Quay crane | 32 m")
+weld = material("WeldSteel", (.31, .29, .265), .39, .87)
+housing = material("LampPolymer", (.035, .043, .055), .52)
 
 
 def bolt(x, y, z, r):
@@ -21,7 +23,7 @@ def brace(x, y, z, dy, dz, width, finish):
 
 def fixture(z):
     part("Gasket", black, (1.42, 1.13, z), (.17, .51, 2.74), .073)
-    part("Housing", iron, (1.51, 1.13, z), (.18, .44, 2.63), .055)
+    part("Housing", housing, (1.51, 1.13, z), (.18, .44, 2.63), .055)
     part("Lens recess", black, (1.595, 1.13, z), (.05, .29, 2.31), .021)
     part("Diffuser", cyan, (1.625, 1.13, z), (.05, .18, 2.22), .023)
     for sign in (-1, 1):
@@ -67,7 +69,7 @@ for z in (-12, 0, 12):
         part("Splice plate", paint, (1.66, y, z), (.17, 1.93, 1.65), .04)
     for sign in (-1, 1):
         for y in (2.81, 5.01):
-            part("Weld", rim, (1.62, y, z+sign*.832), (.12, 1.91, .095), .038)
+            part("Weld", weld, (1.687, y, z+sign*.834), (.145, 1.91, .112), .052)
     for y in (3.83, 4.04, 25.98):
         part("Seat", rim, (1.25, y, z), (1.52, .16, 2.1), .032)
     part("Bearing", iron, (1.5, 27, z), (1.92, 1.05, 2.56), .08)

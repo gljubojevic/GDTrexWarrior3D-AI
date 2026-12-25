@@ -1,6 +1,8 @@
 @tool
 extends Node3D
 
+const WELD := preload("res://arenas/industrial_waterfront/weld.gdshader")
+const LAMP := preload("res://arenas/industrial_waterfront/bay_lamp.gdshader")
 const CURB := preload("res://arenas/industrial_waterfront/curb.gdshader")
 const FINISH := preload("res://arenas/industrial_waterfront/bay_finish.gdshader")
 
@@ -13,18 +15,25 @@ func _ready() -> void:
 	var grain: NoiseTexture2D = preload("res://arenas/industrial_waterfront/grain.tres")
 	for i in model.mesh.get_surface_count():
 		var base := model.mesh.surface_get_material(i) as StandardMaterial3D
-		if base.emission_enabled:
+		var slot := base.resource_name
+		if base.emission_enabled and (bridge or slot != "Frost"):
 			continue
 		var surface := ShaderMaterial.new()
-		var curb := base.resource_name in ["Aggregate", "DrainSteel"]
-		surface.shader = CURB if curb else FINISH
+		match slot:
+			"WeldSteel":
+				surface.shader = WELD
+			"LampPolymer", "Frost":
+				surface.shader = LAMP
+				surface.set_shader_parameter("diffuser", slot == "Frost")
+			"Aggregate", "DrainSteel":
+				surface.shader = CURB
+				surface.set_shader_parameter("drain", slot == "DrainSteel")
+			_:
+				surface.shader = FINISH
+				surface.set_shader_parameter("bridge", bridge)
+				surface.set_shader_parameter("metal", base.metallic)
+				surface.set_shader_parameter("base_roughness", base.roughness)
+				surface.set_shader_parameter("painted", slot in ["Ochre", "Stencil"])
 		surface.set_shader_parameter("grain", grain)
 		surface.set_shader_parameter("tint", base.albedo_color)
-		if curb:
-			surface.set_shader_parameter("drain", base.resource_name == "DrainSteel")
-		else:
-			surface.set_shader_parameter("bridge", bridge)
-			surface.set_shader_parameter("metal", base.metallic)
-			surface.set_shader_parameter("base_roughness", base.roughness)
-			surface.set_shader_parameter("painted", base.resource_name in ["Ochre", "Stencil"])
 		model.set_surface_override_material(i, surface)

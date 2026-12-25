@@ -22,6 +22,30 @@ func reset() -> void:
 	duel.craft._unhandled_input(event)
 
 
+func check_finishes(model: MeshInstance3D, bridge: MeshInstance3D) -> void:
+	var expected := {
+		"WeldSteel": preload("res://arenas/industrial_waterfront/weld.gdshader"),
+		"LampPolymer": preload("res://arenas/industrial_waterfront/bay_lamp.gdshader"),
+		"Frost": preload("res://arenas/industrial_waterfront/bay_lamp.gdshader"),
+	}
+	for i in model.mesh.get_surface_count():
+		var slot := model.mesh.surface_get_material(i).resource_name
+		if not expected.has(slot):
+			continue
+		var finish := model.get_active_material(i) as ShaderMaterial
+		check(finish != null and finish.shader == expected[slot], "Bay finish " + slot)
+		if slot != "WeldSteel" and finish != null:
+			check(finish.get_shader_parameter("diffuser") == (slot == "Frost"), "Lens mask " + slot)
+		expected.erase(slot)
+	check(expected.is_empty(), "Missing bay finish")
+	for i in bridge.mesh.get_surface_count():
+		var base := bridge.mesh.surface_get_material(i)
+		if base.resource_name == "Frost":
+			check(bridge.get_active_material(i) == base, "Overhead marker must keep its own emission")
+			return
+	check(false, "Missing crane marker")
+
+
 func run() -> void:
 	duel = preload("res://arenas/industrial_waterfront/waterfront.tscn").instantiate()
 	root.add_child(duel)
@@ -36,7 +60,7 @@ func run() -> void:
 	var bounds := model.global_transform * model.get_aabb()
 	check(bounds.position.distance_to(Vector3(-52, 0, 208)) < 0.1, "Bay floor pivot")
 	check(bounds.size.distance_to(Vector3(2.46, 28, 32)) < 0.15, "Bay scale")
-	check(model.mesh.get_surface_count() == 9, "Bay material slots")
+	check(model.mesh.get_surface_count() == 11, "Bay material slots")
 	var curb_surfaces := 0
 	for i in model.mesh.get_surface_count():
 		var slot := model.mesh.surface_get_material(i).resource_name
@@ -58,6 +82,7 @@ func run() -> void:
 	var hit := pilot.get_world_3d().direct_space_state.intersect_ray(ray)
 	check(not hit.is_empty() and is_equal_approx(hit.position.x, -49.9), "Bay collision face")
 	var bridge: MeshInstance3D = duel.get_node("District/OverheadCrane/Structure/RoofChord")
+	check_finishes(model, bridge)
 	var span := bridge.global_transform * bridge.get_aabb()
 	check(absf(span.get_center().z - bounds.get_center().z) < 0.01, "Bearing alignment")
 	check(absf(span.position.y - 17.8) < 0.01 and absf(span.end.y - 36) < 0.01, "Hook and roof height")

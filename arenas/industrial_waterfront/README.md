@@ -24,13 +24,19 @@ Compare the [inspection views](../../progress_diary/index.html#overhead-crane) w
 
 [Bay 01](crane_bay.tscn) sits on the west wall at Z = 224 m, beneath the entrance crane. Its 2.1 m deep collision box leaves 101.9 m between collision faces. The [route test](tests/waterfront_test.gd) also flies past the bay at X = −45 m with one metre of clearance in each view.
 
-Compare the [rendered samples](../../progress_diary/index.html#crane-bay) with the [surface study](../../art_concept/21_waterfront_materials.png). The table records the design targets. Dedicated weld normals and individual lamp scuffs are still pending.
+Compare the [rendered samples](../../progress_diary/index.html#crane-bay) with the [surface study](../../art_concept/21_waterfront_materials.png). The table lists the details on the first module.
 
 | Part | Geometry | Surface and decals |
 |---|---|---|
 | Quay | Curb lip, broken corners and drain bars | Aggregate relief, worn paint and a wet strip beside the drain |
 | Crane | Flange bevels, gusset plates and bolt heads | Weld normals, separate rough paint and exposed steel, rust below bolts |
 | Lamp | Polymer housing, flexible conduit and diffuser | Grain, scuffs and a narrow emission mask behind the diffuser |
+
+### Welds and lamps
+
+The [inspection and flight views](../../progress_diary/index.html#bay-finishes) compare the joint and lamp under neutral and evening light. The [weld shader](weld.gdshader) varies the surface normal along each raised seam at a nominal 44 mm pitch. It fades the ridges as their spacing approaches the size of a pixel. The [plate shader](bay_finish.gdshader) places rust below the washers on the two lower splice plates of each column.
+
+The [lamp shader](bay_lamp.gdshader) projects grain and scratches onto the polymer case. Its emission mask follows the 2.22 m × 0.18 m diffuser, leaving a dim rim around the cyan center. The overhead trolley retains its own cyan material. Keep the WeldSteel, LampPolymer and Frost surface names when re-exporting.
 
 ### Curb and drain
 
@@ -44,7 +50,7 @@ Keep local meshes, materials, shaders and tests here. Put editable Blender sourc
 
 The [editable Blender collection](art_source/crane_bay.blend), [generator](art_source/crane_bay.py), [runtime mesh](crane_bay.glb) and [finish shader](bay_finish.gdshader) are original project assets. No third-party textures or models are used. One Blender unit equals one metre. The 32 m module extends along Z, faces +X and has its origin at the wall on the floor. Keep the Backing mesh name and material slot names when re-exporting. The wrapper owns collision and material overrides.
 
-The bay has seven opaque material slots and two emissive slots. The concrete and drain use their own shader. The other opaque surfaces use Blender base colors, roughness and metallic values. [Seamless grain](grain.tres) uses FastNoiseLite seed 2401 at 1024 × 1024. The shader projects fine relief over 0.62 m, chipped paint over 1.73 m and broad stains over 3.1 × 8 m. It varies color, roughness, metal exposure, normals and ambient occlusion. Separate cyan and amber meshes emit light. The larger PBR library remains in development.
+The bay has nine non-emissive material slots and two emissive slots. Concrete, drain steel, welds and lamps use dedicated shaders. The remaining non-emissive surfaces use Blender base colors, roughness and metallic values. [Seamless grain](grain.tres) uses FastNoiseLite seed 2401 at 1024 × 1024. The shader projects fine relief over 0.62 m, chipped paint over 1.73 m and broad stains over 3.1 × 8 m. It varies color, roughness, metal exposure, normals and ambient occlusion. Separate cyan and amber meshes emit light. The larger PBR library remains in development.
 
 To regenerate the source and GLB from the project root, run `blender --background --factory-startup --python-exit-code 1 --python arenas/industrial_waterfront/art_source/crane_bay.py` with Blender 5.3.1. This overwrites both files, so preserve any manual Blender edits first. Reimport in Godot.
 

@@ -2,15 +2,15 @@
 
 ## Resume here
 
-**25 December 2026 · Milestone 24 in progress.** [Bay 01](progress_diary/index.html#crane-bay), its [entrance crane](progress_diary/index.html#overhead-crane) and the [curb and drain](progress_diary/index.html#curb) are installed in [Industrial Waterfront](arenas/industrial_waterfront/waterfront.tscn). The three routes, close pass and jump beneath the hook passed in all three views. F5 still starts the district.
+**25 December 2026 · Milestone 24 in progress.** The [Bay 01 surface study](progress_diary/index.html#bay-finishes) is complete in [Industrial Waterfront](arenas/industrial_waterfront/waterfront.tscn). The three routes, close pass and jump beneath the hook passed in all three views. F5 still starts the district.
 
-**Next step** — Finish the [Bay 01 surface study](arenas/industrial_waterfront/README.md#first-material-test) with weld relief and corrosion streaks on the crane joint, then add scuffs and a diffuser mask to the lamp. Compare close and moving views in both lighting conditions before repeating the module. No known blockers.
+**Next step** — Turn the [first bay finishes](arenas/industrial_waterfront/README.md#first-material-test) into reusable PBR materials before repeating the module. Start with concrete and painted steel, document physical scale and source, and compare the same close and moving views with the procedural versions. No known blockers.
 
 **Editor note** — If an open scene still shows the old road material or a `cell_metres` error, save work and use **Project → Reload Current Project**.
 
 The [work log](WORKLOG.md) records previous steps and checks. The milestones below are proposed work. Adjust them as playtests and user decisions change the design.
 
-**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–24d. Both offline galleries passed desktop and phone checks on 25 December 2026. Add at least two distinct screenshots per new stage.
+**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–24e. Both offline galleries passed desktop and phone checks on 25 December 2026. Add at least two distinct screenshots per new stage.
 
 ## First playable match
 
@@ -174,6 +174,7 @@ Keep the stage 22 blockout available for movement, combat and performance compar
 - [x] Build the first editable crane bay with a bolted joint, curb, drain, lamp, ducts, walkway and signage. Compare the procedural finishes under neutral and evening lighting and time the approach.
 - [x] Build a reusable entrance crane and roof truss above the first bay with separate collision. Check the retracted hook, drum, end trucks and bearing alignment in the running scene.
 - [x] Refine concrete edges, faded paint, drain bars and wet pavement on the first module without changing collision. Compare close views and 220 km/h passes under neutral and evening lighting.
+- [x] Add weld relief, corrosion streaks, scuffed lamp housings and masked cyan diffusers. Compare close and full-speed passes in neutral and evening lighting.
 - [ ] Create a physically based rendering (PBR) material library from original or licensed high-resolution sources. Record source, license and real-world scale. Set up base color, normal, roughness, metallic and ambient occlusion maps where appropriate, plus emission masks for lights and signs.
 - [ ] Compare materials on actual mesh sections in neutral light and under the blue street and warm warehouse lights. Test near the ground and at flight speed for obvious tiling, texture stretching, shimmer and lost detail.
 

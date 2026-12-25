@@ -423,3 +423,8 @@ Added two muzzle markers under the banking hull and alternated shots in combat/d
 ## 25 December 2026 — Poly Haven MCP
 
 Added the standalone server to the [recommended MCP servers](README.md#recommended-mcp-servers) alongside Blender MCP. Verified the upstream repository and capabilities, local README and plan link targets, and `git diff --check`. Milestone 24 remains next.
+
+## 25 December 2026 — Offline gallery HTML
+
+1. Added explicit head and body tags in the [concept archive](art_concept/index.html) and [progress diary](progress_diary/index.html). Replaced the diary viewer’s source-less image tag with a reusable JavaScript image. Checked tag nesting, unique IDs and coverage of all 123 PNGs.
+2. macOS blocked Chromium in the sandbox. Reran Playwright outside it at 1440 and 390 px. All 254 links and fragment targets resolved. Images, alt text, captions, navigation, horizontal fit, full-resolution viewing, weather controls and diary keyboard wraparound passed. No page errors. Ran `git diff --check`. Milestone 24 remains next.

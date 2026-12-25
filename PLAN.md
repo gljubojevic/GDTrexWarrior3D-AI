@@ -10,7 +10,7 @@
 
 The [work log](WORKLOG.md) records previous steps and checks. The milestones below are proposed work. Adjust them as playtests and user decisions change the design.
 
-**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–23b. Add at least two distinct screenshots per new stage.
+**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–23b. Both offline galleries passed desktop and phone checks on 25 December 2026. Add at least two distinct screenshots per new stage.
 
 ## First playable match
 

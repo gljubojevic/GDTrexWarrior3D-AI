@@ -31,7 +31,27 @@ func run() -> void:
 	check(pilot.position.z == 460 and duel.pad.radius == 7, "Spawn and pad")
 	check(duel.drone.cell(pilot.position) == Vector2i(0, 115), "Grid scale")
 	check(duel.drone.grid.is_point_solid(Vector2i(-36, 0)), "Ridge blocks low flight")
+	var bay: CollisionShape3D = duel.get_node("District/CraneBay")
+	var model: MeshInstance3D = bay.get_node("Structure/Backing")
+	var bounds := model.global_transform * model.get_aabb()
+	check(bounds.position.distance_to(Vector3(-52, 0, 208)) < 0.1, "Bay floor pivot")
+	check(bounds.size.distance_to(Vector3(2.46, 28, 32)) < 0.15, "Bay scale")
+	check(model.mesh.get_surface_count() == 8, "Bay material slots")
+	var ray := PhysicsRayQueryParameters3D.create(Vector3(-45, 3, 224), Vector3(-54, 3, 224), 1)
+	var hit := pilot.get_world_3d().direct_space_state.intersect_ray(ray)
+	check(not hit.is_empty() and is_equal_approx(hit.position.x, -49.9), "Bay collision face")
 	for mode in Duel.Flight.View.size():
+		# The hull radius is 3.9 m. Leave one metre between it and the bay.
+		reset()
+		pilot.view = mode as Duel.Flight.View
+		pilot.position = Vector3(-45, 2.4, 268)
+		pilot.velocity = Vector3.FORWARD * pilot.top_speed
+		Input.action_press("thrust")
+		for i in 80:
+			await physics_frame
+			check(not pilot.is_on_wall() and pilot.chase_fraction > 0.99, "Bay clearance")
+		Input.action_release("thrust")
+		check(pilot.position.z < 200, "Full-speed bay pass")
 		for lane in [-144, 0, 144]:
 			reset()
 			pilot.view = mode as Duel.Flight.View

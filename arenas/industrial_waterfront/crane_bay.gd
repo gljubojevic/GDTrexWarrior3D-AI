@@ -1,0 +1,22 @@
+@tool
+extends CollisionShape3D
+
+const FINISH := preload("res://arenas/industrial_waterfront/bay_finish.gdshader")
+
+
+func _ready() -> void:
+	var model: MeshInstance3D = $Structure/Backing
+	var grain: NoiseTexture2D = preload("res://arenas/industrial_waterfront/grain.tres")
+	for i in model.mesh.get_surface_count():
+		var base := model.mesh.surface_get_material(i) as StandardMaterial3D
+		if base.emission_enabled:
+			continue
+		var surface := ShaderMaterial.new()
+		surface.shader = FINISH
+		surface.set_shader_parameter("grain", grain)
+		surface.set_shader_parameter("tint", base.albedo_color)
+		surface.set_shader_parameter("metal", base.metallic)
+		surface.set_shader_parameter("base_roughness", base.roughness)
+		surface.set_shader_parameter("painted", base.resource_name in ["Ochre", "Stencil"])
+		surface.set_shader_parameter("concrete", base.resource_name == "Aggregate")
+		model.set_surface_override_material(i, surface)

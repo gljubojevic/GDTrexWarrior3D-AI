@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://arenas/industrial_waterfront/crane_bay.glb" id="1"]
+[ext_resource type="Script" path="res://arenas/industrial_waterfront/crane_bay.gd" id="2"]
+
+[sub_resource type="BoxShape3D" id="Bay"]
+size = Vector3(2.1, 28, 32)
+
+[node name="CraneBay" type="CollisionShape3D"]
+shape = SubResource("Bay")
+script = ExtResource("2")
+
+[node name="Structure" parent="." instance=ExtResource("1")]
+position = Vector3(-1.05, -14, 0)

@@ -27,7 +27,7 @@ func _ready() -> void:
 		for z in [-172, 172]:
 			pier(side * 72, z, 40, 168, 38)
 		for z in range(-256, 257, 32):
-			if abs(z) < 88:
+			if abs(z) < 88 or (side == -1 and z == 224):
 				continue
 			box(Vector3(side * 52, 4, z), Vector3(0.4, 6, 1), WORKLIGHT)
 	crane_hall()
@@ -61,6 +61,12 @@ func pier(x: int, z: int, width: int, depth: int, height: int) -> void:
 
 
 func crane_hall() -> void:
+	var bay: CollisionShape3D = preload("res://arenas/industrial_waterfront/crane_bay.tscn").instantiate()
+	var size: Vector3 = bay.shape.size
+	bay.position = Vector3(-52 + size.x / 2, size.y / 2, 224)
+	add_child(bay)
+	map_blocks.append(Rect2(-52, bay.position.z - size.z / 2, size.x, size.z))
+	pool(Vector3(-46, 5, 224), Color("ffbe7a"), 19, 3.2)
 	block(Vector3(0, 37, 0), Vector3(104, 2, 512), IRON)
 	for z in range(-256, 257, 32):
 		truss(0, 34, z, 26)
@@ -70,7 +76,7 @@ func crane_hall() -> void:
 		box(Vector3(side * 50, 29, 0), Vector3(4, 3, 512), PLATE)
 		box(Vector3(side * 48, 29, 0), Vector3(0.3, 0.4, 512), GOLD)
 		for z in range(-256, 257, 32):
-			if abs(z) >= 96:
+			if abs(z) >= 96 and not (side == -1 and z == 224):
 				box(Vector3(side * 52, 18, z), Vector3(0.5, 28, 4), IRON)
 	for z in [-220, 220]:
 		box(Vector3(0, 26, z), Vector3(104, 5, 8), AMBER)

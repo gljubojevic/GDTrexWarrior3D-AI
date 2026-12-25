@@ -4,7 +4,7 @@ Playable blockout, 25 December 2026. Open [waterfront.tscn](waterfront.tscn) and
 
 ## First flight test
 
-The [local generator](waterfront.gd) uses the [shared duel](../shared/duel_base.tscn) with four metres per navigation cell. The playable strip is 392 × 1,152 m. The three lanes are 104 m wide between walls, with 320 m of turning room beyond either end of the hall.
+The [local generator](waterfront.gd) uses the [shared duel](../shared/duel_base.tscn) with four metres per navigation cell. The playable strip is 392 × 1,152 m. The three lanes are nominally 104 m wide between walls, with 320 m of turning room beyond either end of the hall.
 
 - Fly straight into the [crane hall](../../art_concept/19_crane_hall.png). Pass over the shield pad on the left. The central 176 m opening on the right leads to the quay and power cell.
 - Line up 144 m left of spawn for the [high flank](../../art_concept/20_high_flank.png). Tap Shift just before the arch to jump the 24 m crest. Without a jump the craft follows the slope. The fixed-height drone must go around.
@@ -14,7 +14,9 @@ The [route test](tests/waterfront_test.gd) enters each lane at 220 km/h in all t
 
 ## First material test
 
-Use the [surface close-ups](../../art_concept/21_waterfront_materials.png) to build one curb, one crane joint and one lamp. Check their scale in neutral light before matching the wet evening view.
+[Bay 01](crane_bay.tscn) sits on the west wall at Z = 224 m, beneath the entrance crane. Its 2.1 m deep collision box leaves 101.9 m between collision faces. The [route test](tests/waterfront_test.gd) also flies past the bay at X = −45 m with one metre of clearance in each view.
+
+Compare the [rendered samples](../../progress_diary/index.html#crane-bay) with the [surface study](../../art_concept/21_waterfront_materials.png). The table records the design targets. Dedicated weld normals, pooled water, faded decals and individual lamp scuffs are still pending.
 
 | Part | Geometry | Surface and decals |
 |---|---|---|
@@ -23,3 +25,13 @@ Use the [surface close-ups](../../art_concept/21_waterfront_materials.png) to bu
 | Lamp | Polymer housing, flexible conduit and diffuser | Grain, scuffs and a narrow emission mask behind the diffuser |
 
 Keep local meshes, materials, shaders and tests here. Put editable Blender sources in an ignored art_source subfolder with a .gdignore file. Keep the concept archive and diary available even if this design is retired.
+
+### Source and scale
+
+The [editable Blender collection](art_source/crane_bay.blend), [generator](art_source/crane_bay.py), [runtime mesh](crane_bay.glb) and [finish shader](bay_finish.gdshader) are original project assets. No third-party textures or models are used. One Blender unit equals one metre. The 32 m module extends along Z, faces +X and has its origin at the wall on the floor. Keep the Backing mesh name and material slot names when re-exporting. The wrapper owns collision and material overrides.
+
+The six opaque surfaces use Blender base colors, roughness and metallic values. [Seamless grain](grain.tres) uses FastNoiseLite seed 2401 at 1024 × 1024. The shader projects fine relief over 0.62 m, chipped paint over 1.73 m and broad stains over 3.1 × 8 m. It varies color, roughness, metal exposure, normals and ambient occlusion. Separate cyan and amber meshes emit light. The larger PBR library remains in development.
+
+To regenerate the source and GLB from the project root, run `blender --background --factory-startup --python-exit-code 1 --python arenas/industrial_waterfront/art_source/crane_bay.py` with Blender 5.3.1. This overwrites both files, so preserve any manual Blender edits first. Reimport in Godot.
+
+For frame timing, run `godot --path . --resolution 1920x1080 --fixed-fps 60 --disable-vsync --script arenas/industrial_waterfront/tests/bay_benchmark.gd`. The first pass warms up the renderer. The remaining three measure the same 112 frames each along the west wall.

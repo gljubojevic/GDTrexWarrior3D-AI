@@ -1,0 +1,54 @@
+shader_type spatial;
+
+uniform sampler2D grain : repeat_enable, filter_linear_mipmap_anisotropic;
+uniform vec3 tint : source_color;
+uniform float metal;
+uniform float base_roughness;
+uniform bool painted;
+uniform bool concrete;
+varying vec3 location;
+varying vec3 face;
+
+void vertex() {
+	location = VERTEX;
+	face = NORMAL;
+}
+
+void fragment() {
+	// Project in metres onto the dominant plane, including horizontal ledges.
+	vec3 axis = abs(face);
+	vec2 uv = axis.y > max(axis.x, axis.z) ? location.xz :
+			(axis.x > axis.z ? location.zy : location.xy);
+	float stain = texture(grain, uv / vec2(3.1, 8.0)).r;
+	float grit = texture(grain, uv / 0.62).r;
+	float grain_x = texture(grain, uv / 0.62 + vec2(0.002, 0.0)).r;
+	float grain_y = texture(grain, uv / 0.62 + vec2(0.0, 0.002)).r;
+	float flakes = texture(grain, uv / 1.73).r;
+	// The columns repeat every 12 m. Corrosion collects below the two
+	// bolt rows on each splice plate and chips expose the rolled edge.
+	float column = abs(mod(location.z + 6.0, 12.0) - 6.0);
+	float row = mod(location.y - 2.4 + 0.4, 2.25) - 0.4;
+	float dy = min(abs(row), abs(row - 0.8));
+	float dx = abs(column - 0.51);
+	float joint = step(1.70, location.x) * step(1.85, location.y) * step(location.y, 5.98);
+	float edge = 1.0 - smoothstep(0.0, 0.085, abs(column - 0.82));
+	float ring = 1.0 - smoothstep(0.22, 0.36, length(vec2(dx, dy)));
+	float rust = joint * ring * smoothstep(0.28, 0.61, stain + grit * 0.22);
+	float damage = smoothstep(0.67, 0.76, flakes * 0.67 + stain * 0.23 + grit * 0.10
+			+ joint * edge * 0.22 + rust * 0.15);
+	float wear = painted ? damage : 0.0;
+	vec3 substrate = mix(vec3(0.21, 0.063, 0.016), vec3(0.25), smoothstep(0.65, 0.88, flakes));
+	ALBEDO = mix(tint, substrate, wear) * (0.50 + stain * 0.55 + grit * 0.36);
+	if (painted) {
+		ALBEDO = mix(ALBEDO, vec3(0.18, 0.034, 0.004), rust * 0.83);
+	}
+	METALLIC = mix(metal, 0.84, wear);
+	float damp = concrete ? 1.0 - smoothstep(0.1, 0.62, location.y + 0.24 * stain) : 0.0;
+	ROUGHNESS = clamp(base_roughness + 0.34 * (grit - 0.5) - 0.42 * damp, 0.15, 0.96);
+	ALBEDO *= 1.0 - 0.35 * damp;
+	AO = 0.78 + 0.22 * smoothstep(0.12, 0.56, grit);
+	vec2 slope = vec2(grit - grain_x, grit - grain_y);
+	vec3 bump = axis.y > max(axis.x, axis.z) ? vec3(slope.x, 0.0, slope.y) :
+			(axis.x > axis.z ? vec3(0.0, slope.y, slope.x) : vec3(slope, 0.0));
+	NORMAL = normalize(NORMAL + mat3(VIEW_MATRIX * MODEL_MATRIX) * bump * (concrete ? 1.15 : 0.38));
+}

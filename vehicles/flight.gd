@@ -15,7 +15,7 @@ enum View { CHASE, FIRST_PERSON, COCKPIT }
 @export var turn_rate := 145.0
 @export_range(1, 2, 0.05) var high_speed_turn_multiplier := 1.4
 @export var mouse_sensitivity := 0.0029
-@export var chase_offset := Vector3(0, 3.65, 8.45)
+@export var chase_offset := Vector3(0, 2.65, 5.85)
 
 @export_group("Camera bank")
 @export_range(0, 25, 0.5, "suffix:°") var first_person_bank := 8.0
@@ -37,7 +37,8 @@ func _ready() -> void:
 	var probe := SphereShape3D.new()
 	probe.radius = 1.05
 	clearance.shape = probe
-	clearance.exclude = [get_rid()]
+	# Only solid obstacles should retract the camera during a close drone pass.
+	clearance.collision_mask = collision_mask
 	camera.position = chase_offset
 
 
@@ -140,7 +141,7 @@ func update_camera(delta: float) -> void:
 	var safe := space.cast_motion(clearance)[0]
 	chase_fraction = minf(safe, chase_fraction + delta * 3.0)
 	camera.position = pivot + boom * chase_fraction
-	var close := 1.0 - smoothstep(0.3, 0.9, chase_fraction)
+	var close := 1.0 - smoothstep(0.45, 0.97, chase_fraction)
 	camera.fov = 70.0 + 26.0 * close
-	var pitch := -atan2(pivot.y, camera.position.z) + 0.18 * (1.0 - close)
+	var pitch := -atan2(pivot.y, camera.position.z) + 0.165 * (1.0 - close)
 	camera.rotation = Vector3(pitch, 0, 0)

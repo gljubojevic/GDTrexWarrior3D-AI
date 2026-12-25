@@ -28,7 +28,7 @@ The default game resolution is **1920 × 1080**. The [expanded arena](progress_d
 
 ## Armored Manta
 
-The latest model adds swept stabilizers, vented engine covers, segmented exhaust rings and status lights on the weapon pods. The chase camera sits slightly closer and higher to show the upper hull.
+The latest model adds swept stabilizers, vented engine covers, segmented exhaust rings and status lights on the weapon pods. The [chase camera](progress_diary/index.html#low-chase) sits 5.85 m behind the Manta and 2.65 m above its center. Tune **Chase Offset** on the Craft node in the Inspector.
 
 Godot loads [manta.glb](vehicles/manta.glb) inside [the craft scene](vehicles/attack_craft.tscn). The scene owns collision, camera and firing points. The editable [Blender source](art_source/manta.blend) uses metres and faces +Y in Blender, which becomes −Z in Godot.
 
@@ -66,7 +66,7 @@ See [the stage 03 captures](progress_diary/index.html#tactics) for both routes. 
 
 Steering stays at its base sensitivity through 66 km/h, then increases smoothly to 1.4× at 220 km/h. Keyboard turning rises from 145°/s to 203°/s. Forward thrust also gives more grip at speed. Set **High Speed Turn Multiplier** to 1 in the Craft Inspector for constant steering.
 
-**Try a jump** — From spawn, strafe left to line up with the amber platform and brake. Accelerate forward, tap Shift at the first amber stripe, then brake over the deck. In chase or first person, look for DECK at 2.5 m above normal hover. The cockpit shows 4.9 m above the road. Fly off the edge to drop back to road height.
+**Try a jump** — From spawn, strafe left to line up with the amber platform and brake. Accelerate forward, tap Shift at the first amber stripe, then brake over the deck. The left dial shows 4.9 m above the road on the platform in every view. First person and chase also show DECK. Fly off the edge to drop back to road height.
 
 For a first lap, fly through the cyan warehouse gates. Brake before turning right after the exit, cross the end of the block and turn right again to pass through the pink breach markers. Follow the center dashes back around the block. The map stays north-up.
 
@@ -87,17 +87,19 @@ The first playable version should answer one question. Does choosing a route fee
 
 | View | What the pilot sees |
 | --- | --- |
-| First person | An unobstructed forward view. Hide the entire player craft, including the nose, weapons, canopy, and cockpit. |
+| First person | An open forward view with flat gauges, a compass and a 1.4× Manta hologram. The physical craft and cabin are hidden. |
 | Cockpit | The view from the pilot’s seat, with the canopy frame and instrument panel visible around the flight path. |
-| Chase | A view from behind and slightly above the craft, showing its wings, twin engines, and banking motion. |
+| Chase | Flat gauges flank the physical Manta. The compass sits below the engines. A brief sweep of shield color crosses the wings on a hit. |
 
 Steering banks the first-person camera up to 8° and the cockpit camera up to 13°. Both level out within about a quarter second after steering stops. The cockpit moves slightly during turns and jumps. The chase camera stays level. In the Craft Inspector, adjust **Camera Bank** for each pilot view or set either angle to zero to disable tilt. Bank Response controls how quickly the camera leans into turns. Level Response controls how quickly the camera and hull straighten after release.
 
-Switching views preserves velocity and heading. The [cockpit](ui/cockpit.gd) attaches a [3D cabin](vehicles/cockpit.glb) to the pilot camera. A curved transparent surface with [compact dials](progress_diary/index.html#dials) carries the [head-up display](ui/hologram.gdshader). It adjusts the tint over bright signs and lets red bolts show through.
+Press **V** to cycle through the [three layouts](progress_diary/index.html#shared-hud) without changing velocity or heading. The [shared display](ui/flight_display.gd) keeps the flat gauges level and anchored in the lower corners. Their diameter is about 1.5× the apparent size of the curved cockpit gauges. The same amber reticle and north-up radar appear in every view.
+
+The [cockpit](ui/cockpit.gd) attaches a [3D cabin](vehicles/cockpit.glb) to the pilot camera. A curved transparent surface with [compact dials](progress_diary/index.html#dials) carries the [head-up display](ui/hologram.gdshader). It adjusts the tint over bright signs and lets red bolts show through.
 
 - **Left** shows ground speed in km/h and altitude above the road in metres. Normal hover reads 2.4 m. Vertical speed appears while airborne.
-- **Center** shows compass heading. The [projected Manta](ui/manta_projection.gd) uses the [flight mesh](vehicles/manta.glb) with scan lines and glowing engines. The translucent ship banks and pitches above the swept sill. When you take damage it [flashes red](progress_diary/index.html#flash) for 80 ms, then fades to the current shield color over 550 ms.
-- **Right** shows shield energy as a percentage and a four-part bar. The [shield dial](progress_diary/index.html#projection) tracks charge throughout the flash. Cyan means full, yellow means half, amber marks 25% and red means empty. Practice shows full charge. In chase and first person, the shield meter stays in the upper left.
+- **Center** shows compass heading. The [projected Manta](ui/manta_projection.gd) uses the [flight mesh](vehicles/manta.glb) with scan lines and glowing engines. In first person and cockpit, the translucent ship banks and pitches with the pilot. When you take damage it [flashes red](progress_diary/index.html#flash) for 80 ms, then fades to the current shield color over 550 ms.
+- **Right** shows the shield percentage inside a [circular gauge](progress_diary/index.html#shield-dial). The arc tracks charge throughout the flash. Cyan means full, yellow means half, amber marks 25% and red means empty. Practice shows full charge. The upper-right meter below the radar tracks the Sentinel in a duel.
 
 The [Forward seat artwork](art_concept/11_forward_cockpit.png) guides the shape of the modeled ceramic panels, recessed lamps, switches, hoses and projector. Godot applies [procedural textures](ui/coaming.gdshader) for carbon weave, brush marks and surface grain. The gauges follow the arc of the glass, so their outer edges curve away from the center of the display.
 

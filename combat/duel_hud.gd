@@ -1,12 +1,17 @@
 extends Control
 
+const Instruments = preload("res://ui/instruments.gd")
 const District = preload("res://arenas/district.gd")
 const Duel = preload("res://combat/duel.gd")
 const CYAN := Color("71faff")
 const RED := Color("ff5269")
 const AMBER := Color("ffb64b")
 const INK := Color("081422ee")
+const HIT_SECONDS := 0.3
+@onready var instruments: Instruments = $"../Instruments"
 @onready var duel: Duel = get_parent()
+var hull_glow := ShaderMaterial.new()
+var hull_parts: Array[MeshInstance3D] = []
 var shields: int
 var armor: int
 var flash := 0.0
@@ -17,6 +22,9 @@ var gained := 0
 
 
 func _ready() -> void:
+	hull_glow.shader = preload("res://ui/hull_hit.gdshader")
+	for part: MeshInstance3D in $"../Craft/Hull/Manta".find_children("*", "MeshInstance3D", true, false):
+		hull_parts.append(part)
 	duel.shields_changed.connect(update_shields)
 	duel.impact.connect(on_impact)
 	duel.round_finished.connect(finish)
@@ -27,13 +35,16 @@ func _ready() -> void:
 func update_shields(player: int, enemy: int) -> void:
 	shields = player
 	armor = enemy
-	$"../Instruments".cabin.shield_fraction = clampf(float(player) / maxi(1, duel.player_shield), 0, 1)
+	instruments.display.shield_fraction = clampf(float(player) / maxi(1, duel.player_shield), 0, 1)
+	hull_glow.set_shader_parameter("tint", instruments.display.shield_tint)
 
 
 func on_impact(player_hit: bool) -> void:
 	if player_hit:
-		flash = 0.3
-		$"../Instruments".cabin.miniature.flash_hit()
+		flash = HIT_SECONDS
+		for part in hull_parts:
+			part.material_overlay = hull_glow
+		instruments.display.miniature.flash_hit()
 	else:
 		hit_marker = 0.14
 
@@ -43,33 +54,41 @@ func on_recharge(amount: int) -> void:
 	gained = amount
 
 
+func clear_hull_glow() -> void:
+	for part in hull_parts:
+		part.material_overlay = null
+
+
 func reset() -> void:
+	clear_hull_glow()
 	charge_time = 0
 	outcome = ""
 	flash = 0
-	$"../Instruments".cabin.miniature.clear_hit()
+	instruments.display.miniature.clear_hit()
 	hit_marker = 0
-	$"../Instruments".show_help = true
-	$"../Instruments".show_reticle = true
+	instruments.show_help = true
+	instruments.show_reticle = true
 
 
 func finish(won: bool) -> void:
-	$"../Instruments".show_help = false
-	$"../Instruments".show_reticle = false
+	instruments.show_help = false
+	instruments.show_reticle = false
 	outcome = "SENTINEL DOWN" if won else "SHIELD LOST"
 
 
 func _process(delta: float) -> void:
 	charge_time = maxf(0, charge_time - delta)
-	flash = maxf(0, flash - delta)
+	if flash > 0.0:
+		flash = maxf(0, flash - delta)
+		hull_glow.set_shader_parameter("phase", 1.0 - flash / HIT_SECONDS)
+		if flash == 0.0:
+			clear_hull_glow()
 	hit_marker = maxf(0, hit_marker - delta)
 	queue_redraw()
 
 
 func _draw() -> void:
 	var center := size / 2
-	if duel.craft.view != Duel.Flight.View.COCKPIT:
-		meter(Vector2(28, 114), "SHIELD", shields, duel.player_shield, CYAN)
 	meter(Vector2(size.x - 222, 349), "DRONE", armor, duel.drone_shield, RED)
 	if flash > 0:
 		draw_rect(Rect2(Vector2.ZERO, size), Color(1, 0.04, 0.1, flash * 2), false, 24)

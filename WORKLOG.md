@@ -307,3 +307,41 @@ Added two muzzle markers under the banking hull and alternated shots in combat/d
 3. Repeated the 240-frame 1080p cockpit finish benchmark on the M4 Pro. Median was 8.337 ms and p95 was 8.621 ms. Saved four [stage 17 frames](progress_diary/index.html#plume) matching stage 16. Playwright checked the 68 thumbnails, new 1080p images, navigation and viewer at desktop and phone widths.
 
 **Next** — Proposed milestone 18, optional clear daylight.
+
+## 25 December 2026 — Milestone 18, shared flight HUD
+
+1. Started from clean commit 2fad07d. Moved the proposed clear daylight preset to milestone 19. Reviewed the cockpit projection, HUD signals and camera FOV. The original chase route through the eastern ruins measured 8.330 ms median and 8.620 ms p95 over 468 intervals at 1080p.
+2. Extracted shared telemetry, projected gauges and the miniature into ui/flight_display.gd. Kept the physical shell, glass geometry and rain in ui/cockpit.gd. First rendered runs showed glare on the digits and a close first-person compass. Adjusted the flat gauge diameter using the projected cockpit size, added a soft adaptive backing and lowered the first-person tape.
+3. Shared the amber reticle, radar and shield signals in ui/instruments.gd and combat/duel_hud.gd. Removed the redundant player bars. First person uses a 1.4× projected Manta. Chase shows a short shield sweep on the real wings with the compass below. Adjusted the flat gauge diameter to 405 design pixels, 1.5× the equivalent circular diameter of the curved lens at 1080p.
+4. Added flight and duel assertions for view switching, projection sizing, damage and reset, and gauge stability near walls. The first fixed-scale assertion failed on Godot’s 1920 × 1920 headless canvas. Corrected it to compare the projected size in 1080p design units and checked 4:3, 16:9 and ultrawide renders. The chase camera widened to 90.4° near the wall while the instruments stayed anchored.
+5. Godot 4.8 headless import, flight, duel and tactics tests passed. Godot Advanced validated all seven changed scripts. Flew a live duel, cycled V through all three views and reset without errors. Repeated the 1080p eastern ruins chase benchmark on the M4 Pro over 468 intervals. Median was 8.326 ms and p95 was 8.671 ms.
+6. Saved six [stage 18 frames](progress_diary/index.html#shared-hud) and updated README and PLAN. Playwright verified the 74 thumbnails, new 1080p images, navigation, viewer and page widths at 1440 and 390 px.
+
+**Next** — Proposed milestone 19, optional clear daylight.
+
+## 25 December 2026 — Milestone 19, closer chase camera
+
+1. Preserved the uncommitted shared HUD. Reduced the trailing distance from 8.45 m to 6.55 m and camera height from 3.65 m to 2.85 m to keep the viewing angle similar. Left the 70° field of view and pilot cameras unchanged.
+2. The first replay brought the camera almost overhead when a Sentinel passed underneath. Set the final offset to 6.35 m behind and 3.95 m above the ship. The camera clears the drone on the warehouse approach with the existing collision checks. Added a regression test for that pass.
+3. Godot 4.8 headless import, flight, duel and tactics tests passed. Godot Advanced validated both scripts and ran a live duel without errors. Compared the approach against stage 18 and checked the shield hit, full-speed turn, platform jump, landing and wall retraction in rendered flight.
+4. Saved four [stage 19 frames](progress_diary/index.html#chase-close) and updated README and PLAN. Playwright checked the thumbnails, new 1080p images, navigation and viewer at 1440 and 390 px.
+
+**Next** — Proposed milestone 20, optional clear daylight.
+
+## 25 December 2026 — Milestone 20, lower chase view
+
+1. Moved the camera 1.30 m down and 0.50 m forward from stage 19 in vehicles/flight.gd. Matched its clearance mask to the craft’s solid obstacles so the passing Sentinel cannot force an overhead view at this height.
+2. Replayed the B / 01 route at 60 fps. The lower view kept the target visible and the wings clear of both gauges. The engines came close to the compass when reversing against the wall, so the next check is the field of view during retraction.
+3. Adjusted the chase pitch and widened the view earlier during wall retraction. The same wall replay now reached 84.3° with a gap between the engines and compass. Normal flight stays at 70°. Checked the approach, drone pass, sustained banking, jump and landing again.
+4. Godot 4.8 headless import and the flight, duel and tactics tests passed. Godot Advanced validated vehicles/flight.gd and a live warehouse approach ran without errors.
+5. Updated README and PLAN and saved four [stage 20 frames](progress_diary/index.html#low-chase). Playwright verified the thumbnails, 1080p captures, navigation and viewer at 1440 and 390 px.
+
+**Next** — Proposed milestone 21, optional clear daylight.
+
+## 25 December 2026 — Milestone 21, shield dial
+
+1. Removed the four segments under the player shield percentage in ui/flight_display.gd. Centered the label and percentage as a pair. Kept the shared circular gauge, shield colors and separate Sentinel meter.
+2. Godot 4.8 headless import and flight, duel and tactics tests passed. Godot Advanced validated the script and ran the duel without errors. Replayed the B / 01 route in all three views and inspected the dial at 100% and 75% charge.
+3. Saved four [stage 21 frames](progress_diary/index.html#shield-dial) and updated README and PLAN. Playwright checked the thumbnails, full-size captures, navigation and viewer at 1440 and 390 px.
+
+**Next** — Proposed milestone 22, optional clear daylight.

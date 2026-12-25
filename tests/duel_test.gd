@@ -16,10 +16,10 @@ func check(condition: bool, message: String) -> void:
 
 
 func check_projection() -> void:
-	var cabin = duel.get_node("Instruments").cabin
-	check(not cabin.miniature.materials.is_empty(), "Projected Manta surfaces")
-	for film: ShaderMaterial in cabin.miniature.materials:
-		check(cabin.shield_tint.is_equal_approx(film.get_shader_parameter("tint")),
+	var display = duel.get_node("Instruments").display
+	check(not display.miniature.materials.is_empty(), "Projected Manta surfaces")
+	for film: ShaderMaterial in display.miniature.materials:
+		check(display.shield_tint.is_equal_approx(film.get_shader_parameter("tint")),
 			"Projected Manta matches the shield dial")
 
 
@@ -30,7 +30,7 @@ func reset_round() -> void:
 	duel.craft._unhandled_input(event)
 	check(duel.state == Duel.State.READY and duel.drone.visible, "Round reset")
 	check(duel.armor == 100 and duel.shields == 100, "Shield reset")
-	check(duel.get_node("Instruments").cabin.shield_fraction == 1.0, "Shield dial reset")
+	check(duel.get_node("Instruments").display.shield_fraction == 1.0, "Shield dial reset")
 	check(duel.cooldown == 0 and duel.drone.cooldown == duel.drone.fire_interval, "Cooldown reset")
 	check(duel.effects.get_child_count() == 0 and duel.bolts.is_empty(), "Effects reset")
 	check(duel.craft.transform == duel.craft.spawn and duel.drone.transform.origin == duel.drone.spawn.origin, "Spawn")
@@ -48,16 +48,28 @@ func run() -> void:
 	await physics_frame
 	check(duel.state == Duel.State.READY, "Wait for input")
 	check(duel.drone.position.distance_to(duel.craft.position) > 60, "Spawn separation")
+	# Replay a road-level pass with the Sentinel directly under the chase boom.
+	duel.drone.position = duel.craft.position + Vector3(0, 0.65, 4.0)
+	await physics_frame
+	await physics_frame
+	check(duel.craft.camera.position.is_equal_approx(duel.craft.chase_offset),
+		"Chase camera clears the passing Sentinel")
+	reset_round()
 	# Exercise the presentation independently of the AI's shot interval.
-	var projection = duel.get_node("Instruments").cabin.miniature
+	var projection = duel.get_node("Instruments").display.miniature
+	var hud = duel.get_node("DuelHUD")
+	check(not hud.hull_parts.is_empty(), "Chase model available for shield feedback")
 	duel.damage(false, 10)
 	check(not projection.is_processing(), "Drone damage leaves the Manta clear")
 	duel.damage(true, 25)
 	check_projection()
+	check(hud.hull_parts[0].material_overlay == hud.hull_glow, "Chase shield sweep")
+	duel.craft.view = Duel.Flight.View.FIRST_PERSON
 	for film: ShaderMaterial in projection.materials:
 		check(film.get_shader_parameter("hit") == 1.0, "Immediate red flash")
 	for i in 18:
 		await physics_frame
+	check(projection.is_visible_in_tree() and not duel.craft.hull.visible, "Hit survives view switch")
 	var strength: float = projection.materials[0].get_shader_parameter("hit")
 	check(strength > 0 and strength < 1, "Flash fades gradually")
 	duel.damage(true, 25)
@@ -70,6 +82,7 @@ func run() -> void:
 	check(projection.materials[0].get_shader_parameter("hit") == 0.0, "Fade ends at live tint")
 	duel.damage(true, 25)
 	reset_round()
+	check(hud.hull_parts[0].material_overlay == null, "Restart clears chase sweep")
 	check(not projection.is_processing() and projection.materials[0].get_shader_parameter("hit") == 0.0,
 		"Restart clears a pending flash")
 	# Show the same stationary target to all views, including from the deck.
@@ -135,25 +148,25 @@ func run() -> void:
 	check(not duel.bolts.is_empty(), "Live enemy projectile")
 	reset_round()
 	duel.state = Duel.State.ACTIVE
-	var cabin = duel.get_node("Instruments").cabin
-	var previous_color: Color = cabin.shield_tint
+	var display = duel.get_node("Instruments").display
+	var previous_color: Color = display.shield_tint
 	var previous_charge: int = duel.shields
 	for i in 600:
 		await physics_frame
 		if duel.shields != previous_charge:
 			check_projection()
-			check(cabin.shield_tint != previous_color, "Each hit changes the projection")
+			check(display.shield_tint != previous_color, "Each hit changes the projection")
 			previous_charge = duel.shields
-			previous_color = cabin.shield_tint
+			previous_color = display.shield_tint
 		if duel.state == Duel.State.LOST:
 			break
 	check(duel.state == Duel.State.LOST and duel.shields == 0, "Defeat")
 	check(duel.drone.visible and duel.effects.get_child_count() == 0, "Surviving drone stays intact")
 	check(duel.get_node("DuelHUD").outcome == "SHIELD LOST", "Defeat banner")
-	check(duel.get_node("Instruments").cabin.shield_fraction == 0.0, "Empty shield dial")
+	check(duel.get_node("Instruments").display.shield_fraction == 0.0, "Empty shield dial")
 	reset_round()
 	check_projection()
-	check(cabin.shield_tint == cabin.LIGHT, "Reset restores cyan")
+	check(display.shield_tint == display.LIGHT, "Reset restores cyan")
 	Input.action_press("fire")
 	for i in 240:
 		var target := duel.drone.position

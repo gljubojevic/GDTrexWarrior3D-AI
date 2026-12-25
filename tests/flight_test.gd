@@ -1,9 +1,9 @@
 extends SceneTree
 
 const Flight = preload("res://vehicles/flight.gd")
-const Cockpit = preload("res://ui/cockpit.gd")
+const FlightDisplay = preload("res://ui/flight_display.gd")
 const Weather = preload("res://arenas/weather.gd")
-var cabin: Cockpit
+var display: FlightDisplay
 var craft: Flight
 var failed := false
 
@@ -22,7 +22,7 @@ func run() -> void:
 	var scene := preload("res://arenas/flight_loop.tscn").instantiate()
 	root.add_child(scene)
 	craft = scene.get_node("Craft")
-	cabin = scene.get_node("Instruments").cabin
+	display = scene.get_node("Instruments").display
 	await physics_frame
 	await physics_frame
 	check(InputMap.action_has_event("yaw_left", key_event(KEY_LEFT)), "Left arrow")
@@ -31,24 +31,24 @@ func run() -> void:
 	craft.view = Flight.View.COCKPIT
 	await physics_frame
 	await physics_frame
-	check(not weather.raining and not cabin.windshield.visible, "Dry glass at spawn")
+	check(not weather.raining and not display.cabin.windshield.visible, "Dry glass at spawn")
 	weather._unhandled_input(key_event(KEY_T))
 	for i in 9:
 		await physics_frame
-	check(weather.shower.emitting and cabin.windshield.is_visible_in_tree(), "Rain reaches cockpit")
+	check(weather.shower.emitting and display.cabin.windshield.is_visible_in_tree(), "Rain reaches cockpit")
 	craft.position = Vector3(-38, 2.4, -12)
 	for i in 3:
 		await physics_frame
-	check(weather.raining and not weather.shower.emitting and not cabin.windshield.visible,
-		"Warehouse roof shelters the cabin")
+	check(weather.raining and not weather.shower.emitting and not display.cabin.windshield.visible,
+		"Warehouse roof shelters the display")
 	craft._unhandled_input(key_event(KEY_R))
 	for i in 9:
 		await physics_frame
-	check(cabin.windshield.is_visible_in_tree(), "Rain resumes outside")
+	check(display.cabin.windshield.is_visible_in_tree(), "Rain resumes outside")
 	weather._unhandled_input(key_event(KEY_T))
 	for i in 3:
 		await physics_frame
-	check(not cabin.windshield.visible and not weather.shower.emitting, "Rain toggle clears glass")
+	check(not display.cabin.windshield.visible and not weather.shower.emitting, "Rain toggle clears glass")
 	craft.view = Flight.View.CHASE
 	Input.action_press("thrust")
 	var ticks := Engine.physics_ticks_per_second
@@ -61,14 +61,28 @@ func run() -> void:
 		craft._unhandled_input(key_event(KEY_V))
 		await physics_frame
 		check(craft.view == (i+1)%3, "View order")
-		check(cabin.visible == (craft.view == Flight.View.COCKPIT), "Cockpit visibility")
-		if cabin.visible:
-			check(absf(cabin.altitude - 2.4) < 0.02, "Windshield altitude at hover")
-			check(cabin.get_parent() == craft.camera, "Cabin follows pilot camera")
-			var pane := cabin.get_node("Combiner") as MeshInstance3D
+		check(display.cabin.visible == (craft.view == Flight.View.COCKPIT), "Cockpit visibility")
+		check(display.get_parent() == craft.camera, "HUD follows the active camera")
+		check(absf(display.altitude - 2.4) < 0.02, "Altitude at hover")
+		check(absf(display.speed - 220) < 0.1 and display.surface == "ROAD", "Cruise instruments")
+		check(display.miniature.visible == (craft.view != Flight.View.CHASE), "Projection visibility")
+		var pane := display.pane
+		if display.cabin.visible:
 			check(pane.get_aabb().size.z > 0.2 and pane.get_aabb().end.z < -craft.camera.near,
 				"Curved HUD stays beyond the near plane")
-			check(absf(cabin.speed - 220) < 0.1 and cabin.surface == "ROAD", "Cruise instruments")
+			check(display.miniature.scale.is_equal_approx(Vector3.ONE), "Cockpit projection size")
+		else:
+			check(pane.mesh is QuadMesh and pane.position.z < -craft.camera.near, "Flat HUD plane")
+			var radius: float = display.hologram.get_shader_parameter("lens_radius")
+			check(is_equal_approx(radius * 2, 1.5 * 270), "Flat gauge diameter")
+			if craft.view == Flight.View.FIRST_PERSON:
+				# The headless viewport can be square. Compare scale in 1080p design units.
+				var canvas_height := root.get_visible_rect().size.y
+				check(is_equal_approx(display.miniature.scale.x * canvas_height / 1080.0, 1.4),
+					"First-person projection size")
+				check(display.compass.y < display.projector.size.y * 0.5, "First-person compass above ship")
+			else:
+				check(display.compass.y > display.projector.size.y * 0.75, "Chase compass below ship")
 		check(craft.hull.visible == (i == 2), "Hull visibility")
 		check(before.distance_to(craft.velocity) < 0.01 and heading == craft.basis, "View changed flight")
 	Input.action_release("thrust")
@@ -130,9 +144,9 @@ func check_bank() -> void:
 			var direction := -1 if action == "yaw_right" else 1
 			var roll := rad_to_deg(craft.camera.rotation.z) * direction
 			check(roll > limit * 0.9 and roll <= limit, "Bank direction or limit")
-			if mode == Flight.View.COCKPIT:
-				check(absf(cabin.bank + direction * roll) < 0.1, "Bank instrument")
-				check(absf(cabin.heading - fposmod(-craft.rotation_degrees.y, 360)) < 0.1, "Heading")
+			check(absf(display.bank + direction * roll) < 0.1, "Bank instrument")
+			check(absf(display.heading - fposmod(-craft.rotation_degrees.y, 360)) < 0.1, "Heading")
+			check(display.pane.basis.is_equal_approx(Basis.IDENTITY), "Instruments stay level on screen")
 			check(craft.camera.global_basis.z.is_equal_approx(craft.global_basis.z), "Bank changed aim")
 			# After a quarter second, both should be within one degree of level.
 			for i in 15:
@@ -161,6 +175,7 @@ func check_impacts() -> void:
 			break
 	check(craft.velocity.x > 10 and craft.velocity.z < -5, "Glancing rebound")
 	craft._unhandled_input(key_event(KEY_R))
+	var normal_width := display.flat.size.x
 	craft.position.z = 111
 	Input.action_press("reverse")
 	for i in 110:
@@ -169,6 +184,8 @@ func check_impacts() -> void:
 			break
 	check(craft.velocity.z < -15, "Rear impact rebound")
 	check(craft.camera.global_position.z < 143 and craft.camera.position.z < 5, "Camera clearance")
+	var zoom_ratio := tan(deg_to_rad(craft.camera.fov) * 0.5) / tan(deg_to_rad(35))
+	check(is_equal_approx(display.flat.size.x / normal_width, zoom_ratio), "Stable gauges at wall")
 	check(craft.camera.is_position_in_frustum(craft.to_global(Vector3(0, 0, 2.4))), "Engine framing")
 	Input.action_release("reverse")
 	craft._unhandled_input(key_event(KEY_R))
@@ -195,7 +212,7 @@ func check_jump() -> void:
 	await physics_frame
 	Input.action_release("hop")
 	check(craft.velocity.y > 15, "Jump launch")
-	check(cabin.surface == "AIR" and cabin.climb > 15, "Climb instrument")
+	check(display.surface == "AIR" and display.climb > 15, "Climb instrument")
 	for i in 17:
 		await physics_frame
 	Input.action_press("hop")
@@ -209,8 +226,8 @@ func check_jump() -> void:
 		await physics_frame
 	Input.action_release("brake")
 	check(craft.is_on_floor() and absf(craft.position.y - 4.9) < 0.02, "Deck landing at %s" % craft.position)
-	check(cabin.surface == "DECK" and absf(cabin.elevation - 2.5) < 0.02, "Deck instrument")
-	check(absf(cabin.altitude - 4.9) < 0.02, "Deck altitude above road")
+	check(display.surface == "DECK" and absf(display.elevation - 2.5) < 0.02, "Deck instrument")
+	check(absf(display.altitude - 4.9) < 0.02, "Deck altitude above road")
 	Input.action_press("strafe_right")
 	for i in 84:
 		await physics_frame

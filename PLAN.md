@@ -2,13 +2,13 @@
 
 ## Resume here
 
-**25 December 2026 · Larger Sentinel explosion playable.** Compare [stage 16](progress_diary/index.html#flipbook) and [stage 17](progress_diary/index.html#plume) at the same moments in the Express duel.
+**25 December 2026 · Shield dial simplified.** Press F5 and fly into B / 01 to see the [circular gauge](progress_diary/index.html#shield-dial) respond to a hit. Press V to cycle through the three views.
 
-**Next step** — Proposed milestone 18, a clear daylight lighting option based on [Clear skies](art_concept/04_clear_skies.png).
+**Next step** — Proposed milestone 22, a clear daylight lighting option based on [Clear skies](art_concept/04_clear_skies.png).
 
 The [work log](WORKLOG.md) records previous steps and checks. The milestones below are proposed work. Adjust them as playtests and user decisions change the design.
 
-**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–17. Add at least two distinct screenshots per new stage.
+**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–21. Add at least two distinct screenshots per new stage.
 
 ## First playable match
 
@@ -122,7 +122,24 @@ The [work log](WORKLOG.md) records previous steps and checks. The milestones bel
 
 - [x] Double the plume size and check all three views on the Express route.
 
-### 18. Clear daylight (proposed)
+### 18. Shared flight HUD
+
+- [x] Share flight and shield data, enlarge flat gauges and keep the curved cockpit intact.
+- [x] Check the compass and projected Manta across cameras and save matched replays.
+
+### 19. Closer chase camera
+
+- [x] Adjust the chase offset and check clearance, aiming and framing across the flight route.
+
+### 20. Lower chase view
+
+- [x] Lower the chase camera, move it forward and check the HUD and close passes.
+
+### 21. Shield dial
+
+- [x] Remove the horizontal shield bar and verify the circular gauge and percentage.
+
+### 22. Clear daylight (proposed)
 
 - [ ] Add a selectable sunny lighting preset while keeping blue hour as the default.
 - [ ] Check combat cues and hologram readability in all three views. Compare the same camera route and capture both conditions.

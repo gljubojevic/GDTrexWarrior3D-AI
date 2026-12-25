@@ -35,7 +35,7 @@ func run() -> void:
 	duel = preload("res://combat/duel.tscn").instantiate()
 	root.add_child(duel)
 	await advance(3)
-	var cabin = duel.get_node("Instruments").cabin
+	var display = duel.get_node("Instruments").display
 	var pad := duel.pad
 	var road := pad.position + Vector3.UP * 2.4
 	check(pad.collect(road, 0, 0) == 0 and pad.remaining == 0, "Preserve charge at full shield")
@@ -53,12 +53,12 @@ func run() -> void:
 	duel.state = Duel.State.ACTIVE
 	await advance(153)
 	check(duel.shields == 75, "Incoming bolt")
-	check(is_equal_approx(cabin.shield_fraction, 0.75), "Shield dial after incoming bolt")
+	check(is_equal_approx(display.shield_fraction, 0.75), "Shield dial after incoming bolt")
 	Input.action_press("thrust")
 	await advance(71)
 	Input.action_release("thrust")
 	check(duel.shields == 100 and pad.remaining > 11, "Drive-through recharge")
-	check(is_equal_approx(cabin.shield_fraction, 1.0), "Shield dial after drive-through recharge")
+	check(is_equal_approx(display.shield_fraction, 1.0), "Shield dial after drive-through recharge")
 
 	# A drone positioned inside the radius takes damage, but a distant pilot does not.
 	reset_round()
@@ -92,7 +92,7 @@ func run() -> void:
 	duel.cell.arm()
 	await advance(62)
 	check(duel.shields == 20 and duel.armor == 20, "Blast hits both")
-	check(is_equal_approx(cabin.shield_fraction, 0.2), "Shield dial after blast hits both")
+	check(is_equal_approx(display.shield_fraction, 0.2), "Shield dial after blast hits both")
 	reset_round()
 	duel.damage(false, 20)
 	duel.detonate()

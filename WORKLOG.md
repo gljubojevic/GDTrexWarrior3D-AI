@@ -345,3 +345,18 @@ Added two muzzle markers under the banking hull and alternated shots in combat/d
 3. Saved four [stage 21 frames](progress_diary/index.html#shield-dial) and updated README and PLAN. Playwright checked the thumbnails, full-size captures, navigation and viewer at 1440 and 390 px.
 
 **Next** — Proposed milestone 22, optional clear daylight.
+
+## 25 December 2026 — Arena and combat HUD roadmap
+
+1. Compared the stage 21 warehouse approach and stage 20 exit turn with Blue hour and Clear skies. Identified the repeated gates, flat building fronts, road surfaces and lighting as priorities for the arena redesign.
+2. Checked ui/instruments.gd, combat/duel_hud.gd and combat/duel.gd. The current map uses district coordinates and the duel tracks one Sentinel shield value. Planned a heading-relative forward radar and separate shield indicators above visible drones, including a two-drone test.
+3. Updated PLAN.md with milestones 22–26. Proposed a separate Clear skies layout and kept the existing Blue hour district available. This was a planning change only. No gameplay or assets changed.
+
+**Next** — Record the existing B / 01 route and block out its redesigned boulevard and warehouse for milestone 22.
+
+## 25 December 2026 — Arena elevation
+
+1. Reviewed floor contact and jumping in vehicles/flight.gd and the deck and clearance checks in tests/flight_test.gd. Existing tests cover jumps and landings on level surfaces.
+2. Updated PLAN.md to test rolling terrain and hover response in the first blockout. Added a banked bend, sloping ruins and daylight ramps as later design options. Planning only. Terrain and flight physics are unchanged.
+
+**Next** — Compare the B / 01 approach with Blue hour, then prototype the crest, descent and lower loading lane in milestone 22.

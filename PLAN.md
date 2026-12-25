@@ -4,7 +4,7 @@
 
 **25 December 2026 · Shield dial simplified.** Press F5 and fly into B / 01 to see the [circular gauge](progress_diary/index.html#shield-dial) respond to a hit. Press V to cycle through the three views.
 
-**Next step** — Proposed milestone 22, a clear daylight lighting option based on [Clear skies](art_concept/04_clear_skies.png).
+**Next step** — Milestone 22. Compare the [current B / 01 approach](progress_diary/21_shield/chase.png) with [Blue hour](art_concept/03_blue_hour.png). Block out a rolling boulevard and a lower loading lane, then fly both at speed before detailing the district.
 
 The [work log](WORKLOG.md) records previous steps and checks. The milestones below are proposed work. Adjust them as playtests and user decisions change the design.
 
@@ -139,7 +139,40 @@ The [work log](WORKLOG.md) records previous steps and checks. The milestones bel
 
 - [x] Remove the horizontal shield bar and verify the circular gauge and percentage.
 
-### 22. Clear daylight (proposed)
+## Arena design and combat HUD
 
-- [ ] Add a selectable sunny lighting preset while keeping blue hour as the default.
-- [ ] Check combat cues and hologram readability in all three views. Compare the same camera route and capture both conditions.
+The current district is a playable prototype. Its flat façades, repeated neon gates and uniform pavement still fall short of the concept art. Establish the visual standard on one playable route before applying it across the arena.
+
+### 22. Blue hour boulevard and warehouse
+
+- [ ] Match the chase camera and approach angle in [Blue hour](art_concept/03_blue_hour.png) as closely as gameplay allows. Record the current approach, warehouse interior and exit for comparison.
+- [ ] Block out a boulevard with a wider view of the skyline, an elevated crossing and a broken warehouse façade. Give pilots a choice between a direct pursuit through the breach and a covered flank. Test both routes at 220 km/h in all three views.
+- [ ] Shape the drivable surface itself. Let the boulevard climb to a broad crest that reveals the warehouse, then descend toward the breach. Dip the flank into a sheltered loading lane that climbs back to the warehouse floor.
+- [ ] Tune hover response so the Manta pitches gently uphill and downhill, feels light over a crest and settles smoothly in dips. Test slow and full-speed passes in both directions. Check for scraping, camera jolts, unintended launches and missed jump inputs. Keep targets and landings in sight.
+- [ ] Replace the repeated B / 01 gates with exposed steel trusses, fractured concrete, roof openings and a suspended crane. Keep debris outside the flight path and frame the far exit between columns.
+- [ ] Break up wet asphalt reflections with patches of standing water, road wear and painted markings. Contrast warm shafts of warehouse light with the cooler street. Check that spray, haze and signs leave drones and incoming shots readable.
+- [ ] Compare the same moving approach and still frames with the concept and the original build. Record frame times on the same hardware and list remaining visual gaps before expanding the work.
+
+### 23. Short-range forward radar
+
+- [ ] Replace the upper-right north-up map in all three views with a small forward sector. Anchor the ship at the bottom center and rotate contacts with its heading. Show only the nearby area ahead of the nose.
+- [ ] Clip nearby routes, drone contacts, pads and blast zones to the sector. Keep urgent blast warnings independent of radar coverage.
+- [ ] Tune range and angle in flight. Check that contacts enter and leave at the correct edges during turns, strafing and reversing. Verify that distant and rear contacts stay hidden.
+
+### 24. Shield level above each drone
+
+- [ ] Remove the single DRONE meter below the map. Project a compact shield indicator above each visible drone in all three views, clear of its aiming brackets and firing warning.
+- [ ] Track current and maximum shields by drone identity. Keep damage and reset state in combat logic. Hide indicators behind cover, outside the view and on destruction.
+- [ ] Test two drones with different shield levels crossing paths. Keep labels distinguishable, hit one drone and verify only its reading changes. Check destruction and restart for stale indicators.
+
+### 25. Extend the arena redesign
+
+- [ ] Apply the visual standard from B / 01 to the Express circuit and eastern ruins. Give each route a recognizable skyline, landmarks and cover. Use collapsed floors and exposed rebar to frame shortcuts through demolished buildings.
+- [ ] Try a banked Express bend and a sloping section of collapsed roadway in the ruins. Check that the changes in elevation create opportunities to break pursuit and that drones can follow both routes.
+- [ ] Fly both circuits in each view. Check jumps, pursuit, target visibility and navigation with the local radar. Compare gameplay captures and frame times with the earlier routes.
+
+### 26. Clear skies arena (proposed)
+
+- [ ] Explore [Clear skies](art_concept/04_clear_skies.png) as a separate selectable battle arena. Keep Blue hour playable. Sketch a distinct layout with elevated sunlit streets, descending ramps and shaded industrial interiors.
+- [ ] Test the new layout in blockout before detailing it. Use dry weathered asphalt, crisp ship shadows and bright signage. Check the transition from sunlight to deep shade in all three views.
+- [ ] Verify drone indicators, radar, holograms and projectiles against bright and shadowed backgrounds. Record gameplay captures and frame times along a repeatable route.

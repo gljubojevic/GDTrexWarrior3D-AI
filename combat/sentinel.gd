@@ -1,10 +1,11 @@
 extends CharacterBody3D
 
-const District = preload("res://arenas/district.gd")
+const Arena = preload("res://arenas/arena_base.gd")
 @export var speed := 32.0
 @export var attack_distance := 36.0
 @export var fire_interval := 1.75
 @onready var spawn := transform
+var cell_metres := 1
 var grid := AStarGrid2D.new()
 var cooldown := 0.0
 var route_timer := 0.0
@@ -15,9 +16,10 @@ var dodge_time := 0.0
 var dodge_side := 1
 
 
-func build_route_map(district: StaticBody3D) -> void:
+func build_route_map(district: Arena) -> void:
 	# Rasterize the blockout's axis-aligned colliders at drone height.
-	grid.region = Rect2i(-District.HALF, District.HALF * 2 + Vector2i.ONE)
+	cell_metres = district.cell_metres
+	grid.region = Rect2i(-Arena.HALF, Arena.HALF * 2 + Vector2i.ONE)
 	grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
 	grid.default_compute_heuristic = AStarGrid2D.HEURISTIC_OCTILE
 	grid.default_estimate_heuristic = AStarGrid2D.HEURISTIC_OCTILE
@@ -31,8 +33,8 @@ func build_route_map(district: StaticBody3D) -> void:
 			continue
 		var extent: Vector2 = Vector2(half.x, half.z) + Vector2.ONE * $HitShape.shape.radius
 		var origin := Vector2(center.x, center.z)
-		var lower := Vector2i((origin - extent).floor())
-		var upper := Vector2i((origin + extent).ceil())
+		var lower := Vector2i(((origin - extent) / cell_metres).floor())
+		var upper := Vector2i(((origin + extent) / cell_metres).ceil())
 		grid.fill_solid_region(Rect2i(lower, upper - lower + Vector2i.ONE).intersection(grid.region))
 
 
@@ -50,7 +52,7 @@ func reset() -> void:
 
 
 func cell(point: Vector3) -> Vector2i:
-	return Vector2i(roundi(point.x), roundi(point.z))
+	return Vector2i(roundi(point.x / cell_metres), roundi(point.z / cell_metres))
 
 
 func next_waypoint(target: Vector3) -> Vector3:
@@ -63,7 +65,7 @@ func next_waypoint(target: Vector3) -> Vector3:
 		if path[end + 1] - path[end] != path[1] - path[0]:
 			break
 		end += 1
-	return Vector3(path[end].x, position.y, path[end].y)
+	return Vector3(path[end].x * cell_metres, position.y, path[end].y * cell_metres)
 
 
 func evade() -> void:

@@ -101,6 +101,10 @@ func run() -> void:
 	await check_jump()
 	for mode in Flight.View.size():
 		for direction in [-1, 1]:
+			for lane in [-38, -24]:
+				await fly_grade(mode, direction, lane, craft.top_speed)
+				if mode == Flight.View.CHASE:
+					await fly_grade(mode, direction, lane, 15.0)
 			await fly_loop(mode, direction, 38, 65)
 			await fly_loop(mode, direction, 78, 120)
 			if failed:
@@ -229,11 +233,28 @@ func check_jump() -> void:
 	check(display.surface == "DECK" and absf(display.elevation - 2.5) < 0.02, "Deck instrument")
 	check(absf(display.altitude - 4.9) < 0.02, "Deck altitude above road")
 	Input.action_press("strafe_right")
-	for i in 84:
+	for i in 80:
 		await physics_frame
 	Input.action_release("strafe_right")
-	check(craft.is_on_floor() and absf(craft.position.y - 2.4) < 0.02, "Return to ground")
+	check(craft.is_on_floor() and absf(craft.position.y - 0.9) < 0.03, "Drop from deck into loading lane")
 	craft.view = Flight.View.CHASE
+	craft._unhandled_input(key_event(KEY_R))
+	# Hop off the crest and land inside the warehouse without snagging the lintel.
+	craft.position = Vector3(-38, 4.05, 30)
+	await physics_frame
+	await physics_frame
+	craft.velocity = Vector3.FORWARD * craft.top_speed
+	Input.action_press("thrust")
+	Input.action_press("hop")
+	await physics_frame
+	await physics_frame
+	check(craft.velocity.y > 15, "Jump off boulevard crest")
+	Input.action_release("hop")
+	for i in 65:
+		await physics_frame
+		check(not craft.is_on_ceiling() and not craft.is_on_wall(), "Crest jump clearance")
+	Input.action_release("thrust")
+	check(craft.is_on_floor() and craft.position.z < -30, "Land beyond the breach")
 	craft._unhandled_input(key_event(KEY_R))
 	craft.position.z = 3
 	await physics_frame
@@ -266,6 +287,40 @@ func key_event(code: Key) -> InputEventKey:
 	event.keycode = code
 	event.pressed = true
 	return event
+
+
+func fly_grade(mode: int, direction: int, lane: int, speed: float) -> void:
+	craft._unhandled_input(key_event(KEY_R))
+	craft.view = mode as Flight.View
+	craft.position = Vector3(lane, 2.4, 56 if direction > 0 else -46)
+	craft.rotation.y = 0 if direction > 0 else PI
+	var top := craft.top_speed
+	craft.top_speed = speed
+	craft.velocity = -craft.basis.z * speed
+	var finish := -45 if direction > 0 else -55
+	var lowest := 2.4
+	var highest := 2.4
+	var pitch_min := 0.0
+	var pitch_max := 0.0
+	Input.action_press("thrust")
+	for i in ceili(110.0 / speed * Engine.physics_ticks_per_second):
+		await physics_frame
+		if i < 2:
+			continue
+		check(not craft.is_on_wall() and craft.is_on_floor(), "Lost road at %s" % craft.position)
+		check(display.surface == "ROAD", "Grade incorrectly marked as deck or jump")
+		lowest = minf(lowest, craft.position.y)
+		highest = maxf(highest, craft.position.y)
+		pitch_min = minf(pitch_min, craft.hull.rotation.x)
+		pitch_max = maxf(pitch_max, craft.hull.rotation.x)
+		if craft.position.z * direction < finish:
+			break
+	Input.action_release("thrust")
+	craft.top_speed = top
+	check(craft.position.z * direction < finish, "Incomplete warehouse pass")
+	check(highest > 4.0 if lane == -38 else lowest < 1.0, "Missed crest or loading bay")
+	check(pitch_min < -0.02 and pitch_max > 0.02, "Ship did not follow grade")
+	check(absf(craft.position.y - 2.4) < 0.02, "Return to street level")
 
 
 func fly_loop(mode: int, direction: int, lane: float, turn: float) -> void:

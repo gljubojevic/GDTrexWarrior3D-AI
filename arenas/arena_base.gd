@@ -1,0 +1,109 @@
+@tool
+extends StaticBody3D
+
+# Shared by the two independent arena generators. The grid dimensions stay
+# fixed while the world distance represented by a cell varies by arena.
+const HALF := Vector2i(96, 144)
+const MAP_CENTER := Vector2(-140, 184)
+const CONCRETE := Color("928d84")
+const ROAD := Color("394452")
+const WALL := Color("526378")
+const DARK := Color("202939")
+const IRON := Color("292b32")
+const OXIDE := Color("985230")
+const WORKLIGHT := Color(3.4, 1.65, 0.58)
+const STEEL := Color("91a1ac")
+const ORANGE := Color("fe722c")
+const LIGHT := Color(0.16, 1.58, 1.92)
+const PINK := Color(1.82, 0.12, 0.99)
+const GOLD := Color(1.86, 1.14, 0.38)
+
+var cell_metres: int
+var map_blocks: Array[Rect2] = []
+var grain := NoiseTexture2D.new()
+var batches: Dictionary[Color, Array] = {}
+
+
+func _init(metres_per_cell := 1) -> void:
+	cell_metres = metres_per_cell
+
+
+func prepare_grain() -> void:
+	var noise := FastNoiseLite.new()
+	noise.frequency = 0.075
+	grain.noise = noise
+	grain.seamless = true
+
+
+func block(at: Vector3, size: Vector3, color: Color) -> void:
+	box(at, size, color)
+	var collider := CollisionShape3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = size
+	collider.shape = shape
+	collider.position = at
+	add_child(collider)
+
+
+func box(at: Vector3, size: Vector3, color: Color, tilt := 0.0) -> void:
+	if not batches.has(color):
+		batches[color] = []
+	batches[color].append(Transform3D(Basis(Vector3.BACK, tilt) * Basis.from_scale(size), at))
+
+
+func build_batches() -> void:
+	for color in batches:
+		var mesh := BoxMesh.new()
+		mesh.material = finish(color)
+		var batch := MultiMesh.new()
+		batch.transform_format = MultiMesh.TRANSFORM_3D
+		batch.mesh = mesh
+		batch.instance_count = batches[color].size()
+		for i in batch.instance_count:
+			batch.set_instance_transform(i, batches[color][i])
+		var instance := MultiMeshInstance3D.new()
+		instance.multimesh = batch
+		add_child(instance)
+	batches.clear()
+
+
+func finish(color: Color) -> Material:
+	if color == ROAD or color == CONCRETE:
+		var surface := ShaderMaterial.new()
+		if color == ROAD:
+			surface.shader = preload("res://arenas/pavement.gdshader")
+		else:
+			surface.shader = preload("res://arenas/concrete.gdshader")
+		surface.set_shader_parameter("grain", grain)
+		return surface
+	if color == WALL or color == DARK:
+		var facade := ShaderMaterial.new()
+		facade.shader = preload("res://arenas/facade.gdshader")
+		facade.set_shader_parameter("cladding", color)
+		return facade
+	var material := StandardMaterial3D.new()
+	material.albedo_color = color
+	if color.v > 1:
+		material.emission_enabled = true
+		material.emission = color
+	return material
+
+
+func pool(at: Vector3, color: Color, radius: float, power: float) -> void:
+	var lamp := OmniLight3D.new()
+	lamp.light_color = color
+	lamp.light_energy = power
+	lamp.light_volumetric_fog_energy = 0.15
+	lamp.omni_range = radius
+	lamp.position = at
+	add_child(lamp)
+
+
+func truss(x: float, y: float, z: float, bays: int) -> void:
+	for offset in [-1, 1]:
+		box(Vector3(x, y + offset, z), Vector3(4 * bays, 0.23, 0.42), IRON)
+	for i in bays:
+		var mid := x - bays * 2 + i * 4 + 2
+		box(Vector3(mid, y, z), Vector3(0.18, 2, 0.3), IRON)
+		for side in [-1, 1]:
+			box(Vector3(mid + side, y, z), Vector3(0.16, 2.85, 0.2), IRON, side * PI / 4)

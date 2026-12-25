@@ -10,6 +10,22 @@ During the last half-second before a shot, the Sentinel’s red lens expands and
 
 The craft reaches 220 km/h, coasts after thrust, drifts through turns, and rebounds from obstacles. Short jumps let you land on raised surfaces. The [Armored Manta](progress_diary/index.html#visuals) now flies through a blue-hour district with wet pavement, neon signs and a floodlit warehouse. Press **V** twice from chase view to try the [3D cockpit](progress_diary/index.html#cabin).
 
+## Terminal scale test
+
+Open [terminal.tscn](combat/terminal.tscn) in Godot and press **F6** to fight the Sentinel in a separate **768 × 1,152 m** arena. **F5** still starts B / 01. The [terminal prototype](progress_diary/index.html#terminal) keeps the Manta, camera positions and speed unchanged. At 220 km/h the long axis takes about 19 seconds to cross, compared with 4.7 seconds in the original district.
+
+- **Left** — Line up with the freighter engines. The shield pad is on the approach and the piers provide cover.
+- **Center** — Hold W across the open apron. Watch for the power cell on the right.
+- **Right** — Fly through the assembly hall. Use the gaps between supports to cut back toward the center.
+
+The prototype uses a flat deck to test proportions. The [five environment studies](art_concept/index.html#rain-market) explore different skylines, terrain and materials for future arenas.
+
+## B / 01 warehouse
+
+From spawn, hold **W** to climb the [boulevard crest](progress_diary/index.html#boulevard) and drop through the broken warehouse entrance. Try **Shift** at the crest to jump into the hall. The Manta pitches with the road while aiming stays level.
+
+For the covered route, strafe right with **D** and brake in line with the blue canopy. Thrust through the lower loading lane and climb back to the warehouse floor. Watch for the striped support between the lanes and the concrete divider near the far exit.
+
 ## Sentinel and eastern ruins
 
 From spawn, strafe right across the intersection with **D** and brake with **Space** to line up with the pink markers and amber stripes. Fly straight through the [ruined buildings](progress_diary/index.html#sentinel) or use the pillars to break line of sight.
@@ -42,7 +58,7 @@ Open the [progress diary](progress_diary/index.html) locally to browse dated scr
 
 ## Arena tactics
 
-- **Shield pad** — From spawn, steer right toward the cyan chevrons. Cross at road height to recover up to 50 missing shield points. A full shield leaves the charge intact. After use the pad goes dark for 12 seconds. Leave and cross again to recharge.
+- **Shield pad** — Fly over the cyan chevrons under the loading canopy. Stay low to recover up to 50 missing shield points. A full shield leaves the charge intact. After use the pad goes dark for 12 seconds. Leave and cross again to recharge.
 - **Power cell** — Look left inside the warehouse. Fire at the amber cylinder when the amber circle appears on the reticle. The ring on the floor and minimap marks its 16 m radius. One second later the blast deals 80 damage to each exposed craft in range, including yours. Break line of sight behind a wall or column to escape. The cell can explode once per round.
 - **Restart** — Press **R** to restore the pad and cell, even during the countdown. Losing your last shield point ends the round in defeat even if the same blast destroys the drone.
 
@@ -66,21 +82,21 @@ See [the stage 03 captures](progress_diary/index.html#tactics) for both routes. 
 
 Steering stays at its base sensitivity through 66 km/h, then increases smoothly to 1.4× at 220 km/h. Keyboard turning rises from 145°/s to 203°/s. Forward thrust also gives more grip at speed. Set **High Speed Turn Multiplier** to 1 in the Craft Inspector for constant steering.
 
-**Try a jump** — From spawn, strafe left to line up with the amber platform and brake. Accelerate forward, tap Shift at the first amber stripe, then brake over the deck. The left dial shows 4.9 m above the road on the platform in every view. First person and chase also show DECK. Fly off the edge to drop back to road height.
+**Try a jump** — From spawn, strafe left to line up with the amber platform and brake. Accelerate forward, tap Shift at the first amber stripe, then brake over the deck. The left dial shows 4.9 m above the road on the platform in every view. First person and chase also show DECK. Fly off the right edge to drop toward the boulevard.
 
-For a first lap, fly through the cyan warehouse gates. Brake before turning right after the exit, cross the end of the block and turn right again to pass through the pink breach markers. Follow the center dashes back around the block. The map stays north-up.
+For a first lap, follow the crest through the wide B / 01 opening. Brake before turning right after the exit, cross the end of the block and turn right again to pass through the pink breach markers. Follow the center dashes back around the block. The map stays north-up.
 
 See the [development plan](PLAN.md) for the next step and the [work log](WORKLOG.md) for completed work, decisions, and test results.
 
 ## Match design
 
-Pilot a low-flying attack craft through a rain-soaked city district. With security drones closing in, skim over a shield pad on the exposed boulevard or bank through the loading doors of an empty warehouse. Cut through the shell of a demolished building to emerge behind your pursuers.
+Pilot a low-flying attack craft through a rain-soaked city district. With security drones closing in, skim over a shield pad in the covered loading lane or bank through the loading doors of an empty warehouse. Cut through the shell of a demolished building to emerge behind your pursuers.
 
 The first playable version should answer one question. Does choosing a route feel as important as aiming a shot?
 
 1. **Movement** — Connect the boulevard, warehouse, and ruins in a compact loop. Tune banking, lateral thrust, braking, and all three flight views until the player can strafe through a doorway while tracking a drone.
 2. **Combat** — The first duel uses one pursuing drone. Destroy it before it drains your shields.
-3. **Arena tactics** — Choose between crossing the exposed pad for shields and drawing the drone into the warehouse blast radius.
+3. **Arena tactics** — Choose between crossing the sheltered pad for shields and drawing the drone into the warehouse blast radius.
 4. **Visual pass** — Finish one stretch of the arena at gameplay quality before expanding the map. Check that the player can still spot an incoming shot at full speed.
 
 ## Flight views
@@ -97,7 +113,7 @@ Press **V** to cycle through the [three layouts](progress_diary/index.html#share
 
 The [cockpit](ui/cockpit.gd) attaches a [3D cabin](vehicles/cockpit.glb) to the pilot camera. A curved transparent surface with [compact dials](progress_diary/index.html#dials) carries the [head-up display](ui/hologram.gdshader). It adjusts the tint over bright signs and lets red bolts show through.
 
-- **Left** shows ground speed in km/h and altitude above the road in metres. Normal hover reads 2.4 m. Vertical speed appears while airborne.
+- **Left** shows ground speed in km/h and altitude relative to the starting street in metres. At normal hover the dial reads 2.4 m at spawn, about 4.1 m at the crest and 0.9 m over the pad. Vertical speed appears while airborne.
 - **Center** shows compass heading. The [projected Manta](ui/manta_projection.gd) uses the [flight mesh](vehicles/manta.glb) with scan lines and glowing engines. In first person and cockpit, the translucent ship banks and pitches with the pilot. When you take damage it [flashes red](progress_diary/index.html#flash) for 80 ms, then fades to the current shield color over 550 ms.
 - **Right** shows the shield percentage inside a [circular gauge](progress_diary/index.html#shield-dial). The arc tracks charge throughout the flash. Cyan means full, yellow means half, amber marks 25% and red means empty. Practice shows full charge. The upper-right meter below the radar tracks the Sentinel in a duel.
 
@@ -116,6 +132,24 @@ Open the [concept art gallery](art_concept/index.html) locally in a browser to f
 Use [Blue hour](art_concept/03_blue_hour.png) as the visual target for cinematic cyberpunk realism. Show the wear on painted metal and the spray kicked up by low flight. Break neon reflections across uneven asphalt. Frame the drones against warm warehouse light so their silhouettes stay clear against the cooler city. Keep motion blur away from targets and flight openings.
 
 For sunny weather, [Clear skies](art_concept/04_clear_skies.png) shows the same chase on dry pavement. Use the craft’s shadow to convey altitude. Keep neon signage vivid in daylight and preserve enough detail in the shaded warehouse to track drones from outside.
+
+### Environment rendering targets
+
+The [environment production plan](PLAN.md#environment-production) starts with one detailed stretch from the boulevard to the warehouse. The current build already uses glow, screen-space reflections, local haze, rain particles and spray. The pavement currently looks wet even when rain is off. The following targets describe the planned replacement.
+
+Use physically based rendering (PBR) materials at a consistent real-world scale. Start from photographic, scanned or authored references. Model details that change the silhouette, such as broken slab edges, exposed reinforcement and the lips of steel beams. Use textures for fine surface relief and decals for local wear.
+
+| Surface | What to look for in the game |
+|---|---|
+| Rough asphalt | Visible aggregate, patched seams, tire wear and faded paint. Rain darkens exposed areas. Shallow puddles catch longer, sharper neon reflections than damp patches. |
+| Concrete | Formwork seams, chipped edges, exposed aggregate and porous areas that darken along runoff paths. |
+| Steel and rust | Bare steel catches narrow highlights on worn edges. Mask painted sections and rough, nonmetallic rust separately. Concentrate corrosion around bolts, joints and drainage paths. |
+| Molded plastic | Fine grain, scuffs and softer highlights on housings, cable insulation and barriers. Keep these surfaces nonmetallic. |
+| Neon and lamps | Separate the emitting tube or LED panel from its diffuser, brackets and wiring. Light nearby surfaces and preserve the lettering when bloom is active. |
+
+**Weather and particles** — Let the road dry between showers. A wet patch can still throw spray after the rain stops. A dry warehouse floor should stay clear. Show rain splashes under open sky, runoff at roof edges, steam at vents and dust in shafts of light.
+
+**Post-processing** — Grade the cool street and warm interior together so the pilot can see into the warehouse. Use restrained bloom around bright sources, depth of field for the garage and cinematic shots, and optional speed-dependent motion blur on passing scenery. Keep the HUD sharp and check target tracking at 220 km/h.
 
 ### Attack craft
 
@@ -144,6 +178,7 @@ godot --headless --path . --import
 godot --headless --path . --fixed-fps 60 --script tests/flight_test.gd
 godot --headless --path . --fixed-fps 60 --script tests/duel_test.gd
 godot --headless --path . --fixed-fps 60 --script tests/tactics_test.gd
+godot --headless --path . --fixed-fps 60 --script tests/terminal_test.gd
 ```
 
 ## Tools

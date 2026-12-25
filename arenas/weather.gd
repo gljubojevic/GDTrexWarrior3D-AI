@@ -4,6 +4,7 @@ extends Node3D
 @onready var pilot: CharacterBody3D = $"../Craft"
 var exposed := false
 var open_sky_time := 0.0
+var spray := GPUParticles3D.new()
 var shower := GPUParticles3D.new()
 
 
@@ -34,6 +35,48 @@ func _ready() -> void:
 	shower.emitting = false
 	shower.visible = false
 	add_child(shower)
+	build_spray()
+
+
+func build_spray() -> void:
+	var motion := ParticleProcessMaterial.new()
+	motion.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+	motion.emission_box_extents = Vector3(2.2, 0.06, 0.36)
+	motion.direction = Vector3.UP
+	motion.spread = 58
+	motion.initial_velocity_min = 3
+	motion.initial_velocity_max = 9
+	motion.gravity = Vector3.DOWN * 16
+	var fade := GradientTexture1D.new()
+	fade.gradient = Gradient.new()
+	fade.gradient.colors = [Color("addef637"), Color("97dfff00")]
+	motion.scale_min = 0.35
+	motion.scale_max = 1.4
+	motion.color_ramp = fade
+	var droplet := QuadMesh.new()
+	droplet.size = Vector2(0.13, 0.53)
+	var water := StandardMaterial3D.new()
+	var mist := GradientTexture2D.new()
+	mist.fill = GradientTexture2D.FILL_RADIAL
+	mist.fill_from = Vector2(0.5, 0.5)
+	mist.fill_to = Vector2(1, 0.5)
+	mist.gradient = Gradient.new()
+	mist.gradient.colors = [Color.WHITE, Color(1, 1, 1, 0)]
+	water.albedo_texture = mist
+	water.albedo_color = Color(0.55, 0.83, 1.0, 0.26)
+	water.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	water.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	water.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	water.vertex_color_use_as_albedo = true
+	droplet.material = water
+	spray.draw_pass_1 = droplet
+	spray.process_material = motion
+	spray.amount = 420
+	spray.lifetime = 0.21
+	spray.fixed_fps = 60
+	spray.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	spray.visibility_aabb = AABB(Vector3(-18, -5, -18), Vector3(36, 12, 36))
+	add_child(spray)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -42,6 +85,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	# The boulevard stays wet between showers. Leave droplets behind in world space.
+	var speed := Vector2(pilot.velocity.x, pilot.velocity.z).length()
+	var low := pilot.is_on_floor() and pilot.position.y < 4.5
+	spray.amount_ratio = smoothstep(13, 53, speed) if low else 0.0
+	spray.global_transform = pilot.global_transform.translated_local(Vector3(0, -2.2, 0.6))
 	var outside := false
 	if raining:
 		var eye := pilot.global_position + Vector3.UP * 0.65

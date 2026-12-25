@@ -17,7 +17,7 @@ process_physics_priority = 1
 script = ExtResource("2")
 
 [node name="Sentinel" parent="." index="5" unique_id=1930386533 instance=ExtResource("3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32, 3.05, -18)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32, 4.05, -18)
 
 [node name="Effects" type="Node3D" parent="." index="6" unique_id=1035711752]
 
@@ -32,7 +32,8 @@ mouse_filter = 2
 script = ExtResource("4")
 
 [node name="ShieldPad" type="Node3D" parent="."]
-position = Vector3(-26, 0, 29)
+position = Vector3(-24, -1.5, 29)
+radius = 4.0
 script = ExtResource("5")
 
 [node name="PowerCell" type="Area3D" parent="."]

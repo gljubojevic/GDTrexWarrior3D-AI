@@ -117,7 +117,9 @@ func update_flight(craft: Flight, viewport: Vector2) -> void:
 	altitude = maxf(0, craft.position.y)
 	elevation = maxf(0, altitude - craft.spawn.origin.y)
 	climb = 0 if craft.is_on_floor() else motion.y
-	surface = "AIR" if not craft.is_on_floor() else ("DECK" if elevation > 0.1 else "ROAD")
+	# Only the raised landing deck sits 2.5 m above the street datum.
+	var on_deck := absf(elevation - 2.5) < 0.05
+	surface = "AIR" if not craft.is_on_floor() else ("DECK" if on_deck else "ROAD")
 	heading = fposmod(-craft.rotation_degrees.y, 360)
 	bank = -craft.camera.rotation_degrees.z
 	var width := maxi(FLAT_SIZE.x, roundi(viewport.x))

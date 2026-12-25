@@ -94,6 +94,11 @@ func _physics_process(delta: float) -> void:
 	if is_on_wall():
 		rebound(planar)
 	var lean := clampf(stick.x * 0.22 + yaw / delta * 0.13, -0.4, 0.4)
+	# Follow the grade visually while leaving yaw, aim and collision level.
+	var pitch := 0.0
+	if is_on_floor():
+		pitch = asin(clampf(get_floor_normal().dot(-basis.z), -0.25, 0.25))
+	hull.rotation.x = lerpf(hull.rotation.x, -pitch * 0.65, 1.0 - exp(-10.0 * delta))
 	var hull_response := level_response if is_zero_approx(lean) else 6.0
 	hull.rotation.z = lerpf(hull.rotation.z, -lean, 1.0 - exp(-hull_response * delta))
 	# Keep a shared turn signal so changing views mid-turn retains the bank.

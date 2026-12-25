@@ -2,13 +2,15 @@
 
 ## Resume here
 
-**25 December 2026 · Shield dial simplified.** Press F5 and fly into B / 01 to see the [circular gauge](progress_diary/index.html#shield-dial) respond to a hit. Press V to cycle through the three views.
+**25 December 2026 · Milestone 23 in progress.** Compare [five environment concepts](art_concept/index.html#rain-market) with the [playable scale test](progress_diary/index.html#terminal). Open [terminal.tscn](combat/terminal.tscn) and press F6 for the 768 × 1,152 m duel. F5 retains the 192 × 288 m district.
 
-**Next step** — Milestone 22. Compare the [current B / 01 approach](progress_diary/21_shield/chase.png) with [Blue hour](art_concept/03_blue_hour.png). Block out a rolling boulevard and a lower loading lane, then fly both at speed before detailing the district.
+**Editor check** — Terminal now builds its geometry in the Godot 4.8 viewport. Flight was verified through Godot Advanced. If the editor shows the old `cell_metres` error, save your work and use **Project → Reload Current Project**.
+
+**Next step** — Make matched dry and rainy studies of a larger B / 01 approach. Combine the open waterfront from [Rain Market](art_concept/12_rain_market.png) with the broad industrial entrance and rising flank from [Ironworks](art_concept/13_ironworks.png). Keep the close chase camera, human-scale props and long views beyond cover. Use [Blue hour](art_concept/03_blue_hour.png) as the lighting target.
 
 The [work log](WORKLOG.md) records previous steps and checks. The milestones below are proposed work. Adjust them as playtests and user decisions change the design.
 
-**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–21. Add at least two distinct screenshots per new stage.
+**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–23. Add at least two distinct screenshots per new stage.
 
 ## First playable match
 
@@ -145,33 +147,66 @@ The current district is a playable prototype. Its flat façades, repeated neon g
 
 ### 22. Blue hour boulevard and warehouse
 
-- [ ] Match the chase camera and approach angle in [Blue hour](art_concept/03_blue_hour.png) as closely as gameplay allows. Record the current approach, warehouse interior and exit for comparison.
-- [ ] Block out a boulevard with a wider view of the skyline, an elevated crossing and a broken warehouse façade. Give pilots a choice between a direct pursuit through the breach and a covered flank. Test both routes at 220 km/h in all three views.
-- [ ] Shape the drivable surface itself. Let the boulevard climb to a broad crest that reveals the warehouse, then descend toward the breach. Dip the flank into a sheltered loading lane that climbs back to the warehouse floor.
-- [ ] Tune hover response so the Manta pitches gently uphill and downhill, feels light over a crest and settles smoothly in dips. Test slow and full-speed passes in both directions. Check for scraping, camera jolts, unintended launches and missed jump inputs. Keep targets and landings in sight.
-- [ ] Replace the repeated B / 01 gates with exposed steel trusses, fractured concrete, roof openings and a suspended crane. Keep debris outside the flight path and frame the far exit between columns.
-- [ ] Break up wet asphalt reflections with patches of standing water, road wear and painted markings. Contrast warm shafts of warehouse light with the cooler street. Check that spray, haze and signs leave drones and incoming shots readable.
-- [ ] Compare the same moving approach and still frames with the concept and the original build. Record frame times on the same hardware and list remaining visual gaps before expanding the work.
+- [x] Match the chase camera and approach angle in [Blue hour](art_concept/03_blue_hour.png) as closely as gameplay allows. Record the current approach, warehouse interior and exit for comparison.
+- [x] Block out a boulevard with a wider view of the skyline, an elevated crossing and a broken warehouse façade. Give pilots a choice between a direct pursuit through the breach and a covered flank. Test both routes at 220 km/h in all three views.
+- [x] Shape the drivable surface itself. Let the boulevard climb to a broad crest that reveals the warehouse, then descend toward the breach. Dip the flank into a sheltered loading lane that climbs back to the warehouse floor.
+- [x] Tune hover response so the Manta pitches gently uphill and downhill, feels light over a crest and settles smoothly in dips. Test slow and full-speed passes in both directions. Check for scraping, camera jolts, unintended launches and missed jump inputs. Keep targets and landings in sight.
+- [x] Replace the repeated B / 01 gates with exposed steel trusses, fractured concrete, roof openings and a suspended crane. Keep debris outside the flight path and frame the far exit between columns.
+- [x] Break up wet asphalt reflections with patches of standing water, road wear and painted markings. Contrast warm shafts of warehouse light with the cooler street. Check that spray, haze and signs leave drones and incoming shots readable.
+- [x] Compare the same moving approach and still frames with the concept and the original build. Record frame times on the same hardware and list remaining visual gaps before expanding the work.
 
-### 23. Short-range forward radar
+## Environment production
+
+Keep the stage 22 blockout available for movement, combat and performance comparisons. Build the detailed replacement one stretch at a time. Review the [rendering targets](README.md#environment-rendering-targets) from moving gameplay cameras before extending the work to other routes.
+
+### 23. Environment concept art and material studies (in progress)
+
+- [x] Compare the [rooftop](art_concept/01_rooftop.png) and [street pursuit](art_concept/02_pursuit.png) proportions with B / 01. Explore [five larger settings](art_concept/index.html#rain-market) with open horizons, longer sightlines and islands of cover.
+- [x] Prototype a larger arena separately from B / 01. Compare room to maneuver at 220 km/h using the same ship, camera and flight settings.
+
+- [ ] Frame the same boulevard and broken warehouse entrance in dry weather and rain. Keep the camera, time of day and geometry fixed so the change in surface response is easy to judge.
+- [ ] Study the interior under the crane, the ruined shortcut and the wider city skyline. Show how beams carry the roof, where masonry has collapsed and how streets drain. Keep both warehouse approaches legible.
+- [ ] Produce close-ups of asphalt, cracked concrete, bare and painted steel, corrosion, molded plastic and neon fixtures. Identify which details need geometry, textures or decals. Archive the numbered studies in the [concept gallery](art_concept/index.html).
+
+### 24. Modular architecture and PBR materials
+
+- [ ] Build reusable Blender assets for structural bays, damaged concrete edges, roof trusses, crane machinery, ducts, conduits, catwalks and signs. Model silhouette changes and bevels. Keep simplified collision separate from render meshes.
+- [ ] Create a physically based rendering (PBR) material library from original or licensed high-resolution sources. Record source, license and real-world scale. Set up base color, normal, roughness, metallic and ambient occlusion maps where appropriate, plus emission masks for lights and signs.
+- [ ] Compare materials on actual mesh sections in neutral light and under the blue street and warm warehouse lights. Test near the ground and at flight speed for obvious tiling, texture stretching, shimmer and lost detail.
+
+### 25. Cinematic playable boulevard and warehouse
+
+- [ ] Carry the terminal scale test into the rolling terrain. Start with 90–120 m clear routes and turning aprons at least 160 m across. Compare them against the narrower B / 01 route at 220 km/h. Keep long horizons open between distinct landmarks, with short covered shortcuts and enough cover for a pilot to break pursuit.
+- [ ] Assemble both B / 01 lanes with the new assets. Preserve the crest jump, shield pad, entry clearance and pursuit routes. Check the buildings in neutral light before adding effects.
+- [ ] Link rain, local exposure and surface wetness. Start with rough dry asphalt. Darken exposed pavement and concrete, reduce roughness unevenly and collect water in low spots. Let surfaces dry gradually after rain stops. Test dry sheltered areas, roof openings and runoff at the entrance.
+- [ ] Drive rain impacts, ripples, spray and windshield drops from local conditions. Tie spray to speed, hover height and water on the road. Place steam at vents and drifting dust in interior light shafts.
+- [ ] Tune lighting and reflections, then color grading and bloom. Test depth of field on deliberate focus shots and adjustable motion blur at speed. Keep HUD text, drones, projectiles, openings and landing edges readable in all three views.
+- [ ] Compare matched dry, rainy, sheltered and drying runs with stage 22 and the new studies. Record full-speed footage or frame sequences and benchmark the same 1080p route with the effects enabled and disabled. Use 60 fps as the initial performance target.
+- [ ] Review the result against the concept art before extending it across the district. Record unresolved differences in the work log.
+
+### 26. Extend the arena redesign
+
+- [ ] Revisit the [B / 01 comparison](progress_diary/index.html#boulevard) before expanding. Break up the uniform skyline, add layered signs and chipped masonry, and refine the shape of the warm roof light and wet reflections toward [Blue hour](art_concept/03_blue_hour.png).
+- [ ] Apply the visual standard from B / 01 to the Express circuit and eastern ruins. Give each route a recognizable skyline, landmarks and cover. Use collapsed floors and exposed rebar to frame shortcuts through demolished buildings.
+- [ ] Try a banked Express bend and a sloping section of collapsed roadway in the ruins. Check that the changes in elevation create opportunities to break pursuit and that drones can follow both routes.
+- [ ] Fly both circuits in each view. Check jumps, pursuit, target visibility and route recognition at speed. Compare gameplay captures and frame times with the earlier routes.
+- [ ] Check mesh levels of detail, visibility ranges, occlusion and texture memory across the district. Watch for sudden changes in distant silhouettes, reflections and shadows during fast turns.
+
+## Combat HUD and additional arenas
+
+### 27. Short-range forward radar
 
 - [ ] Replace the upper-right north-up map in all three views with a small forward sector. Anchor the ship at the bottom center and rotate contacts with its heading. Show only the nearby area ahead of the nose.
 - [ ] Clip nearby routes, drone contacts, pads and blast zones to the sector. Keep urgent blast warnings independent of radar coverage.
 - [ ] Tune range and angle in flight. Check that contacts enter and leave at the correct edges during turns, strafing and reversing. Verify that distant and rear contacts stay hidden.
 
-### 24. Shield level above each drone
+### 28. Shield level above each drone
 
 - [ ] Remove the single DRONE meter below the map. Project a compact shield indicator above each visible drone in all three views, clear of its aiming brackets and firing warning.
 - [ ] Track current and maximum shields by drone identity. Keep damage and reset state in combat logic. Hide indicators behind cover, outside the view and on destruction.
 - [ ] Test two drones with different shield levels crossing paths. Keep labels distinguishable, hit one drone and verify only its reading changes. Check destruction and restart for stale indicators.
 
-### 25. Extend the arena redesign
-
-- [ ] Apply the visual standard from B / 01 to the Express circuit and eastern ruins. Give each route a recognizable skyline, landmarks and cover. Use collapsed floors and exposed rebar to frame shortcuts through demolished buildings.
-- [ ] Try a banked Express bend and a sloping section of collapsed roadway in the ruins. Check that the changes in elevation create opportunities to break pursuit and that drones can follow both routes.
-- [ ] Fly both circuits in each view. Check jumps, pursuit, target visibility and navigation with the local radar. Compare gameplay captures and frame times with the earlier routes.
-
-### 26. Clear skies arena (proposed)
+### 29. Clear skies arena (proposed)
 
 - [ ] Explore [Clear skies](art_concept/04_clear_skies.png) as a separate selectable battle arena. Keep Blue hour playable. Sketch a distinct layout with elevated sunlit streets, descending ramps and shaded industrial interiors.
 - [ ] Test the new layout in blockout before detailing it. Use dry weathered asphalt, crisp ship shadows and bright signage. Check the transition from sunlight to deep shade in all three views.
@@ -179,13 +214,13 @@ The current district is a playable prototype. Its flat façades, repeated neon g
 
 ## Title screen and preflight
 
-### 27. Title screen concept art
+### 30. Title screen concept art
 
 - [ ] Create two cinematic 16:9 studies for a hybrid 3D and 2D title screen. Explore a sheltered hovercraft garage with overhead service arms and an open pit stop overlooking the neon district. Use the [Armored Manta](art_concept/06_armored_manta.png) and [Blue hour](art_concept/03_blue_hour.png) as visual references.
 - [ ] Frame the hovering ship in a three-quarter view. Use work lights to pick out the reflective hull, swept wings and weapon pods. Leave space beside the ship for the game title, player name, level selector and launch button, with a readable controls guide along the bottom.
 - [ ] Compare both layouts at gameplay resolution with the menu text in place. Archive the numbered studies in the [concept gallery](art_concept/index.html) and select a composition before modeling the bay.
 
-### 28. Playable title screen
+### 31. Playable title screen
 
 - [ ] Build the chosen bay in Godot with the [3D Manta](vehicles/manta.glb) hovering at idle. Layer a 2D menu over the scene so the ship stays visible while the player sets up a flight.
 - [ ] Show the game title and [flight controls](README.md#controls). Let the player enter a pilot name, select a playable level by name and preview image, then launch into that arena.

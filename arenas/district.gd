@@ -1,35 +1,21 @@
 @tool
-extends StaticBody3D
+extends "res://arenas/arena_base.gd"
 
-# The map and pursuit grid use the same metre coordinates as the colliders.
-const HALF := Vector2i(96, 144)
-const MAP_CENTER := Vector2(-140, 184)
+const Road = preload("res://arenas/boulevard_road.gd")
 const DEPOTS := [
 	Rect2(-65, -44, 5, 88), Rect2(60, -44, 5, 88),
 	Rect2(-64, -102, 14, 22), Rect2(50, -102, 14, 22),
 	Rect2(-64, 80, 14, 22), Rect2(50, 80, 14, 22),
 	Rect2(-18, -102, 36, 22), Rect2(-18, 80, 36, 22)
 ]
-const CONCRETE := Color("928d84")
-const ROAD := Color("394452")
-const WALL := Color("526378")
-const DARK := Color("202939")
-const STEEL := Color("91a1ac")
-const ORANGE := Color("fe722c")
-const LIGHT := Color(0.16, 1.58, 1.92)
-const PINK := Color(1.82, 0.12, 0.99)
-const GOLD := Color(1.86, 1.14, 0.38)
-var grain := NoiseTexture2D.new()
-var batches: Dictionary[Color, Array] = {}
 
 
 func _ready() -> void:
-	var noise := FastNoiseLite.new()
-	noise.frequency = 0.075
-	grain.noise = noise
-	grain.seamless = true
-	block(Vector3(0, -0.5, 0), Vector3(HALF.x * 2, 1, HALF.y * 2), ROAD)
-	block(Vector3(0, 14, 0), Vector3(32, 28, 84), WALL)
+	prepare_grain()
+	var road := Road.new()
+	add_child(road)
+	road.build(self, HALF, finish(ROAD))
+	block(Vector3(0, 13, 0), Vector3(32, 30, 84), WALL)
 	for sign_x in [-1, 1]:
 		block(Vector3((HALF.x + 1) * sign_x, 10, 0), Vector3(2, 20, HALF.y * 2 + 4), DARK)
 		block(Vector3(0, 10, (HALF.y + 1) * sign_x), Vector3(HALF.x * 2, 20, 2), WALL)
@@ -39,6 +25,8 @@ func _ready() -> void:
 		for z in range(-80, 81, 10):
 			box(Vector3(16.1 * sign_x, 6, z / 2.0), Vector3(0.25, 12, 0.4), DARK)
 		for z in range(-56, 57, 8):
+			if sign_x < 0 and z > 0:
+				continue
 			box(Vector3(38 * sign_x, 0.012, z), Vector3(0.25, 0.02, 4), STEEL)
 		for x in range(-32, 33, 8):
 			box(Vector3(x, 0.012, 65 * sign_x), Vector3(4, 0.02, 0.25), STEEL)
@@ -47,7 +35,7 @@ func _ready() -> void:
 			for i in range(-3, 4):
 				box(Vector3(x + i * 2, 4, sign_x * (HALF.y - 0.4)), Vector3(1, 5, 0.3), GOLD, 0.45)
 		box(Vector3(0, 1.8, sign_x * 42.2), Vector3(31, 0.22, 0.4), LIGHT)
-	for x in [-55, -21, 21, 55]:
+	for x in [-55, 21, 55]:
 		box(Vector3(x, 0.01, 0), Vector3(0.18, 0.02, 116), ORANGE)
 	freight_loop()
 	landing_deck()
@@ -113,20 +101,22 @@ func landing_deck() -> void:
 
 
 func warehouse() -> void:
+	# Through lanes at X = -38 and -24 share a wide broken doorway.
 	for z in [-39, 3]:
-		for side in [-1, 1]:
-			block(Vector3(-38 + side * 16.5, 8, z), Vector3(11, 16, 2), WALL)
-			box(Vector3(-38 + side * 11.1, 5, z), Vector3(0.35, 10, 2.2), LIGHT)
-		block(Vector3(-38, 13, z), Vector3(22, 6, 2), DARK)
-		box(Vector3(-38, 10.2, z), Vector3(22, 0.35, 2.25), GOLD)
-		for face in [-1, 1]:
-			label("B / 01", Vector3(-38, 13, z + face * 1.1), face)
+		block(Vector3(-55, 9, z), Vector3(10, 18, 2), CONCRETE)
+		block(Vector3(-17, 9, z), Vector3(2, 18, 2), CONCRETE)
+		block(Vector3(-34, 15, z), Vector3(32, 6, 2), CONCRETE)
 	for z in range(-36, 4, 6):
-		block(Vector3(-38, 16, z), Vector3(44, 1, 4.8), DARK)
-		box(Vector3(-38, 14, z), Vector3(44, 1, 0.7), ORANGE)
-		for side in [-1, 1]:
-			block(Vector3(-38 + side * 15, 7, z), Vector3(1.6, 14, 1.6), DARK)
-			box(Vector3(-38 + side * 14.15, 4, z), Vector3(0.15, 5, 0.4), GOLD)
+		block(Vector3(-38, 18, z), Vector3(44, 1, 4.8), DARK)
+		block(Vector3(-53, 9, z), Vector3(1.6, 18, 1.6), DARK)
+	# Service canopy and elevated crossing.
+	block(Vector3(-23, 12, 21), Vector3(14, 1, 34), CONCRETE)
+	block(Vector3(-30.6, 6, 20), Vector3(1.2, 12, 3), CONCRETE)
+	block(Vector3(-30.6, 9, -29), Vector3(1.2, 18, 8), CONCRETE)
+	block(Vector3(-38, 17, 38), Vector3(44, 2, 5), CONCRETE)
+	warehouse_front()
+	gantry()
+	warehouse_light()
 
 
 func breach() -> void:
@@ -207,105 +197,148 @@ func label(value: String, at: Vector3, face: int) -> void:
 	add_child(node)
 
 
-func block(at: Vector3, size: Vector3, color: Color) -> void:
-	box(at, size, color)
-	var collider := CollisionShape3D.new()
-	var shape := BoxShape3D.new()
-	shape.size = size
-	collider.shape = shape
-	collider.position = at
-	add_child(collider)
+func warehouse_front() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 2201
+	for face: int in [-1, 1]:
+		var z := 4.0 if face > 0 else -40.0
+		# Broken slab ends, short lengths of exposed reinforcement and fallen masonry.
+		for i in 32:
+			var x := -49.5 + i
+			var depth := rng.randf_range(0.05, 0.65) + maxf(0, absf(x + 34) - 11) * 0.58
+			box(Vector3(x, 12.4 - depth / 2, z), Vector3(1.2, depth, 1.3),
+				CONCRETE, rng.randf_range(-0.4, 0.4))
+			if i % 3 and depth > 0.7:
+				box(Vector3(x, 11.6 - depth, z), Vector3(0.05, 2.2, 0.08),
+					IRON, rng.randf_range(-0.55, 0.55))
+		for i in 54:
+			var x := rng.randf_range(-57, -47)
+			var spread := maxf(0, 1 - absf(x + 52) / 5)
+			var scale := rng.randf_range(0.18, 1.1) * (0.35 + spread)
+			box(Vector3(x, spread * rng.randf_range(0, 1.7), z + face * rng.randf_range(0, 3)),
+				Vector3(scale * 1.5, scale, scale), CONCRETE, rng.randf_range(-1, 1))
+		# Recessed clerestory panes and a torn fascia frame the breach.
+		truss(-34, 13.7, z + face * 0.56, 8)
+		for i in 21:
+			var pane_x := -58.0 + i * 2.0
+			box(Vector3(pane_x, 16.4, z), Vector3(1.86, 2.35, 0.32), IRON)
+			for j in 3:
+				var glass := Color("755044") if rng.randf() > 0.3 else Color("273246")
+				box(Vector3(pane_x, 15.65 + j * 0.73, z + face * 0.18), Vector3(1.64, 0.64, 0.1), glass)
+		for i in 12:
+			var x := -59 + i * 3.75
+			box(Vector3(x, 16, z), Vector3(0.27, 5.3, 0.48), IRON)
+			box(Vector3(x, 19.5, z), Vector3(0.1, 2.5, 0.12), IRON)
+		for y in [18.1, 19.6, 20.45]:
+			box(Vector3(-38, y, z), Vector3(44, 0.12, 0.24), IRON)
+		var sign_z := z + face * 0.5
+		for i in 10:
+			box(Vector3(-54.7, 2.5 + i * 0.28, sign_z), Vector3(8, 0.18, 0.5), IRON)
+		box(Vector3(-54.7, 7.6, sign_z), Vector3(8.3, 4.8, 0.6), IRON)
+		label("B / 01", Vector3(-54.7, 7.6, sign_z + face * 0.34), face)
+		for i in 3:
+			box(Vector3(-54.7 + (i - 1) * 0.8, 6, sign_z + face * 0.34), Vector3(0.4, 0.72, 0.1), OXIDE, 0.55)
+		box(Vector3(-54.7, 10.1, sign_z), Vector3(8.4, 0.12, 1), WORKLIGHT)
+		for x in [-50, -18]:
+			box(Vector3(x, 6, z), Vector3(0.35, 12, 0.34), IRON)
+			for i in 3:
+				box(Vector3(x, 3 + i * 1.12, sign_z), Vector3(0.2, 0.78, 0.14), WORKLIGHT)
+		box(Vector3(-47, 10.6, z + face * 0.7), Vector3(9, 0.45, 0.55), IRON, 0.49)
+		box(Vector3(-46.9, 10.3, z + face * 0.7), Vector3(9, 0.1, 0.63), OXIDE, 0.49)
 
 
-func box(at: Vector3, size: Vector3, color: Color, tilt := 0.0) -> void:
-	if not batches.has(color):
-		batches[color] = []
-	batches[color].append(Transform3D(Basis(Vector3.BACK, tilt) * Basis.from_scale(size), at))
+func gantry() -> void:
+	# Open web roof frames, side galleries and the overhead crane.
+	for z in range(-36, 4, 6):
+		truss(-38, 15.8, z, 11)
+		for side in [-1, 1]:
+			var x: float = -38 + side * 20.5
+			box(Vector3(x, 8, z), Vector3(0.65, 16, 0.7), IRON)
+			box(Vector3(x - side * 1.6, 13.4, z), Vector3(0.36, 5.4, 0.44), IRON, side * 0.7)
+			box(Vector3(x - side * 0.5, 7.9, z), Vector3(2.4, 0.32, 6), IRON)
+			for i in 4:
+				box(Vector3(x - side * 1.6, 8.6, z - 3 + i * 1.5), Vector3(0.08, 1.4, 0.08), OXIDE)
+			box(Vector3(x - side * 1.6, 9.3, z), Vector3(0.12, 0.1, 6), OXIDE)
+			box(Vector3(x - side, 7.6, z), Vector3(0.3, 0.13, 3.8), WORKLIGHT)
+			box(Vector3(x - side * 0.45, 3.6, z), Vector3(0.24, 4.4, 0.18), STEEL)
+	for z in [-11, -8]:
+		box(Vector3(-38, 13, z), Vector3(42, 1.5, 0.6), OXIDE)
+		for y in [12.3, 13.7]:
+			box(Vector3(-38, y, z), Vector3(42, 0.22, 1.1), ORANGE)
+		for i in 18:
+			box(Vector3(-57 + i * 2.2, 13, z), Vector3(0.13, 1.4, 0.8), IRON)
+	box(Vector3(-46, 12.2, -9.5), Vector3(4.5, 1.3, 5), IRON)
+	for x in [-46.5, -45.5]:
+		box(Vector3(x, 10.5, -9.5), Vector3(0.08, 3.2, 0.08), IRON)
+	box(Vector3(-46, 8.9, -9.5), Vector3(1.7, 0.9, 0.8), ORANGE)
+	for i in 9:
+		var angle := i * 0.56
+		box(Vector3(-46 + sin(angle) * 0.52, 7.95 + cos(angle) * 0.52, -9.5),
+			Vector3(0.42, 0.25, 0.25), IRON, -angle)
 
 
-func build_batches() -> void:
-	for color in batches:
-		var mesh := BoxMesh.new()
-		mesh.material = finish(color)
-		var batch := MultiMesh.new()
-		batch.transform_format = MultiMesh.TRANSFORM_3D
-		batch.mesh = mesh
-		batch.instance_count = batches[color].size()
-		for i in batch.instance_count:
-			batch.set_instance_transform(i, batches[color][i])
-		var instance := MultiMeshInstance3D.new()
-		instance.multimesh = batch
-		add_child(instance)
-	batches.clear()
-
-
-func finish(color: Color) -> Material:
-	if color == ROAD or color == CONCRETE:
-		var surface := ShaderMaterial.new()
-		if color == ROAD:
-			surface.shader = preload("res://arenas/pavement.gdshader")
-		else:
-			surface.shader = preload("res://arenas/concrete.gdshader")
-		surface.set_shader_parameter("grain", grain)
-		return surface
-	if color == WALL or color == DARK:
-		var facade := ShaderMaterial.new()
-		facade.shader = preload("res://arenas/facade.gdshader")
-		facade.set_shader_parameter("cladding", color)
-		return facade
-	var material := StandardMaterial3D.new()
-	material.albedo_color = color
-	if color.v > 1:
-		material.emission_enabled = true
-		material.emission = color
-	return material
-
-
-func pool(at: Vector3, color: Color, radius: float, power: float) -> void:
-	var lamp := OmniLight3D.new()
-	lamp.light_color = color
-	lamp.light_energy = power
-	lamp.omni_range = radius
-	lamp.position = at
-	add_child(lamp)
+func warehouse_light() -> void:
+	# Confine the haze to the shed so the street and HUD stay crisp.
+	var haze := FogVolume.new()
+	haze.size = Vector3(44, 18, 44)
+	haze.position = Vector3(-38, 9, -18)
+	var dust := FogMaterial.new()
+	dust.density = 0.012
+	dust.edge_fade = 0.18
+	haze.material = dust
+	add_child(haze)
+	for z in [-31, -15, -3]:
+		var shaft := SpotLight3D.new()
+		shaft.position = Vector3(-27, 17.1, z)
+		shaft.light_color = Color("ffb564")
+		shaft.light_energy = 22
+		shaft.light_volumetric_fog_energy = 6.5
+		shaft.spot_range = 34
+		shaft.spot_angle = 10
+		shaft.spot_angle_attenuation = 0.65
+		add_child(shaft)
+		shaft.look_at_from_position(shaft.position, Vector3(-45, 0, z + 1))
+		box(Vector3(-27, 17.42, z), Vector3(6, 0.08, 0.7), WORKLIGHT)
+	for z in [-34, -18, -2]:
+		pool(Vector3(-48, 6, z), Color("ff9c4a"), 15, 8)
+		pool(Vector3(-23, 6, z), Color("ffa34f"), 14, 7)
 
 
 func boulevard() -> void:
+	# Track and maintenance walkway over the approach.
+	for z in [35.5, 40.5]:
+		truss(-38, 19.2, z, 11)
+		for y in [16.2, 17.9]:
+			box(Vector3(-38, y, z), Vector3(44, 0.26, 0.5), IRON)
+		for x in range(-58, -16, 4):
+			box(Vector3(x, 16, z), Vector3(1.3, 0.12, 0.36), WORKLIGHT)
+	for z in range(6, 38, 5):
+		box(Vector3(-23, 11.2, z), Vector3(14, 0.5, 0.42), IRON)
+		box(Vector3(-23, 10.9, z), Vector3(5, 0.1, 0.3), LIGHT)
+	for x in [-29.8, -16.3]:
+		box(Vector3(x, 12, 21), Vector3(0.55, 1.4, 34), IRON)
+		box(Vector3(x, 11.6, 21), Vector3(0.61, 0.09, 34), LIGHT)
+	for side in [-1, 1]:
+		var z: float = 20 + side * 1.53
+		box(Vector3(-30.6, 5, z), Vector3(1.1, 7.2, 0.1), IRON)
+		for i in 8:
+			box(Vector3(-30.6, 2.5 + i * 0.8, z + side * 0.07), Vector3(0.97, 0.29, 0.14), GOLD, 0.36)
+	for x in [-29.7, -16.3]:
+		for z in [9, 20, 32]:
+			box(Vector3(x, 11.0, z), Vector3(0.18, 0.8, 0.24), STEEL)
 	for side in [-1, 1]:
 		var x: float = -38 + side * 21.6
-		for z in range(10, 41, 10):
-			box(Vector3(x, 8, z), Vector3(0.65, 16, 1.4), DARK)
-			box(Vector3(x - side * 0.36, 9, z), Vector3(0.1, 11, 0.13), LIGHT)
+		# Service pipes and supports disappear beneath the covered loading lane.
+		for height in [1.4, 2.0, 7.3]:
+			box(Vector3(x - side * 0.54, height, 24), Vector3(0.23, 0.26, 40), IRON)
+		for z in [8, 16, 24, 32, 40]:
+			for y in range(5):
+				box(Vector3(x - side * 0.27, 5 + y * 0.3, z), Vector3(0.3, 0.16, 3.4), IRON)
+		for z in range(6, 44, 4):
+			box(Vector3(x, 10, z), Vector3(0.65, 20, 0.8), IRON)
+			box(Vector3(x - side * 0.36, 6, z), Vector3(0.1, 5, 0.13), STEEL)
 			for y in [4, 4.5, 15]:
-				box(Vector3(x, y, z - 5), Vector3(0.8, 0.25, 10), STEEL)
-		for y in [5, 8]:
-			box(Vector3(x, y, 22), Vector3(0.95, 0.1, 36), PINK)
-		# Projecting vertical signs over the street.
-		for z in [12, 36]:
-			var sign_x: float = x - side * 2.4
-			var neon := LIGHT if (z == 12) == (side < 0) else PINK
-			box(Vector3(sign_x, 15, z), Vector3(5, 16, 0.7), DARK)
-			box(Vector3(sign_x + side * 2.2, 15, z), Vector3(0.16, 15.6, 0.8), neon)
-			for i in 3:
-				box(Vector3(sign_x, 9 + i * 0.43, z), Vector3(3.1, 0.22, 0.85), neon)
-			label("A\nX\nI\nS", Vector3(sign_x, 16, z + 0.4), 1)
-			var tint := Color("19ceff") if neon == LIGHT else Color("ff1480")
-			pool(Vector3(sign_x, 5, z + 1), tint, 14, 14)
-		for z in [-39, 3]:
-			for face in [-1, 1]:
-				var front: float = z + face * 1.2
-				var post: float = -38 + side * 16
-				box(Vector3(post, 5, front), Vector3(8, 9, 0.4), DARK)
-				for i in 14:
-					box(Vector3(post, 1 + i * 0.59, front + face * 0.22),
-						Vector3(7.5, 0.12, 0.12), WALL)
-				for i in 4:
-					box(Vector3(-38 + side * (6.6 + i), 13, front),
-						Vector3(0.47, 2.3, 0.18), LIGHT, side * 0.48)
-				box(Vector3(post, 10.1, front), Vector3(7, 0.15, 0.45), GOLD)
-			pool(Vector3(-38 + side * 10, 4, z + 2), Color("27cdff"), 10, 13)
-		for z in range(-36, 4, 6):
-			box(Vector3(-38 + side * 12, 11.6, z), Vector3(0.45, 6.4, 0.6), STEEL, side * 0.78)
-			box(Vector3(-38 + side * 6, 13.4, z), Vector3(6, 0.12, 0.6), GOLD)
-			box(Vector3(-38 + side * 14, 7, z), Vector3(0.2, 0.16, 6), GOLD)
-			pool(Vector3(-38 + side * 11, 5, z), Color("ff8937"), 12, 10)
+				box(Vector3(x, y, z - 2), Vector3(0.8, 0.2, 4), STEEL)
+		for z in [14, 32]:
+			pool(Vector3(x - side * 3, 5, z), Color("149fff") if side > 0 else Color("ff208a"), 18, 7)
+			box(Vector3(x - side * 0.5, 9, z), Vector3(0.4, 0.15, 13), PINK if side < 0 else LIGHT)

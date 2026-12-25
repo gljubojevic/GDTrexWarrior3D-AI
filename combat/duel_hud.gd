@@ -1,7 +1,7 @@
 extends Control
 
 const Instruments = preload("res://ui/instruments.gd")
-const District = preload("res://arenas/district.gd")
+const Arena = preload("res://arenas/arena_base.gd")
 const Duel = preload("res://combat/duel.gd")
 const CYAN := Color("71faff")
 const RED := Color("ff5269")
@@ -105,7 +105,7 @@ func _draw() -> void:
 		message("MOVE TO ENGAGE     /     F OR LEFT CLICK TO FIRE", 107, CYAN, 16)
 	draw_tactics(center)
 	var enemy := duel.drone.position
-	var marker := Vector2(size.x, 0) + District.MAP_CENTER + Vector2(enemy.x, enemy.z)
+	var marker := Vector2(size.x, 0) + Arena.MAP_CENTER + Vector2(enemy.x, enemy.z) / instruments.district.cell_metres
 	draw_circle(marker, 6, RED)
 	draw_circle(marker, 2, INK)
 	var camera := duel.craft.camera
@@ -145,12 +145,13 @@ func message(value: String, y: float, tint: Color, height: int) -> void:
 	draw_string(ThemeDB.fallback_font, Vector2(0, y), value, HORIZONTAL_ALIGNMENT_CENTER, size.x, height, tint)
 
 func draw_tactics(center: Vector2) -> void:
-	var origin := Vector2(size.x, 0) + District.MAP_CENTER
+	var origin := Vector2(size.x, 0) + Arena.MAP_CENTER
+	var scale_m := float(instruments.district.cell_metres)
 	var pad := duel.pad
 	var cell := duel.cell
-	var pad_point := origin + Vector2(pad.position.x, pad.position.z)
+	var pad_point := origin + Vector2(pad.position.x, pad.position.z) / scale_m
 	var tint := CYAN if pad.remaining <= 0 else Color("94a1b3")
-	draw_circle(pad_point, pad.radius, INK)
+	draw_circle(pad_point, maxf(4.0, pad.radius / scale_m), INK)
 	draw_line(pad_point - Vector2(4, 0), pad_point + Vector2(4, 0), tint, 2)
 	draw_line(pad_point - Vector2(0, 4), pad_point + Vector2(0, 4), tint, 2)
 	if pad.remaining > 0 or charge_time > 0:
@@ -161,8 +162,8 @@ func draw_tactics(center: Vector2) -> void:
 		draw_string(ThemeDB.fallback_font, Vector2(40, 193), status, 0, -1, 16, CYAN)
 	if cell.phase == Duel.Cell.Phase.SPENT:
 		return
-	var point := origin + Vector2(cell.position.x, cell.position.z)
-	draw_arc(point, cell.blast_radius, 0, TAU, 48, AMBER, 1.5, true)
+	var point := origin + Vector2(cell.position.x, cell.position.z) / scale_m
+	draw_arc(point, cell.blast_radius / scale_m, 0, TAU, 48, AMBER, 1.5, true)
 	draw_rect(Rect2(point - Vector2(3, 3), Vector2(6, 6)), AMBER)
 	if cell.phase == Duel.Cell.Phase.ARMED:
 		var warning := "BLAST   %.1f s" % cell.remaining

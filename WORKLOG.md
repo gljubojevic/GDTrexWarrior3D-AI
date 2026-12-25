@@ -367,3 +367,43 @@ Added two muzzle markers under the banking hull and alternated shots in combat/d
 2. Included a visible Manta, controls guide, pilot name entry, level previews, launch and return flow. Both concept art and implementation remain planned.
 
 **Next** — Continue with the milestone 22 arena blockout.
+
+## 25 December 2026 — Milestone 22, boulevard and warehouse
+
+1. Compared the Blue hour reference to B / 01, recorded the original approach, interior and exit in the live duel, and ran tests/approach_benchmark.gd at 1920 × 1080 with --disable-vsync --fixed-fps 60. The M4 Pro baseline over 468 intervals was 8.332 ms median and 8.632 ms p95.
+2. Built the rolling road in arenas/boulevard_road.gd with one shared mesh for rendering and Jolt collision. Blocked out an elevated crossing, a canopy and two warehouse lanes in district.gd. Moved the shield pad onto the lower lane, narrowed its ring to the flat area and tuned floor contact and hull pitch.
+3. The first blockout trapped the Sentinel on a divider and changed its opening volley. Shifted the divider away from spawn and raised patrol height to clear the crest. Corrected the deck indicator and adjusted the deck drop test to use the sunken lane. The original flight, duel and tactics suites passed again. Rendered both routes in all three views before detailing. Added checks for contact, pitch and height in both directions at 220 km/h in each view and 54 km/h in chase. All passed.
+4. Started the art pass with overhead steelwork, a damaged doorway, a traveling crane, a service canopy and local warehouse haze lit by three spotlights. Next check is the rendered approach and lighting cost.
+5. The first lit replay washed out the cell and far exit. Reduced dust density, tightened the light cones and reduced haze from the fill lights. Added clerestory panes, trusses, a buckled beam and worn road paint on the actual terrain. Revised the pavement shader to vary roughness and normal distortion across puddles.
+6. Added low spray on wet pavement and softened the droplets after they competed with the compass in chase view. Updated the north-up map to match the two openings, corrected the concrete mapping and added a jump test from the crest through the breach.
+7. The first soft spray appeared as large bright spots. Narrowed the mist and lowered its opacity. Godot 4.8 headless import and flight, duel and tactics tests passed on the final build. Godot Advanced validated seven scripts, flew the duel and reset it without errors. Repeated the original 1080p benchmark on the M4 Pro with 468 intervals. Median was 8.329 ms and p95 was 8.656 ms.
+8. Saved ten [stage 22 captures](progress_diary/index.html#boulevard) with matched approach, interior and exit comparisons. Playwright checked thumbnails, 1080p images, navigation, enlarged views and page widths at 1440 and 390 px. Updated README and PLAN. The playable pass still needs more varied skyline silhouettes, signs, chipped masonry, richer wet reflections and more distinct shafts of light to reach the concept art. These remain in milestone 25.
+
+**Next** — Milestone 23, a short-range forward radar for both practice and duel.
+
+## 25 December 2026 — Environment rendering priorities
+
+1. Checked the stage 22 shaders, weather controller and environment settings. The road uses a fixed wetness pattern and spray depends on motion and height. Rain already responds to overhead cover. Glow, reflections and local haze are active.
+2. Revised PLAN.md and the [rendering targets](README.md#environment-rendering-targets). Milestones 23–26 cover matched concept studies, detailed modular architecture and PBR materials, a playable dry and rainy B / 01 route with post-processing, then district expansion. Radar, drone shields, daylight and the title screen move to milestones 27–31.
+3. Recorded material references, local wetting and drying, particle behavior, bloom, color grading, selective depth of field and adjustable motion blur. This revision changes documentation only.
+
+**Next** — Milestone 23. Compare the same B / 01 approach in dry weather and rain with the camera, geometry and time of day held constant.
+
+## 25 December 2026 — Milestone 23, open arena studies
+
+1. Compared the first rooftop, pursuit, Blue hour and Armored Manta concepts with the playable warehouse. The 192 × 288 m district spans just 4.7 seconds along its long axis at 220 km/h. The early compositions leave much more skyline visible beyond low cover.
+2. Created [five studies](art_concept/index.html#rain-market) with built-in OpenAI Image Generation. Added Rain Market, Ironworks, Sunspire, Launch Tide and Leviathan Terminal to the offline archive. Saved the [prompt set](art_concept/arena_prompts.md). The settings are options for exploration.
+3. Started an optional terminal duel in combat/terminal.tscn at 768 × 1,152 m. Kept B / 01 as the default. Added a 4 m cell size for terminal pursuit and map positions so the grid size stays constant. A first edit failed to parse and left the new scene without the shared cell size. Corrected the edit and verified the scene loads.
+4. Tested the initial geometry with tests/terminal_test.gd. Full-speed passes through all three lanes in each camera, a pursuit around the landing support, defeat, victory and reset passed before the landmark pass.
+5. Added a 494 m moored freighter with six engines and three pairs of piers, a drive-through assembly hall, edge tanks, a distant city and a marked apron. The first chase view started too close to see the ship. Moved the start farther back and thinned the distant skyline for a clearer horizon.
+6. Verified the final blockout by running Godot 4.8 headless import and the flight, duel, tactics and terminal suites at 60 fixed fps. All passed. Godot Advanced validated six scripts and the live terminal duel ran through acceleration, view change and reset without errors.
+7. Inspected full-speed rendered passes, saved four [terminal diary images](progress_diary/index.html#terminal), and updated README and PLAN. Playwright checked all 16 concept images, the five new full-size links and the diary viewer at 1440 and 390 px. The terminal is a flat scale prototype. The material and rolling terrain studies are still open.
+
+**Next** — Continue milestone 23 with matched dry and rainy studies of a larger industrial waterfront approach. Keep the main B / 01 duel available for comparison.
+
+## 25 December 2026 — Terminal editor loading
+
+1. Reproduced an empty viewport in the open Godot editor. Its output showed a compile failure at arenas/terminal.gd line 13 on the inherited cell_metres field. Fresh Godot processes could load the scene, which explains why the runtime tests missed this.
+2. Extracted the shared procedural geometry and navigation settings into arenas/arena_base.gd. Terminal and the original district now inherit independently. The terminal passes its 4 m cell size to the base constructor.
+3. Passed the headless import, six script checks and the flight, duel, tactics and terminal tests. Reloaded the project in Godot 4.8 and confirmed that [Terminal](combat/terminal.tscn) renders in the editor with 28 mapped obstacles, 4 m grid cells and its own fog settings. The editor reported zero errors and warnings.
+4. Could not confirm an F6 launch through desktop automation. Ran the scene through Godot Advanced and accelerated to 129 km/h with no runtime errors. Stopped the test and left the Terminal tab open.

@@ -13,6 +13,9 @@ func run() -> void:
 	var duel: Duel = preload("res://arenas/industrial_waterfront/waterfront.tscn").instantiate()
 	root.add_child(duel)
 	await physics_frame
+	if "--blur" in OS.get_cmdline_user_args():
+		duel.get_node("FlightBlur").level = 2
+		print("Motion blur: high")
 	var rainy := "--rain" in OS.get_cmdline_user_args()
 	if rainy:
 		duel.get_node("Weather").raining = true

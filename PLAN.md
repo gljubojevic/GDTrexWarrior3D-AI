@@ -2,15 +2,15 @@
 
 ## Resume here
 
-**26 December 2026 · Milestone 25 in progress.** [Industrial Waterfront](arenas/industrial_waterfront/waterfront.tscn) has [revised gate lights, crane lighting, wet reflections and a pad light](progress_diary/index.html#hall-lighting). Checked the lighting, grading and bloom in all three views at 220 km/h. F5 still starts the district.
+**26 December 2026 · Milestone 25 in progress.** [Industrial Waterfront](arenas/industrial_waterfront/waterfront.tscn) has [optional motion blur and a separate focus study](progress_diary/index.html#focus). **M** cycles Off, Low and High. Flight starts with blur off and keeps full depth of field. F5 still starts the district.
 
-**Next step** — Test depth of field on deliberate Waterfront focus shots and optional, adjustable motion blur at speed. Keep the HUD sharp and compare target, bolt, landing and exit visibility against the unblurred route. No known blockers.
+**Next step** — Record a matched 220 km/h Waterfront sequence through the south dip, threshold and pad in dry, rainy, sheltered and drying conditions. Compare the same 1080p route with the effects enabled and disabled, then review against stage 22 and the Waterfront concepts. No known blockers.
 
 **Editor note** — If an open scene still shows the old road material or a `cell_metres` error, save work and use **Project → Reload Current Project**.
 
 The [work log](WORKLOG.md) records previous steps and checks. The milestones below are proposed work. Adjust them as playtests and user decisions change the design.
 
-**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–25e. Both offline galleries passed desktop and phone checks on 26 December 2026. Add at least two distinct screenshots per new stage.
+**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–25f. Both offline galleries passed desktop and phone checks on 26 December 2026. Add at least two distinct screenshots per new stage.
 
 ## First playable match
 
@@ -187,7 +187,7 @@ Keep the stage 22 blockout available for movement, combat and performance compar
 - [x] Drive rain impacts, ripples, spray and windshield drops from local conditions. Tie spray to speed, hover height and water on the road.
 - [x] Place steam at vents and drifting dust in interior light shafts. Checked dry and rainy passes in all three views.
 - [x] Tune Waterfront lighting, reflections, color grading and bloom. Check the threshold, pad and incoming fire in three views.
-- [ ] Test depth of field on deliberate focus shots and adjustable motion blur at speed. Keep HUD text, drones, projectiles, openings and landing edges readable in all three views.
+- [x] Test depth of field on deliberate focus shots and adjustable motion blur at speed. Keep HUD text, drones, projectiles, openings and landing edges readable in all three views.
 - [ ] Compare matched dry, rainy, sheltered and drying runs with stage 22 and the new studies. Record full-speed footage or frame sequences and benchmark the same 1080p route with the effects enabled and disabled. Use 60 fps as the initial performance target.
 - [ ] Review the result against the concept art before extending it across the district. Record unresolved differences in the work log.
 

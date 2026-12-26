@@ -30,6 +30,8 @@ Open [waterfront.tscn](arenas/industrial_waterfront/waterfront.tscn) and press *
 
 The [blue gate lights](progress_diary/index.html#hall-lighting) mark the threshold. The cyan light around the shield pad switches off during cooldown. Watch for [vent steam and drifting dust](progress_diary/index.html#hall-air) beside the west walkway and beneath the work lights. Press **T** to start a shower on the [dry Waterfront](progress_diary/index.html#wetness). The shield pad stays sheltered. Fly down the center to see [rain rings and windshield drops](progress_diary/index.html#ripples) beneath the roof opening. Jump over the wet approach to see the spray fade with height. Toggle rain off and revisit the south dip for lingering spray.
 
+Press **M** in Waterfront to cycle through Off, Low and High [motion blur](progress_diary/index.html#focus). It starts off. The effect increases with speed near the edges of the view. Depth of field is reserved for the [inspection camera](arenas/industrial_waterfront/README.md#camera-effects).
+
 ## Terminal scale test
 
 Open [terminal.tscn](arenas/terminal/terminal.tscn) in Godot and press **F6** to fight the Sentinel in a separate **768 × 1,152 m** arena. **F5** still starts B / 01. The [terminal prototype](progress_diary/index.html#terminal) keeps the Manta, camera positions and speed unchanged. At 220 km/h the long axis takes about 19 seconds to cross, compared with 4.7 seconds in the original district.
@@ -97,6 +99,7 @@ See [the stage 03 captures](progress_diary/index.html#tactics) for both routes. 
 | Space | Brake, including while airborne |
 | Shift | Short jump from the road or a deck |
 | V | Cycle chase → first person → cockpit |
+| M | Cycle motion blur in Waterfront only (Off → Low → High) |
 | T | Toggle rain in practice or the duel (off by default) |
 | R | Restart the duel or reset flight practice |
 

@@ -39,7 +39,7 @@ button{color:white;background:#18222e;cursor:pointer;border:1px solid #465365;pa
 </head>
 <body>
 <header id="top">GDTrexWarrior3D-AI
-<nav><a href="#concepts">00 Concepts</a><a href="#flight">01 Flight</a><a href="#duel">02 Duel</a><a href="#tactics">03 Tactics</a><a href="#visuals">04 Blue hour</a><a href="#express">05 Express</a><a href="#sentinel">06 Sentinel</a><a href="#cockpit">07 Cockpit</a><a href="#impacts">08 Impacts</a><a href="#holograms">09 Head-up display</a><a href="#forward">10 Forward seat</a><a href="#cabin">11 Cabin</a><a href="#dials">12 Dials</a><a href="#projection">13 Manta</a><a href="#flash">14 Hit flash</a><a href="#finish">15 Round finish</a><a href="#flipbook">16 Fire &amp; smoke</a><a href="#plume">17 Larger burst</a><a href="#shared-hud">18 Shared HUD</a><a href="#chase-close">19 Close chase</a><a href="#low-chase">20 Low chase</a><a href="#shield-dial">21 Shield dial</a><a href="#boulevard">22 Boulevard</a><a href="#terminal">23 Terminal</a><a href="#waterfront">23b Waterfront</a><a href="#waterfront-flight">24 First flight</a><a href="#crane-bay">24b Crane bay</a><a href="#overhead-crane">24c Roof truss</a><a href="#curb">24d Curb</a><a href="#bay-finishes">24e Welds and lamps</a><a href="#pbr">24f Materials</a><a href="#emission">24g Signs</a><a href="#approach">25 Approach</a><a href="#bay-row">25a Bays</a><a href="#wetness">25b Wetness</a><a href="#ripples">25c Ripples</a><a href="#hall-air">25d Hall air</a><a href="#hall-lighting">25e Lighting</a></nav>
+<nav><a href="#concepts">00 Concepts</a><a href="#flight">01 Flight</a><a href="#duel">02 Duel</a><a href="#tactics">03 Tactics</a><a href="#visuals">04 Blue hour</a><a href="#express">05 Express</a><a href="#sentinel">06 Sentinel</a><a href="#cockpit">07 Cockpit</a><a href="#impacts">08 Impacts</a><a href="#holograms">09 Head-up display</a><a href="#forward">10 Forward seat</a><a href="#cabin">11 Cabin</a><a href="#dials">12 Dials</a><a href="#projection">13 Manta</a><a href="#flash">14 Hit flash</a><a href="#finish">15 Round finish</a><a href="#flipbook">16 Fire &amp; smoke</a><a href="#plume">17 Larger burst</a><a href="#shared-hud">18 Shared HUD</a><a href="#chase-close">19 Close chase</a><a href="#low-chase">20 Low chase</a><a href="#shield-dial">21 Shield dial</a><a href="#boulevard">22 Boulevard</a><a href="#terminal">23 Terminal</a><a href="#waterfront">23b Waterfront</a><a href="#waterfront-flight">24 First flight</a><a href="#crane-bay">24b Crane bay</a><a href="#overhead-crane">24c Roof truss</a><a href="#curb">24d Curb</a><a href="#bay-finishes">24e Welds and lamps</a><a href="#pbr">24f Materials</a><a href="#emission">24g Signs</a><a href="#approach">25 Approach</a><a href="#bay-row">25a Bays</a><a href="#wetness">25b Wetness</a><a href="#ripples">25c Ripples</a><a href="#hall-air">25d Hall air</a><a href="#hall-lighting">25e Lighting</a><a href="#focus">25f Focus</a></nav>
 </header>
 <main>
 <div class="intro">
@@ -691,6 +691,33 @@ button{color:white;background:#18222e;cursor:pointer;border:1px solid #465365;pa
 <figcaption><b>Charge available.</b> The first pass starts at 50% shields. Light spreads onto the pavement beyond the ring.</figcaption></figure>
 <figure><a href="25_lighting/cooldown.png"><img src="25_lighting/cooldown.png" loading="lazy" alt="Full shields and a dark ring beneath the pad countdown from the same position"></a>
 <figcaption><b>During cooldown.</b> The replay returns to the same point after collecting the charge. The light is off while the timer counts down.</figcaption></figure>
+</div>
+</section>
+<section id="focus">
+<small>25f &nbsp; / &nbsp; 26 Dec 2026 · Godot 4.8 · arenas/<wbr>industrial_waterfront/<wbr>waterfront.tscn · 1920 × 1080</small>
+<h2>Focus at rest and motion at 220 km/h</h2>
+<p>The inspection camera in tests/<wbr>focus_study.gd isolates the curb and the nearest column. Flight keeps the full depth of field. Press M in Waterfront to cycle through Off, Low and High motion blur. The paired replays compare Off and High with a scripted Sentinel shot and a separate crest jump.</p>
+<div class="grid">
+<figure><a href="25_focus/curb.png"><img src="25_focus/curb.png" loading="lazy" alt="Cyan curb light with drain, rail supports and lamps visible down the hall"></a>
+<figcaption><b>Curb · sharp.</b> The grating and distant lamps share the frame.</figcaption></figure>
+<figure><a href="25_focus/curb-focus.png"><img src="25_focus/curb-focus.png" loading="lazy" alt="Cyan lamp and chipped curb stripe in focus with soft amber lights behind them"></a>
+<figcaption><b>Curb · focused.</b> The housing, mounting bolts and cable stay sharp as the far lamps soften.</figcaption></figure>
+<figure><a href="25_focus/bay.png"><img src="25_focus/bay.png" loading="lazy" alt="Amber columns beside a steam vent with a distant cyan pad"></a>
+<figcaption><b>Walkway · sharp.</b> The numbered bays lead past the first column toward the pad.</figcaption></figure>
+<figure><a href="25_focus/bay-focus.png"><img src="25_focus/bay-focus.png" loading="lazy" alt="Nearest column in focus with sharp fasteners and a blurred row of lights"></a>
+<figcaption><b>Walkway · focused.</b> The far pad loses its outline. This focus setting stays on the inspection camera.</figcaption></figure>
+<figure><a href="25_focus/first-off.png"><img src="25_focus/first-off.png" loading="lazy" alt="First-person flight with the 02 sign at the upper left and the pad ahead"></a>
+<figcaption><b>First person · Off.</b> The left shutter and bay number retain their edges at speed.</figcaption></figure>
+<figure><a href="25_focus/first-high.png"><img src="25_focus/first-high.png" loading="lazy" alt="Passing shutter streaks at the left edge while the central exit stays clear"></a>
+<figcaption><b>First person · High.</b> The nearest shutter softens. The pad, exit and instruments remain readable.</figcaption></figure>
+<figure><a href="25_focus/cockpit-off.png"><img src="25_focus/cockpit-off.png" loading="lazy" alt="Red projectile passing the cockpit speed dial with the drone beyond it"></a>
+<figcaption><b>Cockpit · Off.</b> The bolt crosses the west wall above the left instrument.</figcaption></figure>
+<figure><a href="25_focus/cockpit-high.png"><img src="25_focus/cockpit-high.png" loading="lazy" alt="Sharp cockpit dials and red projectile against the moving wall"></a>
+<figcaption><b>Cockpit · High.</b> The nearest column blurs behind the incoming shot.</figcaption></figure>
+<figure><a href="25_focus/landing-off.png"><img src="25_focus/landing-off.png" loading="lazy" alt="Chase view of the craft on descent over the entrance stripe"></a>
+<figcaption><b>Landing · Off.</b> The craft approaches the hall floor with the pad ahead on the left.</figcaption></figure>
+<figure><a href="25_focus/landing-high.png"><img src="25_focus/landing-high.png" loading="lazy" alt="Chase view of the same descent with motion at the edges of the hall"></a>
+<figcaption><b>Landing · High.</b> Compare the posts at the left edge with the landing line and engines at the center.</figcaption></figure>
 </div>
 </section>
 </main>

@@ -12,6 +12,16 @@ The [rain sequence](../../progress_diary/index.html#ripples) shows the wet dip, 
 
 Spray depends on speed and the water beneath the exhaust. A downward ray measures clearance above the local surface, including slopes. Spray fades between 2.6 and 5 m and returns on descent. Rain on the windshield follows the existing overhead shelter check. Fly through the center in cockpit view to see the drops appear under the opening and clear beneath the next roof panel.
 
+## Camera effects
+
+Press **M** to cycle Off → Low → High. The [flight effect](flight_blur.gd) starts off and remembers the level across round resets. It fades in above 18 m/s (65 km/h) and reaches full strength at 48 m/s (173 km/h). The [shader](flight_blur.gdshader) estimates motion from craft velocity and scene depth. It caps the trail at 14 pixels and draws before the windshield and instruments. It excludes the center of the view and nearby hull. It does not track individual moving objects or camera rotation.
+
+Compare the [focus and motion captures](../../progress_diary/index.html#focus). The [inspection script](tests/focus_study.gd) uses a separate camera for two sharp and two shallow-focus stills. Run this from the project root with a new absolute output folder outside the project.
+
+```sh
+godot --path . --resolution 1920x1080 --fixed-fps 60 --script arenas/industrial_waterfront/tests/focus_study.gd -- /tmp/waterfront-focus
+```
+
 ## Lighting and reflections
 
 The [matched entrance replays](../../progress_diary/index.html#hall-lighting) compare the dry threshold and wet approach. Blue lights mark both ends of the hall. Warmer lights pick out the crane girders. The cyan pool at Bay 04 follows the pad charge and disappears during cooldown. The teal frame stays lit as a landmark.
@@ -90,4 +100,4 @@ Godot lights three of the eleven bay slots, including the Stencil override. Conc
 
 To regenerate the source and GLB from the project root, run `blender --background --factory-startup --python-exit-code 1 --python arenas/industrial_waterfront/art_source/crane_bay.py` with Blender 5.3.1. This overwrites both files, so preserve any manual Blender edits first. Reimport in Godot.
 
-For frame timing, run `godot --path . --resolution 1920x1080 --fixed-fps 60 --disable-vsync --script arenas/industrial_waterfront/tests/bay_benchmark.gd`. Append `-- --rain` for the same route with fully wetted surfaces and rain enabled. The first pass warms up the renderer. The remaining three measure the same 112 frames each along the west wall.
+For frame timing, run `godot --path . --resolution 1920x1080 --fixed-fps 60 --disable-vsync --script arenas/industrial_waterfront/tests/bay_benchmark.gd`. Append `-- --rain` for the same route with fully wetted surfaces and rain enabled. Use `-- --blur` for High in dry weather or `-- --rain --blur` for High in rain. The first pass warms up the renderer. The remaining three measure the same 112 frames each along the west wall.

@@ -1,5 +1,6 @@
 extends SceneTree
 
+const FlightBlur = preload("res://arenas/industrial_waterfront/flight_blur.gd")
 const Weather = preload("res://arenas/shared/weather.gd")
 const Wetness = preload("res://arenas/industrial_waterfront/wetness.gd")
 const Duel = preload("res://combat/duel.gd")
@@ -174,6 +175,45 @@ func check_weather() -> void:
 	await physics_frame
 
 
+func check_motion_blur() -> void:
+	var blur: FlightBlur = duel.get_node("FlightBlur")
+	var pilot := duel.craft
+	var key := InputEventKey.new()
+	key.physical_keycode = KEY_M
+	key.pressed = true
+	check(InputMap.action_has_event("cycle_motion_blur", key), "M cycles motion blur")
+	check(blur.level == 0 and not blur.screen.visible, "Blur off by default")
+	blur._unhandled_input(key)
+	pilot.velocity = Vector3.FORWARD * 12
+	for i in 2:
+		await physics_frame
+	check(blur.level == 1 and not blur.screen.visible, "No low-speed blur")
+	pilot.velocity = Vector3.FORWARD * pilot.top_speed
+	Input.action_press("thrust")
+	for i in 3:
+		await physics_frame
+	var low: Vector3 = blur.effect.get_shader_parameter("travel")
+	check(blur.screen.visible and low.length() > 0, "Low blur at speed")
+	blur._unhandled_input(key)
+	for mode in Duel.Flight.View.size():
+		pilot.view = mode as Duel.Flight.View
+		for i in 3:
+			await physics_frame
+		var high: Vector3 = blur.effect.get_shader_parameter("travel")
+		check(high.length() > low.length(), "High blur increases sampling distance")
+		check(blur.effect.get_shader_parameter("chase") == (mode == Duel.Flight.View.CHASE),
+			"Chase hull protection follows camera selection")
+		check(pilot.camera.attributes == null, "Focus study must not change flight camera")
+	Input.action_release("thrust")
+	reset()
+	for i in 2:
+		await physics_frame
+	check(blur.level == 2 and not blur.screen.visible, "Reset stops blur and preserves preference")
+	blur._unhandled_input(key)
+	check(blur.level == 0, "Cycle back to off")
+	pilot.view = Duel.Flight.View.CHASE
+
+
 func run() -> void:
 	duel = preload("res://arenas/industrial_waterfront/waterfront.tscn").instantiate()
 	root.add_child(duel)
@@ -181,6 +221,7 @@ func run() -> void:
 	await physics_frame
 	var pilot := duel.craft
 	var display: FlightDisplay = duel.get_node("Instruments").display
+	await check_motion_blur()
 	var air := duel.get_node("District/HallAir")
 	for source in ["Steam230", "Steam186", "Dust192", "Dust160", "Dust128"]:
 		var particles: GPUParticles3D = air.get_node(source)

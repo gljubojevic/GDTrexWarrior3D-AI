@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://arenas/shared/duel_base.tscn" id="1"]
 [ext_resource type="Script" path="res://arenas/industrial_waterfront/waterfront.gd" id="2"]
+[ext_resource type="Script" path="res://arenas/industrial_waterfront/flight_blur.gd" id="3"]
 
 [node name="IndustrialWaterfront" instance=ExtResource("1")]
 
@@ -28,3 +29,6 @@ omni_attenuation = 0.65
 
 [node name="PowerCell" parent="." index="10"]
 position = Vector3(106, 3.05, -84)
+
+[node name="FlightBlur" type="Node" parent="."]
+script = ExtResource("3")

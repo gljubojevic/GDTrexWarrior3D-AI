@@ -6,6 +6,8 @@ const CYAN := Color("71faff")
 const RED := Color("ff5269")
 const AMBER := Color("ffb64b")
 const INK := Color("081422ee")
+const SHIELD_SIZE := Vector2(176, 32)
+const SHIELD_BAR := Vector2(120, 10)
 const HIT_SECONDS := 0.3
 @onready var instruments: Instruments = $"../Instruments"
 @onready var duel: Duel = get_parent()
@@ -16,6 +18,7 @@ var drone_parts: Array[MeshInstance3D] = []
 var drone_fade := 0.0
 var shields: int
 var armor: int
+var clear_view := false
 var flash := 0.0
 var hit_marker := 0.0
 var outcome := ""
@@ -65,6 +68,7 @@ func clear_hull_glow() -> void:
 
 
 func reset() -> void:
+	clear_view = false
 	set_drone_fade(0.0)
 	clear_hull_glow()
 	charge_time = 0
@@ -104,6 +108,16 @@ func set_drone_fade(amount: float) -> void:
 		part.transparency = amount
 
 
+func _physics_process(_delta: float) -> void:
+	# The chase camera can be on the other side of cover from the guns.
+	var camera := duel.craft.camera
+	clear_view = false
+	if armor <= 0 or not camera.current or not camera.is_position_in_frustum(duel.drone.global_position):
+		return
+	var ray := PhysicsRayQueryParameters3D.create(camera.global_position, duel.drone.global_position, 1)
+	clear_view = camera.get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
+
+
 func _process(delta: float) -> void:
 	set_drone_fade(chase_occlusion())
 	charge_time = maxf(0, charge_time - delta)
@@ -118,7 +132,6 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	var center := size / 2
-	meter(instruments.radar.position + Vector2(-82, 20), "DRONE", armor, duel.drone_shield, RED)
 	if flash > 0:
 		draw_rect(Rect2(Vector2.ZERO, size), Color(1, 0.04, 0.1, flash * 2), false, 24)
 	if not outcome.is_empty():
@@ -133,22 +146,24 @@ func _draw() -> void:
 		draw_rect(Rect2(center.x - 242, 80, 484, 42), INK)
 		message("MOVE TO ENGAGE     /     F OR LEFT CLICK TO FIRE", 107, CYAN, 16)
 	draw_tactics(center)
-	var enemy := duel.drone.position
+	var enemy := duel.drone.global_position
 	var camera := duel.craft.camera
-	var show_marker := duel.drone.sighted or duel.state == Duel.State.READY
+	var show_marker := clear_view and duel.drone.is_visible_in_tree() and armor > 0
 	if show_marker and drone_fade < 0.5 and not camera.is_position_behind(enemy):
 		var point := camera.unproject_position(enemy)
-		var edge := camera.unproject_position(enemy + camera.global_basis.x * 2.2)
+		var edge := camera.unproject_position(enemy + camera.global_basis.x * drone_shape.radius)
 		var radius := clampf(point.distance_to(edge) + 6.0, 18, size.y * 0.4)
 		# Keep the close-range indicator above the cockpit console.
 		if duel.craft.view == Duel.Flight.View.COCKPIT:
 			var clearance := size.y * 0.78 - point.y
 			radius = minf(radius, maxf(18, clearance - size.y * 0.06))
 		# A shrinking ring warns the pilot before each hostile shot.
+		var warning := radius
 		if duel.drone.cooldown < 0.5:
-			var warning := radius + duel.drone.cooldown * size.y * 0.12
+			warning += duel.drone.cooldown * size.y * 0.12
 			draw_arc(point, warning, 0, TAU, 96, INK, 9, true)
 			draw_arc(point, warning, 0, TAU, 96, RED, 5, true)
+		draw_drone_shield(shield_rect(point, warning))
 		for i in 4:
 			var start := i * PI / 2 + 0.5
 			draw_arc(point, radius, start, start + 0.57, 8, INK, 7, true)
@@ -160,12 +175,28 @@ func _draw() -> void:
 			draw_line(aim + axis * 5, aim + axis * 11, Color.WHITE, 3)
 
 
-func meter(at: Vector2, title: String, value: int, maximum: int, tint: Color) -> void:
-	draw_rect(Rect2(at, Vector2(164, 52)), INK)
-	draw_string(ThemeDB.fallback_font, at + Vector2(12, 24), title, 0, -1, 16, tint)
-	draw_string(ThemeDB.fallback_font, at + Vector2(98, 24), str(value), HORIZONTAL_ALIGNMENT_RIGHT, 54, 16)
-	draw_rect(Rect2(at + Vector2(12, 34), Vector2(140, 6)), Color("394657"))
-	draw_rect(Rect2(at + Vector2(12, 34), Vector2(140.0 * value / maximum, 6)), tint)
+func shield_rect(point: Vector2, outer_radius: float) -> Rect2:
+	if not Rect2(Vector2.ZERO, size).has_point(point):
+		return Rect2()
+	var left := clampf(point.x - SHIELD_SIZE.x / 2, 4, size.x - SHIELD_SIZE.x - 4)
+	var top := point.y - outer_radius - 10 - SHIELD_SIZE.y
+	if top < 4:
+		return Rect2()
+	return Rect2(Vector2(left, top).round(), SHIELD_SIZE)
+
+
+func draw_drone_shield(bounds: Rect2) -> void:
+	if not bounds.has_area():
+		return
+	var fraction := clampf(float(armor) / maxi(1, duel.drone_shield), 0, 1)
+	var bar := Rect2(bounds.position + Vector2(0, (bounds.size.y - SHIELD_BAR.y) / 2), SHIELD_BAR)
+	draw_rect(bar, Color("d3e6ff55"))
+	draw_rect(Rect2(bar.position, Vector2(bar.size.x * fraction, bar.size.y)), RED)
+	draw_rect(bar.grow(1), Color("ffe6eb"), false, 1)
+	var label := bounds.position + Vector2(SHIELD_BAR.x + 8, 25)
+	var points := str(armor)
+	draw_string_outline(ThemeDB.fallback_font, label, points, HORIZONTAL_ALIGNMENT_LEFT, -1, 24, 5, INK)
+	draw_string(ThemeDB.fallback_font, label, points, HORIZONTAL_ALIGNMENT_LEFT, -1, 24)
 
 
 func message(value: String, y: float, tint: Color, height: int) -> void:

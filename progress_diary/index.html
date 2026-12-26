@@ -44,7 +44,7 @@ button{color:white;background:#18222e;cursor:pointer;border:1px solid #465365;pa
 </head>
 <body>
 <header id="top">GDTrexWarrior3D-AI
-<nav><a href="#concepts">00 Concepts</a><a href="#flight">01 Flight</a><a href="#duel">02 Duel</a><a href="#tactics">03 Tactics</a><a href="#visuals">04 Blue hour</a><a href="#express">05 Express</a><a href="#sentinel">06 Sentinel</a><a href="#cockpit">07 Cockpit</a><a href="#impacts">08 Impacts</a><a href="#holograms">09 Head-up display</a><a href="#forward">10 Forward seat</a><a href="#cabin">11 Cabin</a><a href="#dials">12 Dials</a><a href="#projection">13 Manta</a><a href="#flash">14 Hit flash</a><a href="#finish">15 Round finish</a><a href="#flipbook">16 Fire &amp; smoke</a><a href="#plume">17 Larger burst</a><a href="#shared-hud">18 Shared HUD</a><a href="#chase-close">19 Close chase</a><a href="#low-chase">20 Low chase</a><a href="#shield-dial">21 Shield dial</a><a href="#boulevard">22 Boulevard</a><a href="#terminal">23 Terminal</a><a href="#waterfront">23b Waterfront</a><a href="#waterfront-flight">24 First flight</a><a href="#crane-bay">24b Crane bay</a><a href="#overhead-crane">24c Roof truss</a><a href="#curb">24d Curb</a><a href="#bay-finishes">24e Welds and lamps</a><a href="#pbr">24f Materials</a><a href="#emission">24g Signs</a><a href="#approach">25 Approach</a><a href="#bay-row">25a Bays</a><a href="#wetness">25b Wetness</a><a href="#ripples">25c Ripples</a><a href="#hall-air">25d Hall air</a><a href="#hall-lighting">25e Lighting</a><a href="#focus">25f Focus</a><a href="#weather-run">25g Weather run</a><a href="#skyline">26 Skyline</a><a href="#roof-light">26a Roof light</a><a href="#express-gates">26b Express</a><a href="#fallen-floors">26c Ruins</a><a href="#depot-turn">26d Depot turn</a><a href="#banked-turn">26e Bank</a><a href="#collapsed-road">26f Road dip</a><a href="#close-pass">26g Close pass</a><a href="#circuit-run">26h Laps</a><a href="#visibility">26i Visibility</a><a href="#radar">27 Radar</a><a href="#radar-size">27a Radar size</a><a href="#radar-blur">27b Sharp radar</a></nav>
+<nav><a href="#concepts">00 Concepts</a><a href="#flight">01 Flight</a><a href="#duel">02 Duel</a><a href="#tactics">03 Tactics</a><a href="#visuals">04 Blue hour</a><a href="#express">05 Express</a><a href="#sentinel">06 Sentinel</a><a href="#cockpit">07 Cockpit</a><a href="#impacts">08 Impacts</a><a href="#holograms">09 Head-up display</a><a href="#forward">10 Forward seat</a><a href="#cabin">11 Cabin</a><a href="#dials">12 Dials</a><a href="#projection">13 Manta</a><a href="#flash">14 Hit flash</a><a href="#finish">15 Round finish</a><a href="#flipbook">16 Fire &amp; smoke</a><a href="#plume">17 Larger burst</a><a href="#shared-hud">18 Shared HUD</a><a href="#chase-close">19 Close chase</a><a href="#low-chase">20 Low chase</a><a href="#shield-dial">21 Shield dial</a><a href="#boulevard">22 Boulevard</a><a href="#terminal">23 Terminal</a><a href="#waterfront">23b Waterfront</a><a href="#waterfront-flight">24 First flight</a><a href="#crane-bay">24b Crane bay</a><a href="#overhead-crane">24c Roof truss</a><a href="#curb">24d Curb</a><a href="#bay-finishes">24e Welds and lamps</a><a href="#pbr">24f Materials</a><a href="#emission">24g Signs</a><a href="#approach">25 Approach</a><a href="#bay-row">25a Bays</a><a href="#wetness">25b Wetness</a><a href="#ripples">25c Ripples</a><a href="#hall-air">25d Hall air</a><a href="#hall-lighting">25e Lighting</a><a href="#focus">25f Focus</a><a href="#weather-run">25g Weather run</a><a href="#skyline">26 Skyline</a><a href="#roof-light">26a Roof light</a><a href="#express-gates">26b Express</a><a href="#fallen-floors">26c Ruins</a><a href="#depot-turn">26d Depot turn</a><a href="#banked-turn">26e Bank</a><a href="#collapsed-road">26f Road dip</a><a href="#close-pass">26g Close pass</a><a href="#circuit-run">26h Laps</a><a href="#visibility">26i Visibility</a><a href="#radar">27 Radar</a><a href="#radar-size">27a Radar size</a><a href="#radar-blur">27b Sharp radar</a><a href="#sentinel-shield">28 Sentinel shield</a><a href="#shield-size">28a Larger bar</a></nav>
 </header>
 <main>
 <div class="intro">
@@ -1148,6 +1148,40 @@ button{color:white;background:#18222e;cursor:pointer;border:1px solid #465365;pa
 <figcaption><b>Chase · Entry.</b> The radar crosses the roof truss on the way into the hall.</figcaption></figure>
 <figure><a href="27b_radar/hall.png"><img src="27b_radar/hall.png" loading="lazy" alt="A ceiling light passes behind the white ship marker above the DRONE meter."></a>
 <figcaption><b>Cockpit · Inside the hall.</b> A ceiling light passes behind the white ship marker above the DRONE meter.</figcaption></figure>
+</div>
+</section>
+<section id="sentinel-shield">
+<small>28 &nbsp; / &nbsp; 26 Dec 2026 · Godot 4.8 · arenas/<wbr>district/<wbr>duel.tscn · 1920 × 1080</small>
+<h2>Read the shield above the Sentinel</h2>
+<p>These scripted replays start at spawn, line up the wing pods with the Sentinel and test cover after a reset. The red bar shows remaining shield points above the outer edge of the firing warning.</p>
+<div class="grid">
+<figure><a href="28_sentinel/spawn.png"><img src="28_sentinel/spawn.png" loading="lazy" alt="The full 100-point bar sits over the distant Sentinel. The space under the radar is clear."></a>
+<figcaption><b>Chase · Spawn.</b> The full 100-point bar sits over the distant Sentinel. The space under the radar is clear.</figcaption></figure>
+<figure><a href="28_sentinel/warning.png"><img src="28_sentinel/warning.png" loading="lazy" alt="The shield drops to 80. The red warning ring closes beneath the readout."></a>
+<figcaption><b>Chase · First hit.</b> The shield drops to 80. The red warning ring closes beneath the readout.</figcaption></figure>
+<figure><a href="28_sentinel/lock.png"><img src="28_sentinel/lock.png" loading="lazy" alt="Cyan brackets mark the firing line beneath the full bar."></a>
+<figcaption><b>First person · Lock.</b> Cyan brackets mark the firing line beneath the full bar.</figcaption></figure>
+<figure><a href="28_sentinel/dodge.png"><img src="28_sentinel/dodge.png" loading="lazy" alt="The drone moves left with 60 points remaining as the cyan pulse hits its shield."></a>
+<figcaption><b>First person · Second hit.</b> The drone moves left with 60 points remaining as the cyan pulse hits its shield.</figcaption></figure>
+<figure><a href="28_sentinel/cockpit.png"><img src="28_sentinel/cockpit.png" loading="lazy" alt="The 80-point reading sits above the red ring between the two cockpit gauges."></a>
+<figcaption><b>Cockpit · First hit.</b> The 80-point reading sits above the red ring between the two cockpit gauges.</figcaption></figure>
+<figure><a href="28_sentinel/cover.png"><img src="28_sentinel/cover.png" loading="lazy" alt="The central block hides the Sentinel and its readout. The red radar contact remains visible."></a>
+<figcaption><b>Cockpit · Cover.</b> The central block hides the Sentinel and its readout. The red radar contact remains visible.</figcaption></figure>
+</div>
+</section>
+<section id="shield-size">
+<small>28a &nbsp; / &nbsp; 26 Dec 2026 · Godot 4.8 · arenas/<wbr>district/<wbr>duel.tscn · 1920 × 1080</small>
+<h2>A larger shield bar without the black panel</h2>
+<p>These replays repeat the <a href="#sentinel-shield">first shield test</a>. A thin rim marks the full 120 px bar, and an outline around the number keeps it legible against the warehouse lights.</p>
+<div class="grid">
+<figure><a href="28a_shield/spawn.png"><img src="28a_shield/spawn.png" loading="lazy" alt="The full red bar and 100-point reading sit above the Sentinel near B / 01."></a>
+<figcaption><b>Chase · Spawn.</b> The full red bar and 100-point reading sit above the Sentinel near B / 01.</figcaption></figure>
+<figure><a href="28a_shield/warning.png"><img src="28a_shield/warning.png" loading="lazy" alt="The bar drops to 80 and stays above the shrinking warning ring."></a>
+<figcaption><b>Chase · First hit.</b> The bar drops to 80 and stays above the shrinking warning ring.</figcaption></figure>
+<figure><a href="28a_shield/dodge.png"><img src="28a_shield/dodge.png" loading="lazy" alt="The outlined 60 remains visible against the warehouse haze during a dodge."></a>
+<figcaption><b>First person · Second hit.</b> The outlined 60 remains visible against the warehouse haze during a dodge.</figcaption></figure>
+<figure><a href="28a_shield/cockpit.png"><img src="28a_shield/cockpit.png" loading="lazy" alt="The warehouse is visible around the 80-point reading between the cockpit gauges."></a>
+<figcaption><b>Cockpit · First hit.</b> The warehouse is visible around the 80-point reading between the cockpit gauges.</figcaption></figure>
 </div>
 </section>
 </main>

@@ -2,15 +2,15 @@
 
 ## Resume here
 
-**26 December 2026 · Milestone 26 in progress.** [Express gates and turn rings](progress_diary/index.html#express-gates) mark the outer straights in both directions. The three west lane views matched the previous flight positions. The layout and collision are unchanged.
+**26 December 2026 · Milestone 26 in progress.** The [eastern ruins](progress_diary/index.html#fallen-floors) now have staggered slabs, exposed reinforcement and cranes above the far walls. The center lane passed full-speed and jump checks. Both pillar rows block fire-height sightlines.
 
-**Next step** — Capture the eastern ruins before changing their skyline. Frame shortcuts with collapsed floors and exposed rebar, then check sightlines and cover at speed. No known blockers.
+**Next step** — Review cover at the Express depot turns during pursuit. Record a flat turn before trying a banked bend, then compare drone tracking and clearance. No known blockers.
 
 **Editor note** — If an open scene still shows the old road material or a `cell_metres` error, save work and use **Project → Reload Current Project**.
 
 The [work log](WORKLOG.md) records previous steps and checks. The milestones below are proposed work. Adjust them as playtests and user decisions change the design.
 
-**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–26b. Both offline galleries passed desktop and phone checks on 26 December 2026. Add at least two distinct screenshots per new stage.
+**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–26c. Both offline galleries passed desktop and phone checks on 26 December 2026. Add at least two distinct screenshots per new stage.
 
 ## First playable match
 
@@ -197,7 +197,7 @@ Keep the stage 22 blockout available for movement, combat and performance compar
 - [x] Refine [chipped masonry, warm roof light and wet reflections](progress_diary/index.html#roof-light) toward [Blue hour](art_concept/03_blue_hour.png).
 - [x] Give the [Express circuit](progress_diary/index.html#express-gates) a distinct skyline and route landmarks.
 - [ ] Review Express cover at the depot turns during pursuit.
-- [ ] Apply the visual standard from B / 01 to the eastern ruins. Give them a recognizable skyline, landmarks and cover. Use collapsed floors and exposed rebar to frame shortcuts through demolished buildings.
+- [x] Frame the [eastern shortcut](progress_diary/index.html#fallen-floors) with collapsed floors and exposed rebar. Add skyline cranes and check pillar cover.
 - [ ] Try a banked Express bend and a sloping section of collapsed roadway in the ruins. Check that the changes in elevation create opportunities to break pursuit and that drones can follow both routes.
 - [ ] Investigate the Sentinel briefly blocking the chase camera during a close pass at B / 01. Reproduce on the X −38 line near Z −12. Both stage 26 and 26a show it.
 - [ ] Fly both circuits in each view. Check jumps, pursuit, target visibility and route recognition at speed. Compare gameplay captures and frame times with the earlier routes.

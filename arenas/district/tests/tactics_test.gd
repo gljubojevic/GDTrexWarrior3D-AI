@@ -35,6 +35,11 @@ func run() -> void:
 	duel = preload("res://arenas/district/duel.tscn").instantiate()
 	root.add_child(duel)
 	await advance(3)
+	# Fire-height sight lines through the ruins and behind both rows of pillars.
+	var space := duel.get_world_3d().direct_space_state
+	for x: int in [23, 38, 53]:
+		var sight := PhysicsRayQueryParameters3D.create(Vector3(x, 3, 7), Vector3(x, 3, -7), 1)
+		check(space.intersect_ray(sight).is_empty() == (x == 38), "Ruins cover at X %d" % x)
 	var display = duel.get_node("Instruments").display
 	var pad := duel.pad
 	check(pad.radius == 6.0, "District shield pad radius")

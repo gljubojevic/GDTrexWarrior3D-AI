@@ -52,7 +52,7 @@ For the covered route, strafe right with **D** and brake in line with the blue c
 
 ## Sentinel and eastern ruins
 
-From spawn, strafe right across the intersection with **D** and brake with **Space** to line up with the pink markers and amber stripes. Fly straight through the [ruined buildings](progress_diary/index.html#sentinel) or use the pillars to break line of sight.
+From spawn, strafe right across the intersection with **D** and brake with **Space** to line up with the pink markers and amber stripes. Fly straight through the [ruined buildings](progress_diary/index.html#sentinel) or use the pillars to break line of sight. Follow the center dashes under the [fallen floors](progress_diary/index.html#fallen-floors). The crane marks the far end of the district beyond the exit.
 
 The [Sentinel scene](combat/sentinel.tscn) pairs an [armored shell](combat/sentinel.glb) with a separate animated weapon lens. Its collision radius remains 2.2 m. The [editable model](art_source/sentinel.blend) and [generator](art_source/sentinel.py) use the same axes and [Blender export tools](art_source/model_tools.py) as the Manta. Substitute `art_source/sentinel.py` in the Blender command below to regenerate the Sentinel source and GLB.
 

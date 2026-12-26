@@ -223,9 +223,63 @@ func breach() -> void:
 				box(Vector3(x - side * 1.9, y - 1.5, z), Vector3(0.32, 4.1, 0.42), ORANGE, side * 0.76)
 			box(Vector3(x - side, 4, z), Vector3(0.18, 4.2, 0.3), PINK)
 			pool(Vector3(x - side * 3, 6, z), Color("ffc083"), 12, 15)
+	# Anchor each fallen section to the remaining second floor.
+	broken_floor(-1, 22, rng)
+	broken_floor(1, -18, rng)
+
+
+func broken_floor(side: int, z: int, rng: RandomNumberGenerator) -> void:
+	var tilt := side * 0.34
+	var axes := Basis(Vector3.BACK, tilt)
+	var hinge := Vector3(38 + side * 10, 15, z)
+	var size := Vector3(11, 0.9, 5)
+	var center := hinge - axes.x * side * 5.5
+	box(center, size, CONCRETE, tilt)
+	var collider := CollisionShape3D.new()
+	var slab := BoxShape3D.new()
+	slab.size = size
+	collider.shape = slab
+	collider.transform = Transform3D(axes, center)
+	add_child(collider)
+	# Fractured lip and bent bars follow the slab down toward its free end.
+	var tip := center - axes.x * side * 5.5
+	for i in 9:
+		var chip := tip + Vector3.BACK * (i - 4) * 0.54
+		box(chip, Vector3(rng.randf_range(0.5, 1.6), 0.86, 0.63),
+			CONCRETE, tilt + rng.randf_range(-0.3, 0.3))
+		var bar := chip - axes.x * side * 0.85
+		box(bar, Vector3(2.2, 0.1, 0.1), IRON, tilt)
+		if i % 2 == 0:
+			box(bar - axes.x * side * 1.05 - Vector3.UP * 0.48,
+				Vector3(0.1, 1.1, 0.1), OXIDE, rng.randf_range(-0.42, 0.42))
+	for face: int in [-1, 1]:
+		var beam := center + Vector3.BACK * face * 2.4 - axes.y * 0.55
+		box(beam, Vector3(10, 0.4, 0.38), IRON, tilt)
+		for i in 3:
+			box(beam + axes.x * (i - 1) * 3 - axes.y * 0.23,
+				Vector3(2.1, 0.11, 0.44), WORKLIGHT, tilt)
+
+
+func ruins_crane(end: int) -> void:
+	# Leave the boom visible above the far wall in either direction.
+	var mast := Vector3(49, 0, end * 169)
+	for x in [-2, 2]:
+		box(mast + Vector3(x, 35, 0), Vector3(0.8, 70, 3), OXIDE)
+	for i in 14:
+		box(mast + Vector3(0, 2.5 + 5 * i, 0), Vector3(0.52, 6.4, 1),
+			IRON, 0.67 if i % 2 else -0.67)
+	truss(36, 54, mast.z, 13)
+	box(mast + Vector3(-13, 52.6, 0), Vector3(52, 0.7, 1), WORKLIGHT)
+	box(mast + Vector3(9, 51, 0), Vector3(8, 4, 5), IRON)
+	box(mast + Vector3(0, 70, 0), Vector3(1.8, 1.8, 2), PINK)
+	box(mast + Vector3(-18, 62, 0), Vector3(39, 0.45, 0.45), IRON, 0.4)
+	box(mast + Vector3(-26, 42, 0), Vector3(0.42, 21, 0.42), IRON)
+	box(mast + Vector3(-26, 32, 0), Vector3(3, 3, 3), GOLD)
 
 
 func skyline() -> void:
+	for end in [-1, 1]:
+		ruins_crane(end)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 2412
 	for x in range(-182, 183, 26):
@@ -233,6 +287,8 @@ func skyline() -> void:
 			if abs(x) < HALF.x + 12 and abs(z) < HALF.y + 12:
 				continue
 			var h := rng.randf_range(24, 126)
+			if x in [26, 52] and absi(z) >= 156:
+				h = 18 + h * 0.07
 			# Keep the illuminated wheels clear of the window grid at both ends.
 			if absi(x) == 78 and absi(z) >= 156:
 				continue

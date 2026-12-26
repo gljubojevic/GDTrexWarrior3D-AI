@@ -2,6 +2,9 @@
 extends "res://arenas/shared/arena_base.gd"
 
 const BAY_Z := 224
+const BAY_COUNT := 4
+const BAY_LENGTH := 32
+const BAY_END := BAY_Z - (BAY_COUNT - 1) * BAY_LENGTH
 const BAY_WALL := -52.0
 const CELL := 4
 const END := HALF.y * CELL
@@ -31,7 +34,7 @@ func _ready() -> void:
 		for z in [-172, 172]:
 			pier(side * 72, z, 40, 168, 38)
 		for z in range(-256, 257, 32):
-			if abs(z) < 88 or (side == -1 and z == BAY_Z):
+			if abs(z) < 88 or (side == -1 and z >= BAY_END and z <= BAY_Z):
 				continue
 			box(Vector3(side * 52, 4, z), Vector3(0.4, 6, 1), WORKLIGHT)
 	crane_hall()
@@ -50,7 +53,8 @@ func draw_map(canvas: Control, origin: Vector2) -> void:
 func finish(color: Color) -> Material:
 	if color == ROAD:
 		var asphalt := surface_material(preload("res://arenas/industrial_waterfront/waterfront.gdshader"))
-		asphalt.set_shader_parameter("drain_center", Vector2(BAY_WALL + 1.983, BAY_Z))
+		asphalt.set_shader_parameter("drain_center", Vector2(BAY_WALL + 1.983, (BAY_Z + BAY_END) * 0.5))
+		asphalt.set_shader_parameter("drain_half_length", BAY_COUNT * BAY_LENGTH * 0.5)
 		return asphalt
 	return super.finish(color)
 
@@ -67,14 +71,20 @@ func pier(x: int, z: int, width: int, depth: int, height: int) -> void:
 
 
 func crane_hall() -> void:
-	var bay: CollisionShape3D = preload("res://arenas/industrial_waterfront/crane_bay.tscn").instantiate()
-	var size: Vector3 = bay.shape.size
-	bay.position = Vector3(BAY_WALL + size.x / 2, size.y / 2, BAY_Z)
-	add_child(bay)
-	map_blocks.append(Rect2(BAY_WALL, bay.position.z - size.z / 2, size.x, size.z))
-	for offset in [-6, 6]:
-		pool(Vector3(BAY_WALL + 1.86, 1.1, BAY_Z + offset), Color("55dfff"), 2.8, 0.72)
-	pool(Vector3(-46, 5, BAY_Z), Color("ffbe7a"), 19, 3.2)
+	for i in BAY_COUNT:
+		var bay := preload("res://arenas/industrial_waterfront/crane_bay.tscn").instantiate()
+		var z := BAY_Z - i * BAY_LENGTH
+		var size: Vector3 = bay.shape.size
+		bay.bay_number = i + 1
+		if i > 0:
+			bay.name = "CraneBay%02d" % (i + 1)
+		bay.position = Vector3(BAY_WALL + size.x / 2, size.y / 2, z)
+		add_child(bay)
+		map_blocks.append(Rect2(BAY_WALL, z - size.z / 2, size.x, size.z))
+		for offset in [-6, 6]:
+			pool(Vector3(BAY_WALL + 1.86, 1.1, z + offset), Color("55dfff"), 2.8, 0.72)
+		var light := Color("78ecff") if z == BAY_END else Color("ffbe7a")
+		pool(Vector3(-46, 5, z), light, 19, 3.2)
 	block(Vector3(0, 37, 0), Vector3(104, 2, 512), IRON)
 	for z in range(-256, 257, 32):
 		if z == BAY_Z:
@@ -86,7 +96,7 @@ func crane_hall() -> void:
 		box(Vector3(side * 50, 29, 0), Vector3(4, 3, 512), PLATE)
 		box(Vector3(side * 48, 29, 0), Vector3(0.3, 0.4, 512), GOLD)
 		for z in range(-256, 257, 32):
-			if abs(z) >= 96 and not (side == -1 and z == BAY_Z):
+			if abs(z) >= 96 and not (side == -1 and z >= BAY_END and z <= BAY_Z):
 				box(Vector3(side * 52, 18, z), Vector3(0.5, 28, 4), IRON)
 	var crane: StaticBody3D = preload("res://arenas/industrial_waterfront/overhead_crane.tscn").instantiate()
 	crane.position.z = BAY_Z

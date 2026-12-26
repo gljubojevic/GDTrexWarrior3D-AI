@@ -8,6 +8,8 @@ The presets default to plain surfaces. [The bay wrapper](../crane_bay.gd) duplic
 
 The [cyan diffuser](cyan_diffuser.tres) and [warm-white numeral](bay_number.tres) use the same [strip shader](light_strip.gdshader). Give each strip its own UV island covering 0–1 with U along its longer dimension. The [Blender generator](../art_source/crane_bay.py) creates these coordinates before joining the mesh. The emission shader uses normalized UVs and the original grain texture. The strip positions and the digit shapes come from the mesh.
 
+For the numbered bays, UV2.x stores which of the four signs use each bar. Bits 0–3 correspond to 01–04. The [wrapper](../crane_bay.gd) selects one bit per mesh instance when it enters the scene. The leading zero uses all four bits. Unlit bars appear as dark glass. The diffuser keeps a zero mask so it stays on for every bay. Preserve both UV layers when exporting the mesh.
+
 Adjust the preset tint, intensity, inset, feather and rim level in the Inspector. Duplicate a preset for a different color or brightness on a single panel. The cyan preset uses a wider inset than the numerals. Neither preset changes the existing trolley marker. See [all three views](../../../progress_diary/index.html#emission).
 
 ## Source and license

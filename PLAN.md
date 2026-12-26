@@ -2,15 +2,15 @@
 
 ## Resume here
 
-**26 December 2026 · Milestone 25 in progress.** The [Industrial Waterfront](arenas/industrial_waterfront/waterfront.tscn) south approach and quay have rolling pavement. The [full-speed comparison](progress_diary/index.html#approach) shows B / 01 and the wider hall. The crest jump, quay turn and pursuit passed in all three views. F5 still starts the district.
+**26 December 2026 · Milestone 25 in progress.** [Industrial Waterfront](arenas/industrial_waterfront/waterfront.tscn) has [four numbered west-wall bays](progress_diary/index.html#bay-row) along the rolling entrance route. Bay 04 marks the shield pad. Full-speed clearance, recharge, jump and pursuit checks passed in all three views. F5 still starts the district.
 
-**Next step** — Assemble adjacent 32 m bays along the Waterfront hall. Check repetition and landmark visibility in neutral and evening light, then rerun the jump, shield pad approach, pursuit and 1080p benchmark before weather work. No known blockers.
+**Next step** — Start the Waterfront wetness pass with a dry pavement baseline and shelter under the crane hall roof. Drive wetting and gradual drying from rain and local exposure. Check the entrance, drain, dips and covered pad on the same route before adding spray. No known blockers.
 
 **Editor note** — If an open scene still shows the old road material or a `cell_metres` error, save work and use **Project → Reload Current Project**.
 
 The [work log](WORKLOG.md) records previous steps and checks. The milestones below are proposed work. Adjust them as playtests and user decisions change the design.
 
-**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–25. Both offline galleries passed desktop and phone checks on 26 December 2026. Add at least two distinct screenshots per new stage.
+**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–25a. Both offline galleries passed desktop and phone checks on 26 December 2026. Add at least two distinct screenshots per new stage.
 
 ## First playable match
 
@@ -182,7 +182,7 @@ Keep the stage 22 blockout available for movement, combat and performance compar
 ### 25. Cinematic playable boulevard and warehouse
 
 - [x] Compare rolling approaches at 220 km/h. Waterfront has 104 m lanes, a 96 m ridge opening and 320 m aprons with at least 160 m flat. Tested the south turn, crest landing and pursuit against the narrower B / 01 reference.
-- [ ] Assemble the Industrial Waterfront approaches with the new assets. Preserve the crest jump, shield pad, entry clearance and pursuit routes. Check the buildings in neutral light before adding effects.
+- [x] Assemble four adjacent Waterfront bays beneath and beyond the entrance crane. Checked repetition in neutral and evening light, crest jump, shield pad recharge, entry clearance and pursuit.
 - [ ] Link rain, local exposure and surface wetness. Start with rough dry asphalt. Darken exposed pavement and concrete, reduce roughness unevenly and collect water in low spots. Let surfaces dry gradually after rain stops. Test dry sheltered areas, roof openings and runoff at the entrance.
 - [ ] Drive rain impacts, ripples, spray and windshield drops from local conditions. Tie spray to speed, hover height and water on the road. Place steam at vents and drifting dust in interior light shafts.
 - [ ] Tune lighting and reflections, then color grading and bloom. Test depth of field on deliberate focus shots and adjustable motion blur at speed. Keep HUD text, drones, projectiles, openings and landing edges readable in all three views.

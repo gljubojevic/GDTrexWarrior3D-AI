@@ -65,6 +65,14 @@ func check_finishes(model: MeshInstance3D, bridge: MeshInstance3D) -> void:
 			check((tint.b > tint.r) == (slot == "Frost"), "Distinct lamp and sign colors")
 			check(finish.get_shader_parameter("intensity") > 0.0, "Emission enabled " + slot)
 			var coords: PackedVector2Array = model.mesh.surface_get_arrays(i)[Mesh.ARRAY_TEX_UV]
+			if slot == "Stencil":
+				var masks: PackedVector2Array = model.mesh.surface_get_arrays(i)[Mesh.ARRAY_TEX_UV2]
+				var values := {}
+				for mask in masks:
+					values[roundi(mask.x)] = true
+				# Leading zero plus the seven bars used by 1, 2, 3 and 4.
+				for bits in [15, 6, 8, 2, 13, 14]:
+					check(values.has(bits), "Missing sign segment mask %d" % bits)
 			var bounds := Rect2()
 			for uv in coords:
 				bounds = bounds.expand(uv)
@@ -112,9 +120,18 @@ func run() -> void:
 			check(absf(grate.end.y - 0.062) < 0.003 and grate.size.z > 31.9, "Grate profile")
 			check(grate.end.x < bay.shape.size.x, "Grate inside bay collision")
 	check(curb_surfaces == 2, "Concrete and drain surfaces")
-	var ray := PhysicsRayQueryParameters3D.create(Vector3(-45, 3, 224), Vector3(-54, 3, 224), 1)
-	var hit := pilot.get_world_3d().direct_space_state.intersect_ray(ray)
-	check(not hit.is_empty() and is_equal_approx(hit.position.x, -49.9), "Bay collision face")
+	for i in 4:
+		var name := "CraneBay" if i == 0 else "CraneBay%02d" % (i + 1)
+		var module: CollisionShape3D = duel.get_node("District/" + name)
+		var panel: MeshInstance3D = module.get_node("Structure/Backing")
+		var z := 224 - 32 * i
+		check(panel.mesh == model.mesh and module.position.z == z, "Shared mesh and alignment " + name)
+		check(panel.get_instance_shader_parameter("bay_bit") == 1 << i, "Sign selection " + name)
+		for offset in [-15.9, 0.0, 15.9]:
+			var start := Vector3(-45, 3, z + offset)
+			var ray := PhysicsRayQueryParameters3D.create(start, start + Vector3.LEFT * 9, 1)
+			var hit := pilot.get_world_3d().direct_space_state.intersect_ray(ray)
+			check(not hit.is_empty() and is_equal_approx(hit.position.x, -49.9), "Collision " + name)
 	var bridge: MeshInstance3D = duel.get_node("District/OverheadCrane/Structure/RoofChord")
 	check_finishes(model, bridge)
 	var steel := preload("res://arenas/industrial_waterfront/materials/painted_steel.tres")
@@ -150,11 +167,22 @@ func run() -> void:
 		pilot.position = Vector3(-45, 2.4, 268)
 		pilot.velocity = Vector3.FORWARD * pilot.top_speed
 		Input.action_press("thrust")
-		for i in 80:
+		for i in 170:
 			await physics_frame
 			check(not pilot.is_on_wall() and pilot.chase_fraction > 0.99, "Bay clearance")
 		Input.action_release("thrust")
-		check(pilot.position.z < 200, "Full-speed bay pass")
+		check(pilot.position.z < 112, "Full-speed bay pass")
+		reset()
+		pilot.view = mode as Duel.Flight.View
+		pilot.position = Vector3(-32, 2.4, 268)
+		pilot.velocity = Vector3.FORWARD * pilot.top_speed
+		duel.damage(true, 50)
+		Input.action_press("thrust")
+		for i in 148:
+			await physics_frame
+			check(not pilot.is_on_wall() and pilot.chase_fraction > 0.99, "Pad approach")
+		Input.action_release("thrust")
+		check(duel.shields == 100 and duel.pad.remaining > 0, "Recharge at Bay 04")
 		# Hop off the south crest and land inside the hall before the hook.
 		reset()
 		pilot.view = mode as Duel.Flight.View

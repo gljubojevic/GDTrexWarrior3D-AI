@@ -7,6 +7,7 @@ const CURB := preload("res://arenas/industrial_waterfront/curb.gdshader")
 const FINISH := preload("res://arenas/industrial_waterfront/bay_finish.gdshader")
 
 @export_node_path("MeshInstance3D") var mesh_path := NodePath("Structure/Backing")
+@export_range(1, 4) var bay_number := 1
 @export var bridge := false
 @export var diffuser: ShaderMaterial = preload("res://arenas/industrial_waterfront/materials/cyan_diffuser.tres")
 @export var sign: ShaderMaterial = preload("res://arenas/industrial_waterfront/materials/bay_number.tres")
@@ -16,6 +17,8 @@ const FINISH := preload("res://arenas/industrial_waterfront/bay_finish.gdshader"
 
 func _ready() -> void:
 	var model: MeshInstance3D = get_node(mesh_path)
+	if not bridge:
+		model.set_instance_shader_parameter("bay_bit", 1 << (bay_number - 1))
 	var grain: NoiseTexture2D = preload("res://arenas/industrial_waterfront/grain.tres")
 	for i in model.mesh.get_surface_count():
 		var base := model.mesh.surface_get_material(i) as StandardMaterial3D
@@ -36,6 +39,8 @@ func _ready() -> void:
 			mapped.set_shader_parameter("bay_details", true)
 			if slot == "Ochre":
 				mapped.set_shader_parameter("bridge", bridge)
+				if not bridge and bay_number == 4:
+					mapped.set_shader_parameter("tint", Color("40babc"))
 			model.set_surface_override_material(i, mapped)
 			continue
 		var surface := ShaderMaterial.new()

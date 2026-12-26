@@ -21,7 +21,7 @@ def brace(x, y, z, dy, dz, width, finish):
     part("Brace", finish, (x, y, z), (.24, width, hypot(dy, dz)), .025, atan2(dy, dz))
 
 
-def emitter(name, finish, pos, size, bevel):
+def emitter(name, finish, pos, size, bevel, bays=0):
     # Normalize each strip before joining. U always follows the longer edge.
     mesh = part(name, finish, pos, size, bevel).data
     uv = mesh.uv_layers.new(name="Emission")
@@ -29,6 +29,12 @@ def emitter(name, finish, pos, size, bevel):
         point = mesh.vertices[loop.vertex_index].co
         u, v = point.y/size[2] + .5, point.z/size[1] + .5
         uv.data[loop.index].uv = (u, v) if size[2] > size[1] else (v, 1-u)
+
+    if bays:
+        # UV2.x carries a bit for each bay that lights this segment.
+        mask = mesh.uv_layers.new(name="BayMask")
+        for loop in mesh.loops:
+            mask.data[loop.index].uv = (bays, 0)
 
 
 def fixture(z):
@@ -64,7 +70,7 @@ part("Walkway", iron, (1.18, 9.2, 0), (1.86, .32, 32), .04)
 for y in (9.38, 9.96, 10.55):
     part("Rail", paint, (2.05, y, 0), (.09, .09, 32), .025)
 for z in range(-16, 17, 2):
-    part("Post", paint, (2.05, 9.95, z), (.09, 1.27, .09), .02)
+    part("Post", paint, (2.05, 9.95, max(-15.9, min(15.9, z))), (.09, 1.27, .09), .02)
 
 for z in (-12, 0, 12):
     part("Web", iron, (.95, 14.9, z), (1, 26.2, .36), .04)
@@ -92,11 +98,14 @@ for z in (-6, 6):
     fixture(z)
     # Stencilled bay number.
     part("Number panel", black, (.75, 12.85, z), (.32, 3.9, 5.3), .05)
-    for digit, offset in [("abcdef", 1.03), ("ef", -1.03)]:
-        for seg, h, v in zip("abcdef", (0, .74, .74, 0, -.74, -.74), (1.4, .66, -.66, -1.4, -.66, .66)):
-            if seg in digit:
+    # From +X, positive Z is on the left. Start at the top and go anticlockwise.
+    for offset, digits in [(1.03, ["abcdef"]*4), (-1.03, ["ef", "acdfg", "adefg", "befg"])]:
+        for seg, h, v in zip("abcdefg", (0, .74, .74, 0, -.74, -.74, 0),
+                             (1.4, .72, -.72, -1.4, -.72, .72, 0)):
+            bays = sum(1 << i for i, digit in enumerate(digits) if seg in digit)
+            if bays:
                 emitter("Stencil", white, (.93, 12.85+v, z+offset+h),
-                     (.04, .27, 1.75) if not h else (.04, 1.17, .27), .012)
+                        (.04, .24, 1.75) if not h else (.04, 1.08, .27), .012, bays)
 
 # The drain is a shallow trough above the existing road plane.
 grate = material("DrainSteel", (.19, .145, .109), .44, .75)

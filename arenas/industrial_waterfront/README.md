@@ -26,9 +26,13 @@ The [Blender source](art_source/overhead_crane.blend), [generator](art_source/ov
 
 Compare the [inspection views](../../progress_diary/index.html#overhead-crane) with the [hall concept](../../art_concept/19_crane_hall.png). The bridge uses the bay finish with additional wear along the flange and splice plates.
 
-## First material test
+## West wall
 
-[Bay 01](crane_bay.tscn) sits on the west wall at Z = 224 m, beneath the entrance crane. Its 2.1 m deep collision box leaves 101.9 m between collision faces. The [route test](tests/waterfront_test.gd) also flies past the bay at X = −45 m with one metre of clearance in each view.
+The [four numbered bays](../../progress_diary/index.html#bay-row) share one mesh. Their centers are at Z = 224, 192, 160 and 128 m. Each section takes about 0.52 seconds to pass at 220 km/h. The walkway and drain extend from Z = 240 to 112 m. Bay 04 uses teal paint and blue lighting to mark the shield pad at X = −32, Z = 144. The pad rings show availability even when the frame stays lit.
+
+### First material test
+
+[Bay 01](crane_bay.tscn) sits on the west wall at Z = 224 m, beneath the entrance crane. Its 2.1 m deep collision box leaves 101.9 m between collision faces. The [route test](tests/waterfront_test.gd) also flies past all four bays at X = −45 m with one metre of clearance in each view.
 
 Compare the [rendered samples](../../progress_diary/index.html#crane-bay) with the [surface study](../../art_concept/21_waterfront_materials.png). The table lists the details on the first module.
 
@@ -46,7 +50,7 @@ The [concrete and painted steel presets](materials/README.md) use 2K Poly Haven 
 
 The [inspection and flight views](../../progress_diary/index.html#bay-finishes) compare the joint and lamp under neutral and evening light. The [weld shader](weld.gdshader) varies the surface normal along each raised seam at a nominal 44 mm pitch. It fades the ridges as their spacing approaches the size of a pixel. The [plate shader](bay_finish.gdshader) places rust below the washers on the two lower splice plates of each column.
 
-The [lamp shader](bay_lamp.gdshader) projects grain and scratches onto the polymer case. The [emission presets](materials/README.md#emission-masks) give the 2.22 m × 0.18 m diffuser a dim rim and the two 01 signs warm-white strokes. The [three flight views](../../progress_diary/index.html#emission) show the signs above the shield pad approach. The overhead trolley retains its own cyan material. Keep the WeldSteel, LampPolymer, Frost and Stencil surface names when re-exporting.
+The [lamp shader](bay_lamp.gdshader) projects grain and scratches onto the polymer case. The [emission presets](materials/README.md#emission-masks) give the 2.22 m × 0.18 m diffuser a dim rim and both signs on each bay warm-white strokes. The [three flight views](../../progress_diary/index.html#emission) show the signs above the shield pad approach. The overhead trolley retains its own cyan material. Keep the WeldSteel, LampPolymer, Frost and Stencil surface names when re-exporting.
 
 ### Curb and drain
 

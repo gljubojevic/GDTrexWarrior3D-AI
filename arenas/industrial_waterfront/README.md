@@ -2,6 +2,12 @@
 
 Playable blockout, 26 December 2026. Open [waterfront.tscn](waterfront.tscn) and press **F6**. Compare the [first flights](../../progress_diary/index.html#waterfront-flight) with the [weather studies](../../art_concept/index.html#waterfront-rain).
 
+## Rain and shelter
+
+Start dry and press **T** to toggle rain. Compare the [entrance and south dip](../../progress_diary/index.html#wetness) before and after a shower. Exposed pavement takes 4 seconds to wet fully. The two approach depressions and the west drain take 8 seconds to fill. After a full shower the surface film dries in 16 seconds and retained water takes 40 seconds. Restarting a round preserves the weather.
+
+The [water model](wetness.gd) maps one square metre per pixel. The hall roof and railway viaduct block direct rain. A 32 × 20 m roof opening above X = 0, Z = 16 m exposes the center lane. Runoff reaches the curb near Bay 01 while the shield pad stays dry. The map approximates retention and runoff without simulating water flow. The [surface shader](../shared/wetness.gdshaderinc) varies the sheen with grain. Spray depends on speed, ground contact and the water remaining under the craft.
+
 ## South approach
 
 The [rolling road](approach_road.gd) drops 3 m in front of the hall, rises to 1.65 m and levels out before the entrance. The quay drops 4 m. Negative ALT readings show how far the craft is below the starting street. The last 160 m at the south boundary stay flat across the full width of the apron.
@@ -56,7 +62,7 @@ The [lamp shader](bay_lamp.gdshader) projects grain and scratches onto the polym
 
 The [curb comparison](../../progress_diary/index.html#curb) shows the same concrete under neutral and evening lighting. Eight of the sixteen two-metre slabs have cut corners. The steel frames hold twelve bars per section, 62 mm above the road. Their anchors and all surface detail stay inside the existing collision box.
 
-In procedural mode the [curb shader](curb.gdshader) uses the original grain texture at 0.28 m for fine relief, 0.57 m for aggregate, 1.24 m for paint wear and 2.7 × 5.2 m for stains. A 170 mm stripe is shaded directly on the concrete. The [pavement shader](waterfront.gdshader) adds an irregular wet strip along the drain. The effect changes reflectivity and color without simulating flowing water. Other arenas retain the shared pavement defaults.
+In procedural mode the [curb shader](curb.gdshader) uses the original grain texture at 0.28 m for fine relief, 0.57 m for aggregate, 1.24 m for paint wear and 2.7 × 5.2 m for stains. A 170 mm stripe is shaded directly on the concrete. The [pavement shader](waterfront.gdshader) shows runoff beside the first drain sections during and after a shower. The effect changes reflectivity and color without simulating flowing water. Other arenas retain the shared pavement defaults.
 
 Keep local meshes, materials, shaders and tests here. Put editable Blender sources in an ignored art_source subfolder with a .gdignore file. Keep the concept archive and diary available even if this design is retired.
 
@@ -68,4 +74,4 @@ Godot lights three of the eleven bay slots, including the Stencil override. Conc
 
 To regenerate the source and GLB from the project root, run `blender --background --factory-startup --python-exit-code 1 --python arenas/industrial_waterfront/art_source/crane_bay.py` with Blender 5.3.1. This overwrites both files, so preserve any manual Blender edits first. Reimport in Godot.
 
-For frame timing, run `godot --path . --resolution 1920x1080 --fixed-fps 60 --disable-vsync --script arenas/industrial_waterfront/tests/bay_benchmark.gd`. The first pass warms up the renderer. The remaining three measure the same 112 frames each along the west wall.
+For frame timing, run `godot --path . --resolution 1920x1080 --fixed-fps 60 --disable-vsync --script arenas/industrial_waterfront/tests/bay_benchmark.gd`. Append `-- --rain` for the same route with fully wetted surfaces and rain enabled. The first pass warms up the renderer. The remaining three measure the same 112 frames each along the west wall.

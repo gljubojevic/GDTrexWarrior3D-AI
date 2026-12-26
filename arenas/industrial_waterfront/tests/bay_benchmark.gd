@@ -13,6 +13,11 @@ func run() -> void:
 	var duel: Duel = preload("res://arenas/industrial_waterfront/waterfront.tscn").instantiate()
 	root.add_child(duel)
 	await physics_frame
+	var rainy := "--rain" in OS.get_cmdline_user_args()
+	if rainy:
+		duel.get_node("Weather").raining = true
+		duel.get_node("District").wetness.advance(true, 8.0)
+	print("Weather: ", "rain" if rainy else "dry")
 	var samples: Array[float] = []
 	for lap in 4:
 		duel.restart()

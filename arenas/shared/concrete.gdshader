@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode world_vertex_coords;
+#include "res://arenas/shared/wetness.gdshaderinc"
 
 uniform sampler2D grain : repeat_enable, filter_linear_mipmap;
 varying vec3 pos;
@@ -23,5 +24,7 @@ void fragment() {
 	float wear = smoothstep(.1,.84,stain*.6 + leaks*.4);
 	ALBEDO = mix(vec3(.038,.037,.04), vec3(.21,.195,.18),wear)
 		* (.74+.52*chips) * (.72+.28*seam) * (1.-.58*split);
-	ROUGHNESS = .65 + .25 * chips;
+	float wet = surface_water(pos.xz, leaks * .7 + chips * .3);
+	ALBEDO *= 1.0 - .46 * wet;
+	ROUGHNESS = .65 + .25 * chips - .42 * wet;
 }

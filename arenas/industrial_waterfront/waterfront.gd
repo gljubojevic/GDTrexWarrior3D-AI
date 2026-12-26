@@ -1,6 +1,7 @@
 @tool
 extends "res://arenas/shared/arena_base.gd"
 
+const Weather = preload("res://arenas/shared/weather.gd")
 const BAY_Z := 224
 const BAY_COUNT := 4
 const BAY_LENGTH := 32
@@ -11,6 +12,9 @@ const END := HALF.y * CELL
 const AMBER := Color("ea8126")
 const PLATE := Color("465467")
 const SEA := Color("16425c")
+
+var wetness := preload("res://arenas/industrial_waterfront/wetness.gd").new()
+@onready var weather: Weather = $"../Weather"
 
 
 func _init() -> void:
@@ -41,6 +45,15 @@ func _ready() -> void:
 	high_flank()
 	harbour()
 	build_batches()
+	wetness.runoff(-50, 256, 200)
+	wetness.prepare()
+	if not Engine.is_editor_hint():
+		weather.surface_water = wetness.sample
+
+
+func _physics_process(delta: float) -> void:
+	if not Engine.is_editor_hint():
+		wetness.advance(weather.raining, delta)
 
 
 func draw_map(canvas: Control, origin: Vector2) -> void:
@@ -53,10 +66,12 @@ func draw_map(canvas: Control, origin: Vector2) -> void:
 func finish(color: Color) -> Material:
 	if color == ROAD:
 		var asphalt := surface_material(preload("res://arenas/industrial_waterfront/waterfront.gdshader"))
-		asphalt.set_shader_parameter("drain_center", Vector2(BAY_WALL + 1.983, (BAY_Z + BAY_END) * 0.5))
-		asphalt.set_shader_parameter("drain_half_length", BAY_COUNT * BAY_LENGTH * 0.5)
+		wetness.surfaces.append(asphalt)
 		return asphalt
-	return super.finish(color)
+	var material := super.finish(color)
+	if color == CONCRETE:
+		wetness.surfaces.append(material as ShaderMaterial)
+	return material
 
 
 func pier(x: int, z: int, width: int, depth: int, height: int) -> void:
@@ -70,6 +85,12 @@ func pier(x: int, z: int, width: int, depth: int, height: int) -> void:
 		box(Vector3(x, 13, front), Vector3(width, 0.6, 0.5), GOLD)
 
 
+func roof(area: Rect2i) -> void:
+	var center := Vector2(area.position) + Vector2(area.size) * 0.5
+	block(Vector3(center.x, 37, center.y), Vector3(area.size.x, 2, area.size.y), IRON)
+	wetness.shelter(area)
+
+
 func crane_hall() -> void:
 	for i in BAY_COUNT:
 		var bay := preload("res://arenas/industrial_waterfront/crane_bay.tscn").instantiate()
@@ -80,12 +101,20 @@ func crane_hall() -> void:
 			bay.name = "CraneBay%02d" % (i + 1)
 		bay.position = Vector3(BAY_WALL + size.x / 2, size.y / 2, z)
 		add_child(bay)
+		var model: MeshInstance3D = bay.get_node("Structure/Backing")
+		for slot in model.mesh.get_surface_count():
+			if model.mesh.surface_get_material(slot).resource_name in ["Aggregate", "DrainSteel"]:
+				wetness.surfaces.append(model.get_active_material(slot))
 		map_blocks.append(Rect2(BAY_WALL, z - size.z / 2, size.x, size.z))
 		for offset in [-6, 6]:
 			pool(Vector3(BAY_WALL + 1.86, 1.1, z + offset), Color("55dfff"), 2.8, 0.72)
 		var light := Color("78ecff") if z == BAY_END else Color("ffbe7a")
 		pool(Vector3(-46, 5, z), light, 19, 3.2)
-	block(Vector3(0, 37, 0), Vector3(104, 2, 512), IRON)
+	# Leave a 32 x 20 m opening between the central trusses.
+	roof(Rect2i(-52, -256, 104, 262))
+	roof(Rect2i(-52, 26, 104, 230))
+	roof(Rect2i(-52, 6, 36, 20))
+	roof(Rect2i(16, 6, 36, 20))
 	for z in range(-256, 257, 32):
 		if z == BAY_Z:
 			continue
@@ -132,7 +161,8 @@ func high_flank() -> void:
 			for x in [-193, -95]:
 				box(Vector3(x, 25 - z * 0.12, side * z), Vector3(1, 2, 3), LIGHT)
 	# Broken rail viaduct above the summit.
-	box(Vector3(-150, 53, 0), Vector3(112, 5, 14), IRON)
+	wetness.shelter(Rect2i(-196, -7, 102, 14))
+	block(Vector3(-150, 53, 0), Vector3(112, 5, 14), IRON)
 	for side in [-1, 1]:
 		box(Vector3(-144 + side * 40, 45, 0), Vector3(6, 24, 12), OXIDE, side * 0.8)
 		block(Vector3(-144 + side * 50, 31, 0), Vector3(4, 16, 12), CONCRETE)

@@ -39,7 +39,7 @@ button{color:white;background:#18222e;cursor:pointer;border:1px solid #465365;pa
 </head>
 <body>
 <header id="top">GDTrexWarrior3D-AI
-<nav><a href="#concepts">00 Concepts</a><a href="#flight">01 Flight</a><a href="#duel">02 Duel</a><a href="#tactics">03 Tactics</a><a href="#visuals">04 Blue hour</a><a href="#express">05 Express</a><a href="#sentinel">06 Sentinel</a><a href="#cockpit">07 Cockpit</a><a href="#impacts">08 Impacts</a><a href="#holograms">09 Head-up display</a><a href="#forward">10 Forward seat</a><a href="#cabin">11 Cabin</a><a href="#dials">12 Dials</a><a href="#projection">13 Manta</a><a href="#flash">14 Hit flash</a><a href="#finish">15 Round finish</a><a href="#flipbook">16 Fire &amp; smoke</a><a href="#plume">17 Larger burst</a><a href="#shared-hud">18 Shared HUD</a><a href="#chase-close">19 Close chase</a><a href="#low-chase">20 Low chase</a><a href="#shield-dial">21 Shield dial</a><a href="#boulevard">22 Boulevard</a><a href="#terminal">23 Terminal</a><a href="#waterfront">23b Waterfront</a><a href="#waterfront-flight">24 First flight</a><a href="#crane-bay">24b Crane bay</a><a href="#overhead-crane">24c Roof truss</a><a href="#curb">24d Curb</a><a href="#bay-finishes">24e Welds and lamps</a><a href="#pbr">24f Materials</a><a href="#emission">24g Signs</a><a href="#approach">25 Approach</a><a href="#bay-row">25a Bays</a></nav>
+<nav><a href="#concepts">00 Concepts</a><a href="#flight">01 Flight</a><a href="#duel">02 Duel</a><a href="#tactics">03 Tactics</a><a href="#visuals">04 Blue hour</a><a href="#express">05 Express</a><a href="#sentinel">06 Sentinel</a><a href="#cockpit">07 Cockpit</a><a href="#impacts">08 Impacts</a><a href="#holograms">09 Head-up display</a><a href="#forward">10 Forward seat</a><a href="#cabin">11 Cabin</a><a href="#dials">12 Dials</a><a href="#projection">13 Manta</a><a href="#flash">14 Hit flash</a><a href="#finish">15 Round finish</a><a href="#flipbook">16 Fire &amp; smoke</a><a href="#plume">17 Larger burst</a><a href="#shared-hud">18 Shared HUD</a><a href="#chase-close">19 Close chase</a><a href="#low-chase">20 Low chase</a><a href="#shield-dial">21 Shield dial</a><a href="#boulevard">22 Boulevard</a><a href="#terminal">23 Terminal</a><a href="#waterfront">23b Waterfront</a><a href="#waterfront-flight">24 First flight</a><a href="#crane-bay">24b Crane bay</a><a href="#overhead-crane">24c Roof truss</a><a href="#curb">24d Curb</a><a href="#bay-finishes">24e Welds and lamps</a><a href="#pbr">24f Materials</a><a href="#emission">24g Signs</a><a href="#approach">25 Approach</a><a href="#bay-row">25a Bays</a><a href="#wetness">25b Wetness</a></nav>
 </header>
 <main>
 <div class="intro">
@@ -595,6 +595,29 @@ button{color:white;background:#18222e;cursor:pointer;border:1px solid #465365;pa
 <figcaption><b>Cockpit approach.</b> The pad straddles the joint between 03 and 04.</figcaption></figure>
 <figure><a href="25_bays/charged.png"><img src="25_bays/charged.png" loading="lazy" alt="Cockpit shield dial at 100 percent with a clear route ahead"></a>
 <figcaption><b>After recharge.</b> The shield dial and hull indicator return to cyan as the craft passes Bay 04.</figcaption></figure>
+</div>
+</section>
+<section id="wetness">
+<small>25b &nbsp; / &nbsp; 26 Dec 2026 · Godot 4.8 · arenas/<wbr>industrial_waterfront/<wbr>waterfront.tscn · 1920 × 1080</small>
+<h2>Where the rain reaches</h2>
+<p>Four inspection views trace the edge of the roof and the drain. The chase passes follow the same line at 220 km/h. The capture script advances the wetting and drying timers between passes.</p>
+<div class="grid">
+<figure><a href="25_wetness/dry.png"><img src="25_wetness/dry.png" loading="lazy" alt="Matte gray pavement beneath the striped entrance and amber lights"></a>
+<figcaption><b>Dry entrance.</b> Light spreads across the rough pavement before the first shower.</figcaption></figure>
+<figure><a href="25_wetness/rain.png"><img src="25_wetness/rain.png" loading="lazy" alt="Warm reflections on the outdoor pavement stop at the edge of the crane hall"></a>
+<figcaption><b>With rain.</b> The same lamps leave longer reflections on the open apron. The covered floor beyond stays matte.</figcaption></figure>
+<figure><a href="25_wetness/drain.png"><img src="25_wetness/drain.png" loading="lazy" alt="Darker concrete at the foot of the curb beside the west drain"></a>
+<figcaption><b>Runoff.</b> A narrow wet strip reaches under the first bay alongside the drain.</figcaption></figure>
+<figure><a href="25_wetness/opening.png"><img src="25_wetness/opening.png" loading="lazy" alt="A rectangular patch of wet pavement reflects orange lights in the middle of the hall"></a>
+<figcaption><b>Roof opening.</b> Rain reaches the center lane through a gap between trusses. The surrounding lanes remain sheltered.</figcaption></figure>
+<figure><a href="25_wetness/dip.png"><img src="25_wetness/dip.png" loading="lazy" alt="Chase view over a dry dip with the drone to the right of the entrance"></a>
+<figcaption><b>South dip.</b> At full speed on dry asphalt there is no spray behind the engines.</figcaption></figure>
+<figure><a href="25_wetness/shower.png"><img src="25_wetness/shower.png" loading="lazy" alt="Rain streaks and a trail of spray behind the craft in the same dip"></a>
+<figcaption><b>During the shower.</b> The approach darkens as water collects at the bottom of the dip.</figcaption></figure>
+<figure><a href="25_wetness/drying.png"><img src="25_wetness/drying.png" loading="lazy" alt="Faint spray over a dark patch below the dry rise toward the hall"></a>
+<figcaption><b>After the shower.</b> The rise has dried. The lower pavement still holds water and produces spray.</figcaption></figure>
+<figure><a href="25_wetness/shelter.png"><img src="25_wetness/shelter.png" loading="lazy" alt="Chase view of the cyan shield pad under cover with no rain streaks"></a>
+<figcaption><b>Sheltered pass.</b> With rain still enabled, the shower and spray stop on the covered approach to the pad.</figcaption></figure>
 </div>
 </section>
 </main>

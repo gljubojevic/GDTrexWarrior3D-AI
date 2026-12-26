@@ -2,6 +2,8 @@ extends Node3D
 
 @export var raining := false
 @onready var pilot: CharacterBody3D = $"../Craft"
+# Arenas with drying surfaces can supply the local wetness at the craft.
+var surface_water: Callable
 var exposed := false
 var open_sky_time := 0.0
 var spray := GPUParticles3D.new()
@@ -85,10 +87,14 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	# The boulevard stays wet between showers. Leave droplets behind in world space.
+	# Existing arenas without a water model keep their wet boulevard spray.
 	var speed := Vector2(pilot.velocity.x, pilot.velocity.z).length()
 	var low := pilot.is_on_floor() and pilot.position.y < 4.5
-	spray.amount_ratio = smoothstep(13, 53, speed) if low else 0.0
+	var wet := 1.0
+	if surface_water.is_valid():
+		low = pilot.is_on_floor()
+		wet = surface_water.call(pilot.global_position)
+	spray.amount_ratio = smoothstep(13, 53, speed) * wet if low else 0.0
 	spray.global_transform = pilot.global_transform.translated_local(Vector3(0, -2.2, 0.6))
 	var outside := false
 	if raining:

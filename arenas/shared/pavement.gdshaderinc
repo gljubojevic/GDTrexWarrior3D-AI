@@ -10,9 +10,10 @@ void fragment() {
 	float aggregate = texture(grain, road * 1.6).r;
 	float wear = texture(grain, road * .076).r;
 	float pools = texture(grain, road * vec2(.014, .022)).r;
-	float wet = smoothstep(.44, .56, pools * .7 + wear * .3 + (grit - .5) * .12);
 #ifdef LOCAL_WETNESS
-	wet = max(wet, local_wetness(road, grit, wear, aggregate));
+	float wet = surface_water(road, pools * .55 + wear * .35 + grit * .1);
+#else
+	float wet = smoothstep(.44, .56, pools * .7 + wear * .3 + (grit - .5) * .12);
 #endif
 	vec2 edge = abs(fract(road / vec2(5., 8.)) - .5);
 	float joint = smoothstep(.493, .499, max(edge.x, edge.y));

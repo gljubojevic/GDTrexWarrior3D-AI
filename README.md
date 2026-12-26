@@ -28,6 +28,8 @@ To retire an optional arena, close its scenes and remove its folder. If it is th
 
 Open [waterfront.tscn](arenas/industrial_waterfront/waterfront.tscn) and press **F6**. Follow the [rolling approach](progress_diary/index.html#approach) through the crane hall, line up to the left for the elevated route or go right along the quay. At 220 km/h, tap **Shift** at the top of the first rise to land inside the hall. On the elevated route, tap **Shift** just before the railway arch to jump the crest. The [first flight captures](progress_diary/index.html#waterfront-flight) show all three views. Look for the [illuminated 01 panels](progress_diary/index.html#emission) above the [maintenance walkway](progress_diary/index.html#crane-bay) on the left as you enter the hall. Follow [Bays 01–04](progress_diary/index.html#bay-row) along the west wall. The teal frame marks the shield pad at the joint between 03 and 04. The [entrance crane](progress_diary/index.html#overhead-crane) spans the hall above it. Compare the [curb and drain](progress_diary/index.html#curb) and [welds and lamps](progress_diary/index.html#bay-finishes) under neutral and evening lighting. The [material comparison](progress_diary/index.html#pbr) pairs the earlier finish with [two CC0 texture sets from Poly Haven](arenas/industrial_waterfront/materials/README.md).
 
+Press **T** to start a shower on the [dry Waterfront](progress_diary/index.html#wetness). The shield pad stays sheltered. Fly down the center to find the roof opening. Toggle rain off and revisit the south dip for lingering spray.
+
 ## Terminal scale test
 
 Open [terminal.tscn](arenas/terminal/terminal.tscn) in Godot and press **F6** to fight the Sentinel in a separate **768 × 1,152 m** arena. **F5** still starts B / 01. The [terminal prototype](progress_diary/index.html#terminal) keeps the Manta, camera positions and speed unchanged. At 220 km/h the long axis takes about 19 seconds to cross, compared with 4.7 seconds in the original district.
@@ -137,7 +139,7 @@ The [cockpit](ui/cockpit.gd) attaches a [3D cabin](vehicles/cockpit.glb) to the 
 
 The [Forward seat artwork](art_concept/11_forward_cockpit.png) guides the shape of the modeled ceramic panels, recessed lamps, switches, hoses and projector. Godot applies [procedural textures](ui/coaming.gdshader) for carbon weave, brush marks and surface grain. The gauges follow the arc of the glass, so their outer edges curve away from the center of the display.
 
-Press **T** outdoors to see [rain](arenas/shared/weather.gd). The [windshield](ui/windscreen.gdshader) shows sparse drops near the edges while the craft is exposed. Flying under a solid roof clears the glass and pauses the local shower. The wet road stays reflective in either setting.
+Press **T** outdoors to see [rain](arenas/shared/weather.gd). The [windshield](ui/windscreen.gdshader) shows sparse drops near the edges while the craft is exposed. Flying under a solid roof clears the glass and pauses the local shower. District and Terminal roads stay reflective in either setting. Waterfront dries between showers.
 
 The [Blender cabin](art_source/cockpit.blend) uses the pilot’s eye as its origin. To rebuild both cabin files from the [generator](art_source/cockpit.py), use the Manta export command above with `art_source/cockpit.py`. Save manual edits separately before regenerating.
 
@@ -153,7 +155,7 @@ For sunny weather, [Clear skies](art_concept/04_clear_skies.png) shows the same 
 
 ### Environment rendering targets
 
-The [environment production plan](PLAN.md#environment-production) starts with one detailed stretch from the boulevard to the warehouse. The current build already uses glow, screen-space reflections, local haze, rain particles and spray. The pavement currently looks wet even when rain is off. The following targets describe the planned replacement.
+The [environment production plan](PLAN.md#environment-production) starts with one detailed stretch from the boulevard to the warehouse. The current build already uses glow, screen-space reflections, local haze, rain particles and spray. Waterfront now uses local wetness for pavement, concrete and spray. The following targets guide further work.
 
 Use physically based rendering (PBR) materials at a consistent real-world scale. Start from photographic, scanned or authored references. Model details that change the silhouette, such as broken slab edges, exposed reinforcement and the lips of steel beams. Use textures for fine surface relief and decals for local wear.
 

@@ -1,5 +1,7 @@
 extends SceneTree
 
+const Weather = preload("res://arenas/shared/weather.gd")
+const Wetness = preload("res://arenas/industrial_waterfront/wetness.gd")
 const Duel = preload("res://combat/duel.gd")
 const FlightDisplay = preload("res://ui/flight_display.gd")
 var duel: Duel
@@ -87,6 +89,53 @@ func check_finishes(model: MeshInstance3D, bridge: MeshInstance3D) -> void:
 	check(false, "Missing crane marker")
 
 
+func check_weather() -> void:
+	var wetness: Wetness = duel.get_node("District").wetness
+	var weather: Weather = duel.get_node("Weather")
+	var pilot := duel.craft
+	var dip := Vector3(0, -0.6, 364)
+	var quay := Vector3(144, -1.6, 332)
+	var opening := Vector3(0, 2.4, 16)
+	var curb := Vector3(-50, 0, 237)
+	check(wetness.water == Vector2.ZERO and wetness.sample(dip) == 0, "Dry start")
+	var toggle := InputEventAction.new()
+	toggle.action = "toggle_rain"
+	toggle.pressed = true
+	weather._unhandled_input(toggle)
+	for i in 10:
+		await physics_frame
+	check(weather.exposed and wetness.water.x > 0 and wetness.water.x < 0.1, "Rain starts gradually")
+	wetness.advance(true, 8)
+	check(wetness.sample(dip) == 1 and wetness.sample(quay) == 1, "Exposed basins")
+	check(wetness.sample(curb) > 0.6 and wetness.sample(Vector3(-45, 0, 237)) == 0, "Narrow runoff")
+	check(wetness.sample(Vector3(-144, 24, 0)) == 0, "Viaduct shelter")
+	for surface in wetness.surfaces:
+		check(surface.get_shader_parameter("water") == Vector2.ONE, "Water reaches all materials")
+	pilot.position = opening
+	pilot.velocity = Vector3.FORWARD * pilot.top_speed
+	Input.action_press("thrust")
+	for i in 8:
+		await physics_frame
+	check(weather.exposed and wetness.sample(opening) == 1 and weather.spray.amount_ratio > 0.9,
+		"Rain and spray through roof opening")
+	pilot.position = duel.pad.position + Vector3.UP * 2.4
+	for i in 5:
+		await physics_frame
+	check(not weather.exposed and wetness.sample(duel.pad.position) == 0 and weather.spray.amount_ratio == 0,
+		"Shield pad stays dry")
+	Input.action_release("thrust")
+	weather._unhandled_input(toggle)
+	await physics_frame
+	check(not weather.raining and wetness.sample(dip) > 0.9, "Water persists after rain")
+	wetness.advance(false, 17)
+	check(wetness.sample(pilot.spawn.origin) == 0 and wetness.sample(dip) > 0.5
+		and wetness.sample(quay) > 0.5 and wetness.sample(curb) > 0, "Low spots dry last")
+	wetness.advance(false, 24)
+	check(wetness.water == Vector2.ZERO, "Fully dry")
+	reset()
+	await physics_frame
+
+
 func run() -> void:
 	duel = preload("res://arenas/industrial_waterfront/waterfront.tscn").instantiate()
 	root.add_child(duel)
@@ -94,6 +143,7 @@ func run() -> void:
 	await physics_frame
 	var pilot := duel.craft
 	var display: FlightDisplay = duel.get_node("Instruments").display
+	await check_weather()
 	check(pilot.position.z == 460 and duel.pad.radius == 7, "Spawn and pad")
 	check(duel.drone.cell(pilot.position) == Vector2i(0, 115), "Grid scale")
 	check(duel.drone.grid.is_point_solid(Vector2i(-36, 0)), "Ridge blocks low flight")

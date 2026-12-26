@@ -1,4 +1,6 @@
 shader_type spatial;
+#include "res://arenas/shared/wetness.gdshaderinc"
+varying vec2 world_xz;
 #include "res://arenas/industrial_waterfront/materials/scan.gdshaderinc"
 
 uniform sampler2D grain : repeat_enable, filter_linear_mipmap_anisotropic;
@@ -8,6 +10,7 @@ varying vec3 local;
 varying vec3 face;
 
 void vertex() {
+	world_xz = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xz;
 	local = VERTEX;
 	face = NORMAL;
 }
@@ -25,6 +28,7 @@ void fragment() {
 	float dy = texture(grain, fine + vec2(0.0, 0.003)).r;
 	float pits = 1.0 - smoothstep(0.21, 0.37, grit);
 	float wet = 1.0 - smoothstep(0.07, 0.47, local.y + (stain - 0.5) * 0.65);
+	wet *= surface_water(world_xz, stain);
 	float relief = 1.0;
 	vec3 bump;
 	float occlusion = 1.0 - 0.48 * pits;
@@ -32,7 +36,8 @@ void fragment() {
 		float rust = smoothstep(0.51, 0.69, chips * 0.32 + grit * 0.11 + stain * 0.57);
 		ALBEDO = mix(tint, vec3(0.145, 0.047, 0.019), rust) * (0.45 + grit);
 		METALLIC = mix(0.84, 0.22, rust);
-		ROUGHNESS = 0.2 + 0.34 * rust + 0.08 * grit;
+		ALBEDO *= 1.0 - 0.3 * wet;
+		ROUGHNESS = 0.38 + 0.34 * rust + 0.08 * grit - 0.25 * wet;
 		relief = 0.14 + 0.26 * rust;
 	} else {
 		// Paint only the road-facing concrete. Fade out at the expansion joints.

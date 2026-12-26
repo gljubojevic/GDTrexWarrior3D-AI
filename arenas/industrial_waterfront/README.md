@@ -12,6 +12,12 @@ The [rain sequence](../../progress_diary/index.html#ripples) shows the wet dip, 
 
 Spray depends on speed and the water beneath the exhaust. A downward ray measures clearance above the local surface, including slopes. Spray fades between 2.6 and 5 m and returns on descent. Rain on the windshield follows the existing overhead shelter check. Fly through the center in cockpit view to see the drops appear under the opening and clear beneath the next roof panel.
 
+## Lighting and reflections
+
+The [matched entrance replays](../../progress_diary/index.html#hall-lighting) compare the dry threshold and wet approach. Blue lights mark both ends of the hall. Warmer lights pick out the crane girders. The cyan pool at Bay 04 follows the pad charge and disappears during cooldown. The teal frame stays lit as a landmark.
+
+Waterfront uses its own copy of the environment with 64 screen-space reflection steps, slightly higher contrast, reduced saturation and less glow around lamps. Its [pavement](waterfront.gdshader) uses a nonmetallic surface. As water fills the gaps in the aggregate, reflected lights sharpen. The [shared pavement code](../shared/pavement.gdshaderinc) retains the previous finish in the other arenas.
+
 ## Hall atmosphere
 
 The [hall inspection and combat passes](../../progress_diary/index.html#hall-air) show steam at the first two bays and dust under three work lights. The [local effect setup](hall_air.gd) places vents at Z = 230 and 186 m. The [particle shader](mist.gdshader) uses the bay grain texture for moving steam and small warm flecks for dust. The [light shafts](shaft.gdshader) use translucent cones under the lamps at Z = 192, 160 and 128 m. Global volumetric fog stays off.

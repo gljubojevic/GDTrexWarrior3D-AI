@@ -206,6 +206,8 @@ func run() -> void:
 	check(duel.bolts.is_empty() and duel.shields == 100, "Miss expires at 200 m")
 	reset()
 	await check_weather()
+	var pad_light: OmniLight3D = duel.pad.get_node("PadLight")
+	check(pad_light.is_visible_in_tree(), "Ready pad lights the pavement")
 	check(pilot.position.z == 460 and duel.pad.radius == 7, "Spawn and pad")
 	check(duel.drone.cell(pilot.position) == Vector2i(0, 115), "Grid scale")
 	check(duel.drone.grid.is_point_solid(Vector2i(-36, 0)), "Ridge blocks low flight")
@@ -295,6 +297,10 @@ func run() -> void:
 			check(not pilot.is_on_wall() and pilot.chase_fraction > 0.99, "Pad approach")
 		Input.action_release("thrust")
 		check(duel.shields == 100 and duel.pad.remaining > 0, "Recharge at Bay 04")
+		check(not pad_light.visible, "No pad spill during cooldown")
+		duel.pad.collect(pilot.position, 0, duel.pad.cooldown_seconds)
+		await physics_frame
+		check(pad_light.visible, "Pad spill returns with charge")
 		# Hop off the south crest and land inside the hall before the hook.
 		reset()
 		pilot.view = mode as Duel.Flight.View

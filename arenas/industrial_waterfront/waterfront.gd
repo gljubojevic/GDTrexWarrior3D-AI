@@ -1,6 +1,7 @@
 @tool
 extends "res://arenas/shared/arena_base.gd"
 
+const ShieldPad = preload("res://combat/shield_pad.gd")
 const Weather = preload("res://arenas/shared/weather.gd")
 const BAY_Z := 224
 const BAY_COUNT := 4
@@ -9,11 +10,14 @@ const BAY_END := BAY_Z - (BAY_COUNT - 1) * BAY_LENGTH
 const BAY_WALL := -52.0
 const CELL := 4
 const END := HALF.y * CELL
+const GATE_LIGHT := Color(0.16, 0.87, 1.24)
 const AMBER := Color("ea8126")
 const PLATE := Color("465467")
 const SEA := Color("16425c")
 
 var wetness := preload("res://arenas/industrial_waterfront/wetness.gd").new()
+@onready var pad: ShieldPad = $"../ShieldPad"
+@onready var pad_light: OmniLight3D = $"../ShieldPad/PadLight"
 @onready var weather: Weather = $"../Weather"
 
 
@@ -25,7 +29,14 @@ func _ready() -> void:
 	prepare_grain()
 	var daylight: WorldEnvironment = $"../Daylight"
 	daylight.environment = daylight.environment.duplicate(true)
-	daylight.environment.fog_density = 0.0014
+	# Limit halos around the gate lamps where they cross the cockpit dials.
+	daylight.environment.glow_intensity = 0.12
+	daylight.environment.glow_hdr_threshold = 1.15
+	daylight.environment.adjustment_enabled = true
+	daylight.environment.adjustment_contrast = 1.035
+	daylight.environment.adjustment_saturation = 0.96
+	daylight.environment.ssr_max_steps = 64
+	daylight.environment.fog_density = 0.00115
 	daylight.environment.volumetric_fog_enabled = false
 	daylight.environment.fog_sky_affect = 0.18
 	var road := preload("res://arenas/industrial_waterfront/approach_road.gd").new()
@@ -40,7 +51,10 @@ func _ready() -> void:
 		for z in range(-256, 257, 32):
 			if abs(z) < 88 or (side == -1 and z >= BAY_END and z <= BAY_Z):
 				continue
-			box(Vector3(side * 52, 4, z), Vector3(0.4, 6, 1), WORKLIGHT)
+			var gate := absi(z) == 256
+			box(Vector3(side * 52, 4, z), Vector3(0.4, 6, 1), GATE_LIGHT if gate else WORKLIGHT)
+			if gate:
+				pool(Vector3(side * 50, 4, z + signi(z) * 2), Color("63afff"), 25, 9)
 	crane_hall()
 	high_flank()
 	harbour()
@@ -54,6 +68,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if not Engine.is_editor_hint():
 		wetness.advance(weather.raining, delta)
+		pad_light.visible = pad.remaining <= 0.0
 
 
 func draw_map(canvas: Control, origin: Vector2) -> void:
@@ -132,8 +147,8 @@ func crane_hall() -> void:
 	crane.position.z = BAY_Z
 	add_child(crane)
 	for side in [-1, 1]:
-		pool(Vector3(side * 29, 29, BAY_Z + 13), Color("ffce93"), 42, 4.5)
-	pool(Vector3(0, 18, BAY_Z), Color("ffac60"), 60, 6)
+		pool(Vector3(side * 29, 29, BAY_Z + 13), Color("ffce93"), 48, 14)
+	pool(Vector3(0, 18, BAY_Z), Color("ffbb78"), 58, 12)
 	far_crane(-220)
 	var air := preload("res://arenas/industrial_waterfront/hall_air.gd").new()
 	air.name = "HallAir"
@@ -147,7 +162,7 @@ func far_crane(z: int) -> void:
 		box(Vector3(0, 23.6, z + face * 4.3), Vector3(104, 0.45, 0.4), GOLD)
 	box(Vector3(-16, 21, z), Vector3(14, 6, 11), IRON)
 	box(Vector3(-16, 18, z), Vector3(12, 0.4, 10), GOLD)
-	pool(Vector3(0, 18, z), Color("ffac60"), 60, 6)
+	pool(Vector3(0, 18, z), Color("ffbb78"), 58, 12)
 
 
 func high_flank() -> void:

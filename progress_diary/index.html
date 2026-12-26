@@ -39,7 +39,7 @@ button{color:white;background:#18222e;cursor:pointer;border:1px solid #465365;pa
 </head>
 <body>
 <header id="top">GDTrexWarrior3D-AI
-<nav><a href="#concepts">00 Concepts</a><a href="#flight">01 Flight</a><a href="#duel">02 Duel</a><a href="#tactics">03 Tactics</a><a href="#visuals">04 Blue hour</a><a href="#express">05 Express</a><a href="#sentinel">06 Sentinel</a><a href="#cockpit">07 Cockpit</a><a href="#impacts">08 Impacts</a><a href="#holograms">09 Head-up display</a><a href="#forward">10 Forward seat</a><a href="#cabin">11 Cabin</a><a href="#dials">12 Dials</a><a href="#projection">13 Manta</a><a href="#flash">14 Hit flash</a><a href="#finish">15 Round finish</a><a href="#flipbook">16 Fire &amp; smoke</a><a href="#plume">17 Larger burst</a><a href="#shared-hud">18 Shared HUD</a><a href="#chase-close">19 Close chase</a><a href="#low-chase">20 Low chase</a><a href="#shield-dial">21 Shield dial</a><a href="#boulevard">22 Boulevard</a><a href="#terminal">23 Terminal</a><a href="#waterfront">23b Waterfront</a><a href="#waterfront-flight">24 First flight</a><a href="#crane-bay">24b Crane bay</a><a href="#overhead-crane">24c Roof truss</a><a href="#curb">24d Curb</a><a href="#bay-finishes">24e Welds and lamps</a><a href="#pbr">24f Materials</a><a href="#emission">24g Signs</a><a href="#approach">25 Approach</a><a href="#bay-row">25a Bays</a><a href="#wetness">25b Wetness</a><a href="#ripples">25c Ripples</a><a href="#hall-air">25d Hall air</a></nav>
+<nav><a href="#concepts">00 Concepts</a><a href="#flight">01 Flight</a><a href="#duel">02 Duel</a><a href="#tactics">03 Tactics</a><a href="#visuals">04 Blue hour</a><a href="#express">05 Express</a><a href="#sentinel">06 Sentinel</a><a href="#cockpit">07 Cockpit</a><a href="#impacts">08 Impacts</a><a href="#holograms">09 Head-up display</a><a href="#forward">10 Forward seat</a><a href="#cabin">11 Cabin</a><a href="#dials">12 Dials</a><a href="#projection">13 Manta</a><a href="#flash">14 Hit flash</a><a href="#finish">15 Round finish</a><a href="#flipbook">16 Fire &amp; smoke</a><a href="#plume">17 Larger burst</a><a href="#shared-hud">18 Shared HUD</a><a href="#chase-close">19 Close chase</a><a href="#low-chase">20 Low chase</a><a href="#shield-dial">21 Shield dial</a><a href="#boulevard">22 Boulevard</a><a href="#terminal">23 Terminal</a><a href="#waterfront">23b Waterfront</a><a href="#waterfront-flight">24 First flight</a><a href="#crane-bay">24b Crane bay</a><a href="#overhead-crane">24c Roof truss</a><a href="#curb">24d Curb</a><a href="#bay-finishes">24e Welds and lamps</a><a href="#pbr">24f Materials</a><a href="#emission">24g Signs</a><a href="#approach">25 Approach</a><a href="#bay-row">25a Bays</a><a href="#wetness">25b Wetness</a><a href="#ripples">25c Ripples</a><a href="#hall-air">25d Hall air</a><a href="#hall-lighting">25e Lighting</a></nav>
 </header>
 <main>
 <div class="intro">
@@ -668,6 +668,29 @@ button{color:white;background:#18222e;cursor:pointer;border:1px solid #465365;pa
 <figcaption><b>Cockpit with rain enabled.</b> The bolt passes close to the left dial. The drone and exit remain visible.</figcaption></figure>
 <figure><a href="25_hall_air/pad.png"><img src="25_hall_air/pad.png" loading="lazy" alt="Cyan shield pad in front of the cockpit below the last warm work light"></a>
 <figcaption><b>Pad approach.</b> The last shaft fades above the rings. The covered approach stays clear of rain.</figcaption></figure>
+</div>
+</section>
+<section id="hall-lighting">
+<small>25e &nbsp; / &nbsp; 26 Dec 2026 · Godot 4.8 · arenas/<wbr>industrial_waterfront/<wbr>waterfront.tscn · 1920 × 1080</small>
+<h2>Reading the gate at 220 km/h</h2>
+<p>The first two pairs compare the previous build with the revised lighting from matching positions. The entrance replays place the Sentinel near the west wall and trigger a shot. The final pair shows the same pad before and after a recharge.</p>
+<div class="grid">
+<figure><a href="25_lighting/dry-before.png"><img src="25_lighting/dry-before.png" loading="lazy" alt="First-person view with the crane in shadow above the drone at the dry entrance"></a>
+<figcaption><b>Dry threshold · before.</b> The shadow cuts across the lane just behind the white stripe.</figcaption></figure>
+<figure><a href="25_lighting/dry-after.png"><img src="25_lighting/dry-after.png" loading="lazy" alt="Warmer crane structure and brighter ground beside the drone and first shutter"></a>
+<figcaption><b>Dry threshold · after.</b> Warm light reaches the underside of the crane and the floor beneath it. The covered pavement stays matte.</figcaption></figure>
+<figure><a href="25_lighting/rain-before.png"><img src="25_lighting/rain-before.png" loading="lazy" alt="Amber gate light crossing the cockpit speed dial above the wet road"></a>
+<figcaption><b>Wet approach · before.</b> The amber marker lines up with the speed display on the left.</figcaption></figure>
+<figure><a href="25_lighting/rain-after.png"><img src="25_lighting/rain-after.png" loading="lazy" alt="Blue marker beside the speed dial with a broken blue reflection on the road"></a>
+<figcaption><b>Wet approach · after.</b> The cooler marker and warmer crane separate the two sides of the threshold. Rain breaks up the reflected light.</figcaption></figure>
+<figure><a href="25_lighting/bolt.png"><img src="25_lighting/bolt.png" loading="lazy" alt="Chase view with the incoming red bolt to the left of the Sentinel beside the amber lamps"></a>
+<figcaption><b>Under the crane.</b> The bolt crosses the edge stripe while the drone remains visible against the shutter.</figcaption></figure>
+<figure><a href="25_lighting/bay.png"><img src="25_lighting/bay.png" loading="lazy" alt="Cockpit view with the cyan pad beneath the work lights and the far exit in view"></a>
+<figcaption><b>Covered lane.</b> The cyan light stays close to the rings. The far crane and opening remain visible above them.</figcaption></figure>
+<figure><a href="25_lighting/ready.png"><img src="25_lighting/ready.png" loading="lazy" alt="First-person view with half shields and a cyan pool around the active pad"></a>
+<figcaption><b>Charge available.</b> The first pass starts at 50% shields. Light spreads onto the pavement beyond the ring.</figcaption></figure>
+<figure><a href="25_lighting/cooldown.png"><img src="25_lighting/cooldown.png" loading="lazy" alt="Full shields and a dark ring beneath the pad countdown from the same position"></a>
+<figcaption><b>During cooldown.</b> The replay returns to the same point after collecting the charge. The light is off while the timer counts down.</figcaption></figure>
 </div>
 </section>
 </main>

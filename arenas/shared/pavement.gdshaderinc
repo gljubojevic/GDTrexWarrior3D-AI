@@ -22,14 +22,20 @@ void fragment() {
 	vec3 asphalt = mix(vec3(.051,.059,.067), vec3(.014,.019,.027), wet);
 	ALBEDO = mix(asphalt, vec3(.40,.39,.33), paint)
 		* (.33 + grit * .7 + aggregate * .54) * (1. - .55 * joint);
-	ROUGHNESS = mix(.62,.085,wet) + grit * .075;
-	METALLIC = .22;
 	vec2 ripple = vec2(grit,texture(grain,road*.26).r) - .5;
-	vec3 relief = vec3(ripple.x,0.,ripple.y) * mix(.26, .07, wet);
 #ifdef LOCAL_WETNESS
+	// A continuous water film smooths the aggregate and sharpens reflected lamps.
+	float film = smoothstep(.18, .94, wet);
+	ROUGHNESS = mix(.68 + grit * .08, .055 + wear * .045, film);
+	METALLIC = 0.;
+	vec3 relief = mat3(VIEW_MATRIX) * vec3(ripple.x,0.,ripple.y) * mix(.24, .035, film);
 	vec3 hit = rain_impacts(road, wet, TIME, length(fwidth(road)));
 	relief += mat3(VIEW_MATRIX) * vec3(hit.x, 0., hit.y) * .32;
 	ALBEDO += vec3(.35,.47,.58) * hit.z;
+#else
+	ROUGHNESS = mix(.62,.085,wet) + grit * .075;
+	METALLIC = .22;
+	vec3 relief = vec3(ripple.x,0.,ripple.y) * mix(.26, .07, wet);
 #endif
 	NORMAL = normalize(NORMAL + relief);
 }

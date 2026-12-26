@@ -18,5 +18,13 @@ position = Vector3(10, 4.05, 306)
 position = Vector3(-32, 0, 144)
 radius = 7.0
 
+[node name="PadLight" type="OmniLight3D" parent="ShieldPad"]
+position = Vector3(0, 2.8, 0)
+light_color = Color(0.1, 0.88, 1, 1)
+light_energy = 7.0
+light_specular = 0.3
+omni_range = 15.0
+omni_attenuation = 0.65
+
 [node name="PowerCell" parent="." index="10"]
 position = Vector3(106, 3.05, -84)

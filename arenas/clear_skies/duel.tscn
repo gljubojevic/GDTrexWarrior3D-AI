@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://arenas/shared/duel_base.tscn" id="1"]
+[ext_resource type="Script" path="res://arenas/clear_skies/clear_skies.gd" id="2"]
+[ext_resource type="Environment" path="res://arenas/clear_skies/daylight.tres" id="3"]
+
+[node name="ClearSkiesDuel" instance=ExtResource("1")]
+
+[node name="Daylight" parent="." index="0"]
+environment = ExtResource("3")
+
+[node name="Sun" parent="." index="1"]
+rotation_degrees = Vector3(-58, -48, 0)
+light_color = Color(1, 0.94, 0.83, 1)
+light_energy = 2.0
+directional_shadow_max_distance = 185.0
+
+[node name="District" parent="." index="2"]
+script = ExtResource("2")
+
+[node name="Craft" parent="." index="3"]
+position = Vector3(-64, 14.4, 166)
+
+[node name="Sentinel" parent="." index="5"]
+position = Vector3(-58, 4.05, 32)
+
+[node name="ShieldPad" parent="." index="7"]
+position = Vector3(78, 12, 0)
+radius = 7.0
+
+[node name="PowerCell" parent="." index="8"]
+position = Vector3(-74, 3.05, -18)

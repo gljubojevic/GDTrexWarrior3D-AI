@@ -19,7 +19,7 @@ Work on the current branch. Each arena owns its scenes, scripts, local shaders, 
 | B / 01 district | [duel.tscn](arenas/district/duel.tscn) and [flight_loop.tscn](arenas/district/flight_loop.tscn) | Default duel and practice |
 | Terminal | [terminal.tscn](arenas/terminal/terminal.tscn) | Playable scale test |
 | Industrial Waterfront | [waterfront.tscn](arenas/industrial_waterfront/waterfront.tscn) and [route guide](arenas/industrial_waterfront/README.md) | Playable duel blockout |
-| Clear skies | [flight_loop.tscn](arenas/clear_skies/flight_loop.tscn) and [lap guide](arenas/clear_skies/README.md) | Solo daylight blockout · open the scene and press **F6** |
+| Clear skies | [duel.tscn](arenas/clear_skies/duel.tscn), [flight_loop.tscn](arenas/clear_skies/flight_loop.tscn) and [route guide](arenas/clear_skies/README.md) | Daylight duel and solo practice · open either scene and press **F6** |
 
 Start a new arena by inheriting [duel_base.tscn](arenas/shared/duel_base.tscn) or [flight_base.tscn](arenas/shared/flight_base.tscn) in its own folder. Assign a local [arena generator](arenas/shared/arena_base.gd) subclass to District and place the spawns and pickups there. Keep editable sources in the arena’s `art_source/` with a `.gdignore`. Only shared code and resources belong in `arenas/shared/`.
 
@@ -220,6 +220,8 @@ godot --headless --path . --fixed-fps 60 --script arenas/district/tests/duel_tes
 godot --headless --path . --fixed-fps 60 --script arenas/district/tests/shield_crossing_test.gd
 godot --headless --path . --fixed-fps 60 --script arenas/district/tests/tactics_test.gd
 godot --headless --path . --fixed-fps 60 --script arenas/district/tests/radar_test.gd
+godot --headless --path . --fixed-fps 60 --script arenas/clear_skies/tests/lap_test.gd
+godot --headless --path . --fixed-fps 60 --script arenas/clear_skies/tests/duel_test.gd
 godot --headless --path . --fixed-fps 60 --script arenas/terminal/tests/terminal_test.gd
 godot --headless --path . --fixed-fps 60 --script arenas/industrial_waterfront/tests/waterfront_test.gd
 ```

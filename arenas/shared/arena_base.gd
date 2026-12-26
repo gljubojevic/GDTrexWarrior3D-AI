@@ -18,6 +18,8 @@ const PINK := Color(1.82, 0.12, 0.99)
 const GOLD := Color(1.86, 1.14, 0.38)
 
 var cell_metres: int
+# Optional road profile for arenas where drones must follow changes in elevation.
+var drone_ground_height: Callable
 var map_blocks: Array[Rect2] = []
 var grain := NoiseTexture2D.new()
 var batches: Dictionary[Color, Array] = {}

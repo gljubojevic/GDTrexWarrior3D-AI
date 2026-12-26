@@ -11,6 +11,7 @@ const CHALK := Color("dce5e6")
 
 func _init() -> void:
 	super(2)
+	drone_ground_height = height_at
 
 
 static func height_at(x: float, z: float) -> float:

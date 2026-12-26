@@ -2,15 +2,15 @@
 
 ## Resume here
 
-**26 December 2026 · Milestone 26 in progress.** The [eastern ruins](progress_diary/index.html#fallen-floors) now have staggered slabs, exposed reinforcement and cranes above the far walls. The center lane passed full-speed and jump checks. Both pillar rows block fire-height sightlines.
+**26 December 2026 · Milestone 26 in progress.** The [flat Express pursuit](progress_diary/index.html#depot-turn) recorded the same sight changes at all four corners. At 60 Hz the drone lost sight at tick 72, regained it at 133 and lost it again at 136. The minimum horizontal distance from the craft center to the corner depot was 13.36 m.
 
-**Next step** — Review cover at the Express depot turns during pursuit. Record a flat turn before trying a banked bend, then compare drone tracking and clearance. No known blockers.
+**Next step** — Prototype a banked northwest Express bend. Compare road contact, camera clearance, drone tracking and sight changes with the [flat turn test](arenas/district/tests/express_pursuit_test.gd). Keep the other corners flat for comparison. No known blockers.
 
 **Editor note** — If an open scene still shows the old road material or a `cell_metres` error, save work and use **Project → Reload Current Project**.
 
 The [work log](WORKLOG.md) records previous steps and checks. The milestones below are proposed work. Adjust them as playtests and user decisions change the design.
 
-**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–26c. Both offline galleries passed desktop and phone checks on 26 December 2026. Add at least two distinct screenshots per new stage.
+**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–26d. Both offline galleries passed desktop and phone checks on 26 December 2026. Add at least two distinct screenshots per new stage.
 
 ## First playable match
 
@@ -196,7 +196,7 @@ Keep the stage 22 blockout available for movement, combat and performance compar
 - [x] Revisit the [B / 01 comparison](progress_diary/index.html#boulevard), break up the northern skyline and add [layered signs](progress_diary/index.html#skyline).
 - [x] Refine [chipped masonry, warm roof light and wet reflections](progress_diary/index.html#roof-light) toward [Blue hour](art_concept/03_blue_hour.png).
 - [x] Give the [Express circuit](progress_diary/index.html#express-gates) a distinct skyline and route landmarks.
-- [ ] Review Express cover at the depot turns during pursuit.
+- [x] Review [Express depot cover](progress_diary/index.html#depot-turn) during pursuit at all four flat turns.
 - [x] Frame the [eastern shortcut](progress_diary/index.html#fallen-floors) with collapsed floors and exposed rebar. Add skyline cranes and check pillar cover.
 - [ ] Try a banked Express bend and a sloping section of collapsed roadway in the ruins. Check that the changes in elevation create opportunities to break pursuit and that drones can follow both routes.
 - [ ] Investigate the Sentinel briefly blocking the chase camera during a close pass at B / 01. Reproduce on the X −38 line near Z −12. Both stage 26 and 26a show it.

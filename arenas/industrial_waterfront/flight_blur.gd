@@ -1,10 +1,12 @@
 extends Node
 
+const Radar = preload("res://ui/forward_radar.gd")
 const Flight = preload("res://vehicles/flight.gd")
 const LEVELS := ["Off", "Low", "High"]
 
 @export_enum("Off", "Low", "High") var level := 0
 @onready var pilot: Flight = $"../Craft"
+@onready var radar: Radar = $"../Instruments".radar
 var screen := MeshInstance3D.new()
 var effect := ShaderMaterial.new()
 var notice := Label.new()
@@ -20,6 +22,7 @@ func _ready() -> void:
 	effect.shader = preload("res://arenas/industrial_waterfront/flight_blur.gdshader")
 	# Draw from the opaque scene before the windshield and holographic displays.
 	effect.render_priority = -100
+	effect.set_shader_parameter("radar_cos", cos(Radar.HALF_ANGLE))
 	screen.material_override = effect
 	screen.visible = false
 	pilot.camera.add_child(screen)
@@ -49,6 +52,12 @@ func _process(delta: float) -> void:
 	screen.visible = level > 0 and speed > 18 and pilot.camera.current
 	if not screen.visible:
 		return
+	# Convert screen UVs to radar-local distances in units of one radius.
+	var viewport := radar.get_viewport_rect().size
+	var apex := radar.global_position / viewport
+	var scale_uv := viewport / Radar.RADIUS
+	var sector := Vector4(apex.x, apex.y, scale_uv.x, scale_uv.y)
+	effect.set_shader_parameter("radar_sector", sector if radar.is_visible_in_tree() else Vector4.ZERO)
 	var exposure := (0.004 if level == 1 else 0.009) * smoothstep(18, 48, speed)
 	var travel := pilot.camera.global_basis.inverse() * pilot.velocity * exposure
 	effect.set_shader_parameter("travel", travel)

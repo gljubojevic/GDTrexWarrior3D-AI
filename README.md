@@ -8,7 +8,7 @@ Turn toward the red drone marker. When its brackets turn cyan, hold **F** to fir
 
 During the last half-second before a shot, the Sentinel’s red lens expands and a red warning ring closes around its targeting brackets. Strafe as the drone fires or put a wall between you. Sentinel bolts travel up to 200 m from their launch point. Four hits drain a full shield without recharging. When the Sentinel loses its last shield point, its [armor breaks apart](progress_diary/index.html#finish). The result appears above the action. Press **R** to restart at any time, even while the debris is flying.
 
-The craft reaches 220 km/h, coasts after thrust, drifts through turns, and rebounds from obstacles. Short jumps let you land on raised surfaces. The [Armored Manta](progress_diary/index.html#visuals) now flies through a blue-hour district with wet pavement, neon signs and a [warehouse lit through gaps in the roof](progress_diary/index.html#roof-light). During a [close pass](progress_diary/index.html#close-pass), the Sentinel fades when it crosses between the chase camera and the Manta. Its map marker stays visible. Press **V** twice from chase view to try the [3D cockpit](progress_diary/index.html#cabin).
+The craft reaches 220 km/h, coasts after thrust, drifts through turns, and rebounds from obstacles. Short jumps let you land on raised surfaces. The [Armored Manta](progress_diary/index.html#visuals) now flies through a blue-hour district with wet pavement, neon signs and a [warehouse lit through gaps in the roof](progress_diary/index.html#roof-light). During a [close pass](progress_diary/index.html#close-pass), the Sentinel fades when it crosses between the chase camera and the Manta. Its radar marker disappears when it passes behind you. Press **V** twice from chase view to try the [3D cockpit](progress_diary/index.html#cabin).
 
 ## Arena folders
 
@@ -30,7 +30,7 @@ Open [waterfront.tscn](arenas/industrial_waterfront/waterfront.tscn) and press *
 
 The [blue gate lights](progress_diary/index.html#hall-lighting) mark the threshold. The cyan light around the shield pad switches off during cooldown. Watch for [vent steam and drifting dust](progress_diary/index.html#hall-air) beside the west walkway and beneath the work lights. Press **T** to start a shower on the [dry Waterfront](progress_diary/index.html#wetness). The shield pad stays sheltered. Fly down the center to see [rain rings and windshield drops](progress_diary/index.html#ripples) beneath the roof opening. Jump over the wet approach to see the spray fade with height. Toggle rain off and revisit the south dip for lingering spray.
 
-Press **M** in Waterfront to cycle through Off, Low and High [motion blur](progress_diary/index.html#focus). It starts off. The effect increases with speed near the edges of the view. Depth of field is reserved for the [inspection camera](arenas/industrial_waterfront/README.md#camera-effects).
+Press **M** in Waterfront to cycle through Off, Low and High [motion blur](progress_diary/index.html#focus). It starts off. The effect increases with speed near the edges of the view. It skips the [area behind the radar](progress_diary/index.html#radar-blur). Depth of field is reserved for the [inspection camera](arenas/industrial_waterfront/README.md#camera-effects).
 
 Compare the [same four positions in three weather conditions](progress_diary/index.html#weather-run) or [repeat the 1080p run](arenas/industrial_waterfront/README.md#matched-weather-run).
 
@@ -95,7 +95,7 @@ Open the [progress diary](progress_diary/index.html) locally to browse dated scr
 ## Arena tactics
 
 - **Shield pad** — Fly over the cyan chevrons under the loading canopy. Stay low to recover up to 50 missing shield points. A full shield leaves the charge intact. After use the pad goes dark for 12 seconds. Leave and cross again to recharge.
-- **Power cell** — Look left inside the warehouse. Fire at the amber cylinder when the amber circle appears on the reticle. The ring on the floor and minimap marks its 16 m radius. One second later the blast deals 80 damage to each exposed craft in range, including yours. Break line of sight behind a wall or column to escape. The cell can explode once per round.
+- **Power cell** — Look left inside the warehouse. Fire at the amber cylinder when the amber circle appears on the reticle. The floor ring and the amber radar arc mark its 16 m radius. One second later the blast deals 80 damage to each exposed craft in range, including yours. Break line of sight behind a wall or column to escape. The cell can explode once per round.
 - **Restart** — Press **R** to restore the pad and cell, even during the countdown. Losing your last shield point ends the round in defeat even if the same blast destroys the drone.
 
 See [the stage 03 captures](progress_diary/index.html#tactics) for both routes. These mechanics are available in the duel. The practice scene remains a flight loop.
@@ -121,7 +121,7 @@ Steering stays at its base sensitivity through 66 km/h, then increases smoothly 
 
 **Try a jump** — From spawn, strafe left to line up with the amber platform and brake. Accelerate forward, tap Shift at the first amber stripe, then brake over the deck. The left dial shows 4.9 m above the road on the platform in every view. First person and chase also show DECK. Fly off the right edge to drop toward the boulevard.
 
-For a first lap, follow the crest through the wide B / 01 opening beneath the [cyan planet sign](progress_diary/index.html#skyline). Look for the twin spires beyond the C / 02 blocks in cockpit or first-person view. Brake before turning right after the exit, cross the end of the block and turn right again to pass through the pink breach markers. Follow the center dashes back around the block. The map stays north-up.
+For a first lap, follow the crest through the wide B / 01 opening beneath the [cyan planet sign](progress_diary/index.html#skyline). Look for the twin spires beyond the C / 02 blocks in cockpit or first-person view. Brake before turning right after the exit, cross the end of the block and turn right again to pass through the pink breach markers. Follow the center dashes back around the block. The radar turns with the nose of the craft.
 
 See the [development plan](PLAN.md) for the next step and the [work log](WORKLOG.md) for completed work, decisions, and test results.
 
@@ -146,7 +146,9 @@ The first playable version should answer one question. Does choosing a route fee
 
 Steering banks the first-person camera up to 8° and the cockpit camera up to 13°. Both level out within about a quarter second after steering stops. The cockpit moves slightly during turns and jumps. The chase camera stays level. In the Craft Inspector, adjust **Camera Bank** for each pilot view or set either angle to zero to disable tilt. Bank Response controls how quickly the camera leans into turns. Level Response controls how quickly the camera and hull straighten after release.
 
-Press **V** to cycle through the [three layouts](progress_diary/index.html#shared-hud) without changing velocity or heading. The [shared display](ui/flight_display.gd) keeps the flat gauges level and anchored in the lower corners. Their diameter is about 1.5× the apparent size of the curved cockpit gauges. The same amber reticle and north-up radar appear in every view.
+Press **V** to cycle through the [three layouts](progress_diary/index.html#shared-hud) without changing velocity or heading. The [shared display](ui/flight_display.gd) keeps the flat gauges level and anchored in the lower corners. Their diameter is about 1.5× the apparent size of the curved cockpit gauges. All three views share the amber reticle and [translucent forward radar](progress_diary/index.html#radar-size).
+
+The white arrow at the bottom of the radar points straight ahead, even when you strafe or reverse. The inner arc marks 50 m. The outer arc marks 100 m and spans 60° to either side of the nose. Look for a red dot for the Sentinel, a cyan cross for a ready shield pad and an amber square for the power cell. The radar shows any part of the blast ring inside the sector. The countdown and **EVADE** warning still work when the cell is behind you.
 
 The [cockpit](ui/cockpit.gd) attaches a [3D cabin](vehicles/cockpit.glb) to the pilot camera. A curved transparent surface with [compact dials](progress_diary/index.html#dials) carries the [head-up display](ui/hologram.gdshader). It adjusts the tint over bright signs and lets red bolts show through.
 
@@ -215,6 +217,7 @@ godot --headless --path . --import
 godot --headless --path . --fixed-fps 60 --script arenas/district/tests/flight_test.gd
 godot --headless --path . --fixed-fps 60 --script arenas/district/tests/duel_test.gd
 godot --headless --path . --fixed-fps 60 --script arenas/district/tests/tactics_test.gd
+godot --headless --path . --fixed-fps 60 --script arenas/district/tests/radar_test.gd
 godot --headless --path . --fixed-fps 60 --script arenas/terminal/tests/terminal_test.gd
 godot --headless --path . --fixed-fps 60 --script arenas/industrial_waterfront/tests/waterfront_test.gd
 ```

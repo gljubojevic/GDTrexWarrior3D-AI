@@ -1,7 +1,6 @@
 extends Control
 
 const Instruments = preload("res://ui/instruments.gd")
-const Arena = preload("res://arenas/shared/arena_base.gd")
 const Duel = preload("res://combat/duel.gd")
 const CYAN := Color("71faff")
 const RED := Color("ff5269")
@@ -25,6 +24,7 @@ var gained := 0
 
 
 func _ready() -> void:
+	instruments.radar.draw_contacts.connect(draw_contacts)
 	hull_glow.shader = preload("res://ui/hull_hit.gdshader")
 	for part: MeshInstance3D in $"../Craft/Hull/Manta".find_children("*", "MeshInstance3D", true, false):
 		hull_parts.append(part)
@@ -118,7 +118,7 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	var center := size / 2
-	meter(Vector2(size.x - 222, 349), "DRONE", armor, duel.drone_shield, RED)
+	meter(instruments.radar.position + Vector2(-82, 20), "DRONE", armor, duel.drone_shield, RED)
 	if flash > 0:
 		draw_rect(Rect2(Vector2.ZERO, size), Color(1, 0.04, 0.1, flash * 2), false, 24)
 	if not outcome.is_empty():
@@ -134,9 +134,6 @@ func _draw() -> void:
 		message("MOVE TO ENGAGE     /     F OR LEFT CLICK TO FIRE", 107, CYAN, 16)
 	draw_tactics(center)
 	var enemy := duel.drone.position
-	var marker := Vector2(size.x, 0) + Arena.MAP_CENTER + Vector2(enemy.x, enemy.z) / instruments.district.cell_metres
-	draw_circle(marker, 6, RED)
-	draw_circle(marker, 2, INK)
 	var camera := duel.craft.camera
 	var show_marker := duel.drone.sighted or duel.state == Duel.State.READY
 	if show_marker and drone_fade < 0.5 and not camera.is_position_behind(enemy):
@@ -174,16 +171,33 @@ func meter(at: Vector2, title: String, value: int, maximum: int, tint: Color) ->
 func message(value: String, y: float, tint: Color, height: int) -> void:
 	draw_string(ThemeDB.fallback_font, Vector2(0, y), value, HORIZONTAL_ALIGNMENT_CENTER, size.x, height, tint)
 
+
+func draw_contacts(canvas: Control) -> void:
+	if not outcome.is_empty():
+		return
+	var radar := instruments.radar
+	var pad := duel.pad
+	var pad_point := radar.project(pad.position)
+	if radar.covers(pad_point):
+		var tint := CYAN if pad.remaining <= 0 else Color("94a1b3")
+		canvas.draw_circle(pad_point, maxf(6.0, pad.radius * radar.PX_PER_M), INK)
+		for axis in [Vector2.RIGHT, Vector2.UP]:
+			canvas.draw_line(pad_point - axis * 5, pad_point + axis * 5, tint, 2)
+	var cell := duel.cell
+	if cell.phase != Duel.Cell.Phase.SPENT:
+		var point := radar.project(cell.position)
+		canvas.draw_arc(point, cell.blast_radius * radar.PX_PER_M, 0, TAU, 48, AMBER, 2, true)
+		if radar.covers(point):
+			canvas.draw_rect(Rect2(point - Vector2(3, 3), Vector2(6, 6)), AMBER)
+	var marker := radar.project(duel.drone.position)
+	if radar.covers(marker):
+		canvas.draw_circle(marker, 6, RED)
+		canvas.draw_circle(marker, 2, INK)
+
+
 func draw_tactics(center: Vector2) -> void:
-	var origin := Vector2(size.x, 0) + Arena.MAP_CENTER
-	var scale_m := float(instruments.district.cell_metres)
 	var pad := duel.pad
 	var cell := duel.cell
-	var pad_point := origin + Vector2(pad.position.x, pad.position.z) / scale_m
-	var tint := CYAN if pad.remaining <= 0 else Color("94a1b3")
-	draw_circle(pad_point, maxf(4.0, pad.radius / scale_m), INK)
-	draw_line(pad_point - Vector2(4, 0), pad_point + Vector2(4, 0), tint, 2)
-	draw_line(pad_point - Vector2(0, 4), pad_point + Vector2(0, 4), tint, 2)
 	if pad.remaining > 0 or charge_time > 0:
 		var status := "PAD   %02ds" % ceili(pad.remaining)
 		if charge_time > 0:
@@ -192,9 +206,6 @@ func draw_tactics(center: Vector2) -> void:
 		draw_string(ThemeDB.fallback_font, Vector2(40, 193), status, 0, -1, 16, CYAN)
 	if cell.phase == Duel.Cell.Phase.SPENT:
 		return
-	var point := origin + Vector2(cell.position.x, cell.position.z) / scale_m
-	draw_arc(point, cell.blast_radius / scale_m, 0, TAU, 48, AMBER, 1.5, true)
-	draw_rect(Rect2(point - Vector2(3, 3), Vector2(6, 6)), AMBER)
 	if cell.phase == Duel.Cell.Phase.ARMED:
 		var warning := "BLAST   %.1f s" % cell.remaining
 		if duel.in_blast:

@@ -2,15 +2,15 @@
 
 ## Resume here
 
-**26 December 2026 · Milestone 26 complete.** The [visibility audit](arenas/district/tests/circuit_run.md#visibility-audit) and [turn captures](progress_diary/index.html#visibility) cover both routes in all three views. The warehouse haze and cyan ring still compete with the target at some angles. No rendering settings changed.
+**26 December 2026 · Milestone 27 and radar refinements complete.** The [forward radar](progress_diary/index.html#radar) covers 100 m and 120° in all three views. The [flight checks](arenas/district/tests/radar_test.gd) cover turns, strafing and reversing. The armed cell replay confirms the rear hazard warning.
 
-**Next step** — Start milestone 27. Trace the north-up map and its combat overlays, then prototype a forward radar sector anchored at the bottom center of the upper-right display. Check heading and contact clipping in all three views. Keep urgent blast warnings independent of radar coverage. No known blockers.
+**Next step** — Start milestone 28. Trace Sentinel shield state and the targeting brackets in combat/duel_hud.gd. Replace the single DRONE meter with a projected shield indicator for the current Sentinel and check visibility in all three views before testing multiple drones. No known blockers.
 
 **Editor note** — If an open scene still shows the old road material or a `cell_metres` error, save work and use **Project → Reload Current Project**.
 
 The [work log](WORKLOG.md) records previous steps and checks. The milestones below are proposed work. Adjust them as playtests and user decisions change the design.
 
-**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–26i. Both offline galleries passed desktop and phone checks on 26 December 2026. Add at least two distinct screenshots per new stage.
+**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–27b. Both offline galleries passed desktop and phone checks on 26 December 2026. Add at least two distinct screenshots per new stage.
 
 ## First playable match
 
@@ -208,9 +208,11 @@ Keep the stage 22 blockout available for movement, combat and performance compar
 
 ### 27. Short-range forward radar
 
-- [ ] Replace the upper-right north-up map in all three views with a small forward sector. Anchor the ship at the bottom center and rotate contacts with its heading. Show only the nearby area ahead of the nose.
-- [ ] Clip nearby routes, drone contacts, pads and blast zones to the sector. Keep urgent blast warnings independent of radar coverage.
-- [ ] Tune range and angle in flight. Check that contacts enter and leave at the correct edges during turns, strafing and reversing. Verify that distant and rear contacts stay hidden.
+- [x] Replace the upper-right north-up map in all three views with a small forward sector. Anchor the ship at the bottom center and rotate contacts with its heading. Show only the nearby area ahead of the nose.
+- [x] Clip nearby routes, drone contacts, pads and blast zones to the sector. Keep urgent blast warnings independent of radar coverage.
+- [x] Tune range and angle in flight. Check that contacts enter and leave at the correct edges during turns, strafing and reversing. Verify that distant and rear contacts stay hidden.
+- [x] [Enlarge the radar](progress_diary/index.html#radar-size) to a 216 px radius and blend the sector at 66% opacity.
+- [x] Keep the [Waterfront radar sector](progress_diary/index.html#radar-blur) clear of scenery motion blur in all views.
 
 ### 28. Shield level above each drone
 

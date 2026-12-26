@@ -4,7 +4,6 @@ extends StaticBody3D
 # Shared by the two independent arena generators. The grid dimensions stay
 # fixed while the world distance represented by a cell varies by arena.
 const HALF := Vector2i(96, 144)
-const MAP_CENTER := Vector2(-140, 184)
 const CONCRETE := Color("928d84")
 const ROAD := Color("394452")
 const WALL := Color("526378")

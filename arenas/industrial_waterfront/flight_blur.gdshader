@@ -5,6 +5,8 @@ uniform sampler2D scenery : hint_screen_texture, filter_linear, repeat_disable;
 uniform sampler2D depth : hint_depth_texture, filter_nearest, repeat_disable;
 uniform vec3 travel;
 uniform bool chase;
+uniform vec4 radar_sector;
+uniform float radar_cos;
 
 void vertex() {
 	POSITION = vec4(VERTEX.xy * 2.0, 1.0, 1.0);
@@ -12,6 +14,10 @@ void vertex() {
 
 void fragment() {
 	vec2 uv = SCREEN_UV;
+	// Preserve the sharp scenery visible through the translucent HUD.
+	vec2 radar = (uv - radar_sector.xy) * radar_sector.zw;
+	float radius = length(radar);
+	if (radar_sector.z > 0. && radius <= 1. && -radar.y >= radius * radar_cos) discard;
 	float z = textureLod(depth, uv, 0.).r;
 	vec4 point = INV_PROJECTION_MATRIX * vec4(uv * 2. - 1., z, 1.);
 	vec3 view = point.xyz / point.w;

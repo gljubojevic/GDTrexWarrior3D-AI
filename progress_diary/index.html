@@ -44,7 +44,7 @@ button{color:white;background:#18222e;cursor:pointer;border:1px solid #465365;pa
 </head>
 <body>
 <header id="top">GDTrexWarrior3D-AI
-<nav><a href="#concepts">00 Concepts</a><a href="#flight">01 Flight</a><a href="#duel">02 Duel</a><a href="#tactics">03 Tactics</a><a href="#visuals">04 Blue hour</a><a href="#express">05 Express</a><a href="#sentinel">06 Sentinel</a><a href="#cockpit">07 Cockpit</a><a href="#impacts">08 Impacts</a><a href="#holograms">09 Head-up display</a><a href="#forward">10 Forward seat</a><a href="#cabin">11 Cabin</a><a href="#dials">12 Dials</a><a href="#projection">13 Manta</a><a href="#flash">14 Hit flash</a><a href="#finish">15 Round finish</a><a href="#flipbook">16 Fire &amp; smoke</a><a href="#plume">17 Larger burst</a><a href="#shared-hud">18 Shared HUD</a><a href="#chase-close">19 Close chase</a><a href="#low-chase">20 Low chase</a><a href="#shield-dial">21 Shield dial</a><a href="#boulevard">22 Boulevard</a><a href="#terminal">23 Terminal</a><a href="#waterfront">23b Waterfront</a><a href="#waterfront-flight">24 First flight</a><a href="#crane-bay">24b Crane bay</a><a href="#overhead-crane">24c Roof truss</a><a href="#curb">24d Curb</a><a href="#bay-finishes">24e Welds and lamps</a><a href="#pbr">24f Materials</a><a href="#emission">24g Signs</a><a href="#approach">25 Approach</a><a href="#bay-row">25a Bays</a><a href="#wetness">25b Wetness</a><a href="#ripples">25c Ripples</a><a href="#hall-air">25d Hall air</a><a href="#hall-lighting">25e Lighting</a><a href="#focus">25f Focus</a><a href="#weather-run">25g Weather run</a><a href="#skyline">26 Skyline</a><a href="#roof-light">26a Roof light</a><a href="#express-gates">26b Express</a><a href="#fallen-floors">26c Ruins</a><a href="#depot-turn">26d Depot turn</a><a href="#banked-turn">26e Bank</a><a href="#collapsed-road">26f Road dip</a><a href="#close-pass">26g Close pass</a><a href="#circuit-run">26h Laps</a><a href="#visibility">26i Visibility</a></nav>
+<nav><a href="#concepts">00 Concepts</a><a href="#flight">01 Flight</a><a href="#duel">02 Duel</a><a href="#tactics">03 Tactics</a><a href="#visuals">04 Blue hour</a><a href="#express">05 Express</a><a href="#sentinel">06 Sentinel</a><a href="#cockpit">07 Cockpit</a><a href="#impacts">08 Impacts</a><a href="#holograms">09 Head-up display</a><a href="#forward">10 Forward seat</a><a href="#cabin">11 Cabin</a><a href="#dials">12 Dials</a><a href="#projection">13 Manta</a><a href="#flash">14 Hit flash</a><a href="#finish">15 Round finish</a><a href="#flipbook">16 Fire &amp; smoke</a><a href="#plume">17 Larger burst</a><a href="#shared-hud">18 Shared HUD</a><a href="#chase-close">19 Close chase</a><a href="#low-chase">20 Low chase</a><a href="#shield-dial">21 Shield dial</a><a href="#boulevard">22 Boulevard</a><a href="#terminal">23 Terminal</a><a href="#waterfront">23b Waterfront</a><a href="#waterfront-flight">24 First flight</a><a href="#crane-bay">24b Crane bay</a><a href="#overhead-crane">24c Roof truss</a><a href="#curb">24d Curb</a><a href="#bay-finishes">24e Welds and lamps</a><a href="#pbr">24f Materials</a><a href="#emission">24g Signs</a><a href="#approach">25 Approach</a><a href="#bay-row">25a Bays</a><a href="#wetness">25b Wetness</a><a href="#ripples">25c Ripples</a><a href="#hall-air">25d Hall air</a><a href="#hall-lighting">25e Lighting</a><a href="#focus">25f Focus</a><a href="#weather-run">25g Weather run</a><a href="#skyline">26 Skyline</a><a href="#roof-light">26a Roof light</a><a href="#express-gates">26b Express</a><a href="#fallen-floors">26c Ruins</a><a href="#depot-turn">26d Depot turn</a><a href="#banked-turn">26e Bank</a><a href="#collapsed-road">26f Road dip</a><a href="#close-pass">26g Close pass</a><a href="#circuit-run">26h Laps</a><a href="#visibility">26i Visibility</a><a href="#radar">27 Radar</a><a href="#radar-size">27a Radar size</a><a href="#radar-blur">27b Sharp radar</a></nav>
 </header>
 <main>
 <div class="intro">
@@ -1099,6 +1099,55 @@ button{color:white;background:#18222e;cursor:pointer;border:1px solid #465365;pa
 <figcaption><b>Tick 6.</b> The large cyan ring sits above the four smaller targeting arcs.</figcaption></figure>
 <figure><a href="26i_visibility/lock_78_1_18.png"><img src="26i_visibility/lock_78_1_18.png" loading="lazy" alt="The ring nearly touches the upper brackets. The red lens remains centered in the reticle."></a>
 <figcaption><b>Tick 18.</b> The ring nearly touches the upper brackets. The red lens remains centered in the reticle.</figcaption></figure>
+</div>
+</section>
+<section id="radar">
+<small>27 &nbsp; / &nbsp; 26 Dec 2026 · Godot 4.8 · arenas/<wbr>district/<wbr>duel.tscn · 1920 × 1080</small>
+<h2>Which contacts are still ahead?</h2>
+<p>These scripted replays show a 100 m radar sweep in the upper right. The white arrow stays at the bottom as the craft turns. The curved line halfway up the display marks 50 m.</p>
+<div class="grid">
+<figure><a href="27_radar/chase_spawn.png"><img src="27_radar/chase_spawn.png" loading="lazy" alt="The red Sentinel dot sits on the amber blast ring. The shield pad is ahead on the right."></a>
+<figcaption><b>Chase · At spawn.</b> The red Sentinel dot sits on the amber blast ring. The shield pad is ahead on the right.</figcaption></figure>
+<figure><a href="27_radar/chase_turn.png"><img src="27_radar/chase_turn.png" loading="lazy" alt="The warehouse and both contacts slide left as the nose turns toward the cross street."></a>
+<figcaption><b>Chase · Turning right.</b> The warehouse and both contacts slide left as the nose turns toward the cross street.</figcaption></figure>
+<figure><a href="27_radar/first_turn.png"><img src="27_radar/first_turn.png" loading="lazy" alt="The drone and cell have crossed the left edge. The cyan pad cross remains inside the sector."></a>
+<figcaption><b>First person · Facing east.</b> The drone and cell have crossed the left edge. The cyan pad cross remains inside the sector.</figcaption></figure>
+<figure><a href="27_radar/first_approach.png"><img src="27_radar/first_approach.png" loading="lazy" alt="At 220 km/h the craft has passed the pad. The blast ring now crosses the 50 m arc."></a>
+<figcaption><b>First person · New approach.</b> At 220 km/h the craft has passed the pad. The blast ring now crosses the 50 m arc.</figcaption></figure>
+<figure><a href="27_radar/cockpit_exit.png"><img src="27_radar/cockpit_exit.png" loading="lazy" alt="The drone and cell are behind the craft. Two depot footprints appear ahead near C / 02."></a>
+<figcaption><b>Cockpit · Warehouse exit.</b> The drone and cell are behind the craft. Two depot footprints appear ahead near C / 02.</figcaption></figure>
+<figure><a href="27_radar/cockpit_warning.png"><img src="27_radar/cockpit_warning.png" loading="lazy" alt="A scripted restart places the craft inside the radius of an armed cell behind it. A sliver of amber remains at the tip while EVADE counts down above the reticle."></a>
+<figcaption><b>Cockpit · Rear hazard test.</b> A scripted restart places the craft inside the radius of an armed cell behind it. A sliver of amber remains at the tip while EVADE counts down above the reticle.</figcaption></figure>
+</div>
+</section>
+<section id="radar-size">
+<small>27a &nbsp; / &nbsp; 26 Dec 2026 · Godot 4.8 · arenas/<wbr>district/<wbr>duel.tscn · 1920 × 1080</small>
+<h2>A larger, translucent radar</h2>
+<p>These replays repeat the <a href="#radar">original radar checks</a> with a 216 px radius and 66% opacity. The white ship and cyan rim stay solid. The sector still covers 100 m and 120°.</p>
+<div class="grid">
+<figure><a href="27a_radar/turn.png"><img src="27a_radar/turn.png" loading="lazy" alt="The tower windows show through the rotating sector as the blast ring moves left."></a>
+<figcaption><b>Chase.</b> The tower windows show through the rotating sector as the blast ring moves left.</figcaption></figure>
+<figure><a href="27a_radar/approach.png"><img src="27a_radar/approach.png" loading="lazy" alt="Yellow gate lights shine through the right edge on the approach to B / 01."></a>
+<figcaption><b>First person.</b> Yellow gate lights shine through the right edge on the approach to B / 01.</figcaption></figure>
+<figure><a href="27a_radar/pass.png"><img src="27a_radar/pass.png" loading="lazy" alt="The red Sentinel passes beneath the lower right edge of the radar."></a>
+<figcaption><b>Cockpit.</b> The red Sentinel passes beneath the lower right edge of the radar.</figcaption></figure>
+<figure><a href="27a_radar/warning.png"><img src="27a_radar/warning.png" loading="lazy" alt="The warehouse exit remains visible through the radar while EVADE counts down above the reticle."></a>
+<figcaption><b>Rear hazard replay.</b> The warehouse exit remains visible through the radar while EVADE counts down above the reticle.</figcaption></figure>
+</div>
+</section>
+<section id="radar-blur">
+<small>27b &nbsp; / &nbsp; 26 Dec 2026 · Godot 4.8 · arenas/<wbr>industrial_waterfront/<wbr>waterfront.tscn · 1920 × 1080</small>
+<h2>Clear scenery under the radar</h2>
+<p>These Waterfront replays run at 220 km/h with motion blur on High. Open the first-person pair to compare the overhead beams at the same position. The second frame uses the radar exclusion.</p>
+<div class="grid">
+<figure><a href="27b_radar/before.png"><img src="27b_radar/before.png" loading="lazy" alt="The diagonal shadows on the orange beam smear through the upper part of the radar."></a>
+<figcaption><b>First person · Exclusion disabled.</b> The diagonal shadows on the orange beam smear through the upper part of the radar.</figcaption></figure>
+<figure><a href="27b_radar/after.png"><img src="27b_radar/after.png" loading="lazy" alt="The shadow edges stay sharp inside the cyan rim. The wall on the left still blurs."></a>
+<figcaption><b>First person · Exclusion enabled.</b> The shadow edges stay sharp inside the cyan rim. The wall on the left still blurs.</figcaption></figure>
+<figure><a href="27b_radar/entry.png"><img src="27b_radar/entry.png" loading="lazy" alt="The radar crosses the roof truss on the way into the hall."></a>
+<figcaption><b>Chase · Entry.</b> The radar crosses the roof truss on the way into the hall.</figcaption></figure>
+<figure><a href="27b_radar/hall.png"><img src="27b_radar/hall.png" loading="lazy" alt="A ceiling light passes behind the white ship marker above the DRONE meter."></a>
+<figcaption><b>Cockpit · Inside the hall.</b> A ceiling light passes behind the white ship marker above the DRONE meter.</figcaption></figure>
 </div>
 </section>
 </main>

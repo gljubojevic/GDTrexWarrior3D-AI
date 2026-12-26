@@ -1,5 +1,6 @@
 extends Control
 
+const Radar = preload("res://ui/forward_radar.gd")
 const Arena = preload("res://arenas/shared/arena_base.gd")
 const FlightDisplay = preload("res://ui/flight_display.gd")
 const Flight = preload("res://vehicles/flight.gd")
@@ -14,9 +15,11 @@ var aim_point := Vector3.INF
 @onready var district: Arena = $"../District"
 @onready var weather: Weather = $"../Weather"
 @onready var craft: Flight = $"../Craft"
+@onready var radar := Radar.new(craft, district)
 
 
 func _ready() -> void:
+	add_child(radar)
 	craft.camera.add_child(display)
 	update_display()
 
@@ -44,14 +47,6 @@ func _draw() -> void:
 		write(Vector2(center.x-302, 55), "WS Thrust   AD Strafe   QE Turn   Shift Jump   Space Brake   R Reset", 16)
 	if show_reticle:
 		draw_reticle()
-	# Draw the north-up diagram in navigation cells.
-	var origin := Vector2(size.x, 0) + Arena.MAP_CENTER
-	var extent := Vector2(Arena.HALF)
-	draw_rect(Rect2(origin - extent, extent * 2).grow(12), Color("03152177"))
-	draw_rect(Rect2(origin - extent, extent * 2), Color("7a99af"), false, 2)
-	district.draw_map(self, origin)
-	draw_set_transform(origin + Vector2(craft.position.x, craft.position.z) / district.cell_metres, -craft.rotation.y)
-	draw_colored_polygon([Vector2(0,-8), Vector2(6,6), Vector2(0,3), Vector2(-6,6)], Color.WHITE)
 
 
 func draw_reticle() -> void:

@@ -14,7 +14,7 @@ Spray depends on speed and the water beneath the exhaust. A downward ray measure
 
 ## Camera effects
 
-Press **M** to cycle Off → Low → High. The [flight effect](flight_blur.gd) starts off and remembers the level across round resets. It fades in above 18 m/s (65 km/h) and reaches full strength at 48 m/s (173 km/h). The [shader](flight_blur.gdshader) estimates motion from craft velocity and scene depth. It caps the trail at 14 pixels and draws before the windshield and instruments. It excludes the center of the view and nearby hull. It does not track individual moving objects or camera rotation.
+Press **M** to cycle Off → Low → High. The [flight effect](flight_blur.gd) starts off and remembers the level across round resets. It fades in above 18 m/s (65 km/h) and reaches full strength at 48 m/s (173 km/h). The [shader](flight_blur.gdshader) estimates motion from craft velocity and scene depth. It caps the trail at 14 pixels and draws before the windshield and instruments. It excludes the center of the view, nearby hull and scenery behind the visible radar sector. It does not track individual moving objects or camera rotation.
 
 Compare the [focus and motion captures](../../progress_diary/index.html#focus). The [inspection script](tests/focus_study.gd) uses a separate camera for two sharp and two shallow-focus stills. Run this from the project root with a new absolute output folder outside the project.
 

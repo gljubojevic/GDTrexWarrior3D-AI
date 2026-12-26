@@ -200,6 +200,13 @@ func check_motion_blur() -> void:
 		for i in 3:
 			await physics_frame
 		var high: Vector3 = blur.effect.get_shader_parameter("travel")
+		var sector: Vector4 = blur.effect.get_shader_parameter("radar_sector")
+		var viewport := blur.radar.get_viewport_rect().size
+		var apex := Vector2(sector.x, sector.y) * viewport
+		check(apex.is_equal_approx(blur.radar.global_position), "Blur exclusion follows radar apex")
+		var radii := viewport / Vector2(sector.z, sector.w)
+		check(radii.is_equal_approx(Vector2.ONE * blur.radar.RADIUS), "Radar radius survives HUD scaling")
+		check(is_equal_approx(blur.effect.get_shader_parameter("radar_cos"), 0.5), "Protect 120 degree sector")
 		check(high.length() > low.length(), "High blur increases sampling distance")
 		check(blur.effect.get_shader_parameter("chase") == (mode == Duel.Flight.View.CHASE),
 			"Chase hull protection follows camera selection")

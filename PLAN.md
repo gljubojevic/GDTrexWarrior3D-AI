@@ -2,15 +2,15 @@
 
 ## Resume here
 
-**26 December 2026 · Milestone 26 in progress.** The [B / 01 close pass](progress_diary/index.html#close-pass) now keeps the Manta in view. The Sentinel fades across the chase camera line. Its collision, targeting and map marker remain active.
+**26 December 2026 · Milestone 26 in progress.** [Six paired lap views](progress_diary/index.html#circuit-run) and [frame intervals](arenas/district/tests/circuit_run.md) compare both circuits with the build before milestone 26. Lap lengths and target lock counts matched. The first elevated p95 readings did not repeat.
 
-**Next step** — Replay the inner and Express circuits in all three views. Compare jumps, pursuit, target visibility, route recognition and frame times with the earlier captures. No known blockers.
+**Next step** — Audit district mesh LODs, visibility ranges, occlusion and texture memory. Use the same circuit replay to check fast turns for sudden changes in silhouettes, reflections and shadows. Recheck target contrast at the warehouse exit and the cyan Express ring. No known blockers.
 
 **Editor note** — If an open scene still shows the old road material or a `cell_metres` error, save work and use **Project → Reload Current Project**.
 
 The [work log](WORKLOG.md) records previous steps and checks. The milestones below are proposed work. Adjust them as playtests and user decisions change the design.
 
-**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–26g. Both offline galleries passed desktop and phone checks on 26 December 2026. Add at least two distinct screenshots per new stage.
+**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–26h. Both offline galleries passed desktop and phone checks on 26 December 2026. Add at least two distinct screenshots per new stage.
 
 ## First playable match
 
@@ -201,7 +201,7 @@ Keep the stage 22 blockout available for movement, combat and performance compar
 - [x] Prototype a [banked Express bend](progress_diary/index.html#banked-turn) and compare drone tracking, cover and clearance with the flat turn.
 - [x] Prototype the [collapsed road](progress_diary/index.html#collapsed-road) and check pursuit, jump clearance and cover in the eastern ruins.
 - [x] Reproduce and fix the [Sentinel blocking the chase camera](progress_diary/index.html#close-pass) near X −38, Z −12. Verify targeting, collision, view switches and restart.
-- [ ] Fly both circuits in each view. Check jumps, pursuit, target visibility and route recognition at speed. Compare gameplay captures and frame times with the earlier routes.
+- [x] Fly [both circuits in each view](progress_diary/index.html#circuit-run). Check jumps, pursuit, target visibility and route recognition at speed. Compare gameplay captures and frame times with the earlier routes.
 - [ ] Check mesh levels of detail, visibility ranges, occlusion and texture memory across the district. Watch for sudden changes in distant silhouettes, reflections and shadows during fast turns.
 
 ## Combat HUD and additional arenas

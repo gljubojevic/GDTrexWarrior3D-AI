@@ -44,7 +44,7 @@ button{color:white;background:#18222e;cursor:pointer;border:1px solid #465365;pa
 </head>
 <body>
 <header id="top">GDTrexWarrior3D-AI
-<nav><a href="#concepts">00 Concepts</a><a href="#flight">01 Flight</a><a href="#duel">02 Duel</a><a href="#tactics">03 Tactics</a><a href="#visuals">04 Blue hour</a><a href="#express">05 Express</a><a href="#sentinel">06 Sentinel</a><a href="#cockpit">07 Cockpit</a><a href="#impacts">08 Impacts</a><a href="#holograms">09 Head-up display</a><a href="#forward">10 Forward seat</a><a href="#cabin">11 Cabin</a><a href="#dials">12 Dials</a><a href="#projection">13 Manta</a><a href="#flash">14 Hit flash</a><a href="#finish">15 Round finish</a><a href="#flipbook">16 Fire &amp; smoke</a><a href="#plume">17 Larger burst</a><a href="#shared-hud">18 Shared HUD</a><a href="#chase-close">19 Close chase</a><a href="#low-chase">20 Low chase</a><a href="#shield-dial">21 Shield dial</a><a href="#boulevard">22 Boulevard</a><a href="#terminal">23 Terminal</a><a href="#waterfront">23b Waterfront</a><a href="#waterfront-flight">24 First flight</a><a href="#crane-bay">24b Crane bay</a><a href="#overhead-crane">24c Roof truss</a><a href="#curb">24d Curb</a><a href="#bay-finishes">24e Welds and lamps</a><a href="#pbr">24f Materials</a><a href="#emission">24g Signs</a><a href="#approach">25 Approach</a><a href="#bay-row">25a Bays</a><a href="#wetness">25b Wetness</a><a href="#ripples">25c Ripples</a><a href="#hall-air">25d Hall air</a><a href="#hall-lighting">25e Lighting</a><a href="#focus">25f Focus</a><a href="#weather-run">25g Weather run</a><a href="#skyline">26 Skyline</a><a href="#roof-light">26a Roof light</a><a href="#express-gates">26b Express</a><a href="#fallen-floors">26c Ruins</a><a href="#depot-turn">26d Depot turn</a><a href="#banked-turn">26e Bank</a><a href="#collapsed-road">26f Road dip</a><a href="#close-pass">26g Close pass</a></nav>
+<nav><a href="#concepts">00 Concepts</a><a href="#flight">01 Flight</a><a href="#duel">02 Duel</a><a href="#tactics">03 Tactics</a><a href="#visuals">04 Blue hour</a><a href="#express">05 Express</a><a href="#sentinel">06 Sentinel</a><a href="#cockpit">07 Cockpit</a><a href="#impacts">08 Impacts</a><a href="#holograms">09 Head-up display</a><a href="#forward">10 Forward seat</a><a href="#cabin">11 Cabin</a><a href="#dials">12 Dials</a><a href="#projection">13 Manta</a><a href="#flash">14 Hit flash</a><a href="#finish">15 Round finish</a><a href="#flipbook">16 Fire &amp; smoke</a><a href="#plume">17 Larger burst</a><a href="#shared-hud">18 Shared HUD</a><a href="#chase-close">19 Close chase</a><a href="#low-chase">20 Low chase</a><a href="#shield-dial">21 Shield dial</a><a href="#boulevard">22 Boulevard</a><a href="#terminal">23 Terminal</a><a href="#waterfront">23b Waterfront</a><a href="#waterfront-flight">24 First flight</a><a href="#crane-bay">24b Crane bay</a><a href="#overhead-crane">24c Roof truss</a><a href="#curb">24d Curb</a><a href="#bay-finishes">24e Welds and lamps</a><a href="#pbr">24f Materials</a><a href="#emission">24g Signs</a><a href="#approach">25 Approach</a><a href="#bay-row">25a Bays</a><a href="#wetness">25b Wetness</a><a href="#ripples">25c Ripples</a><a href="#hall-air">25d Hall air</a><a href="#hall-lighting">25e Lighting</a><a href="#focus">25f Focus</a><a href="#weather-run">25g Weather run</a><a href="#skyline">26 Skyline</a><a href="#roof-light">26a Roof light</a><a href="#express-gates">26b Express</a><a href="#fallen-floors">26c Ruins</a><a href="#depot-turn">26d Depot turn</a><a href="#banked-turn">26e Bank</a><a href="#collapsed-road">26f Road dip</a><a href="#close-pass">26g Close pass</a><a href="#circuit-run">26h Laps</a></nav>
 </header>
 <main>
 <div class="intro">
@@ -1018,6 +1018,54 @@ button{color:white;background:#18222e;cursor:pointer;border:1px solid #465365;pa
 <figcaption><b>First person.</b> The red shell is visible at the upper right beside the map.</figcaption></figure>
 <figure><a href="26g_close_pass/fixed_2_57.png"><img src="26g_close_pass/fixed_2_57.png" loading="lazy" alt="Cockpit · The shell stays solid above the console. Only chase view uses the fade."></a>
 <figcaption><b>Cockpit.</b> The shell stays solid above the console. Only chase view uses the fade.</figcaption></figure>
+</div>
+</section>
+<section id="circuit-run">
+<small>26h &nbsp; / &nbsp; 26 Dec 2026 · Godot 4.8 · arenas/<wbr>district/<wbr>duel.tscn · 1920 × 1080</small>
+<h2>Two circuits in three views</h2>
+<p>Each pair shows the same tick of a clockwise duel replay before milestone 26 and after the close-pass fix. The Manta starts at 220 km/h on the west straight, with the Sentinel 36 m ahead. The pilot jumps on the opposite straight and does not fire.</p>
+<p>The inner lap took 369 physics ticks (6.15 seconds) and Express took 741 (12.35 seconds). Both circuits gave the pilot 32 ticks of target lock. The <a href="../arenas/district/tests/circuit_run.md">run notes</a> include frame times and instructions for repeating the comparison.</p>
+<h3>Inner · Chase · Tick 8</h3>
+<div class="grid">
+<figure><a href="26h_circuits/warehouse_old.png"><img src="26h_circuits/warehouse_old.png" loading="lazy" alt="Before · Cyan brackets surround the Sentinel against the grey warehouse exit."></a>
+<figcaption><b>Before.</b> Cyan brackets surround the Sentinel against the grey warehouse exit.</figcaption></figure>
+<figure><a href="26h_circuits/warehouse_new.png"><img src="26h_circuits/warehouse_new.png" loading="lazy" alt="After · The same lock is visible in the warm roof light. The red lens blends more with the yellow stripes behind it."></a>
+<figcaption><b>After.</b> The same lock is visible in the warm roof light. The red lens blends more with the yellow stripes behind it.</figcaption></figure>
+</div>
+<h3>Inner · Cockpit · Tick 165</h3>
+<div class="grid">
+<figure><a href="26h_circuits/ruins_old.png"><img src="26h_circuits/ruins_old.png" loading="lazy" alt="Before · The straight floors and flat road frame the jump through the ruins."></a>
+<figcaption><b>Before.</b> The straight floors and flat road frame the jump through the ruins.</figcaption></figure>
+<figure><a href="26h_circuits/ruins_new.png"><img src="26h_circuits/ruins_new.png" loading="lazy" alt="After · Broken shoulders fall away beneath the Manta. A crane marks the exit below the sloping slab."></a>
+<figcaption><b>After.</b> Broken shoulders fall away beneath the Manta. A crane marks the exit below the sloping slab.</figcaption></figure>
+</div>
+<h3>Inner · First person · Tick 310</h3>
+<div class="grid">
+<figure><a href="26h_circuits/return_old.png"><img src="26h_circuits/return_old.png" loading="lazy" alt="Before · The pilot turns toward the white B / 01 letters beside the raised lane."></a>
+<figcaption><b>Before.</b> The pilot turns toward the white B / 01 letters beside the raised lane.</figcaption></figure>
+<figure><a href="26h_circuits/return_new.png"><img src="26h_circuits/return_new.png" loading="lazy" alt="After · The two planets and pink waveform mark the return while the camera is still turning."></a>
+<figcaption><b>After.</b> The two planets and pink waveform mark the return while the camera is still turning.</figcaption></figure>
+</div>
+<h3>Express · First person · Tick 10</h3>
+<div class="grid">
+<figure><a href="26h_circuits/lock_old.png"><img src="26h_circuits/lock_old.png" loading="lazy" alt="Before · The locked drone sits below a plain EXIT / 03 sign."></a>
+<figcaption><b>Before.</b> The locked drone sits below a plain EXIT / 03 sign.</figcaption></figure>
+<figure><a href="26h_circuits/lock_new.png"><img src="26h_circuits/lock_new.png" loading="lazy" alt="After · Gold slashes mark the exit. The cyan ring above the drone shares the color of the smaller lock brackets."></a>
+<figcaption><b>After.</b> Gold slashes mark the exit. The cyan ring above the drone shares the color of the smaller lock brackets.</figcaption></figure>
+</div>
+<h3>Express · Chase · Tick 110</h3>
+<div class="grid">
+<figure><a href="26h_circuits/bank_old.png"><img src="26h_circuits/bank_old.png" loading="lazy" alt="Before · The Manta rolls over flat pavement at 2.4 m."></a>
+<figcaption><b>Before.</b> The Manta rolls over flat pavement at 2.4 m.</figcaption></figure>
+<figure><a href="26h_circuits/bank_new.png"><img src="26h_circuits/bank_new.png" loading="lazy" alt="After · The dashes follow the bank. The craft reaches 3.6 m beside the cyan arrows."></a>
+<figcaption><b>After.</b> The dashes follow the bank. The craft reaches 3.6 m beside the cyan arrows.</figcaption></figure>
+</div>
+<h3>Express · Cockpit · Tick 367</h3>
+<div class="grid">
+<figure><a href="26h_circuits/jump_old.png"><img src="26h_circuits/jump_old.png" loading="lazy" alt="Before · The pilot descends from the jump toward a white sign with a gold underline."></a>
+<figcaption><b>Before.</b> The pilot descends from the jump toward a white sign with a gold underline.</figcaption></figure>
+<figure><a href="26h_circuits/jump_new.png"><img src="26h_circuits/jump_new.png" loading="lazy" alt="After · The exit lights frame the straight. The gate briefly hides the top of the pink ring."></a>
+<figcaption><b>After.</b> The exit lights frame the straight. The gate briefly hides the top of the pink ring.</figcaption></figure>
 </div>
 </section>
 </main>

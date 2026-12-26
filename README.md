@@ -76,6 +76,8 @@ Use the inside depot as cover when turning onto the end straight. In the [flat t
 
 To time the west straight, run `godot --path . --resolution 1920x1080 --fixed-fps 60 --disable-vsync --script arenas/district/tests/approach_benchmark.gd -- --express` from the project root.
 
+The [full circuit replays](progress_diary/index.html#circuit-run) compare both routes in chase, first person and cockpit views. See the [benchmark notes](arenas/district/tests/circuit_run.md) for the controls, results and commands.
+
 ## Armored Manta
 
 The latest model adds swept stabilizers, vented engine covers, segmented exhaust rings and status lights on the weapon pods. The [chase camera](progress_diary/index.html#low-chase) sits 5.85 m behind the Manta and 2.65 m above its center. Tune **Chase Offset** on the Craft node in the Inspector.

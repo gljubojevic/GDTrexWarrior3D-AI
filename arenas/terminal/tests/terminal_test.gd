@@ -55,14 +55,14 @@ func run() -> void:
 		if duel.drone.sighted and duel.drone.position.distance_to(pilot.position) < 40:
 			break
 	check(duel.drone.sighted and duel.drone.position.distance_to(pilot.position) < 40, "Pursuit around pier")
-	duel.damage(true, 100)
+	duel.damage_player(100)
 	check(duel.state == Duel.State.LOST, "Defeat")
 	reset()
 	check(duel.shields == 100 and duel.bolts.is_empty() and duel.cooldown == 0, "Round reset")
-	duel.damage(false, 100)
+	duel.damage_drone(duel.drone, 100)
 	check(duel.state == Duel.State.WON, "Victory")
 	reset()
-	check(duel.armor == 100 and duel.effects.get_child_count() == 0, "Clean terminal restart")
+	check(duel.drone.shield == 100 and duel.effects.get_child_count() == 0, "Clean terminal restart")
 	if not failed:
 		print("Terminal checks passed")
 	quit(1 if failed else 0)

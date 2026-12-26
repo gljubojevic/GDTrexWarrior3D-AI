@@ -216,11 +216,14 @@ To repeat the flight and combat checks, run these commands from the project root
 godot --headless --path . --import
 godot --headless --path . --fixed-fps 60 --script arenas/district/tests/flight_test.gd
 godot --headless --path . --fixed-fps 60 --script arenas/district/tests/duel_test.gd
+godot --headless --path . --fixed-fps 60 --script arenas/district/tests/shield_crossing_test.gd
 godot --headless --path . --fixed-fps 60 --script arenas/district/tests/tactics_test.gd
 godot --headless --path . --fixed-fps 60 --script arenas/district/tests/radar_test.gd
 godot --headless --path . --fixed-fps 60 --script arenas/terminal/tests/terminal_test.gd
 godot --headless --path . --fixed-fps 60 --script arenas/industrial_waterfront/tests/waterfront_test.gd
 ```
+
+The [two-Sentinel replay](progress_diary/index.html#shield-crossing) uses a [test scene](arenas/district/tests/shield_crossing.tscn) with 100-point and 80-point shields. The [test script](arenas/district/tests/shield_crossing_test.gd) controls the crossing and fires the wing pods in all three views. To save frames, run its command without `--headless` and append `--resolution 1920x1080 -- /absolute/path/to/new-folder`. Choose a new folder outside the project.
 
 ## Tools
 

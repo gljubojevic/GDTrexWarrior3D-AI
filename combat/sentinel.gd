@@ -1,6 +1,10 @@
 extends CharacterBody3D
 
 const Arena = preload("res://arenas/shared/arena_base.gd")
+@export_range(1, 999) var max_shield := 100
+var shield: int
+var hits := 0
+@onready var hit_shape: CollisionShape3D = $HitShape
 @export var speed := 32.0
 @export var attack_distance := 36.0
 @export var fire_interval := 1.75
@@ -38,7 +42,17 @@ func build_route_map(district: Arena) -> void:
 		grid.fill_solid_region(Rect2i(lower, upper - lower + Vector2i.ONE).intersection(grid.region))
 
 
+func take_damage(amount: int, pulse: bool) -> void:
+	shield = maxi(0, shield - amount)
+	if pulse:
+		hits += 1
+		if shield > 0 and hits % 2 == 0:
+			evade()
+
+
 func reset() -> void:
+	shield = max_shield
+	hits = 0
 	transform = spawn
 	velocity = Vector3.ZERO
 	visible = true

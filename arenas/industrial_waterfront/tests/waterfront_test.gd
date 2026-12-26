@@ -338,7 +338,7 @@ func run() -> void:
 		pilot.view = mode as Duel.Flight.View
 		pilot.position = Vector3(-32, 2.4, 268)
 		pilot.velocity = Vector3.FORWARD * pilot.top_speed
-		duel.damage(true, 50)
+		duel.damage_player(50)
 		Input.action_press("thrust")
 		for i in 148:
 			await physics_frame
@@ -438,14 +438,14 @@ func run() -> void:
 			Input.action_release("brake")
 			check(duel.drone.sighted and duel.drone.position.distance_to(pilot.position) < 40,
 				"Failed to reacquire %s from %s" % [pilot.position, duel.drone.position])
-	duel.damage(true, 100)
+	duel.damage_player(100)
 	check(duel.state == Duel.State.LOST, "Defeat")
 	reset()
 	check(duel.shields == 100 and duel.bolts.is_empty() and duel.cooldown == 0, "Reset")
-	duel.damage(false, 100)
+	duel.damage_drone(duel.drone, 100)
 	check(duel.state == Duel.State.WON, "Victory")
 	reset()
-	check(duel.armor == 100 and duel.effects.get_child_count() == 0, "Clean restart")
+	check(duel.drone.shield == 100 and duel.effects.get_child_count() == 0, "Clean restart")
 	if not failed:
 		print("Waterfront checks passed")
 	quit(1 if failed else 0)

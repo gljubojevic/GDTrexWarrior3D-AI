@@ -1,5 +1,6 @@
 extends Control
 
+const DroneMarker = preload("res://combat/drone_marker.gd")
 const Instruments = preload("res://ui/instruments.gd")
 const Duel = preload("res://combat/duel.gd")
 const CYAN := Color("71faff")
@@ -11,14 +12,10 @@ const SHIELD_BAR := Vector2(120, 10)
 const HIT_SECONDS := 0.3
 @onready var instruments: Instruments = $"../Instruments"
 @onready var duel: Duel = get_parent()
-@onready var drone_shape: SphereShape3D = $"../Sentinel/HitShape".shape
 var hull_glow := ShaderMaterial.new()
 var hull_parts: Array[MeshInstance3D] = []
-var drone_parts: Array[MeshInstance3D] = []
-var drone_fade := 0.0
+var markers: Dictionary[Duel.Sentinel, DroneMarker] = {}
 var shields: int
-var armor: int
-var clear_view := false
 var flash := 0.0
 var hit_marker := 0.0
 var outcome := ""
@@ -31,18 +28,15 @@ func _ready() -> void:
 	hull_glow.shader = preload("res://ui/hull_hit.gdshader")
 	for part: MeshInstance3D in $"../Craft/Hull/Manta".find_children("*", "MeshInstance3D", true, false):
 		hull_parts.append(part)
-	for part: MeshInstance3D in $"../Sentinel".find_children("*", "MeshInstance3D", true, false):
-		drone_parts.append(part)
-	duel.shields_changed.connect(update_shields)
+	duel.player_shield_changed.connect(update_shields)
 	duel.impact.connect(on_impact)
 	duel.round_finished.connect(finish)
 	duel.round_started.connect(reset)
 	duel.recharged.connect(on_recharge)
 
 
-func update_shields(player: int, enemy: int) -> void:
+func update_shields(player: int) -> void:
 	shields = player
-	armor = enemy
 	instruments.display.shield_fraction = clampf(float(player) / maxi(1, duel.player_shield), 0, 1)
 	hull_glow.set_shader_parameter("tint", instruments.display.shield_tint)
 
@@ -68,8 +62,11 @@ func clear_hull_glow() -> void:
 
 
 func reset() -> void:
-	clear_view = false
-	set_drone_fade(0.0)
+	for marker: DroneMarker in markers.values():
+		marker.set_fade(0.0)
+	markers.clear()
+	for enemy in duel.drones:
+		markers[enemy] = DroneMarker.new(enemy)
 	clear_hull_glow()
 	charge_time = 0
 	outcome = ""
@@ -86,40 +83,38 @@ func finish(won: bool) -> void:
 	outcome = "SENTINEL DOWN" if won else "SHIELD LOST"
 
 
-func chase_occlusion() -> float:
-	var pilot := duel.craft
-	if pilot.view != Duel.Flight.View.CHASE or not pilot.camera.current or duel.targeted:
-		return 0.0
-	# Use the actual boom after wall clearance. Keep approaching targets solid.
-	var offset := pilot.to_local(duel.drone.global_position)
-	if offset.z <= 0.0:
-		return 0.0
-	var nearest := Geometry3D.get_closest_point_to_segment(offset, Vector3.ZERO, pilot.camera.position)
-	var radius := drone_shape.radius
-	var overlap := 1.0 - smoothstep(radius, radius + 1.0, offset.distance_to(nearest))
-	return overlap * smoothstep(0.0, 1.6, offset.z)
-
-
-func set_drone_fade(amount: float) -> void:
-	if drone_fade == amount:
-		return
-	drone_fade = amount
-	for part in drone_parts:
-		part.transparency = amount
-
-
 func _physics_process(_delta: float) -> void:
-	# The chase camera can be on the other side of cover from the guns.
-	var camera := duel.craft.camera
-	clear_view = false
-	if armor <= 0 or not camera.current or not camera.is_position_in_frustum(duel.drone.global_position):
-		return
-	var ray := PhysicsRayQueryParameters3D.create(camera.global_position, duel.drone.global_position, 1)
-	clear_view = camera.get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
+	for marker: DroneMarker in markers.values():
+		marker.check_cover(duel.craft.camera)
+
+
+func layout_markers() -> void:
+	var visible_markers: Array[DroneMarker] = []
+	for marker: DroneMarker in markers.values():
+		marker.bounds = Rect2()
+		marker.set_fade(0.0 if duel.target == marker.enemy else marker.chase_occlusion(duel.craft))
+		if marker.is_visible() and not duel.craft.camera.is_position_behind(marker.enemy.global_position):
+			marker.project(duel.craft, size.y)
+			visible_markers.append(marker)
+	# Keep the bars above both warning rings during a crossing. Preserve scene order.
+	var placed: Array[Rect2] = []
+	for marker in visible_markers:
+		var box := shield_rect(marker.point, marker.warning)
+		if not box.has_area():
+			continue
+		for other in visible_markers:
+			if other != marker and box.grow(8 + other.warning).has_point(other.point):
+				box.position.y = other.point.y - other.warning - 10 - box.size.y
+		for previous in placed:
+			if box.intersects(previous.grow(4)):
+				box.position.y = previous.position.y - box.size.y - 4
+		if box.position.y >= 4:
+			marker.bounds = box
+			placed.append(box)
 
 
 func _process(delta: float) -> void:
-	set_drone_fade(chase_occlusion())
+	layout_markers()
 	charge_time = maxf(0, charge_time - delta)
 	if flash > 0.0:
 		flash = maxf(0, flash - delta)
@@ -146,28 +141,20 @@ func _draw() -> void:
 		draw_rect(Rect2(center.x - 242, 80, 484, 42), INK)
 		message("MOVE TO ENGAGE     /     F OR LEFT CLICK TO FIRE", 107, CYAN, 16)
 	draw_tactics(center)
-	var enemy := duel.drone.global_position
 	var camera := duel.craft.camera
-	var show_marker := clear_view and duel.drone.is_visible_in_tree() and armor > 0
-	if show_marker and drone_fade < 0.5 and not camera.is_position_behind(enemy):
-		var point := camera.unproject_position(enemy)
-		var edge := camera.unproject_position(enemy + camera.global_basis.x * drone_shape.radius)
-		var radius := clampf(point.distance_to(edge) + 6.0, 18, size.y * 0.4)
-		# Keep the close-range indicator above the cockpit console.
-		if duel.craft.view == Duel.Flight.View.COCKPIT:
-			var clearance := size.y * 0.78 - point.y
-			radius = minf(radius, maxf(18, clearance - size.y * 0.06))
-		# A shrinking ring warns the pilot before each hostile shot.
-		var warning := radius
-		if duel.drone.cooldown < 0.5:
-			warning += duel.drone.cooldown * size.y * 0.12
-			draw_arc(point, warning, 0, TAU, 96, INK, 9, true)
-			draw_arc(point, warning, 0, TAU, 96, RED, 5, true)
-		draw_drone_shield(shield_rect(point, warning))
+	for marker: DroneMarker in markers.values():
+		if not marker.is_visible() or camera.is_position_behind(marker.enemy.global_position):
+			continue
+		var point := marker.point
+		if marker.warning > marker.radius:
+			draw_arc(point, marker.warning, 0, TAU, 96, INK, 9, true)
+			draw_arc(point, marker.warning, 0, TAU, 96, RED, 5, true)
+		draw_drone_shield(marker.bounds, marker.enemy)
+		var tint := CYAN if duel.target == marker.enemy else RED
 		for i in 4:
 			var start := i * PI / 2 + 0.5
-			draw_arc(point, radius, start, start + 0.57, 8, INK, 7, true)
-			draw_arc(point, radius, start, start + 0.57, 8, CYAN if duel.targeted else RED, 3, true)
+			draw_arc(point, marker.radius, start, start + 0.57, 8, INK, 7, true)
+			draw_arc(point, marker.radius, start, start + 0.57, 8, tint, 3, true)
 	if hit_marker > 0:
 		var aim := camera.unproject_position(duel.aim_point)
 		for i in 4:
@@ -185,16 +172,16 @@ func shield_rect(point: Vector2, outer_radius: float) -> Rect2:
 	return Rect2(Vector2(left, top).round(), SHIELD_SIZE)
 
 
-func draw_drone_shield(bounds: Rect2) -> void:
+func draw_drone_shield(bounds: Rect2, enemy: Duel.Sentinel) -> void:
 	if not bounds.has_area():
 		return
-	var fraction := clampf(float(armor) / maxi(1, duel.drone_shield), 0, 1)
+	var fraction := clampf(float(enemy.shield) / maxi(1, enemy.max_shield), 0, 1)
 	var bar := Rect2(bounds.position + Vector2(0, (bounds.size.y - SHIELD_BAR.y) / 2), SHIELD_BAR)
 	draw_rect(bar, Color("d3e6ff55"))
 	draw_rect(Rect2(bar.position, Vector2(bar.size.x * fraction, bar.size.y)), RED)
 	draw_rect(bar.grow(1), Color("ffe6eb"), false, 1)
 	var label := bounds.position + Vector2(SHIELD_BAR.x + 8, 25)
-	var points := str(armor)
+	var points := str(enemy.shield)
 	draw_string_outline(ThemeDB.fallback_font, label, points, HORIZONTAL_ALIGNMENT_LEFT, -1, 24, 5, INK)
 	draw_string(ThemeDB.fallback_font, label, points, HORIZONTAL_ALIGNMENT_LEFT, -1, 24)
 
@@ -220,10 +207,11 @@ func draw_contacts(canvas: Control) -> void:
 		canvas.draw_arc(point, cell.blast_radius * radar.PX_PER_M, 0, TAU, 48, AMBER, 2, true)
 		if radar.covers(point):
 			canvas.draw_rect(Rect2(point - Vector2(3, 3), Vector2(6, 6)), AMBER)
-	var marker := radar.project(duel.drone.position)
-	if radar.covers(marker):
-		canvas.draw_circle(marker, 6, RED)
-		canvas.draw_circle(marker, 2, INK)
+	for enemy in duel.drones:
+		var marker := radar.project(enemy.position)
+		if enemy.shield > 0 and radar.covers(marker):
+			canvas.draw_circle(marker, 6, RED)
+			canvas.draw_circle(marker, 2, INK)
 
 
 func draw_tactics(center: Vector2) -> void:

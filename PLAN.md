@@ -2,15 +2,15 @@
 
 ## Resume here
 
-**26 December 2026 · Milestone 28 in progress.** The [projected Sentinel shield](progress_diary/index.html#shield-size) replaces the fixed meter in all three views. The duel still has one Sentinel and one enemy shield value.
+**26 December 2026 · Milestone 28 complete.** Each Sentinel tracks its own shield and hit count. The [crossing test](progress_diary/index.html#shield-crossing) covers two drones in all three views. Playable duels retain one opponent.
 
-**Next step** — Track current and maximum shield points by drone identity in combat logic. Preserve the single-Sentinel duel and exercise independent damage, visibility and resets with a second drone in a test scene. No known blockers.
+**Next step** — Start the proposed Clear skies arena in milestone 29. Review the [concept](art_concept/04_clear_skies.png) and shared flight scene, then sketch a distinct elevated route and build a separate flight blockout. Keep Blue hour playable. No known blockers.
 
 **Editor note** — If an open scene still shows the old road material or a `cell_metres` error, save work and use **Project → Reload Current Project**.
 
 The [work log](WORKLOG.md) records previous steps and checks. The milestones below are proposed work. Adjust them as playtests and user decisions change the design.
 
-**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–28a. Both offline galleries passed desktop and phone checks on 26 December 2026. Add at least two distinct screenshots per new stage.
+**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–28b. Both offline galleries passed desktop and phone checks on 26 December 2026. Add at least two distinct screenshots per new stage.
 
 ## First playable match
 
@@ -218,8 +218,8 @@ Keep the stage 22 blockout available for movement, combat and performance compar
 
 - [x] Remove the single DRONE meter below the map. Project a compact shield indicator above each visible drone in all three views, clear of its aiming brackets and firing warning.
 - [x] Enlarge the Sentinel shield bar and point count and remove the black panel.
-- [ ] Track current and maximum shields by drone identity. Keep damage and reset state in combat logic. Hide indicators behind cover, outside the view and on destruction.
-- [ ] Test two drones with different shield levels crossing paths. Keep labels distinguishable, hit one drone and verify only its reading changes. Check destruction and restart for stale indicators.
+- [x] Track current and maximum shields by drone identity. Keep damage and reset state in combat logic. Hide indicators behind cover, outside the view and on destruction.
+- [x] Test two drones with different shield levels crossing paths. Keep labels distinguishable, hit one drone and verify only its reading changes. Check destruction and restart for stale indicators.
 
 ### 29. Clear skies arena (proposed)
 

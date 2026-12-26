@@ -29,8 +29,8 @@ func reset_round() -> void:
 	event.pressed = true
 	duel.craft._unhandled_input(event)
 	check(duel.state == Duel.State.READY and duel.drone.visible, "Round reset")
-	check(duel.armor == 100 and duel.shields == 100, "Shield reset")
-	check(duel.get_node("DuelHUD").armor == duel.drone_shield, "Sentinel readout reset")
+	check(duel.drone.shield == 100 and duel.shields == 100, "Shield reset")
+	check(duel.drone.shield == duel.drone.max_shield, "Sentinel readout reset")
 	check(duel.get_node("Instruments").display.shield_fraction == 1.0, "Shield dial reset")
 	check(duel.cooldown == 0 and duel.drone.cooldown == duel.drone.fire_interval, "Cooldown reset")
 	check(duel.effects.get_child_count() == 0 and duel.bolts.is_empty(), "Effects reset")
@@ -92,9 +92,9 @@ func run() -> void:
 	var projection = duel.get_node("Instruments").display.miniature
 	var hud = duel.get_node("DuelHUD")
 	check(not hud.hull_parts.is_empty(), "Chase model available for shield feedback")
-	duel.damage(false, 10)
+	duel.damage_drone(duel.drone, 10)
 	check(not projection.is_processing(), "Drone damage leaves the Manta clear")
-	duel.damage(true, 25)
+	duel.damage_player(25)
 	check_projection()
 	check(hud.hull_parts[0].material_overlay == hud.hull_glow, "Chase shield sweep")
 	duel.craft.view = Duel.Flight.View.FIRST_PERSON
@@ -105,15 +105,15 @@ func run() -> void:
 	check(projection.is_visible_in_tree() and not duel.craft.hull.visible, "Hit survives view switch")
 	var strength: float = projection.materials[0].get_shader_parameter("hit")
 	check(strength > 0 and strength < 1, "Flash fades gradually")
-	duel.damage(true, 25)
+	duel.damage_player(25)
 	check(projection.materials[0].get_shader_parameter("hit") == 1.0, "Second hit restarts flash")
 	duel.shields = 75
-	duel.shields_changed.emit(duel.shields, duel.armor)
+	duel.player_shield_changed.emit(duel.shields)
 	for i in 45:
 		await physics_frame
 	check_projection()
 	check(projection.materials[0].get_shader_parameter("hit") == 0.0, "Fade ends at live tint")
-	duel.damage(true, 25)
+	duel.damage_player(25)
 	reset_round()
 	check(hud.hull_parts[0].material_overlay == null, "Restart clears chase sweep")
 	check(not projection.is_processing() and projection.materials[0].get_shader_parameter("hit") == 0.0,
@@ -131,8 +131,8 @@ func run() -> void:
 				await physics_frame
 				if duel.next_muzzle != shot:
 					break
-			check(duel.armor == 80 - shot * 20, "Pod %d in view %d" % [shot, mode])
-			check(hud.clear_view and hud.armor == duel.armor, "Visible shield after hit in view %d" % mode)
+			check(duel.drone.shield == 80 - shot * 20, "Pod %d in view %d" % [shot, mode])
+			check(hud.markers[duel.drone].clear_view and hud.markers[duel.drone].enemy.shield == duel.drone.shield, "Visible shield after hit in view %d" % mode)
 			var point := duel.craft.camera.unproject_position(duel.drone.global_position)
 			var panel: Rect2 = hud.shield_rect(point, 96.0)
 			check(panel.has_area() and panel.end.y < point.y - 96, "Shield clears warning")
@@ -146,7 +146,7 @@ func run() -> void:
 		duel.craft.rotate_y(PI)
 		for frame in 3:
 			await physics_frame
-		check(not hud.clear_view, "Rear shield hidden in view %d" % mode)
+		check(not hud.markers[duel.drone].clear_view, "Rear shield hidden in view %d" % mode)
 	check(not hud.shield_rect(Vector2(-1, 200), 18).has_area(), "Offscreen shield hidden")
 	check(not hud.shield_rect(Vector2(400, 40), 50).has_area(), "No space above warning")
 	# A ray ending in open air must not generate a wall impact.
@@ -170,8 +170,8 @@ func run() -> void:
 	for i in 45:
 		await physics_frame
 	Input.action_release("fire")
-	check(duel.armor == 100 and duel.shields == 100 and duel.bolts.is_empty(), "Cover blocks both weapons")
-	check(not hud.clear_view, "Central block hides Sentinel shield")
+	check(duel.drone.shield == 100 and duel.shields == 100 and duel.bolts.is_empty(), "Cover blocks both weapons")
+	check(not hud.markers[duel.drone].clear_view, "Central block hides Sentinel shield")
 	check(not is_instance_valid(sparks), "Sparks expire")
 	for i in 480:
 		await physics_frame
@@ -184,7 +184,7 @@ func run() -> void:
 	for i in 190:
 		await physics_frame
 	Input.action_release("fire")
-	check(duel.armor > 0, "Opening volley should not win without aiming")
+	check(duel.drone.shield > 0, "Opening volley should not win without aiming")
 	reset_round()
 	duel.state = Duel.State.ACTIVE
 	for i in 120:
@@ -221,7 +221,7 @@ func run() -> void:
 			break
 	Input.action_release("fire")
 	check(duel.state == Duel.State.WON and not duel.drone.visible, "Victory")
-	check(hud.armor == 0, "Destroyed Sentinel loses shield readout")
+	check(not hud.markers[duel.drone].is_visible(), "Destroyed Sentinel loses shield readout")
 	check(duel.get_node("DuelHUD").outcome == "SENTINEL DOWN" and not duel.get_node("Instruments").show_reticle,
 		"Victory clears the sight line")
 	check(duel.drone.collision_layer == 0 and duel.bolts.is_empty(), "Victory stops combat")

@@ -92,13 +92,56 @@ func freight_loop() -> void:
 			box(Vector3(x, 13, side * 143.8), Vector3(0.45, 10, 0.55), DARK)
 			box(Vector3(x, 0.012, 120 * side), Vector3(4, 0.02, 0.25), STEEL)
 		for z in [-42, 0, 42]:
-			block(Vector3(80.5 * side, 15, z), Vector3(31, 4, 4), DARK)
-			for face in [-1, 1]:
-				box(Vector3(80.5 * side, 13, z + face * 2), Vector3(31, 0.18, 0.28), GOLD)
-				var sign_text := "MID   /   02"
-				if z != 0:
-					sign_text = "EXPRESS" if z * face > 0 else "EXIT   /   03"
-				label(sign_text, Vector3(80.5 * side, 15, z + face * 2.1), face)
+			express_gate(side, z)
+		for end in [-1, 1]:
+			turn_ring(side, end)
+
+
+func express_gate(side: int, z: int) -> void:
+	var center := 80.5 * side
+	block(Vector3(center, 15, z), Vector3(31, 4, 4), DARK)
+	truss(center, 18, z, 8)
+	for face: int in [-1, 1]:
+		# Count the stages in travel order from either direction.
+		var stage := 2 - signi(z) * face
+		var accent: Color = [LIGHT, PINK, GOLD][stage - 1]
+		var caption: String = ["EXPRESS", "MID   /   02", "EXIT   /   03"][stage - 1]
+		var front := z + face * 2.2
+		box(Vector3(center, 15, front), Vector3(30, 3.8, 0.32), IRON)
+		label(caption, Vector3(center, 15, front + face * 0.2), face)
+		box(Vector3(center, 13, front), Vector3(31, 0.18, 0.28), accent)
+		for edge: int in [-1, 1]:
+			for i in stage:
+				box(Vector3(center + edge * (10 + i * 1.4), 15, front + face * 0.2),
+					Vector3(0.65, 2.5, 0.14), accent, edge * 0.42)
+	# Frame the opening against the existing walls, leaving the full lane clear.
+	for edge: int in [-1, 1]:
+		var x := center + edge * 15.35
+		box(Vector3(x, 6.5, z), Vector3(0.7, 13, 3.8), IRON)
+		box(Vector3(x - edge * 1.8, 11.4, z), Vector3(0.65, 5, 3), IRON, edge * 0.8)
+		for offset: int in [-1, 1]:
+			box(Vector3(x, 6.8, z + offset * 1.95), Vector3(0.42, 9, 0.16), WORKLIGHT)
+		for i in 4:
+			box(Vector3(x - edge * 0.38, 3 + i * 1.7, z), Vector3(0.12, 0.55, 3), OXIDE)
+
+
+func turn_ring(side: int, end: int) -> void:
+	# The wheel sits behind the perimeter wall above the existing hazard stripes.
+	var hub := Vector3(side * 78, 32, end * 151)
+	var accent := LIGHT if side < 0 else PINK
+	for edge: int in [-1, 1]:
+		box(hub + Vector3(edge * 8, -10, end * 2), Vector3(2, 19, 4), IRON)
+		var x := hub.x + edge * 12
+		for i in 3:
+			for half: int in [-1, 1]:
+				box(Vector3(x + side * (i - 1) * 2, 6 + half, end * 143.45),
+					Vector3(0.48, 2.65, 0.22), accent, -side * half * 0.68)
+	for i in 32:
+		var angle := TAU * i / 32
+		var radial := Vector3(cos(angle), sin(angle), 0)
+		box(hub + radial * 10, Vector3(2.4, 2.2, 3), IRON, angle)
+		var lamp := hub + radial * 10 + Vector3.FORWARD * end * 1.6
+		box(lamp, Vector3(1.1, 1.75, 0.3), WORKLIGHT if i % 8 == 0 else accent, angle)
 
 
 func landing_deck() -> void:
@@ -190,6 +233,9 @@ func skyline() -> void:
 			if abs(x) < HALF.x + 12 and abs(z) < HALF.y + 12:
 				continue
 			var h := rng.randf_range(24, 126)
+			# Keep the illuminated wheels clear of the window grid at both ends.
+			if absi(x) == 78 and absi(z) >= 156:
+				continue
 			# Leave a notch over the north turn. Keep the seeded city elsewhere.
 			if z <= -156 and x >= -104 and x <= 26:
 				if x == -26 and z == -182:

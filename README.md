@@ -66,6 +66,10 @@ The two textures and shader adaptation come from [Arnklit’s Godot Particle Fli
 
 The default game resolution is **1920 × 1080**. The [expanded arena](progress_diary/index.html#express) measures 192 × 288 m. From spawn, strafe left with **A** until you line up with the **EXPRESS** gate, then thrust forward with **W**. After **EXIT / 03**, turn right to rejoin the warehouse or continue past the freight depots to take the longer outer circuit. Both circuits are available in practice and in the duel.
 
+The [Express gates](progress_diary/index.html#express-gates) count up in either direction. Look for one cyan slash on each side at entry, two pink at the midpoint and three gold at the exit. A cyan ring marks each end of the west straight and a pink ring marks each end of the east straight. Turn at the arrows below the ring.
+
+To time the west straight, run `godot --path . --resolution 1920x1080 --fixed-fps 60 --disable-vsync --script arenas/district/tests/approach_benchmark.gd -- --express` from the project root.
+
 ## Armored Manta
 
 The latest model adds swept stabilizers, vented engine covers, segmented exhaust rings and status lights on the weapon pods. The [chase camera](progress_diary/index.html#low-chase) sits 5.85 m behind the Manta and 2.65 m above its center. Tune **Chase Offset** on the Craft node in the Inspector.

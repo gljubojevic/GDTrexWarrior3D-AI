@@ -1,7 +1,8 @@
 extends SceneTree
 
 # Run with --fixed-fps 60 --disable-vsync. Sample real elapsed time, not
-# simulation delta. Each pass applies identical input to the practice scene or, with -- --ruins, the eastern duel lane.
+# simulation delta. Use -- --express for the west straight or -- --ruins
+# for the eastern duel lane.
 const Flight = preload("res://vehicles/flight.gd")
 
 
@@ -11,6 +12,7 @@ func _initialize() -> void:
 
 func run() -> void:
 	var ruins := "--ruins" in OS.get_cmdline_user_args()
+	var express := not ruins and "--express" in OS.get_cmdline_user_args()
 	var route := preload("res://arenas/district/duel.tscn") if ruins else preload("res://arenas/district/flight_loop.tscn")
 	var scene := route.instantiate()
 	root.add_child(scene)
@@ -25,6 +27,9 @@ func run() -> void:
 		reset.action = "reset_flight"
 		reset.pressed = true
 		craft._unhandled_input(reset)
+		if express:
+			craft.position = Vector3(-78, 2.4, 112)
+			craft.velocity = Vector3.FORWARD * craft.top_speed
 		if ruins:
 			craft.position.x = 38
 			var drone: Node3D = scene.get_node("Sentinel")
@@ -33,7 +38,7 @@ func run() -> void:
 		await RenderingServer.frame_post_draw
 		Input.action_press("thrust")
 		var last := Time.get_ticks_usec()
-		for i in 156:
+		for i in (230 if express else 156):
 			await RenderingServer.frame_post_draw
 			var now := Time.get_ticks_usec()
 			if lap > 0:

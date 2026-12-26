@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://arenas/shared/flight_base.tscn" id="1"]
+[ext_resource type="Script" path="res://arenas/clear_skies/clear_skies.gd" id="2"]
+
+[sub_resource type="ProceduralSkyMaterial" id="Noon"]
+sky_top_color = Color(0.055, 0.36, 0.78, 1)
+sky_horizon_color = Color(0.39, 0.68, 0.96, 1)
+sky_curve = 0.25
+ground_horizon_color = Color(0.73, 0.84, 0.95, 1)
+ground_bottom_color = Color(0.18, 0.24, 0.32, 1)
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("Noon")
+
+[sub_resource type="Environment" id="Sunlit"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 3
+ambient_light_energy = 0.36
+tonemap_mode = 2
+tonemap_exposure = 0.8
+fog_enabled = true
+fog_light_color = Color(0.64, 0.81, 0.96, 1)
+fog_density = 0.0007
+
+[node name="ClearSkies" instance=ExtResource("1")]
+
+[node name="Daylight" parent="." index="0"]
+environment = SubResource("Sunlit")
+
+[node name="Sun" parent="." index="1"]
+rotation_degrees = Vector3(-58, -48, 0)
+light_color = Color(1, 0.94, 0.83, 1)
+light_energy = 2.0
+directional_shadow_max_distance = 185.0
+
+[node name="District" parent="." index="2"]
+script = ExtResource("2")
+
+[node name="Craft" parent="." index="3"]
+position = Vector3(-64, 14.4, 166)

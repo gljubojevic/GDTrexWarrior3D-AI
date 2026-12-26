@@ -2,15 +2,15 @@
 
 ## Resume here
 
-**26 December 2026 · Milestone 28 complete.** Each Sentinel tracks its own shield and hit count. The [crossing test](progress_diary/index.html#shield-crossing) covers two drones in all three views. Playable duels retain one opponent.
+**26 December 2026 · Milestone 29 in progress.** [Clear skies](arenas/clear_skies/README.md) is a solo flight blockout. The [first laps](progress_diary/index.html#clear-loop) cover the freight hall and elevated return in all three views. Blue hour remains the default duel.
 
-**Next step** — Start the proposed Clear skies arena in milestone 29. Review the [concept](art_concept/04_clear_skies.png) and shared flight scene, then sketch a distinct elevated route and build a separate flight blockout. Keep Blue hour playable. No known blockers.
+**Next step** — Add a separate Clear skies duel scene inheriting the shared duel base. Reuse the local layout and daylight resources. Check Sentinel navigation on both grades and the high deck before tuning spawns and testing combat. The shared Sentinel currently steers at a fixed height. No running jobs.
 
 **Editor note** — If an open scene still shows the old road material or a `cell_metres` error, save work and use **Project → Reload Current Project**.
 
 The [work log](WORKLOG.md) records previous steps and checks. The milestones below are proposed work. Adjust them as playtests and user decisions change the design.
 
-**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–28b. Both offline galleries passed desktop and phone checks on 26 December 2026. Add at least two distinct screenshots per new stage.
+**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–29. Both offline galleries passed desktop and phone checks on 26 December 2026. Add at least two distinct screenshots per new stage.
 
 ## First playable match
 
@@ -221,10 +221,12 @@ Keep the stage 22 blockout available for movement, combat and performance compar
 - [x] Track current and maximum shields by drone identity. Keep damage and reset state in combat logic. Hide indicators behind cover, outside the view and on destruction.
 - [x] Test two drones with different shield levels crossing paths. Keep labels distinguishable, hit one drone and verify only its reading changes. Check destruction and restart for stale indicators.
 
-### 29. Clear skies arena (proposed)
+### 29. Clear skies arena
 
-- [ ] Explore [Clear skies](art_concept/04_clear_skies.png) as a separate selectable battle arena. Keep Blue hour playable. Sketch a distinct layout with elevated sunlit streets, descending ramps and shaded industrial interiors.
-- [ ] Test the new layout in blockout before detailing it. Use dry weathered asphalt, crisp ship shadows and bright signage. Check the transition from sunlight to deep shade in all three views.
+- [x] Build a separate [Clear skies](art_concept/04_clear_skies.png) flight blockout with an elevated street, two ramps and a shaded industrial hall. Keep Blue hour playable.
+- [x] Run full-speed laps through sunlight and shade in three views and record baseline frame times.
+- [ ] Make Clear skies a selectable battle arena and verify pursuit across elevation changes.
+- [ ] Refine dry pavement, tower silhouettes, signage and hall lighting after the combat blockout passes.
 - [ ] Verify drone indicators, radar, holograms and projectiles against bright and shadowed backgrounds. Record gameplay captures and frame times along a repeatable route.
 
 ## Title screen and preflight

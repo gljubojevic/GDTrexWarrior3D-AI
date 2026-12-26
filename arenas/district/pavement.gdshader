@@ -6,6 +6,12 @@ float lane_markings(vec2 road) {
 	paint *= 1.-step(58.,abs(road.y));
 	float express = abs(abs(road.x)-78.);
 	paint += step(abs(express-9.),.14) * (1.-step(111.,abs(road.y)));
+	// Keep the center dashes and shoulder stripes on the fallen roadway.
+	if (abs(road.y) < 28. && abs(road.x - 38.) < 10.) {
+		float offset = abs(road.x - 38.);
+		paint += step(offset, .15) * step(.5, fract((road.y + 2.) / 8.));
+		paint += step(abs(offset - 5.2), .36) * step(.5, fract((road.y + offset) / 3.));
+	}
 	// Northwest bend. Measure distance along the arc for evenly spaced dashes.
 	if (road.x < -30. && road.y < -70.) {
 		vec2 offset = vec2(-58., -100.) - road;

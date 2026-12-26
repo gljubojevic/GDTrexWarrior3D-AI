@@ -8,6 +8,11 @@ const RUNOUT := 28.0
 
 
 static func height_at(x: float, z: float) -> float:
+	# A sunken center strip leaves the rows of pillars on level shoulders.
+	if x > 24 and x < 52 and absf(z) < 26:
+		var shoulder := smoothstep(5, 14, absf(x - 38))
+		var ramp := smoothstep(6, 26, absf(z))
+		return -4.8 * (1.0 - shoulder) * (1.0 - ramp)
 	var offset := TURN_CENTER - Vector2(x, z)
 	if offset.x > -RUNOUT and offset.y > -RUNOUT:
 		var radius := offset.max(Vector2.ZERO).length()
@@ -23,6 +28,6 @@ static func height_at(x: float, z: float) -> float:
 func build(district: StaticBody3D, half: Vector2i, pavement: Material) -> void:
 	# A single continuous mesh avoids seams in both the reflections and Jolt.
 	# Sample the bend every two metres and keep the original warehouse grid.
-	var xs := range(-half.x, -46, 2) + range(-46, -13) + [half.x]
-	var zs := range(-half.y, -71, 2) + range(3, 52) + [half.y]
+	var xs := range(-half.x, -46, 2) + range(-46, -13) + range(24, 53) + [half.x]
+	var zs := range(-half.y, -71, 2) + range(-26, 52) + [half.y]
 	build_surface(district, pavement, xs, zs, height_at)

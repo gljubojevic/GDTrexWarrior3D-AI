@@ -39,7 +39,7 @@ func _ready() -> void:
 		for z in range(-80, 81, 10):
 			box(Vector3(16.1 * sign_x, 6, z / 2.0), Vector3(0.25, 12, 0.4), DARK)
 		for z in range(-56, 57, 8):
-			if sign_x < 0 and z > 0:
+			if (sign_x < 0 and z > 0) or (sign_x > 0 and absi(z) <= 24):
 				continue
 			box(Vector3(38 * sign_x, 0.012, z), Vector3(0.25, 0.02, 4), STEEL)
 		for x in range(-32, 33, 8):
@@ -187,7 +187,8 @@ func breach() -> void:
 			for i in 4:
 				var height: int = 7 + i * 3 + side * 2
 				var x: float = 38 + side * (11.5 + 3 * i)
-				block(Vector3(x, height * 0.5, z), Vector3(3, height, 4), CONCRETE)
+				# Extend the footings below the sloped shoulder.
+				block(Vector3(x, height * 0.5 - 0.25, z), Vector3(3, height + 0.5, 4), CONCRETE)
 				# Broken caps and exposed reinforcement sit above the solid wall.
 				for j in 5:
 					var offset := rng.randf_range(-1, 1)
@@ -229,6 +230,20 @@ func breach() -> void:
 	# Anchor each fallen section to the remaining second floor.
 	broken_floor(-1, 22, rng)
 	broken_floor(1, -18, rng)
+	for side: int in [-1, 1]:
+		# Fragments of the old curb follow the slope outside the dashed lane.
+		for z in range(-18, 19, 2):
+			var x := 38 + side * rng.randf_range(9.5, 12.0)
+			var at := Vector3(x, Road.height_at(x, z), z)
+			var grade := atan2(Road.height_at(x + 1, z) - Road.height_at(x - 1, z), 2)
+			box(at, Vector3(rng.randf_range(1.3, 2.7), 0.52, 1.85), CONCRETE,
+				grade + rng.randf_range(-0.2, 0.2))
+			if z % 6 == 0:
+				box(at + Vector3.UP * 0.28, Vector3(1.7, 0.09, 0.16), GOLD, grade)
+			for i in 3:
+				var chip_x := x - side * rng.randf_range(1.0, 2.8)
+				box(Vector3(chip_x, Road.height_at(chip_x, z), z + i * 0.35),
+					Vector3(0.6, 0.44, 0.48), CONCRETE, rng.randf_range(-1, 1))
 
 
 func broken_floor(side: int, z: int, rng: RandomNumberGenerator) -> void:

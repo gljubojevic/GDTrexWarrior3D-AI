@@ -54,6 +54,8 @@ For the covered route, strafe right with **D** and brake in line with the blue c
 
 From spawn, strafe right across the intersection with **D** and brake with **Space** to line up with the pink markers and amber stripes. Fly straight through the [ruined buildings](progress_diary/index.html#sentinel) or use the pillars to break line of sight. Follow the center dashes under the [fallen floors](progress_diary/index.html#fallen-floors). The crane marks the far end of the district beyond the exit.
 
+The [collapsed roadway](progress_diary/index.html#collapsed-road) drops 4.8 m between the amber curb lights. Negative altitude here means the craft is below street level. A trailing Sentinel briefly loses sight on the tested center line, then follows through the ruins. Run `godot --headless --path . --fixed-fps 60 --script arenas/district/tests/ruins_pursuit_test.gd` to check both directions.
+
 The [Sentinel scene](combat/sentinel.tscn) pairs an [armored shell](combat/sentinel.glb) with a separate animated weapon lens. Its collision radius remains 2.2 m. The [editable model](art_source/sentinel.blend) and [generator](art_source/sentinel.py) use the same axes and [Blender export tools](art_source/model_tools.py) as the Manta. Substitute `art_source/sentinel.py` in the Blender command below to regenerate the Sentinel source and GLB.
 
 To rebuild the [destruction effect](combat/sentinel_burst.tscn) after changing the armor, save the Sentinel source and run `blender --background --factory-startup --python-exit-code 1 --python art_source/sentinel_debris.py`. The [exporter](art_source/sentinel_debris.py) reads the saved Blender file and writes [individual pieces](combat/sentinel_debris.glb) with separate pivots. Debris is cosmetic and deals no damage.

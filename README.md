@@ -109,7 +109,7 @@ Steering stays at its base sensitivity through 66 km/h, then increases smoothly 
 
 **Try a jump** — From spawn, strafe left to line up with the amber platform and brake. Accelerate forward, tap Shift at the first amber stripe, then brake over the deck. The left dial shows 4.9 m above the road on the platform in every view. First person and chase also show DECK. Fly off the right edge to drop toward the boulevard.
 
-For a first lap, follow the crest through the wide B / 01 opening. Brake before turning right after the exit, cross the end of the block and turn right again to pass through the pink breach markers. Follow the center dashes back around the block. The map stays north-up.
+For a first lap, follow the crest through the wide B / 01 opening beneath the [cyan planet sign](progress_diary/index.html#skyline). Look for the twin spires beyond the C / 02 blocks in cockpit or first-person view. Brake before turning right after the exit, cross the end of the block and turn right again to pass through the pink breach markers. Follow the center dashes back around the block. The map stays north-up.
 
 See the [development plan](PLAN.md) for the next step and the [work log](WORKLOG.md) for completed work, decisions, and test results.
 

@@ -190,13 +190,53 @@ func skyline() -> void:
 			if abs(x) < HALF.x + 12 and abs(z) < HALF.y + 12:
 				continue
 			var h := rng.randf_range(24, 126)
-			box(Vector3(x, h/2, z), Vector3(22, h, 22), WALL if x % 3 else DARK)
+			# Leave a notch over the north turn. Keep the seeded city elsewhere.
+			if z <= -156 and x >= -104 and x <= 26:
+				if x == -26 and z == -182:
+					beacon_tower(Vector3(x, 0, z))
+					continue
+				if x in [-52, -26, 0]:
+					h = 22 + h * 0.18
+				elif z == -156:
+					h *= 0.56
+			box(Vector3(x, h / 2, z), Vector3(22, h, 22), WALL if x % 3 else DARK)
 			box(Vector3(x, h, z), Vector3(16, 9, 16), DARK)
 			var neon := PINK if z % 3 else LIGHT
 			for y in range(18, int(h), 5):
 				box(Vector3(x, y, z), Vector3(22.2, 1.4, 22.2), DARK)
 			box(Vector3(x, h * 0.7, z), Vector3(22.4, 0.24, 22.4), neon)
 			box(Vector3(x, h * 0.72, z), Vector3(0.52, h * 0.46, 22.5), neon)
+
+
+func beacon_tower(base: Vector3) -> void:
+	# Two offset spires share a stepped podium above the C / 02 exit.
+	box(base + Vector3(0, 21, 0), Vector3(23, 42, 22), DARK)
+	for side: int in [-1, 1]:
+		var height := 29 + side * 10
+		var foot := base + Vector3(side * 5, 42, 0)
+		var crown := foot + Vector3.UP * height
+		box(foot + Vector3.UP * height / 2, Vector3(8, height, 14), WALL)
+		box(foot + Vector3(side * 3, height / 2.0, 7.1), Vector3(0.65, height, 0.3), LIGHT)
+		box(crown, Vector3(9, 4, 15), IRON)
+		box(crown, Vector3(9.2, 1, 15.2), PINK)
+		box(crown + Vector3.UP * 8, Vector3(0.65, 12, 0.65), IRON)
+		box(crown + Vector3.UP * 14, Vector3.ONE, WORKLIGHT)
+
+
+func orbit_sign(at: Vector3, size: Vector2, ink: Color, yaw: float) -> void:
+	var panel := QuadMesh.new()
+	panel.size = size
+	var material := ShaderMaterial.new()
+	material.shader = preload("res://arenas/district/orbit_sign.gdshader")
+	material.set_shader_parameter("ink", ink)
+	material.set_shader_parameter("aspect", size.aspect())
+	panel.material = material
+	var display := MeshInstance3D.new()
+	display.mesh = panel
+	display.position = at
+	display.rotation.y = yaw
+	display.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(display)
 
 
 func label(value: String, at: Vector3, face: int) -> void:
@@ -319,6 +359,15 @@ func warehouse_light() -> void:
 
 
 func boulevard() -> void:
+	# Mount the displays above the pipes, clear of the B / 01 lettering.
+	for z: float in [16, 32]:
+		box(Vector3(-59, 11.9, z), Vector3(0.5, 5.6, 14), IRON)
+	orbit_sign(Vector3(-58.72, 11.9, 32), Vector2(13.6, 5.2), Color("ef64ff"), PI / 2)
+	for i in 23:
+		var height := 0.4 + 3.6 * pow(cos(i * 0.45) * sin(i * 0.88), 2)
+		box(Vector3(-58.7, 11.9, 10.5 + i * 0.5), Vector3(0.06, height, 0.29), PINK)
+	box(Vector3(-54.8, 13, 4.5), Vector3(9, 4.4, 0.5), IRON)
+	orbit_sign(Vector3(-54.8, 13, 4.78), Vector2(8.6, 4), Color("42deff"), 0)
 	# Track and maintenance walkway over the approach.
 	for z in [35.5, 40.5]:
 		truss(-38, 19.2, z, 11)

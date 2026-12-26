@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://arenas/industrial_waterfront/materials/light_strip.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://arenas/industrial_waterfront/grain.tres" id="2"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/tint = Color(1.0, 0.83, 0.55, 1)
+shader_parameter/intensity = 2.3
+shader_parameter/inset = Vector2(0.025, 0.09)
+shader_parameter/feather = Vector2(0.02, 0.06)
+shader_parameter/rim_level = 0.045
+shader_parameter/grain = ExtResource("2")

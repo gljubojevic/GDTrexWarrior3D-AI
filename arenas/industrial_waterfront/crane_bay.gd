@@ -8,6 +8,10 @@ const FINISH := preload("res://arenas/industrial_waterfront/bay_finish.gdshader"
 
 @export_node_path("MeshInstance3D") var mesh_path := NodePath("Structure/Backing")
 @export var bridge := false
+@export var diffuser: ShaderMaterial = preload("res://arenas/industrial_waterfront/materials/cyan_diffuser.tres")
+@export var sign: ShaderMaterial = preload("res://arenas/industrial_waterfront/materials/bay_number.tres")
+@export var concrete: ShaderMaterial = preload("res://arenas/industrial_waterfront/materials/concrete.tres")
+@export var painted_steel: ShaderMaterial = preload("res://arenas/industrial_waterfront/materials/painted_steel.tres")
 
 
 func _ready() -> void:
@@ -16,15 +20,30 @@ func _ready() -> void:
 	for i in model.mesh.get_surface_count():
 		var base := model.mesh.surface_get_material(i) as StandardMaterial3D
 		var slot := base.resource_name
-		if base.emission_enabled and (bridge or slot != "Frost"):
+		if not bridge and slot in ["Frost", "Stencil"]:
+			model.set_surface_override_material(i, diffuser if slot == "Frost" else sign)
+			continue
+		if base.emission_enabled:
+			continue
+		# Clearing either preset in the Inspector restores its procedural finish.
+		var preset: ShaderMaterial
+		if slot == "Aggregate":
+			preset = concrete
+		elif slot == "Ochre":
+			preset = painted_steel
+		if preset:
+			var mapped := preset.duplicate() as ShaderMaterial
+			mapped.set_shader_parameter("bay_details", true)
+			if slot == "Ochre":
+				mapped.set_shader_parameter("bridge", bridge)
+			model.set_surface_override_material(i, mapped)
 			continue
 		var surface := ShaderMaterial.new()
 		match slot:
 			"WeldSteel":
 				surface.shader = WELD
-			"LampPolymer", "Frost":
+			"LampPolymer":
 				surface.shader = LAMP
-				surface.set_shader_parameter("diffuser", slot == "Frost")
 			"Aggregate", "DrainSteel":
 				surface.shader = CURB
 				surface.set_shader_parameter("drain", slot == "DrainSteel")
@@ -33,7 +52,7 @@ func _ready() -> void:
 				surface.set_shader_parameter("bridge", bridge)
 				surface.set_shader_parameter("metal", base.metallic)
 				surface.set_shader_parameter("base_roughness", base.roughness)
-				surface.set_shader_parameter("painted", slot in ["Ochre", "Stencil"])
+				surface.set_shader_parameter("painted", slot == "Ochre")
 		surface.set_shader_parameter("grain", grain)
 		surface.set_shader_parameter("tint", base.albedo_color)
 		model.set_surface_override_material(i, surface)

@@ -22,11 +22,36 @@ func reset() -> void:
 	duel.craft._unhandled_input(event)
 
 
+func check_maps(model: MeshInstance3D, slot: String, preset: ShaderMaterial, scale_m: float, overhead := false) -> void:
+	check(not preset.get_shader_parameter("bay_details"), "Base preset must stay reusable")
+	for i in model.mesh.get_surface_count():
+		if model.mesh.surface_get_material(i).resource_name != slot:
+			continue
+		var finish := model.get_active_material(i) as ShaderMaterial
+		if finish == null:
+			check(false, "Missing mapped material " + slot)
+			return
+		check(finish != preset and finish.get_shader_parameter("bay_details"), "Local overrides " + slot)
+		check(finish.get_shader_parameter("use_maps") and finish.get_shader_parameter("tile_metres") == scale_m,
+			"Physical scale " + slot)
+		var tint: Variant = finish.get_shader_parameter("tint")
+		check(tint is Color and tint.v > 0.1, "Valid color tint " + slot)
+		if slot == "Ochre":
+			check(finish.get_shader_parameter("bridge") == overhead, "Correct corrosion pattern")
+		for channel in ["base_map", "normal_map", "arm_map"]:
+			var tex := finish.get_shader_parameter(channel) as Texture2D
+			check(tex != null and tex == preset.get_shader_parameter(channel) and tex.get_size() == Vector2(2048, 2048),
+				"Shared 2K map %s on %s" % [channel, slot])
+		return
+	check(false, "Missing map slot " + slot)
+
+
 func check_finishes(model: MeshInstance3D, bridge: MeshInstance3D) -> void:
 	var expected := {
 		"WeldSteel": preload("res://arenas/industrial_waterfront/weld.gdshader"),
 		"LampPolymer": preload("res://arenas/industrial_waterfront/bay_lamp.gdshader"),
-		"Frost": preload("res://arenas/industrial_waterfront/bay_lamp.gdshader"),
+		"Frost": preload("res://arenas/industrial_waterfront/materials/light_strip.gdshader"),
+		"Stencil": preload("res://arenas/industrial_waterfront/materials/light_strip.gdshader"),
 	}
 	for i in model.mesh.get_surface_count():
 		var slot := model.mesh.surface_get_material(i).resource_name
@@ -34,8 +59,15 @@ func check_finishes(model: MeshInstance3D, bridge: MeshInstance3D) -> void:
 			continue
 		var finish := model.get_active_material(i) as ShaderMaterial
 		check(finish != null and finish.shader == expected[slot], "Bay finish " + slot)
-		if slot != "WeldSteel" and finish != null:
-			check(finish.get_shader_parameter("diffuser") == (slot == "Frost"), "Lens mask " + slot)
+		if slot in ["Frost", "Stencil"] and finish != null:
+			var tint: Color = finish.get_shader_parameter("tint")
+			check((tint.b > tint.r) == (slot == "Frost"), "Distinct lamp and sign colors")
+			check(finish.get_shader_parameter("intensity") > 0.0, "Emission enabled " + slot)
+			var coords: PackedVector2Array = model.mesh.surface_get_arrays(i)[Mesh.ARRAY_TEX_UV]
+			var bounds := Rect2()
+			for uv in coords:
+				bounds = bounds.expand(uv)
+			check(bounds.size.distance_to(Vector2.ONE) < 0.005, "Normalized strip UVs " + slot)
 		expected.erase(slot)
 	check(expected.is_empty(), "Missing bay finish")
 	for i in bridge.mesh.get_surface_count():
@@ -83,6 +115,10 @@ func run() -> void:
 	check(not hit.is_empty() and is_equal_approx(hit.position.x, -49.9), "Bay collision face")
 	var bridge: MeshInstance3D = duel.get_node("District/OverheadCrane/Structure/RoofChord")
 	check_finishes(model, bridge)
+	var steel := preload("res://arenas/industrial_waterfront/materials/painted_steel.tres")
+	check_maps(model, "Aggregate", preload("res://arenas/industrial_waterfront/materials/concrete.tres"), 2.0)
+	check_maps(model, "Ochre", steel, 1.0)
+	check_maps(bridge, "Ochre", steel, 1.0, true)
 	var span := bridge.global_transform * bridge.get_aabb()
 	check(absf(span.get_center().z - bounds.get_center().z) < 0.01, "Bearing alignment")
 	check(absf(span.position.y - 17.8) < 0.01 and absf(span.end.y - 36) < 0.01, "Hook and roof height")

@@ -39,7 +39,7 @@ button{color:white;background:#18222e;cursor:pointer;border:1px solid #465365;pa
 </head>
 <body>
 <header id="top">GDTrexWarrior3D-AI
-<nav><a href="#concepts">00 Concepts</a><a href="#flight">01 Flight</a><a href="#duel">02 Duel</a><a href="#tactics">03 Tactics</a><a href="#visuals">04 Blue hour</a><a href="#express">05 Express</a><a href="#sentinel">06 Sentinel</a><a href="#cockpit">07 Cockpit</a><a href="#impacts">08 Impacts</a><a href="#holograms">09 Head-up display</a><a href="#forward">10 Forward seat</a><a href="#cabin">11 Cabin</a><a href="#dials">12 Dials</a><a href="#projection">13 Manta</a><a href="#flash">14 Hit flash</a><a href="#finish">15 Round finish</a><a href="#flipbook">16 Fire &amp; smoke</a><a href="#plume">17 Larger burst</a><a href="#shared-hud">18 Shared HUD</a><a href="#chase-close">19 Close chase</a><a href="#low-chase">20 Low chase</a><a href="#shield-dial">21 Shield dial</a><a href="#boulevard">22 Boulevard</a><a href="#terminal">23 Terminal</a><a href="#waterfront">23b Waterfront</a><a href="#waterfront-flight">24 First flight</a><a href="#crane-bay">24b Crane bay</a><a href="#overhead-crane">24c Roof truss</a><a href="#curb">24d Curb</a><a href="#bay-finishes">24e Welds and lamps</a></nav>
+<nav><a href="#concepts">00 Concepts</a><a href="#flight">01 Flight</a><a href="#duel">02 Duel</a><a href="#tactics">03 Tactics</a><a href="#visuals">04 Blue hour</a><a href="#express">05 Express</a><a href="#sentinel">06 Sentinel</a><a href="#cockpit">07 Cockpit</a><a href="#impacts">08 Impacts</a><a href="#holograms">09 Head-up display</a><a href="#forward">10 Forward seat</a><a href="#cabin">11 Cabin</a><a href="#dials">12 Dials</a><a href="#projection">13 Manta</a><a href="#flash">14 Hit flash</a><a href="#finish">15 Round finish</a><a href="#flipbook">16 Fire &amp; smoke</a><a href="#plume">17 Larger burst</a><a href="#shared-hud">18 Shared HUD</a><a href="#chase-close">19 Close chase</a><a href="#low-chase">20 Low chase</a><a href="#shield-dial">21 Shield dial</a><a href="#boulevard">22 Boulevard</a><a href="#terminal">23 Terminal</a><a href="#waterfront">23b Waterfront</a><a href="#waterfront-flight">24 First flight</a><a href="#crane-bay">24b Crane bay</a><a href="#overhead-crane">24c Roof truss</a><a href="#curb">24d Curb</a><a href="#bay-finishes">24e Welds and lamps</a><a href="#pbr">24f Materials</a><a href="#emission">24g Signs</a></nav>
 </header>
 <main>
 <div class="intro">
@@ -519,6 +519,44 @@ button{color:white;background:#18222e;cursor:pointer;border:1px solid #465365;pa
 <figcaption><b>West wall pass.</b> The joint and the lamp share the lower part of the pilot’s view.</figcaption></figure>
 <figure><a href="24_finishes/pass_dusk.png"><img src="24_finishes/pass_dusk.png" loading="lazy" alt="First-person flight past the warm joint and narrow blue lamp with a shield pad ahead"></a>
 <figcaption><b>The same turn at dusk.</b> The lamp stays close to the curb while the shield pad spreads across the pavement ahead.</figcaption></figure>
+</div>
+</section>
+<section id="pbr">
+<small>24f &nbsp; / &nbsp; 25 Dec 2026 · Godot 4.8 · arenas/<wbr>industrial_waterfront/<wbr>waterfront.tscn · 1920 × 1080</small>
+<h2>Concrete and painted steel</h2>
+<p>Each pair starts with a replay of build 8b90b62 and repeats the camera path with two Poly Haven surfaces. The first four frames use inspection cameras. The final pair shows the same first-person turn at 220 km/h.</p>
+<div class="grid">
+<figure><a href="24_pbr/steel_before.png"><img src="24_pbr/steel_before.png" loading="lazy" alt="Bolted yellow splice plate under white inspection light · Procedural replay"></a>
+<figcaption><b>Procedural replay.</b> Wear clusters around the washers and outer edge.</figcaption></figure>
+<figure><a href="24_pbr/steel_after.png"><img src="24_pbr/steel_after.png" loading="lazy" alt="Bolted yellow splice plate under white inspection light · 2K materials"></a>
+<figcaption><b>2K materials.</b> Finer pits break up the yellow paint between the bolt rows.</figcaption></figure>
+<figure><a href="24_pbr/concrete_before.png"><img src="24_pbr/concrete_before.png" loading="lazy" alt="Cyan lamp below the chipped concrete corner at dusk · Procedural replay"></a>
+<figcaption><b>Procedural replay.</b> The old finish uses procedural grain across the slab.</figcaption></figure>
+<figure><a href="24_pbr/concrete_after.png"><img src="24_pbr/concrete_after.png" loading="lazy" alt="Cyan lamp below the chipped concrete corner at dusk · 2K materials"></a>
+<figcaption><b>2K materials.</b> The cast surface catches the blue lamp light along the seam.</figcaption></figure>
+<figure><a href="24_pbr/flight_before.png"><img src="24_pbr/flight_before.png" loading="lazy" alt="First-person turn past the west wall and shield pad at 220 km/h · Procedural replay"></a>
+<figcaption><b>Procedural replay.</b> The amber support and cyan lamp mark the turn.</figcaption></figure>
+<figure><a href="24_pbr/flight_after.png"><img src="24_pbr/flight_after.png" loading="lazy" alt="First-person turn past the west wall and shield pad at 220 km/h · 2K materials"></a>
+<figcaption><b>2K materials.</b> The surface detail recedes at speed while the shield pad stays visible.</figcaption></figure>
+</div>
+</section>
+<section id="emission">
+<small>24g &nbsp; / &nbsp; 26 Dec 2026 · Godot 4.8 · arenas/<wbr>industrial_waterfront/<wbr>waterfront.tscn · 1920 × 1080</small>
+<h2>Reading Bay 01 at speed</h2>
+<p>Warm-white digits mark the walkway. Cyan strips trace the curb below it. Three inspection views show the new masks, followed by three passes through the entrance at 220 km/h.</p>
+<div class="grid">
+<figure><a href="24_emission/hall.png"><img src="24_emission/hall.png" loading="lazy" alt="Two numbered shutters, a crane support and curb lights under neutral lighting"></a>
+<figcaption><b>Neutral inspection.</b> Both 01 panels sit above the rail, clear of the vertical supports.</figcaption></figure>
+<figure><a href="24_emission/number.png"><img src="24_emission/number.png" loading="lazy" alt="Warm-white segmented 01 signs glowing above the walkway"></a>
+<figcaption><b>Segment edges.</b> Narrow gaps separate the illuminated strokes at the corners.</figcaption></figure>
+<figure><a href="24_emission/lens.png"><img src="24_emission/lens.png" loading="lazy" alt="Close view of a cyan diffuser with a dim border on a wet concrete wall"></a>
+<figcaption><b>Curb light.</b> The cyan center fades toward the lens edge.</figcaption></figure>
+<figure><a href="24_emission/chase.png"><img src="24_emission/chase.png" loading="lazy" alt="Rear view of the Manta with both 01 signs to the left and a shield pad ahead"></a>
+<figcaption><b>Chase.</b> The hull stays below the signs on the diagonal approach.</figcaption></figure>
+<figure><a href="24_emission/first.png"><img src="24_emission/first.png" loading="lazy" alt="First-person flight with two glowing panels along the west wall"></a>
+<figcaption><b>First person.</b> The lamps form short strips along the wall. The shield pad spreads across the lane.</figcaption></figure>
+<figure><a href="24_emission/cockpit.png"><img src="24_emission/cockpit.png" loading="lazy" alt="Cockpit view with the illuminated numbers above the speed gauge"></a>
+<figcaption><b>Cockpit.</b> The two panels remain visible above the left dial as the pilot enters the hall.</figcaption></figure>
 </div>
 </section>
 </main>

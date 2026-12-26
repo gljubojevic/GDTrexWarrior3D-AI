@@ -1,4 +1,5 @@
 shader_type spatial;
+#include "res://arenas/industrial_waterfront/materials/scan.gdshaderinc"
 
 uniform sampler2D grain : repeat_enable, filter_linear_mipmap_anisotropic;
 uniform vec3 tint : source_color;
@@ -25,6 +26,8 @@ void fragment() {
 	float pits = 1.0 - smoothstep(0.21, 0.37, grit);
 	float wet = 1.0 - smoothstep(0.07, 0.47, local.y + (stain - 0.5) * 0.65);
 	float relief = 1.0;
+	vec3 bump;
+	float occlusion = 1.0 - 0.48 * pits;
 	if (drain) {
 		float rust = smoothstep(0.51, 0.69, chips * 0.32 + grit * 0.11 + stain * 0.57);
 		ALBEDO = mix(tint, vec3(0.145, 0.047, 0.019), rust) * (0.45 + grit);
@@ -38,20 +41,43 @@ void fragment() {
 		float aa = max(fwidth(local.y), 0.002);
 		float band = 1.0 - smoothstep(0.085 - aa, 0.085 + aa, stripe);
 		float coverage = smoothstep(0.35, 0.52, chips * 0.47 + grit * 0.33 + stain * 0.2);
-		float paint = band * coverage * smoothstep(0.02, 0.09, seam) * step(0.96, face.x);
-		float aggregate = texture(grain, uv / 0.57).r;
-		float exposed = smoothstep(0.54, 0.70, aggregate) - smoothstep(0.66, 0.78, aggregate);
-		float cut = smoothstep(0.06, 0.24, min(axis.x, min(axis.y, axis.z)));
-		float stone = 0.21 + 0.62 * stain + 0.39 * chips + 0.48 * grit - 0.22 * pits;
-		stone += (exposed - 0.33) * (0.18 + 0.52 * cut) - 0.19 * cut;
-		ALBEDO = mix(tint * stone, vec3(0.91, 0.42, 0.042) * (0.65 + grit * 0.52), paint);
-		ALBEDO *= (1.0 - 0.58 * wet) * (0.62 + 0.38 * smoothstep(0.0, 0.07, seam));
-		ROUGHNESS = clamp(0.79 + 0.22 * (grit - 0.5) - 0.51 * wet - 0.13 * paint, 0.15, 0.95);
-		relief = (0.85 + 0.5 * cut - 0.47 * paint) * (1.0 - 0.45 * wet);
+		float paint = bay_details ? band * coverage * smoothstep(0.02, 0.09, seam) * step(0.96, face.x) : 0.0;
+		vec3 stripe_color = vec3(0.91, 0.42, 0.042) * (0.65 + grit * 0.52);
+		vec3 stone_color;
+		if (use_maps) {
+			// Offset adjacent slabs only at the expansion joints.
+			vec2 plane = uv;
+			if (bay_details && axis.x > 0.9) {
+				plane.y += floor(local.z / 2.0) * 0.731;
+			}
+			Scan scan = read_scan(plane, axis);
+			if (!bay_details) {
+				wet = 0.0;
+			}
+			stone_color = scan.color * tint * vec3(8.2, 9.7, 11.6) * (0.8 + 0.4 * stain);
+			ROUGHNESS = clamp(scan.arm.g - 0.47 * wet - 0.1 * paint, 0.14, 0.98);
+			occlusion = scan.arm.r;
+			METALLIC = scan.arm.b;
+			bump = scan.slope * (1.0 - 0.45 * wet - 0.28 * paint);
+		} else {
+			float aggregate = texture(grain, uv / 0.57).r;
+			float exposed = smoothstep(0.54, 0.70, aggregate) - smoothstep(0.66, 0.78, aggregate);
+			float cut = smoothstep(0.06, 0.24, min(axis.x, min(axis.y, axis.z)));
+			float stone = 0.21 + 0.62 * stain + 0.39 * chips + 0.48 * grit - 0.22 * pits;
+			stone += (exposed - 0.33) * (0.18 + 0.52 * cut) - 0.19 * cut;
+			stone_color = tint * stone;
+			ROUGHNESS = clamp(0.79 + 0.22 * (grit - 0.5) - 0.51 * wet - 0.13 * paint, 0.15, 0.95);
+			relief = (0.85 + 0.5 * cut - 0.47 * paint) * (1.0 - 0.45 * wet);
+		}
+		float joint = bay_details ? 0.62 + 0.38 * smoothstep(0.0, 0.07, seam) : 1.0;
+		ALBEDO = mix(stone_color, stripe_color, paint) * (1.0 - 0.58 * wet) * joint;
 	}
-	AO = 1.0 - 0.48 * pits;
-	vec2 slope = vec2(grit - dx, grit - dy);
-	vec3 bump = axis.y > max(axis.x, axis.z) ? vec3(slope.x, 0.0, slope.y) :
-			(axis.x > axis.z ? vec3(0.0, slope.y, slope.x) : vec3(slope, 0.0));
-	NORMAL = normalize(NORMAL + mat3(VIEW_MATRIX * MODEL_MATRIX) * bump * relief);
+	AO = occlusion;
+	if (!use_maps || drain) {
+		vec2 slope = vec2(grit - dx, grit - dy);
+		bump = axis.y > max(axis.x, axis.z) ? vec3(slope.x, 0.0, slope.y) :
+				(axis.x > axis.z ? vec3(0.0, slope.y, slope.x) : vec3(slope, 0.0));
+		bump *= relief;
+	}
+	NORMAL = normalize(NORMAL + mat3(VIEW_MATRIX * MODEL_MATRIX) * bump);
 }

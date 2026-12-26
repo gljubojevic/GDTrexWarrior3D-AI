@@ -1,4 +1,5 @@
 shader_type spatial;
+#include "res://arenas/industrial_waterfront/materials/scan.gdshaderinc"
 
 uniform sampler2D grain : repeat_enable, filter_linear_mipmap_anisotropic;
 uniform vec3 tint : source_color;
@@ -51,19 +52,39 @@ void fragment() {
 		edge = 1.0 - smoothstep(0.0, 0.25, abs(seam - 0.72));
 		rust = joint * max(edge, flange) * smoothstep(0.3, 0.73, stain + grit * 0.16);
 	}
+	if (!bay_details) {
+		joint = 0.0;
+		rust = 0.0;
+	}
 	float damage = smoothstep(0.67, 0.76, flakes * 0.67 + stain * 0.23 + grit * 0.10
 			+ joint * edge * 0.22 + rust * 0.15);
 	float wear = painted ? damage : 0.0;
 	vec3 substrate = mix(vec3(0.21, 0.063, 0.016), vec3(0.25), smoothstep(0.65, 0.88, flakes));
-	ALBEDO = mix(tint, substrate, wear) * (0.50 + stain * 0.55 + grit * 0.36);
-	if (painted) {
-		ALBEDO = mix(ALBEDO, vec3(0.18, 0.034, 0.004), rust * 0.83);
+	vec3 bump;
+	if (use_maps) {
+		Scan scan = read_scan(uv, axis);
+		// Preserve the safety color while using scanned paint loss and pitting.
+		float value = dot(scan.color, vec3(0.3, 0.59, 0.11));
+		float oxide = smoothstep(0.15, 0.42, scan.color.r - scan.color.b);
+		float corrosion = max(rust, oxide * smoothstep(0.36, 0.72, stain) * 0.57);
+		vec3 coat = tint * clamp(0.68 + 0.85 * value, 0.66, 1.13);
+		ALBEDO = mix(mix(coat, substrate, wear), vec3(0.15, 0.034, 0.005), corrosion * 0.78);
+		METALLIC = mix(scan.arm.b, 0.84, wear) * (1.0 - corrosion);
+		ROUGHNESS = clamp(scan.arm.g + 0.24 * corrosion, 0.18, 0.93);
+		AO = scan.arm.r;
+		bump = scan.slope;
+	} else {
+		ALBEDO = mix(tint, substrate, wear) * (0.50 + stain * 0.55 + grit * 0.36);
+		if (painted) {
+			ALBEDO = mix(ALBEDO, vec3(0.18, 0.034, 0.004), rust * 0.83);
+		}
+		METALLIC = mix(metal, 0.84, wear) * (1.0 - 0.74 * rust);
+		ROUGHNESS = clamp(base_roughness + 0.34 * (grit - 0.5) + 0.19 * rust, 0.15, 0.96);
+		AO = 0.78 + 0.22 * smoothstep(0.12, 0.56, grit);
+		vec2 slope = vec2(grit - grain_x, grit - grain_y);
+		bump = axis.y > max(axis.x, axis.z) ? vec3(slope.x, 0.0, slope.y) :
+				(axis.x > axis.z ? vec3(0.0, slope.y, slope.x) : vec3(slope, 0.0));
+		bump *= 0.38;
 	}
-	METALLIC = mix(metal, 0.84, wear) * (1.0 - 0.74 * rust);
-	ROUGHNESS = clamp(base_roughness + 0.34 * (grit - 0.5) + 0.19 * rust, 0.15, 0.96);
-	AO = 0.78 + 0.22 * smoothstep(0.12, 0.56, grit);
-	vec2 slope = vec2(grit - grain_x, grit - grain_y);
-	vec3 bump = axis.y > max(axis.x, axis.z) ? vec3(slope.x, 0.0, slope.y) :
-			(axis.x > axis.z ? vec3(0.0, slope.y, slope.x) : vec3(slope, 0.0));
-	NORMAL = normalize(NORMAL + mat3(VIEW_MATRIX * MODEL_MATRIX) * bump * 0.38);
+	NORMAL = normalize(NORMAL + mat3(VIEW_MATRIX * MODEL_MATRIX) * bump);
 }

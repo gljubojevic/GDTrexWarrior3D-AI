@@ -21,11 +21,21 @@ def brace(x, y, z, dy, dz, width, finish):
     part("Brace", finish, (x, y, z), (.24, width, hypot(dy, dz)), .025, atan2(dy, dz))
 
 
+def emitter(name, finish, pos, size, bevel):
+    # Normalize each strip before joining. U always follows the longer edge.
+    mesh = part(name, finish, pos, size, bevel).data
+    uv = mesh.uv_layers.new(name="Emission")
+    for loop in mesh.loops:
+        point = mesh.vertices[loop.vertex_index].co
+        u, v = point.y/size[2] + .5, point.z/size[1] + .5
+        uv.data[loop.index].uv = (u, v) if size[2] > size[1] else (v, 1-u)
+
+
 def fixture(z):
     part("Gasket", black, (1.42, 1.13, z), (.17, .51, 2.74), .073)
     part("Housing", housing, (1.51, 1.13, z), (.18, .44, 2.63), .055)
     part("Lens recess", black, (1.595, 1.13, z), (.05, .29, 2.31), .021)
-    part("Diffuser", cyan, (1.625, 1.13, z), (.05, .18, 2.22), .023)
+    emitter("Diffuser", cyan, (1.625, 1.13, z), (.05, .18, 2.22), .023)
     for sign in (-1, 1):
         bolt(1.61, 1.13, z+sign*1.22, .052)
     # Quarter bend into the cable clamp.
@@ -83,10 +93,10 @@ for z in (-6, 6):
     # Stencilled bay number.
     part("Number panel", black, (.75, 12.85, z), (.32, 3.9, 5.3), .05)
     for digit, offset in [("abcdef", 1.03), ("ef", -1.03)]:
-        for seg, h, v in zip("abcdef", (0, .74, .74, 0, -.74, -.74), (1.4, .7, -.7, -1.4, -.7, .7)):
+        for seg, h, v in zip("abcdef", (0, .74, .74, 0, -.74, -.74), (1.4, .66, -.66, -1.4, -.66, .66)):
             if seg in digit:
-                part("Stencil", white, (.93, 12.85+v, z+offset+h),
-                     (.04, .27, 1.6) if not h else (.04, 1.23, .27), .012)
+                emitter("Stencil", white, (.93, 12.85+v, z+offset+h),
+                     (.04, .27, 1.75) if not h else (.04, 1.17, .27), .012)
 
 # The drain is a shallow trough above the existing road plane.
 grate = material("DrainSteel", (.19, .145, .109), .44, .75)

@@ -41,6 +41,44 @@ func reset_round() -> void:
 	check(duel.drone.collision_layer == 2, "Restart restores drone collision")
 
 
+func check_close_pass() -> void:
+	var pilot := duel.craft
+	var drone := duel.drone
+	var shell: MeshInstance3D = drone.get_node("Shell/Reactor")
+	var eye: MeshInstance3D = drone.get_node("Eye")
+	# Replay the B / 01 overlap, then change views without moving either body.
+	drone.position = pilot.position + Vector3(0.56, 1.65, 4.42)
+	for view in [Duel.Flight.View.CHASE, Duel.Flight.View.FIRST_PERSON,
+			Duel.Flight.View.COCKPIT, Duel.Flight.View.CHASE]:
+		pilot.view = view
+		await process_frame
+		await process_frame
+		var expected := 1.0 if view == Duel.Flight.View.CHASE else 0.0
+		check(shell.transparency == expected and eye.transparency == expected,
+			"Close pass visibility in view %d" % view)
+	check(pilot.camera.position.is_equal_approx(pilot.chase_offset), "Full chase boom")
+	var ray := PhysicsRayQueryParameters3D.create(pilot.position, drone.position, 2)
+	check(duel.get_world_3d().direct_space_state.intersect_ray(ray).get("collider") == drone,
+		"Faded Sentinel remains hittable")
+	drone.position.x += 5.0
+	await process_frame
+	await process_frame
+	check(shell.transparency == 0.0 and eye.transparency == 0.0, "Clear of chase boom")
+	drone.position = pilot.position + Vector3(0, 0.65, -8)
+	await physics_frame
+	await physics_frame
+	await physics_frame
+	check(duel.targeted and shell.transparency == 0.0, "Forward target stays visible")
+	drone.position = pilot.position + Vector3(0, 0.65, 4.0)
+	await physics_frame
+	await physics_frame
+	await process_frame
+	await process_frame
+	check(eye.transparency == 1.0, "Repeat close pass")
+	reset_round()
+	check(shell.transparency == 0.0 and eye.transparency == 0.0, "Reset clears fade")
+
+
 func run() -> void:
 	duel = preload("res://arenas/district/duel.tscn").instantiate()
 	root.add_child(duel)
@@ -48,13 +86,7 @@ func run() -> void:
 	await physics_frame
 	check(duel.state == Duel.State.READY, "Wait for input")
 	check(duel.drone.position.distance_to(duel.craft.position) > 60, "Spawn separation")
-	# Replay a road-level pass with the Sentinel directly under the chase boom.
-	duel.drone.position = duel.craft.position + Vector3(0, 0.65, 4.0)
-	await physics_frame
-	await physics_frame
-	check(duel.craft.camera.position.is_equal_approx(duel.craft.chase_offset),
-		"Chase camera clears the passing Sentinel")
-	reset_round()
+	await check_close_pass()
 	# Exercise the presentation independently of the AI's shot interval.
 	var projection = duel.get_node("Instruments").display.miniature
 	var hud = duel.get_node("DuelHUD")

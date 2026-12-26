@@ -10,8 +10,11 @@ const INK := Color("081422ee")
 const HIT_SECONDS := 0.3
 @onready var instruments: Instruments = $"../Instruments"
 @onready var duel: Duel = get_parent()
+@onready var drone_shape: SphereShape3D = $"../Sentinel/HitShape".shape
 var hull_glow := ShaderMaterial.new()
 var hull_parts: Array[MeshInstance3D] = []
+var drone_parts: Array[MeshInstance3D] = []
+var drone_fade := 0.0
 var shields: int
 var armor: int
 var flash := 0.0
@@ -25,6 +28,8 @@ func _ready() -> void:
 	hull_glow.shader = preload("res://ui/hull_hit.gdshader")
 	for part: MeshInstance3D in $"../Craft/Hull/Manta".find_children("*", "MeshInstance3D", true, false):
 		hull_parts.append(part)
+	for part: MeshInstance3D in $"../Sentinel".find_children("*", "MeshInstance3D", true, false):
+		drone_parts.append(part)
 	duel.shields_changed.connect(update_shields)
 	duel.impact.connect(on_impact)
 	duel.round_finished.connect(finish)
@@ -60,6 +65,7 @@ func clear_hull_glow() -> void:
 
 
 func reset() -> void:
+	set_drone_fade(0.0)
 	clear_hull_glow()
 	charge_time = 0
 	outcome = ""
@@ -76,7 +82,30 @@ func finish(won: bool) -> void:
 	outcome = "SENTINEL DOWN" if won else "SHIELD LOST"
 
 
+func chase_occlusion() -> float:
+	var pilot := duel.craft
+	if pilot.view != Duel.Flight.View.CHASE or not pilot.camera.current or duel.targeted:
+		return 0.0
+	# Use the actual boom after wall clearance. Keep approaching targets solid.
+	var offset := pilot.to_local(duel.drone.global_position)
+	if offset.z <= 0.0:
+		return 0.0
+	var nearest := Geometry3D.get_closest_point_to_segment(offset, Vector3.ZERO, pilot.camera.position)
+	var radius := drone_shape.radius
+	var overlap := 1.0 - smoothstep(radius, radius + 1.0, offset.distance_to(nearest))
+	return overlap * smoothstep(0.0, 1.6, offset.z)
+
+
+func set_drone_fade(amount: float) -> void:
+	if drone_fade == amount:
+		return
+	drone_fade = amount
+	for part in drone_parts:
+		part.transparency = amount
+
+
 func _process(delta: float) -> void:
+	set_drone_fade(chase_occlusion())
 	charge_time = maxf(0, charge_time - delta)
 	if flash > 0.0:
 		flash = maxf(0, flash - delta)
@@ -109,7 +138,8 @@ func _draw() -> void:
 	draw_circle(marker, 6, RED)
 	draw_circle(marker, 2, INK)
 	var camera := duel.craft.camera
-	if not camera.is_position_behind(enemy) and (duel.drone.sighted or duel.state == Duel.State.READY):
+	var show_marker := duel.drone.sighted or duel.state == Duel.State.READY
+	if show_marker and drone_fade < 0.5 and not camera.is_position_behind(enemy):
 		var point := camera.unproject_position(enemy)
 		var edge := camera.unproject_position(enemy + camera.global_basis.x * 2.2)
 		var radius := clampf(point.distance_to(edge) + 6.0, 18, size.y * 0.4)

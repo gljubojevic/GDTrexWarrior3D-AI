@@ -101,3 +101,35 @@ Godot lights three of the eleven bay slots, including the Stencil override. Conc
 To regenerate the source and GLB from the project root, run `blender --background --factory-startup --python-exit-code 1 --python arenas/industrial_waterfront/art_source/crane_bay.py` with Blender 5.3.1. This overwrites both files, so preserve any manual Blender edits first. Reimport in Godot.
 
 For frame timing, run `godot --path . --resolution 1920x1080 --fixed-fps 60 --disable-vsync --script arenas/industrial_waterfront/tests/bay_benchmark.gd`. Append `-- --rain` for the same route with fully wetted surfaces and rain enabled. Use `-- --blur` for High in dry weather or `-- --rain --blur` for High in rain. The first pass warms up the renderer. The remaining three measure the same 112 frames each along the west wall.
+
+## Matched weather run
+
+The [stage 25g sequence](../../progress_diary/index.html#weather-run) follows the chase camera from X = −32, Z = 460 at 220 km/h. Each run crosses the south dip, crest and threshold before reaching the covered pad. The [replay script](tests/weather_run.gd) checks speed, exposure and position at frames 94, 145, 186 and 285. It starts the drying pass 17 simulated seconds after a full shower. Motion blur stays off.
+
+Run from the project root using a new absolute output folder outside the project. The first command saves 12 PNGs. The second runs the same 320-frame route without writing images.
+
+```sh
+godot --path . --resolution 1920x1080 --fixed-fps 60 --disable-vsync --script arenas/industrial_waterfront/tests/weather_run.gd -- capture /tmp/waterfront-sequence
+godot --path . --resolution 1920x1080 --fixed-fps 60 --disable-vsync --script arenas/industrial_waterfront/tests/weather_run.gd -- benchmark rain
+```
+
+Replace `rain` with `dry`, `drying` or `off`. The control disables the shower, spray, wetting, hall particles and shafts including their spotlights, fog, screen-space reflections, glow and color adjustments. The route, base lighting, materials, duel and HUD stay in place.
+
+### 1080p results
+
+Godot 4.8 Forward+ on Apple M4 Pro, 26 December 2026. Each cell gives the 95th-percentile frame times in milliseconds for two passes after warmup. The capture and timing runs were separate.
+
+| Condition | Open approach · 200 frames | Covered hall · 120 frames | Full run · 320 frames |
+|---|---:|---:|---:|
+| Effects off | 11.24 / 12.14 | 11.42 / 10.57 | 11.39 / 11.32 |
+| Dry | 11.60 / 11.80 | 10.52 / 10.85 | 11.47 / 11.50 |
+| Rain | 11.53 / 11.01 | 11.13 / 11.37 | 11.33 / 11.01 |
+| Drying | 11.27 / 11.69 | 12.89 / 10.91 | 11.54 / 11.49 |
+
+All measured sections stayed under 16.7 ms at the 95th percentile. The spread between runs limits conclusions about the cost of individual effects. The [stage 22](../../progress_diary/index.html#boulevard) B / 01 route has a shorter approach, tighter cover and a separate practice benchmark. Its timings describe a different workload.
+
+### Visual review
+
+The B / 01 sign and broken support in stage 22 identify the entrance and the fork beyond it. Waterfront gives the pilot more time to line up with the pad. The overhead crane and blue gate lights define the entry, but the far opening lacks a distinct skyline landmark.
+
+The [dry and rainy studies](../../art_concept/index.html#waterfront-rain) show a stepped roof, freighter engines, painted lanes and long cyan reflections under the craft. The replay has a simpler silhouette and shorter reflections. The [hall study](../../art_concept/index.html#crane-hall) uses open side bays to frame the harbor. The current right wall hides much of it. Preserve the clear approach to the pad when adding detail.

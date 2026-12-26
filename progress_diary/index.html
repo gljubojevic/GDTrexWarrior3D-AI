@@ -34,12 +34,17 @@ dialog::backdrop{background:#03060bef}
 dialog img{max-height:70dvh;object-fit:contain}
 dialog p{margin:12px 0}
 button{color:white;background:#18222e;cursor:pointer;border:1px solid #465365;padding:7px 12px}
+#weather-run p+p{margin-top:14px}
+#weather-run p a{text-decoration:underline;text-underline-offset:3px}
+#weather-run h3{margin:32px 0 0}
+#weather-run .grid{margin-top:12px}
+@media(min-width:781px){#weather-run .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:780px){.grid{grid-template-columns:1fr}nav{gap:12px}.controls{gap:5px}button{padding:6px}}
 </style>
 </head>
 <body>
 <header id="top">GDTrexWarrior3D-AI
-<nav><a href="#concepts">00 Concepts</a><a href="#flight">01 Flight</a><a href="#duel">02 Duel</a><a href="#tactics">03 Tactics</a><a href="#visuals">04 Blue hour</a><a href="#express">05 Express</a><a href="#sentinel">06 Sentinel</a><a href="#cockpit">07 Cockpit</a><a href="#impacts">08 Impacts</a><a href="#holograms">09 Head-up display</a><a href="#forward">10 Forward seat</a><a href="#cabin">11 Cabin</a><a href="#dials">12 Dials</a><a href="#projection">13 Manta</a><a href="#flash">14 Hit flash</a><a href="#finish">15 Round finish</a><a href="#flipbook">16 Fire &amp; smoke</a><a href="#plume">17 Larger burst</a><a href="#shared-hud">18 Shared HUD</a><a href="#chase-close">19 Close chase</a><a href="#low-chase">20 Low chase</a><a href="#shield-dial">21 Shield dial</a><a href="#boulevard">22 Boulevard</a><a href="#terminal">23 Terminal</a><a href="#waterfront">23b Waterfront</a><a href="#waterfront-flight">24 First flight</a><a href="#crane-bay">24b Crane bay</a><a href="#overhead-crane">24c Roof truss</a><a href="#curb">24d Curb</a><a href="#bay-finishes">24e Welds and lamps</a><a href="#pbr">24f Materials</a><a href="#emission">24g Signs</a><a href="#approach">25 Approach</a><a href="#bay-row">25a Bays</a><a href="#wetness">25b Wetness</a><a href="#ripples">25c Ripples</a><a href="#hall-air">25d Hall air</a><a href="#hall-lighting">25e Lighting</a><a href="#focus">25f Focus</a></nav>
+<nav><a href="#concepts">00 Concepts</a><a href="#flight">01 Flight</a><a href="#duel">02 Duel</a><a href="#tactics">03 Tactics</a><a href="#visuals">04 Blue hour</a><a href="#express">05 Express</a><a href="#sentinel">06 Sentinel</a><a href="#cockpit">07 Cockpit</a><a href="#impacts">08 Impacts</a><a href="#holograms">09 Head-up display</a><a href="#forward">10 Forward seat</a><a href="#cabin">11 Cabin</a><a href="#dials">12 Dials</a><a href="#projection">13 Manta</a><a href="#flash">14 Hit flash</a><a href="#finish">15 Round finish</a><a href="#flipbook">16 Fire &amp; smoke</a><a href="#plume">17 Larger burst</a><a href="#shared-hud">18 Shared HUD</a><a href="#chase-close">19 Close chase</a><a href="#low-chase">20 Low chase</a><a href="#shield-dial">21 Shield dial</a><a href="#boulevard">22 Boulevard</a><a href="#terminal">23 Terminal</a><a href="#waterfront">23b Waterfront</a><a href="#waterfront-flight">24 First flight</a><a href="#crane-bay">24b Crane bay</a><a href="#overhead-crane">24c Roof truss</a><a href="#curb">24d Curb</a><a href="#bay-finishes">24e Welds and lamps</a><a href="#pbr">24f Materials</a><a href="#emission">24g Signs</a><a href="#approach">25 Approach</a><a href="#bay-row">25a Bays</a><a href="#wetness">25b Wetness</a><a href="#ripples">25c Ripples</a><a href="#hall-air">25d Hall air</a><a href="#hall-lighting">25e Lighting</a><a href="#focus">25f Focus</a><a href="#weather-run">25g Weather run</a></nav>
 </header>
 <main>
 <div class="intro">
@@ -718,6 +723,48 @@ button{color:white;background:#18222e;cursor:pointer;border:1px solid #465365;pa
 <figcaption><b>Landing · Off.</b> The craft approaches the hall floor with the pad ahead on the left.</figcaption></figure>
 <figure><a href="25_focus/landing-high.png"><img src="25_focus/landing-high.png" loading="lazy" alt="Chase view of the same descent with motion at the edges of the hall"></a>
 <figcaption><b>Landing · High.</b> Compare the posts at the left edge with the landing line and engines at the center.</figcaption></figure>
+</div>
+</section>
+<section id="weather-run">
+<small>25g &nbsp; / &nbsp; 26 Dec 2026 · Godot 4.8 · arenas/<wbr>industrial_waterfront/<wbr>waterfront.tscn · 1920 × 1080</small>
+<h2>From the south dip to shelter</h2>
+<p>Three chase replays follow the west lane at 220 km/h. Each group shows the same position in dry weather, in rain and after the shower. The drying run starts 17 simulated seconds after the rain stops. Motion blur stays off.</p>
+<p>Compare the narrower <a href="#boulevard">stage 22 breach</a> with the wide entrance here, then look at the <a href="../art_concept/index.html#waterfront-rain">weather studies</a> and <a href="../art_concept/index.html#crane-hall">crane hall concept</a>. The gate and pad stand out in the build. The studies give the harbor a more distinct skyline and show longer reflections from the engines.</p>
+<h3>South dip <small>· Frame 94</small></h3>
+<div class="grid">
+<figure><a href="25_weather_run/dip_dry.png"><img src="25_weather_run/dip_dry.png" loading="lazy" alt="Chase view below street level with a matte surface and a red drone at the right edge"></a>
+<figcaption><b>South dip · Dry.</b> The road hides the landing area. The roof lights mark the way in.</figcaption></figure>
+<figure><a href="25_weather_run/dip_rain.png"><img src="25_weather_run/dip_rain.png" loading="lazy" alt="Rain streaks and amber reflections ahead of the Manta with spray below the engines"></a>
+<figcaption><b>South dip · Rain.</b> Water fills the depression. Reflections appear beneath the amber lamps.</figcaption></figure>
+<figure><a href="25_weather_run/dip_drying.png"><img src="25_weather_run/dip_drying.png" loading="lazy" alt="A dark strip of damp pavement and faint spray beneath the craft in the dip"></a>
+<figcaption><b>South dip · Drying.</b> The dip still holds 53% of its modeled water level. The crest ahead is dry.</figcaption></figure>
+</div>
+<h3>Crest <small>· Frame 145</small></h3>
+<div class="grid">
+<figure><a href="25_weather_run/crest_dry.png"><img src="25_weather_run/crest_dry.png" loading="lazy" alt="A white turning stripe curves toward the right from the top of the dry rise"></a>
+<figcaption><b>Crest · Dry.</b> The pad comes into view below the crane. The altimeter reads 4.1 m.</figcaption></figure>
+<figure><a href="25_weather_run/crest_rain.png"><img src="25_weather_run/crest_rain.png" loading="lazy" alt="Rain breaks up the reflected orange stripes and blue doorway light on the rise"></a>
+<figcaption><b>Crest · Rain.</b> Amber and blue reflections spread across the approach.</figcaption></figure>
+<figure><a href="25_weather_run/crest_drying.png"><img src="25_weather_run/crest_drying.png" loading="lazy" alt="Dry pavement on the crest with no spray behind the engines"></a>
+<figcaption><b>Crest · Drying.</b> The high ground has lost its surface film before the dip below.</figcaption></figure>
+</div>
+<h3>Hall entrance <small>· Frame 186</small></h3>
+<div class="grid">
+<figure><a href="25_weather_run/gate_dry.png"><img src="25_weather_run/gate_dry.png" loading="lazy" alt="Dry approach with the blue marker on the left and the crane overhead"></a>
+<figcaption><b>Hall entrance · Dry.</b> The white edge stripe leads past the first numbered bay.</figcaption></figure>
+<figure><a href="25_weather_run/gate_rain.png"><img src="25_weather_run/gate_rain.png" loading="lazy" alt="Blue reflection at the left of the wet apron beside the dry hall floor"></a>
+<figcaption><b>Hall entrance · Rain.</b> The wet surface ends at the roof line. The covered lane stays matte.</figcaption></figure>
+<figure><a href="25_weather_run/gate_drying.png"><img src="25_weather_run/gate_drying.png" loading="lazy" alt="Blue gate light beside the matte apron after rain stops"></a>
+<figcaption><b>Hall entrance · Drying.</b> The reflection has receded. The lamp still marks the entrance.</figcaption></figure>
+</div>
+<h3>Under cover <small>· Frame 285</small></h3>
+<div class="grid">
+<figure><a href="25_weather_run/pad_dry.png"><img src="25_weather_run/pad_dry.png" loading="lazy" alt="Cyan shield pad ahead and numbered bays to the left on the dry pass"></a>
+<figcaption><b>Under cover · Dry.</b> The pad sits between the last two bays.</figcaption></figure>
+<figure><a href="25_weather_run/pad_rain.png"><img src="25_weather_run/pad_rain.png" loading="lazy" alt="Clear sheltered approach to the cyan shield pad while rain is enabled outside"></a>
+<figcaption><b>Under cover · Rain.</b> The roof blocks the shower. The water reading here is zero.</figcaption></figure>
+<figure><a href="25_weather_run/pad_drying.png"><img src="25_weather_run/pad_drying.png" loading="lazy" alt="Matte floor around the shield pad and a clear sightline to the far opening after the shower"></a>
+<figcaption><b>Under cover · Drying.</b> The covered lane looks the same across all three runs.</figcaption></figure>
 </div>
 </section>
 </main>

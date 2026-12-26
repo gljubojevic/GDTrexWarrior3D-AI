@@ -32,6 +32,8 @@ The [blue gate lights](progress_diary/index.html#hall-lighting) mark the thresho
 
 Press **M** in Waterfront to cycle through Off, Low and High [motion blur](progress_diary/index.html#focus). It starts off. The effect increases with speed near the edges of the view. Depth of field is reserved for the [inspection camera](arenas/industrial_waterfront/README.md#camera-effects).
 
+Compare the [same four positions in three weather conditions](progress_diary/index.html#weather-run) or [repeat the 1080p run](arenas/industrial_waterfront/README.md#matched-weather-run).
+
 ## Terminal scale test
 
 Open [terminal.tscn](arenas/terminal/terminal.tscn) in Godot and press **F6** to fight the Sentinel in a separate **768 × 1,152 m** arena. **F5** still starts B / 01. The [terminal prototype](progress_diary/index.html#terminal) keeps the Manta, camera positions and speed unchanged. At 220 km/h the long axis takes about 19 seconds to cross, compared with 4.7 seconds in the original district.

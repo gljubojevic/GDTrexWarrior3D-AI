@@ -20,7 +20,7 @@ Open [duel.tscn](duel.tscn) for combat or [flight_loop.tscn](flight_loop.tscn) f
 
 Hold **W** down the west ramp and pass under the orange header. The cyan rails lead through the 104 m hall. Follow the center dashes up the far ramp. Steer right around the north bend, fly south along the upper deck and take a second right bend back to the start. Use **V** to cycle views and **R** to reset.
 
-The two straights run at X = −64 and +64 m. The road drops from 12 to 0 m between Z = 166 and 52 m and climbs symmetrically on the far side. Both bends have a 64 m centerline radius. The portal walls are 36 m apart. The lowest trusses are about 11 m above the road. The shared road builder generates the pavement and collision from matching triangles.
+The two straights run at X = −64 and +64 m. The road drops from 12 to 0 m between Z = 166 and 52 m and climbs symmetrically on the far side. Both bends have a 64 m centerline radius. The portal walls are 36 m apart. The portal header clears 16 m. The lowest trusses are about 13.4 m above the road. The shared road builder generates the pavement and collision from matching triangles.
 
 ## Duel
 
@@ -39,7 +39,7 @@ godot --path . --fixed-fps 60 --disable-vsync --resolution 1920x1080 --script ar
 
 Choose a new absolute output folder for each graphical run. The [lap test](tests/lap_test.gd) starts at full speed, steers through both bends and checks ground contact, wall clearance, speed, chase boom extension and finish position. It takes six frames per view when given a folder.
 
-In the [26 December 2026 replay](../../progress_diary/index.html#clear-loop), all three views finished 0.53 m from spawn. Horizontal speed ranged from 217.3 km/h on the grades to 220 on the flats. The chase camera stayed fully extended. These checks cover the centerline at normal hover height. Jump clearance remains untested.
+In the [26 December 2026 replay](../../progress_diary/index.html#clear-loop), all three views finished 0.53 m from spawn. Horizontal speed ranged from 217.3 km/h on the grades to 220 on the flats. The chase camera stayed fully extended. These checks cover the centerline at normal hover height.
 
 | View | Median frame time | 95th percentile |
 | --- | ---: | ---: |
@@ -66,3 +66,26 @@ Each view starts with 250 ticks of full thrust from the upper deck through the f
 | Cockpit | 8.33 ms | 8.59 ms |
 
 Measured on 26 December 2026 in Godot 4.8 Forward+ on Apple M4 Pro at 1920 × 1080 with VSync disabled and capture off. These elapsed tick times exclude the first six ticks, five screenshot stations and their following ticks. The stationary exchanges are outside the timed segment.
+
+## Freight hall clearance and lighting
+
+The [revised hall](../../progress_diary/index.html#freight-light) has six roof slots between seven trusses. The openings cast moving bands of light across the cockpit as you fly through. Shutters and warm work lights mark each bay. Magenta and cyan arrows above the walls mark the right turns on the clockwise route.
+
+Run the [jump test](tests/jump_test.gd) from the project root.
+
+```sh
+godot --headless --path . --fixed-fps 60 --script arenas/clear_skies/tests/jump_test.gd
+```
+
+At full speed, seven takeoff positions in both directions and three views give 42 centerline jumps. The highest camera position inside the hall was 11.85 m above the road. The test checks a 13.25 m ceiling below the lowest steelwork, verifies landing and checks that the chase boom stays extended. It does not cover jumps alongside the walls.
+
+The table compares the previous daylight duel (33a301b) with the revised surfaces on the same Apple M4 Pro. Both routes used Godot 4.8 Forward+ at 1920 × 1080 with VSync and PNG capture off. Each cell gives median / 95th percentile elapsed milliseconds between physics ticks. The rows cover one run per view on 26 December 2026.
+
+| Route | View | Before (ms) | After (ms) |
+| --- | --- | ---: | ---: |
+| Lap | Chase | 8.385 / 8.756 | 8.314 / 8.670 |
+| Lap | First person | 8.338 / 8.632 | 8.300 / 8.664 |
+| Lap | Cockpit | 8.338 / 8.649 | 8.310 / 8.658 |
+| Duel descent | Chase | 8.344 / 8.642 | 8.331 / 8.719 |
+| Duel descent | First person | 8.336 / 8.627 | 8.295 / 8.661 |
+| Duel descent | Cockpit | 8.336 / 8.630 | 8.327 / 8.632 |

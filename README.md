@@ -171,7 +171,7 @@ Open the [concept art gallery](art_concept/index.html) locally in a browser to f
 
 Use [Blue hour](art_concept/03_blue_hour.png) as the visual target for cinematic cyberpunk realism. Show the wear on painted metal and the spray kicked up by low flight. Break neon reflections across uneven asphalt. Frame the drones against warm warehouse light so their silhouettes stay clear against the cooler city. Keep motion blur away from targets and flight openings.
 
-For sunny weather, [Clear skies](art_concept/04_clear_skies.png) shows the same chase on dry pavement. Use the craft’s shadow to convey altitude. Keep neon signage vivid in daylight and preserve enough detail in the shaded warehouse to track drones from outside.
+The [Clear skies study](art_concept/04_clear_skies.png) inspired the dry asphalt and bright signs in the [freight circuit](progress_diary/index.html#freight-light). Look for the Manta’s shadow on the descent and the bands of sunlight from the roof slots inside the hall.
 
 ### Environment rendering targets
 
@@ -221,6 +221,7 @@ godot --headless --path . --fixed-fps 60 --script arenas/district/tests/shield_c
 godot --headless --path . --fixed-fps 60 --script arenas/district/tests/tactics_test.gd
 godot --headless --path . --fixed-fps 60 --script arenas/district/tests/radar_test.gd
 godot --headless --path . --fixed-fps 60 --script arenas/clear_skies/tests/lap_test.gd
+godot --headless --path . --fixed-fps 60 --script arenas/clear_skies/tests/jump_test.gd
 godot --headless --path . --fixed-fps 60 --script arenas/clear_skies/tests/duel_test.gd
 godot --headless --path . --fixed-fps 60 --script arenas/terminal/tests/terminal_test.gd
 godot --headless --path . --fixed-fps 60 --script arenas/industrial_waterfront/tests/waterfront_test.gd

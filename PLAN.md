@@ -2,15 +2,15 @@
 
 ## Resume here
 
-**26 December 2026 · Milestone 29 in progress.** [Clear skies](arenas/clear_skies/README.md) has a playable duel and solo flight loop. Open either scene with F6. Blue hour remains the F5 default. [Combat replays](progress_diary/index.html#clear-duel) cover pursuit and weapon visibility across both elevations. The in-game level picker remains planned for milestone 31.
+**26 December 2026 · Milestone 29 complete.** The [Clear skies freight circuit](arenas/clear_skies/README.md) has a daylight duel, solo practice, a [revised hall and skyline](progress_diary/index.html#freight-light) and 42 passing centerline jump checks. Open either scene with F6. Blue hour remains the F5 default. In-game level selection is planned for milestone 31.
 
-**Next step** — Refine the Clear skies freight hall and road against the daylight concept, starting with the repeated concrete surface and flat portal panels. Keep the 36 m opening, check jump clearance, then repeat lap and combat timings. No known blockers.
+**Next step** — Start milestone 30. Review the [Armored Manta](art_concept/06_armored_manta.png) and [Blue hour](art_concept/03_blue_hour.png) references, then create the sheltered garage and open pit stop title screen studies. Compare both with menu text at 1920 × 1080 before choosing a composition. No known blockers.
 
 **Editor note** — If an open scene still shows the old road material or a `cell_metres` error, save work and use **Project → Reload Current Project**.
 
 The [work log](WORKLOG.md) records previous steps and checks. The milestones below are proposed work. Adjust them as playtests and user decisions change the design.
 
-**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–29a. Both offline galleries passed desktop and phone checks on 26 December 2026. Add at least two distinct screenshots per new stage.
+**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–29b. Both offline galleries passed desktop and phone checks on 26 December 2026. Add at least two distinct screenshots per new stage.
 
 ## First playable match
 
@@ -226,7 +226,7 @@ Keep the stage 22 blockout available for movement, combat and performance compar
 - [x] Build a separate [Clear skies](art_concept/04_clear_skies.png) flight blockout with an elevated street, two ramps and a shaded industrial hall. Keep Blue hour playable.
 - [x] Run full-speed laps through sunlight and shade in three views and record baseline frame times.
 - [x] Add an independently launchable [Clear skies battle scene](arenas/clear_skies/duel.tscn) and verify pursuit across elevation changes.
-- [ ] Refine dry pavement, tower silhouettes, signage and hall lighting after the combat blockout passes.
+- [x] Refine dry pavement, tower silhouettes, signage and hall lighting after the combat blockout passes.
 - [x] Verify drone indicators, radar, holograms and projectiles against bright and shadowed backgrounds. Record gameplay captures and frame times along a repeatable route.
 
 ## Title screen and preflight

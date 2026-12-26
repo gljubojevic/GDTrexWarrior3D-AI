@@ -76,7 +76,7 @@ Use the inside depot as cover when turning onto the end straight. In the [flat t
 
 To time the west straight, run `godot --path . --resolution 1920x1080 --fixed-fps 60 --disable-vsync --script arenas/district/tests/approach_benchmark.gd -- --express` from the project root.
 
-The [full circuit replays](progress_diary/index.html#circuit-run) compare both routes in chase, first person and cockpit views. See the [benchmark notes](arenas/district/tests/circuit_run.md) for the controls, results and commands.
+The [full circuit replays](progress_diary/index.html#circuit-run) compare both routes in chase, first person and cockpit views. See the [benchmark notes](arenas/district/tests/circuit_run.md) for the controls, results and commands. The [visibility audit](arenas/district/tests/circuit_run.md#visibility-audit) covers mesh detail, culling, memory use and [target contrast during the laps](progress_diary/index.html#visibility).
 
 ## Armored Manta
 

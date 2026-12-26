@@ -1,6 +1,7 @@
 extends SceneTree
 
 # Use --fixed-fps 60 --disable-vsync. Exclude the shader warmup lap.
+const Road = preload("res://arenas/industrial_waterfront/approach_road.gd")
 const Duel = preload("res://combat/duel.gd")
 
 
@@ -15,7 +16,7 @@ func run() -> void:
 	var samples: Array[float] = []
 	for lap in 4:
 		duel.restart()
-		duel.craft.position = Vector3(-39, 2.4, 296)
+		duel.craft.position = Vector3(-39, 2.4 + Road.height_at(-39, 296), 296)
 		duel.craft.velocity = Vector3.FORWARD * duel.craft.top_speed
 		Input.action_press("thrust")
 		await RenderingServer.frame_post_draw

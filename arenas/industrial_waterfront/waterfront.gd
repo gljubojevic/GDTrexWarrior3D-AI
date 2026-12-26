@@ -21,7 +21,9 @@ func _ready() -> void:
 	daylight.environment.fog_density = 0.0014
 	daylight.environment.volumetric_fog_enabled = false
 	daylight.environment.fog_sky_affect = 0.18
-	block(Vector3(0, -1, 0), Vector3(392, 2, END * 2), ROAD)
+	var road := preload("res://arenas/industrial_waterfront/approach_road.gd").new()
+	add_child(road)
+	road.build(self, END, finish(ROAD))
 	for side in [-1, 1]:
 		block(Vector3(0, 6, side * (END + 1)), Vector3(396, 12, 2), WALL)
 		block(Vector3(side * 197, 4, 0), Vector3(2, 8, END * 2), CONCRETE)

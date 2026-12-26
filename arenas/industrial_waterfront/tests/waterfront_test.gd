@@ -1,6 +1,7 @@
 extends SceneTree
 
 const Duel = preload("res://combat/duel.gd")
+const FlightDisplay = preload("res://ui/flight_display.gd")
 var duel: Duel
 var failed := false
 
@@ -84,6 +85,7 @@ func run() -> void:
 	await physics_frame
 	await physics_frame
 	var pilot := duel.craft
+	var display: FlightDisplay = duel.get_node("Instruments").display
 	check(pilot.position.z == 460 and duel.pad.radius == 7, "Spawn and pad")
 	check(duel.drone.cell(pilot.position) == Vector2i(0, 115), "Grid scale")
 	check(duel.drone.grid.is_point_solid(Vector2i(-36, 0)), "Ridge blocks low flight")
@@ -153,20 +155,62 @@ func run() -> void:
 			check(not pilot.is_on_wall() and pilot.chase_fraction > 0.99, "Bay clearance")
 		Input.action_release("thrust")
 		check(pilot.position.z < 200, "Full-speed bay pass")
+		# Hop off the south crest and land inside the hall before the hook.
+		reset()
+		pilot.view = mode as Duel.Flight.View
+		pilot.velocity = Vector3.FORWARD * pilot.top_speed
+		Input.action_press("thrust")
+		var landing_z := INF
+		for i in 235:
+			if i == 145:
+				Input.action_press("hop")
+			if i == 146:
+				Input.action_release("hop")
+			await physics_frame
+			check(not pilot.is_on_ceiling() and pilot.chase_fraction > 0.99, "Entrance clearance")
+			if i == 172:
+				check(pilot.position.y > 7, "Jump off south crest")
+			if i > 172 and pilot.is_on_floor() and is_inf(landing_z):
+				landing_z = pilot.position.z
+		Input.action_release("thrust")
+		check(landing_z < 256 and landing_z > 232 and pilot.is_on_floor(), "Landing inside hall")
+		# Follow the 72 m radius stripe from the quay back into the hall.
+		reset()
+		pilot.view = mode as Duel.Flight.View
+		pilot.position = Vector3(144, 2.4, 256)
+		pilot.rotation.y = PI
+		pilot.velocity = Vector3.BACK * pilot.top_speed
+		Input.action_press("thrust")
+		Input.action_press("yaw_right", 0.24)
+		for i in 270:
+			await physics_frame
+			if pilot.basis.z.z > 0.9999:
+				Input.action_release("yaw_right")
+			check(pilot.is_on_floor() and not pilot.is_on_wall() and pilot.chase_fraction > 0.99,
+				"South turn at %s" % pilot.position)
+		Input.action_release("yaw_right")
+		Input.action_release("thrust")
+		check(absf(pilot.position.x) < 10 and pilot.position.z < 220, "South turn exit %s" % pilot.position)
 		for lane in [-144, 0, 144]:
 			reset()
 			pilot.view = mode as Duel.Flight.View
-			pilot.position = Vector3(lane, 2.4, 340)
-			duel.drone.position = Vector3(lane, 4.05, 420)
+			pilot.position = Vector3(lane, 2.4, 460)
+			duel.drone.position = Vector3(lane, 4.05, 540)
 			pilot.velocity = Vector3.FORWARD * pilot.top_speed
 			Input.action_press("thrust")
+			var low := INF
 			var peak := 0.0
 			var airborne := false
 			var jumped := false
 			var turning := false
-			for i in 840:
+			for i in 1000:
 				await physics_frame
 				check(not pilot.is_on_wall() and pilot.chase_fraction > 0.99, "Obstruction at %s" % pilot.position)
+				if pilot.position.z > 256:
+					check(pilot.is_on_floor(), "Lost contact at %s" % pilot.position)
+					low = minf(low, pilot.position.y)
+					if pilot.position.y < -0.3:
+						check(display.altitude < 0, "Signed altitude below street level")
 				peak = maxf(peak, pilot.position.y)
 				if lane == -144 and pilot.position.z < 5 and not jumped:
 					Input.action_press("hop")
@@ -184,6 +228,10 @@ func run() -> void:
 					break
 			Input.action_release("thrust")
 			Input.action_release("yaw_left")
+			if lane == 0:
+				check(low < -0.4 and peak > 4, "Hall trough and crest")
+			if lane == 144:
+				check(low < -1.4, "Quay basin")
 			check(pilot.position.z < -310 and pilot.is_on_floor(), "Landing on lane %d" % lane)
 			check(lane != 144 or pilot.position.x < 0, "Quay turn")
 			check(lane != -144 or (peak > 26 and airborne), "Crest jump")

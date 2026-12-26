@@ -114,7 +114,7 @@ func update_flight(craft: Flight, viewport: Vector2) -> void:
 	var motion := craft.get_real_velocity() if craft.is_physics_processing() else Vector3.ZERO
 	speed = Vector2(motion.x, motion.z).length() * 3.6
 	fraction = clampf(speed / maxf(1, craft.top_speed * 3.6), 0, 1)
-	altitude = maxf(0, craft.position.y)
+	altitude = craft.position.y
 	elevation = maxf(0, altitude - craft.spawn.origin.y)
 	climb = 0 if craft.is_on_floor() else motion.y
 	# Only the raised landing deck sits 2.5 m above the street datum.

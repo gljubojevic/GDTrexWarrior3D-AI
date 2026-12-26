@@ -1,6 +1,12 @@
 # Industrial Waterfront
 
-Playable blockout, 25 December 2026. Open [waterfront.tscn](waterfront.tscn) and press **F6**. Compare the [first flights](../../progress_diary/index.html#waterfront-flight) with the [weather studies](../../art_concept/index.html#waterfront-rain).
+Playable blockout, 26 December 2026. Open [waterfront.tscn](waterfront.tscn) and press **F6**. Compare the [first flights](../../progress_diary/index.html#waterfront-flight) with the [weather studies](../../art_concept/index.html#waterfront-rain).
+
+## South approach
+
+The [rolling road](approach_road.gd) drops 3 m in front of the hall, rises to 1.65 m and levels out before the entrance. The quay drops 4 m. Negative ALT readings show how far the craft is below the starting street. The last 160 m at the south boundary stay flat across the full width of the apron.
+
+At 220 km/h the [cockpit comparison](../../progress_diary/index.html#approach) gives you about 0.92 seconds from crest to hall, compared with 0.44 seconds to the B / 01 doorway. The crest hides the landing area from the dip. Use the roof lights to line up, then tap **Shift** at the crest to land inside the entrance. The opening is 104 m wide and the first bay leaves 101.9 m between collision faces.
 
 ## First flight test
 

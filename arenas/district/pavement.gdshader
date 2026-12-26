@@ -6,6 +6,17 @@ float lane_markings(vec2 road) {
 	paint *= 1.-step(58.,abs(road.y));
 	float express = abs(abs(road.x)-78.);
 	paint += step(abs(express-9.),.14) * (1.-step(111.,abs(road.y)));
+	// Northwest bend. Measure distance along the arc for evenly spaced dashes.
+	if (road.x < -30. && road.y < -70.) {
+		vec2 offset = vec2(-58., -100.) - road;
+		vec2 radial = max(offset, vec2(0.));
+		float radius = length(radial);
+		float along = offset.y < 0. ? offset.y : 20. * atan(radial.y, max(radial.x, .001))
+			+ max(-offset.x, 0.);
+		paint = step(abs(abs(radius - 20.) - 9.), .16);
+		paint += step(abs(radius - 20.), .17) * step(.5, fract((along + 2.) / 8.));
+		paint += step(abs(radius - 30.), .65) * step(.48, fract(along / 3.));
+	}
 	// Markings share the road mesh so they follow the crest and sunken bay.
 	if (road.x < -16. && road.y > 0. && road.y < 55.) {
 		float offset = min(abs(road.x + 38.), abs(road.x + 24.));

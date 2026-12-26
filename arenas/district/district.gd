@@ -78,7 +78,9 @@ func freight_loop() -> void:
 				box(Vector3(x, 5, lot.position.y + i), Vector3(0.55, 10, 0.65), DARK)
 	for side in [-1, 1]:
 		for z in range(-112, 113, 8):
-			box(Vector3(78 * side, 0.012, z), Vector3(0.25, 0.02, 4), STEEL)
+			# The northwest dashes are painted directly on the sloping mesh.
+			if side > 0 or z > -72:
+				box(Vector3(78 * side, 0.012, z), Vector3(0.25, 0.02, 4), STEEL)
 			box(Vector3(95.7 * side, 4, z), Vector3(0.5, 0.26, 7.5), LIGHT)
 		# Wall recesses and marker lights give a sense of speed on the long runs.
 		for z in range(-120, 121, 16):
@@ -90,7 +92,8 @@ func freight_loop() -> void:
 		for x in range(-72, 73, 8):
 			box(Vector3(x, 9, side * 143.8), Vector3(7.5, 0.2, 0.4), LIGHT)
 			box(Vector3(x, 13, side * 143.8), Vector3(0.45, 10, 0.55), DARK)
-			box(Vector3(x, 0.012, 120 * side), Vector3(4, 0.02, 0.25), STEEL)
+			if side > 0 or x > -32:
+				box(Vector3(x, 0.012, 120 * side), Vector3(4, 0.02, 0.25), STEEL)
 		for z in [-42, 0, 42]:
 			express_gate(side, z)
 		for end in [-1, 1]:

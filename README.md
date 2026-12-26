@@ -68,7 +68,9 @@ The default game resolution is **1920 × 1080**. The [expanded arena](progress_d
 
 The [Express gates](progress_diary/index.html#express-gates) count up in either direction. Look for one cyan slash on each side at entry, two pink at the midpoint and three gold at the exit. A cyan ring marks each end of the west straight and a pink ring marks each end of the east straight. Turn at the arrows below the ring.
 
-Use the inside depot as cover when turning onto the end straight. In the [flat turn replay](progress_diary/index.html#depot-turn), the Sentinel lost sight for just over a second, then caught a glimpse through the gap before the next building. To repeat all four turns, run `godot --headless --path . --fixed-fps 60 --script arenas/district/tests/express_pursuit_test.gd`.
+At the [northwest bend](progress_diary/index.html#banked-turn), follow the curved dashes toward the north straight. The short white stripes mark the high side of the bank. The other three bends are flat.
+
+Use the inside depot as cover when turning onto the end straight. In the [flat turn replay](progress_diary/index.html#depot-turn), the Sentinel lost sight for just over a second, then caught a glimpse through the gap before the next building. The same steering on the bank gave the same time behind cover. To test all four turns, run `godot --headless --path . --fixed-fps 60 --script arenas/district/tests/express_pursuit_test.gd`.
 
 To time the west straight, run `godot --path . --resolution 1920x1080 --fixed-fps 60 --disable-vsync --script arenas/district/tests/approach_benchmark.gd -- --express` from the project root.
 

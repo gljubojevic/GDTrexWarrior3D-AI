@@ -25,5 +25,11 @@ void fragment() {
 	ROUGHNESS = mix(.62,.085,wet) + grit * .075;
 	METALLIC = .22;
 	vec2 ripple = vec2(grit,texture(grain,road*.26).r) - .5;
-	NORMAL = normalize(NORMAL + vec3(ripple.x,0.,ripple.y) * mix(.26, .07, wet));
+	vec3 relief = vec3(ripple.x,0.,ripple.y) * mix(.26, .07, wet);
+#ifdef LOCAL_WETNESS
+	vec3 hit = rain_impacts(road, wet, TIME, length(fwidth(road)));
+	relief += mat3(VIEW_MATRIX) * vec3(hit.x, 0., hit.y) * .32;
+	ALBEDO += vec3(.35,.47,.58) * hit.z;
+#endif
+	NORMAL = normalize(NORMAL + relief);
 }

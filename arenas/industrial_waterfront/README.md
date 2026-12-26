@@ -6,7 +6,11 @@ Playable blockout, 26 December 2026. Open [waterfront.tscn](waterfront.tscn) and
 
 Start dry and press **T** to toggle rain. Compare the [entrance and south dip](../../progress_diary/index.html#wetness) before and after a shower. Exposed pavement takes 4 seconds to wet fully. The two approach depressions and the west drain take 8 seconds to fill. After a full shower the surface film dries in 16 seconds and retained water takes 40 seconds. Restarting a round preserves the weather.
 
-The [water model](wetness.gd) maps one square metre per pixel. The hall roof and railway viaduct block direct rain. A 32 × 20 m roof opening above X = 0, Z = 16 m exposes the center lane. Runoff reaches the curb near Bay 01 while the shield pad stays dry. The map approximates retention and runoff without simulating water flow. The [surface shader](../shared/wetness.gdshaderinc) varies the sheen with grain. Spray depends on speed, ground contact and the water remaining under the craft.
+The [water model](wetness.gd) maps one square metre per pixel. The hall roof and railway viaduct block direct rain. A 32 × 20 m roof opening above X = 0, Z = 16 m exposes the center lane. Runoff reaches the curb near Bay 01 while the shield pad stays dry. The map approximates retention and runoff without simulating water flow. The [surface shader](../shared/wetness.gdshaderinc) varies the sheen with grain.
+
+The [rain sequence](../../progress_diary/index.html#ripples) shows the wet dip, jump and cockpit pass. The [pavement shader](waterfront.gdshader) animates impacts and expanding rings where wet asphalt receives direct rain. It fades distant rings to limit shimmer. The rings are procedural and independent of individual falling particles.
+
+Spray depends on speed and the water beneath the exhaust. A downward ray measures clearance above the local surface, including slopes. Spray fades between 2.6 and 5 m and returns on descent. Rain on the windshield follows the existing overhead shelter check. Fly through the center in cockpit view to see the drops appear under the opening and clear beneath the next roof panel.
 
 ## South approach
 

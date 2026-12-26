@@ -111,18 +111,44 @@ func check_weather() -> void:
 	check(wetness.sample(Vector3(-144, 24, 0)) == 0, "Viaduct shelter")
 	for surface in wetness.surfaces:
 		check(surface.get_shader_parameter("water") == Vector2.ONE, "Water reaches all materials")
-	pilot.position = opening
+	check(wetness.pavement.size() == 2, "Ground and high flank receive rain")
+	for road in wetness.pavement:
+		check(road.get_shader_parameter("raining"), "Enable impacts during rain")
+	var display: FlightDisplay = duel.get_node("Instruments").display
+	pilot.view = Duel.Flight.View.COCKPIT
+	pilot.position = Vector3(0, 2.4, 54)
 	pilot.velocity = Vector3.FORWARD * pilot.top_speed
 	Input.action_press("thrust")
-	for i in 8:
+	for i in 65:
 		await physics_frame
-	check(weather.exposed and wetness.sample(opening) == 1 and weather.spray.amount_ratio > 0.9,
-		"Rain and spray through roof opening")
-	pilot.position = duel.pad.position + Vector3.UP * 2.4
-	for i in 5:
+		if i in [19, 63]:
+			check(not weather.exposed and not display.cabin.windshield.visible
+				and weather.spray.amount_ratio == 0, "Dry on either side of the opening")
+		if i == 37:
+			check(weather.exposed and wetness.sample(opening) == 1 and weather.spray.amount_ratio > 0.9
+				and display.cabin.windshield.is_visible_in_tree(), "Rain through the roof opening")
+	pilot.position = Vector3(-32, 2.4, 268)
+	for i in 118:
 		await physics_frame
-	check(not weather.exposed and wetness.sample(duel.pad.position) == 0 and weather.spray.amount_ratio == 0,
-		"Shield pad stays dry")
+	check(not weather.exposed and wetness.sample(duel.pad.position) == 0
+		and weather.spray.amount_ratio == 0 and not display.cabin.windshield.visible, "Shield pad stays dry")
+	reset()
+	pilot.view = Duel.Flight.View.CHASE
+	pilot.position.x = -32
+	pilot.velocity = Vector3.FORWARD * pilot.top_speed
+	for i in 144:
+		if i == 69:
+			Input.action_press("hop")
+		if i == 70:
+			Input.action_release("hop")
+		await physics_frame
+		var amount := weather.spray.amount_ratio
+		if i in [63, 135]:
+			check(pilot.is_on_floor() and amount > 0.9, "Full spray before and after the jump")
+		if i == 73:
+			check(not pilot.is_on_floor() and amount > 0 and amount < 0.9, "Spray fades with clearance")
+		if i == 97:
+			check(not pilot.is_on_floor() and amount == 0, "No spray at the apex")
 	Input.action_release("thrust")
 	weather._unhandled_input(toggle)
 	await physics_frame
@@ -130,6 +156,18 @@ func check_weather() -> void:
 	wetness.advance(false, 17)
 	check(wetness.sample(pilot.spawn.origin) == 0 and wetness.sample(dip) > 0.5
 		and wetness.sample(quay) > 0.5 and wetness.sample(curb) > 0, "Low spots dry last")
+	for road in wetness.pavement:
+		check(not road.get_shader_parameter("raining"), "No fresh impacts after the shower")
+	reset()
+	pilot.velocity = Vector3.FORWARD * pilot.top_speed
+	Input.action_press("thrust")
+	for i in 94:
+		await physics_frame
+		if i == 10:
+			check(weather.spray.amount_ratio == 0, "No spray on dry apron")
+	check(weather.spray.amount_ratio > 0.3 and weather.spray.amount_ratio < 0.7,
+		"Retained water produces partial spray in the dip")
+	Input.action_release("thrust")
 	wetness.advance(false, 24)
 	check(wetness.water == Vector2.ZERO, "Fully dry")
 	reset()

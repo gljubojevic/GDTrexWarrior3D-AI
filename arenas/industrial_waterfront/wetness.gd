@@ -7,6 +7,8 @@ const Road = preload("res://arenas/industrial_waterfront/approach_road.gd")
 const HALF := Vector2i(196, 576)
 var mask := Image.create_empty(HALF.x * 2, HALF.y * 2, false, Image.FORMAT_RG8)
 var surfaces: Array[ShaderMaterial] = []
+var pavement: Array[ShaderMaterial] = []
+var impacts_active := false
 var water := Vector2.ZERO
 
 
@@ -39,6 +41,10 @@ func prepare() -> void:
 
 
 func advance(raining: bool, delta: float) -> void:
+	if impacts_active != raining:
+		impacts_active = raining
+		for road in pavement:
+			road.set_shader_parameter("raining", raining)
 	var target := 1.0 if raining else 0.0
 	if water == Vector2.ONE * target:
 		return

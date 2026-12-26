@@ -67,6 +67,7 @@ func finish(color: Color) -> Material:
 	if color == ROAD:
 		var asphalt := surface_material(preload("res://arenas/industrial_waterfront/waterfront.gdshader"))
 		wetness.surfaces.append(asphalt)
+		wetness.pavement.append(asphalt)
 		return asphalt
 	var material := super.finish(color)
 	if color == CONCRETE:

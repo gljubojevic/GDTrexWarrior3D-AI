@@ -86,16 +86,32 @@ func _unhandled_input(event: InputEvent) -> void:
 		raining = not raining
 
 
-func _physics_process(delta: float) -> void:
-	# Existing arenas without a water model keep their wet boulevard spray.
+func update_spray() -> void:
 	var speed := Vector2(pilot.velocity.x, pilot.velocity.z).length()
-	var low := pilot.is_on_floor() and pilot.position.y < 4.5
-	var wet := 1.0
-	if surface_water.is_valid():
-		low = pilot.is_on_floor()
-		wet = surface_water.call(pilot.global_position)
-	spray.amount_ratio = smoothstep(13, 53, speed) * wet if low else 0.0
+	var drive := smoothstep(13, 53, speed)
 	spray.global_transform = pilot.global_transform.translated_local(Vector3(0, -2.2, 0.6))
+	if not surface_water.is_valid():
+		# Keep the original boulevard response in arenas with permanently wet roads.
+		spray.amount_ratio = drive if pilot.is_on_floor() and pilot.position.y < 4.5 else 0.0
+		return
+
+	spray.amount_ratio = 0.0
+	var wet: float = surface_water.call(spray.global_position)
+	if drive * wet <= 0.0:
+		return
+	# Probe below the exhaust, including during takeoff and landing on a slope.
+	var origin := spray.global_position + Vector3.UP * 2.2
+	var query := PhysicsRayQueryParameters3D.create(origin, origin + Vector3.DOWN * 5.0, 1)
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	if hit.is_empty():
+		return
+	var ground: Vector3 = hit.position
+	spray.global_position = ground + Vector3.UP * 0.2
+	spray.amount_ratio = drive * wet * (1.0 - smoothstep(2.6, 5.0, origin.y - ground.y))
+
+
+func _physics_process(delta: float) -> void:
+	update_spray()
 	var outside := false
 	if raining:
 		var eye := pilot.global_position + Vector3.UP * 0.65

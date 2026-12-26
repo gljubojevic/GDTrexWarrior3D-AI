@@ -2,15 +2,15 @@
 
 ## Resume here
 
-**26 December 2026 · Milestone 26 in progress.** [B / 01 before and after](progress_diary/index.html#skyline) shows the approach signs and twin spires at the north turn. Chase view crops the spire tips. The three views followed the same route as before.
+**26 December 2026 · Milestone 26 in progress.** The [warehouse comparison](progress_diary/index.html#roof-light) covers chipped masonry, narrower shafts of light and wet reflections at B / 01. The cell, drone and exit remain distinct on approach.
 
-**Next step** — Refine chipped masonry, the warm shafts of roof light and their wet pavement reflections at B / 01 toward [Blue hour](art_concept/03_blue_hour.png). Recheck the fork, cell and drone at speed against stage 26. No known blockers.
+**Next step** — Capture the existing Express circuit at speed and give it a recognizable skyline and route landmarks before tackling the eastern ruins. No blockers. Track the close-pass chase camera issue separately.
 
 **Editor note** — If an open scene still shows the old road material or a `cell_metres` error, save work and use **Project → Reload Current Project**.
 
 The [work log](WORKLOG.md) records previous steps and checks. The milestones below are proposed work. Adjust them as playtests and user decisions change the design.
 
-**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–26. Both offline galleries passed desktop and phone checks on 26 December 2026. Add at least two distinct screenshots per new stage.
+**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–26a. Both offline galleries passed desktop and phone checks on 26 December 2026. Add at least two distinct screenshots per new stage.
 
 ## First playable match
 
@@ -194,9 +194,10 @@ Keep the stage 22 blockout available for movement, combat and performance compar
 ### 26. Extend the arena redesign
 
 - [x] Revisit the [B / 01 comparison](progress_diary/index.html#boulevard), break up the northern skyline and add [layered signs](progress_diary/index.html#skyline).
-- [ ] Refine chipped masonry, the shape of the warm roof light and wet reflections toward [Blue hour](art_concept/03_blue_hour.png).
+- [x] Refine [chipped masonry, warm roof light and wet reflections](progress_diary/index.html#roof-light) toward [Blue hour](art_concept/03_blue_hour.png).
 - [ ] Apply the visual standard from B / 01 to the Express circuit and eastern ruins. Give each route a recognizable skyline, landmarks and cover. Use collapsed floors and exposed rebar to frame shortcuts through demolished buildings.
 - [ ] Try a banked Express bend and a sloping section of collapsed roadway in the ruins. Check that the changes in elevation create opportunities to break pursuit and that drones can follow both routes.
+- [ ] Investigate the Sentinel briefly blocking the chase camera during a close pass at B / 01. Reproduce on the X −38 line near Z −12. Both stage 26 and 26a show it.
 - [ ] Fly both circuits in each view. Check jumps, pursuit, target visibility and route recognition at speed. Compare gameplay captures and frame times with the earlier routes.
 - [ ] Check mesh levels of detail, visibility ranges, occlusion and texture memory across the district. Watch for sudden changes in distant silhouettes, reflections and shadows during fast turns.
 

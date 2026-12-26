@@ -16,4 +16,12 @@ float lane_markings(vec2 road) {
 	return paint;
 }
 
+// Water collects under the open roof and runs out across the threshold.
+#define PAVEMENT_FILM
+float pavement_film(vec2 pos, float wet, float wear) {
+	vec2 edge = abs(pos - vec2(-38., -14.));
+	float shed = (1. - smoothstep(13., 20., edge.x)) * (1. - smoothstep(23., 32., edge.y));
+	return max(wet, shed * smoothstep(.18, .63, wear) * .96);
+}
+
 #include "res://arenas/shared/pavement.gdshaderinc"

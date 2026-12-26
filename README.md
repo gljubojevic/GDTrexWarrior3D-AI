@@ -8,7 +8,7 @@ Turn toward the red drone marker. When its brackets turn cyan, hold **F** to fir
 
 During the last half-second before a shot, the Sentinel’s red lens expands and a red warning ring closes around its targeting brackets. Strafe as the drone fires or put a wall between you. Sentinel bolts travel up to 200 m from their launch point. Four hits drain a full shield without recharging. When the Sentinel loses its last shield point, its [armor breaks apart](progress_diary/index.html#finish). The result appears above the action. Press **R** to restart at any time, even while the debris is flying.
 
-The craft reaches 220 km/h, coasts after thrust, drifts through turns, and rebounds from obstacles. Short jumps let you land on raised surfaces. The [Armored Manta](progress_diary/index.html#visuals) now flies through a blue-hour district with wet pavement, neon signs and a floodlit warehouse. Press **V** twice from chase view to try the [3D cockpit](progress_diary/index.html#cabin).
+The craft reaches 220 km/h, coasts after thrust, drifts through turns, and rebounds from obstacles. Short jumps let you land on raised surfaces. The [Armored Manta](progress_diary/index.html#visuals) now flies through a blue-hour district with wet pavement, neon signs and a [warehouse lit through gaps in the roof](progress_diary/index.html#roof-light). Press **V** twice from chase view to try the [3D cockpit](progress_diary/index.html#cabin).
 
 ## Arena folders
 

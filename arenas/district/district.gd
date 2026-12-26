@@ -271,6 +271,18 @@ func warehouse_front() -> void:
 			var scale := rng.randf_range(0.18, 1.1) * (0.35 + spread)
 			box(Vector3(x, spread * rng.randf_range(0, 1.7), z + face * rng.randf_range(0, 3)),
 				Vector3(scale * 1.5, scale, scale), CONCRETE, rng.randf_range(-1, 1))
+		# Broken courses climb the jambs above the clearance of the flight lanes.
+		for side: int in [-1, 1]:
+			var edge := -34 + side * 16
+			for i in 12:
+				var reach := 0.35 + pow(i / 11.0, 2) * 3.8 + 0.25 * sin(i * 7.7 + side)
+				var corner := Vector3(edge - side * reach * 0.5, 6.6 + i * 0.49, z)
+				box(corner, Vector3(reach + 0.42, 0.54, 1.65), CONCRETE, side * 0.09)
+				box(corner + Vector3(-side * reach * 0.45, 0, face * 0.82),
+					Vector3(0.65, 0.52, 0.48), CONCRETE, sin(i * 2.4))
+				if i % 4 == 2:
+					box(corner - Vector3.RIGHT * side * reach * 0.5,
+						Vector3(1.65, 0.06, 0.08), IRON, side * 0.32)
 		# Recessed clerestory panes and a torn fascia frame the breach.
 		truss(-34, 13.7, z + face * 0.56, 8)
 		for i in 21:
@@ -341,17 +353,20 @@ func warehouse_light() -> void:
 	dust.edge_fade = 0.18
 	haze.material = dust
 	add_child(haze)
-	for z in [-31, -15, -3]:
+	# Follow the open seams between the six-metre roof bays.
+	for z: int in [-33, -21, -3]:
 		var shaft := SpotLight3D.new()
 		shaft.position = Vector3(-27, 17.1, z)
 		shaft.light_color = Color("ffb564")
-		shaft.light_energy = 22
-		shaft.light_volumetric_fog_energy = 6.5
+		shaft.light_energy = 48
+		shaft.light_volumetric_fog_energy = 7
 		shaft.spot_range = 34
-		shaft.spot_angle = 10
+		shaft.spot_attenuation = 0.72
+		shaft.spot_angle = 6
 		shaft.spot_angle_attenuation = 0.65
 		add_child(shaft)
-		shaft.look_at_from_position(shaft.position, Vector3(-45, 0, z + 1))
+		var landing_x := -42 if z == -21 else -47
+		shaft.look_at_from_position(shaft.position, Vector3(landing_x, 0, z + 3))
 		box(Vector3(-27, 17.42, z), Vector3(6, 0.08, 0.7), WORKLIGHT)
 	for z in [-34, -18, -2]:
 		pool(Vector3(-48, 6, z), Color("ff9c4a"), 15, 8)

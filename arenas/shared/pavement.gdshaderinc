@@ -15,6 +15,9 @@ void fragment() {
 #else
 	float wet = smoothstep(.44, .56, pools * .7 + wear * .3 + (grit - .5) * .12);
 #endif
+#ifdef PAVEMENT_FILM
+	wet = pavement_film(road, wet, wear);
+#endif
 	vec2 edge = abs(fract(road / vec2(5., 8.)) - .5);
 	float joint = smoothstep(.493, .499, max(edge.x, edge.y));
 	float paint = lane_markings(road);

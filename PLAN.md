@@ -2,15 +2,15 @@
 
 ## Resume here
 
-**26 December 2026 · Milestone 25 in progress.** [Industrial Waterfront](arenas/industrial_waterfront/waterfront.tscn) has [rain impacts, spreading rings and height-sensitive spray](progress_diary/index.html#ripples). The cockpit pass through the roof opening and back under cover passed at 220 km/h. F5 still starts the district.
+**26 December 2026 · Milestone 25 in progress.** [Industrial Waterfront](arenas/industrial_waterfront/waterfront.tscn) has [vent steam and dust in the work lights](progress_diary/index.html#hall-air). Checked the pad, drone, incoming bolt and exit in three views in dry and rainy conditions. Sentinel bolt range now starts at the launch point in every arena. F5 still starts the district.
 
-**Next step** — Add localized steam at Waterfront service vents and drifting dust in interior light shafts. Keep the pad, drone, projectiles and exit visible in all three views. Compare dry and rainy passes and check frame timing before tuning the lighting. No known blockers.
+**Next step** — Tune Waterfront lighting and reflections along the existing 1080p entrance route. Compare the dry threshold, wet approach and covered pad in all views, including target and bolt contrast near the amber lamps. Then evaluate color grading and bloom. No known blockers.
 
 **Editor note** — If an open scene still shows the old road material or a `cell_metres` error, save work and use **Project → Reload Current Project**.
 
 The [work log](WORKLOG.md) records previous steps and checks. The milestones below are proposed work. Adjust them as playtests and user decisions change the design.
 
-**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–25c. Both offline galleries passed desktop and phone checks on 26 December 2026. Add at least two distinct screenshots per new stage.
+**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–25d. Both offline galleries passed desktop and phone checks on 26 December 2026. Add at least two distinct screenshots per new stage.
 
 ## First playable match
 
@@ -185,7 +185,7 @@ Keep the stage 22 blockout available for movement, combat and performance compar
 - [x] Assemble four adjacent Waterfront bays beneath and beyond the entrance crane. Checked repetition in neutral and evening light, crest jump, shield pad recharge, entry clearance and pursuit.
 - [x] Link rain, local exposure and surface wetness. Start with rough dry asphalt. Darken exposed pavement and concrete, reduce roughness unevenly and collect water in low spots. Let surfaces dry gradually after rain stops. Test dry sheltered areas, roof openings and runoff at the entrance.
 - [x] Drive rain impacts, ripples, spray and windshield drops from local conditions. Tie spray to speed, hover height and water on the road.
-- [ ] Place steam at vents and drifting dust in interior light shafts.
+- [x] Place steam at vents and drifting dust in interior light shafts. Checked dry and rainy passes in all three views.
 - [ ] Tune lighting and reflections, then color grading and bloom. Test depth of field on deliberate focus shots and adjustable motion blur at speed. Keep HUD text, drones, projectiles, openings and landing edges readable in all three views.
 - [ ] Compare matched dry, rainy, sheltered and drying runs with stage 22 and the new studies. Record full-speed footage or frame sequences and benchmark the same 1080p route with the effects enabled and disabled. Use 60 fps as the initial performance target.
 - [ ] Review the result against the concept art before extending it across the district. Record unresolved differences in the work log.

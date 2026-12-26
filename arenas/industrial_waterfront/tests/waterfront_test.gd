@@ -181,6 +181,30 @@ func run() -> void:
 	await physics_frame
 	var pilot := duel.craft
 	var display: FlightDisplay = duel.get_node("Instruments").display
+	var air := duel.get_node("District/HallAir")
+	for source in ["Steam230", "Steam186", "Dust192", "Dust160", "Dust128"]:
+		var particles: GPUParticles3D = air.get_node(source)
+		check(particles.emitting and particles.draw_pass_1 != null, "Active particles " + source)
+		check(absf(particles.position.x) >= 36, "Keep center lane clear " + source)
+	# Both endpoints are more than 200 m from the world origin.
+	pilot.position = Vector3(-32, 2.4, 250)
+	duel.drone.position = Vector3(-32, 4.05, 214)
+	await physics_frame
+	duel.launch_bolt()
+	for i in 12:
+		await physics_frame
+	check(duel.bolts.size() == 1, "Incoming bolt survives outside the central district")
+	for i in 40:
+		await physics_frame
+	check(duel.shields == 75 and duel.bolts.is_empty(), "Bolt hits at the hall entrance")
+	reset()
+	duel.drone.position = Vector3(0, 4.05, 100)
+	duel.launch_bolt()
+	duel.step_bolts(4.0)
+	check(duel.bolts.size() == 1, "Bolt still in flight after 192 m")
+	duel.step_bolts(0.25)
+	check(duel.bolts.is_empty() and duel.shields == 100, "Miss expires at 200 m")
+	reset()
 	await check_weather()
 	check(pilot.position.z == 460 and duel.pad.radius == 7, "Spawn and pad")
 	check(duel.drone.cell(pilot.position) == Vector2i(0, 115), "Grid scale")

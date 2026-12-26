@@ -12,6 +12,12 @@ The [rain sequence](../../progress_diary/index.html#ripples) shows the wet dip, 
 
 Spray depends on speed and the water beneath the exhaust. A downward ray measures clearance above the local surface, including slopes. Spray fades between 2.6 and 5 m and returns on descent. Rain on the windshield follows the existing overhead shelter check. Fly through the center in cockpit view to see the drops appear under the opening and clear beneath the next roof panel.
 
+## Hall atmosphere
+
+The [hall inspection and combat passes](../../progress_diary/index.html#hall-air) show steam at the first two bays and dust under three work lights. The [local effect setup](hall_air.gd) places vents at Z = 230 and 186 m. The [particle shader](mist.gdshader) uses the bay grain texture for moving steam and small warm flecks for dust. The [light shafts](shaft.gdshader) use translucent cones under the lamps at Z = 192, 160 and 128 m. Global volumetric fog stays off.
+
+The [route test](tests/waterfront_test.gd) checks that the emitters sit outside the center lane and that a Sentinel bolt can hit the craft at the south entrance, more than 200 m from the world origin.
+
 ## South approach
 
 The [rolling road](approach_road.gd) drops 3 m in front of the hall, rises to 1.65 m and levels out before the entrance. The quay drops 4 m. Negative ALT readings show how far the craft is below the starting street. The last 160 m at the south boundary stay flat across the full width of the apron.

@@ -15,6 +15,7 @@ const Cell = preload("res://combat/power_cell.gd")
 const Impact = preload("res://combat/pulse_impact.gd")
 const BURST := preload("res://combat/sentinel_burst.tscn")
 const PULSE := Color(0.1, 3.0, 4.0)
+const BOLT_RANGE := 200.0
 const BOLT := Color(5.0, 0.18, 0.04)
 
 @export var player_shield := 100
@@ -194,6 +195,7 @@ func pulse() -> void:
 func launch_bolt() -> void:
 	var bolt := light_mesh(BOLT, Vector3(0.65, 0.65, 2.4))
 	bolt.position = drone.position
+	bolt.set_meta("launch_position", bolt.position)
 	if drone.position.is_equal_approx(craft.position):
 		bolt.queue_free()
 		damage(true, bolt_damage)
@@ -206,11 +208,14 @@ func launch_bolt() -> void:
 func step_bolts(delta: float) -> void:
 	for i in range(bolts.size() - 1, -1, -1):
 		var bolt := bolts[i]
-		var end := bolt.position - bolt.basis.z * bolt_speed * delta
+		var launch: Vector3 = bolt.get_meta("launch_position")
+		var remaining := BOLT_RANGE - bolt.position.distance_to(launch)
+		var travel := minf(remaining, bolt_speed * delta)
+		var end := bolt.position - bolt.basis.z * travel
 		var ray := PhysicsRayQueryParameters3D.create(bolt.position, end, 5)
 		ray.hit_from_inside = true
 		var hit := get_world_3d().direct_space_state.intersect_ray(ray)
-		if hit.is_empty() and end.length() < 200:
+		if hit.is_empty() and travel < remaining:
 			bolt.position = end
 			continue
 		bolts.remove_at(i)

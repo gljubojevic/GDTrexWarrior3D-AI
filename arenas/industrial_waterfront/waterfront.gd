@@ -135,6 +135,9 @@ func crane_hall() -> void:
 		pool(Vector3(side * 29, 29, BAY_Z + 13), Color("ffce93"), 42, 4.5)
 	pool(Vector3(0, 18, BAY_Z), Color("ffac60"), 60, 6)
 	far_crane(-220)
+	var air := preload("res://arenas/industrial_waterfront/hall_air.gd").new()
+	air.name = "HallAir"
+	add_child(air)
 
 
 func far_crane(z: int) -> void:

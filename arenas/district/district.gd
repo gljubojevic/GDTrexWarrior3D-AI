@@ -26,6 +26,7 @@ func draw_map(canvas: Control, origin: Vector2) -> void:
 
 func _ready() -> void:
 	prepare_grain()
+	blue_hour()
 	var road := Road.new()
 	add_child(road)
 	road.build(self, HALF, surface_material(preload("res://arenas/district/pavement.gdshader")))
@@ -58,6 +59,44 @@ func _ready() -> void:
 	breach()
 	skyline()
 	build_batches()
+
+
+func blue_hour() -> void:
+	var sky := get_node_or_null("../Daylight") as WorldEnvironment
+	if not sky:
+		return
+	var env := sky.environment.duplicate(true) as Environment
+	sky.environment = env
+	env.ambient_light_energy = 0.22
+	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.tonemap_exposure = 0.89
+	env.ssr_max_steps = 84
+	env.glow_intensity = 0.28
+	env.fog_light_color = Color("476183")
+	env.fog_density = 0.004
+	env.volumetric_fog_density = 0.002
+	env.adjustment_enabled = true
+	env.adjustment_contrast = 1.12
+	env.adjustment_saturation = 0.84
+	env.ssao_enabled = true
+	env.ssao_radius = 1.65
+	env.ssao_intensity = 2.4
+	$"../Sun".light_energy = 0.72
+	# A narrow row of maintenance spots grazes the wet approach.
+	for z in [8, 24, 41]:
+		var lamp := SpotLight3D.new()
+		lamp.light_color = Color("ffbc7d")
+		lamp.light_energy = 34
+		lamp.spot_range = 30
+		lamp.spot_angle = 27
+		lamp.light_volumetric_fog_energy = 1.6
+		add_child(lamp)
+		lamp.look_at_from_position(Vector3(-48, 15, z), Vector3(-38, 0, z + 4))
+	for z in [-32, -14, 1]:
+		pool(Vector3(-36, 6, z), Color("ffb260"), 19, 12)
+	# Cool light under the upper crossing catches the Manta’s bevels.
+	pool(Vector3(-40, 8, 52), Color("b4d6ff"), 15, 9)
+	pool(Vector3(-37, 7, 29), Color("feae65"), 17, 7)
 
 
 func freight_loop() -> void:
@@ -436,6 +475,13 @@ func warehouse_front() -> void:
 func gantry() -> void:
 	# Open web roof frames, side galleries and the overhead crane.
 	for z in range(-36, 4, 6):
+		for x in [-59.6, -16.4]:
+			for y in [4.1, 10.4, 12.4]:
+				for i in 6:
+					var window := Vector3(x, y, z - 2.5 + i)
+					box(window, Vector3(0.18, 1.72, 0.89), OXIDE)
+					box(window, Vector3(0.21, 1.54, 0.78), Color("906045") if (z + i) % 4 else DARK)
+					box(window, Vector3(0.23, 0.055, 0.9), IRON)
 		truss(-38, 15.8, z, 11)
 		for side in [-1, 1]:
 			var x: float = -38 + side * 20.5
@@ -469,7 +515,7 @@ func warehouse_light() -> void:
 	haze.size = Vector3(44, 18, 44)
 	haze.position = Vector3(-38, 9, -18)
 	var dust := FogMaterial.new()
-	dust.density = 0.012
+	dust.density = 0.014
 	dust.edge_fade = 0.18
 	haze.material = dust
 	add_child(haze)
@@ -478,11 +524,11 @@ func warehouse_light() -> void:
 		var shaft := SpotLight3D.new()
 		shaft.position = Vector3(-27, 17.1, z)
 		shaft.light_color = Color("ffb564")
-		shaft.light_energy = 48
-		shaft.light_volumetric_fog_energy = 7
+		shaft.light_energy = 72
+		shaft.light_volumetric_fog_energy = 3.2
 		shaft.spot_range = 34
 		shaft.spot_attenuation = 0.72
-		shaft.spot_angle = 6
+		shaft.spot_angle = 7
 		shaft.spot_angle_attenuation = 0.65
 		add_child(shaft)
 		var landing_x := -42 if z == -21 else -47
@@ -494,6 +540,19 @@ func warehouse_light() -> void:
 
 
 func boulevard() -> void:
+	# Flush catch basins, maintenance hatches and conduits along the landing deck.
+	for side in [-1, 1]:
+		var x: float = -38.0 + side * 4.65
+		for i in 12:
+			var z := 9 + i * 4
+			box(Vector3(x, 0.009, z), Vector3(0.34, 0.012, 3.92), IRON)
+			for j in 17:
+				box(Vector3(x, 0.018, z - 1.76 + j * 0.22), Vector3(0.32, 0.014, 0.04), STEEL)
+	for i in range(14, 35, 3):
+		box(Vector3(-42.99, 1.15, i), Vector3(.06, 1.9, 2.92), IRON)
+		for y in range(5):
+			box(Vector3(-42.93, 1 + y * .14, i), Vector3(.08, .045, 2.1), STEEL)
+		box(Vector3(-42.94, 2.19, i), Vector3(.08, .06, 1.35), WORKLIGHT)
 	# Mount the displays above the pipes, clear of the B / 01 lettering.
 	for z: float in [16, 32]:
 		box(Vector3(-59, 11.9, z), Vector3(0.5, 5.6, 14), IRON)

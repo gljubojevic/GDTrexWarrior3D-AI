@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode world_vertex_coords;
 uniform sampler2D grain : repeat_enable, filter_linear_mipmap;
+#include "res://arenas/shared/materials/mineral.gdshaderinc"
 varying vec3 world;
 varying vec3 axis;
 
@@ -21,5 +22,11 @@ void fragment() {
 	ALBEDO = mix(vec3(.038,.054,.072), vec3(.24,.25,.24),plate)
 		* (.58 + salt*.62) * (1.-.72*seam);
 	METALLIC = mix(.76,.12,paint);
-	ROUGHNESS = .25 + salt*.36;
+	vec2 tile = plane * 0.106;
+	vec3 wear = masonry(tile);
+	float rivet = 1. - smoothstep(.009,.02,length((panel-.44)*vec2(2.,1.)));
+	ALBEDO *= (0.25 + 4.3 * wear) * (1.-.7*rivet);
+	ROUGHNESS = .23 + salt*.22 + .15 * texture(mineral_arm,tile).g;
+	NORMAL_MAP = texture(mineral_normal,tile).rgb;
+	NORMAL_MAP_DEPTH = .38;
 }

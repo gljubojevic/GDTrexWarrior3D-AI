@@ -14,6 +14,7 @@ nav{gap:24px}
 header,footer,small,.controls,button{font:600 13px/1.6 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em}
 a{color:inherit;text-decoration:none}
 a:hover,small,button:hover{color:var(--cyan)}
+section small{overflow-wrap:anywhere}
 h1,h2{line-height:1.04;letter-spacing:-.05em;margin:12px 0}
 h1{font-size:clamp(48px,7vw,100px)}
 h2{font-size:clamp(32px,4vw,60px)}
@@ -44,7 +45,7 @@ button{color:white;background:#18222e;cursor:pointer;border:1px solid #465365;pa
 </head>
 <body>
 <header id="top">GDTrexWarrior3D-AI
-<nav><a href="#concepts">00 Concepts</a><a href="#flight">01 Flight</a><a href="#duel">02 Duel</a><a href="#tactics">03 Tactics</a><a href="#visuals">04 Blue hour</a><a href="#express">05 Express</a><a href="#sentinel">06 Sentinel</a><a href="#cockpit">07 Cockpit</a><a href="#impacts">08 Impacts</a><a href="#holograms">09 Head-up display</a><a href="#forward">10 Forward seat</a><a href="#cabin">11 Cabin</a><a href="#dials">12 Dials</a><a href="#projection">13 Manta</a><a href="#flash">14 Hit flash</a><a href="#finish">15 Round finish</a><a href="#flipbook">16 Fire &amp; smoke</a><a href="#plume">17 Larger burst</a><a href="#shared-hud">18 Shared HUD</a><a href="#chase-close">19 Close chase</a><a href="#low-chase">20 Low chase</a><a href="#shield-dial">21 Shield dial</a><a href="#boulevard">22 Boulevard</a><a href="#terminal">23 Terminal</a><a href="#waterfront">23b Waterfront</a><a href="#waterfront-flight">24 First flight</a><a href="#crane-bay">24b Crane bay</a><a href="#overhead-crane">24c Roof truss</a><a href="#curb">24d Curb</a><a href="#bay-finishes">24e Welds and lamps</a><a href="#pbr">24f Materials</a><a href="#emission">24g Signs</a><a href="#approach">25 Approach</a><a href="#bay-row">25a Bays</a><a href="#wetness">25b Wetness</a><a href="#ripples">25c Ripples</a><a href="#hall-air">25d Hall air</a><a href="#hall-lighting">25e Lighting</a><a href="#focus">25f Focus</a><a href="#weather-run">25g Weather run</a><a href="#skyline">26 Skyline</a><a href="#roof-light">26a Roof light</a><a href="#express-gates">26b Express</a><a href="#fallen-floors">26c Ruins</a><a href="#depot-turn">26d Depot turn</a><a href="#banked-turn">26e Bank</a><a href="#collapsed-road">26f Road dip</a><a href="#close-pass">26g Close pass</a><a href="#circuit-run">26h Laps</a><a href="#visibility">26i Visibility</a><a href="#radar">27 Radar</a><a href="#radar-size">27a Radar size</a><a href="#radar-blur">27b Sharp radar</a><a href="#sentinel-shield">28 Sentinel shield</a><a href="#shield-size">28a Larger bar</a><a href="#shield-crossing">28b Crossing</a><a href="#clear-loop">29 Clear skies</a><a href="#clear-duel">29a Daylight duel</a><a href="#freight-light">29b Freight hall</a><a href="#title-studies">30 Title studies</a><a href="#service-bay">31 Service bay</a><a href="#defeat">32 Defeat</a><a href="#game-over">33 Game over</a><a href="#turntable">34 Rotating Manta</a><a href="#bay-camera">35 Bay camera</a><a href="#standalone-bay">36 Standalone bay</a></nav>
+<nav><a href="#concepts">00 Concepts</a><a href="#flight">01 Flight</a><a href="#duel">02 Duel</a><a href="#tactics">03 Tactics</a><a href="#visuals">04 Blue hour</a><a href="#express">05 Express</a><a href="#sentinel">06 Sentinel</a><a href="#cockpit">07 Cockpit</a><a href="#impacts">08 Impacts</a><a href="#holograms">09 Head-up display</a><a href="#forward">10 Forward seat</a><a href="#cabin">11 Cabin</a><a href="#dials">12 Dials</a><a href="#projection">13 Manta</a><a href="#flash">14 Hit flash</a><a href="#finish">15 Round finish</a><a href="#flipbook">16 Fire &amp; smoke</a><a href="#plume">17 Larger burst</a><a href="#shared-hud">18 Shared HUD</a><a href="#chase-close">19 Close chase</a><a href="#low-chase">20 Low chase</a><a href="#shield-dial">21 Shield dial</a><a href="#boulevard">22 Boulevard</a><a href="#terminal">23 Terminal</a><a href="#waterfront">23b Waterfront</a><a href="#waterfront-flight">24 First flight</a><a href="#crane-bay">24b Crane bay</a><a href="#overhead-crane">24c Roof truss</a><a href="#curb">24d Curb</a><a href="#bay-finishes">24e Welds and lamps</a><a href="#pbr">24f Materials</a><a href="#emission">24g Signs</a><a href="#approach">25 Approach</a><a href="#bay-row">25a Bays</a><a href="#wetness">25b Wetness</a><a href="#ripples">25c Ripples</a><a href="#hall-air">25d Hall air</a><a href="#hall-lighting">25e Lighting</a><a href="#focus">25f Focus</a><a href="#weather-run">25g Weather run</a><a href="#skyline">26 Skyline</a><a href="#roof-light">26a Roof light</a><a href="#express-gates">26b Express</a><a href="#fallen-floors">26c Ruins</a><a href="#depot-turn">26d Depot turn</a><a href="#banked-turn">26e Bank</a><a href="#collapsed-road">26f Road dip</a><a href="#close-pass">26g Close pass</a><a href="#circuit-run">26h Laps</a><a href="#visibility">26i Visibility</a><a href="#radar">27 Radar</a><a href="#radar-size">27a Radar size</a><a href="#radar-blur">27b Sharp radar</a><a href="#sentinel-shield">28 Sentinel shield</a><a href="#shield-size">28a Larger bar</a><a href="#shield-crossing">28b Crossing</a><a href="#clear-loop">29 Clear skies</a><a href="#clear-duel">29a Daylight duel</a><a href="#freight-light">29b Freight hall</a><a href="#title-studies">30 Title studies</a><a href="#service-bay">31 Service bay</a><a href="#defeat">32 Defeat</a><a href="#game-over">33 Game over</a><a href="#turntable">34 Rotating Manta</a><a href="#bay-camera">35 Bay camera</a><a href="#standalone-bay">36 Standalone bay</a><a href="#blue_hour">37 B / 01</a><a href="#terminal_sunset">38 Terminal</a><a href="#dock_light">39 Waterfront</a><a href="#freight_noon">40 Clear skies</a></nav>
 </header>
 <main>
 <div class="intro">
@@ -1345,6 +1346,71 @@ button{color:white;background:#18222e;cursor:pointer;border:1px solid #465365;pa
 <figcaption><b>Opening view.</b> The standalone camera preserves the space reserved for the menu.</figcaption></figure>
 <figure><a href="36_standalone/profile.png"><img src="36_standalone/profile.png" loading="lazy" alt="Side view of the hovering Manta above the wet circular deck without any interface."></a>
 <figcaption><b>Side view.</b> The capture script advances the bay animation by 20 seconds to show the ship in profile.</figcaption></figure>
+</div>
+</section>
+<section id="blue_hour">
+<small>37 &nbsp; / &nbsp; 27 Dec 2026 · arenas/district/duel.tscn · Godot 4.8 Forward+ · 1920 × 1080</small>
+<h2>Light on the warehouse approach</h2>
+<p><a href="arena_comparison.html">Compare all four arenas with the concept art</a> and slide between matching camera views.</p>
+<p>Compared with <a href="../art_concept/03_blue_hour.png">study 03</a>. The first lighting pass obscured the exit. Narrower shafts keep the Sentinel visible while wet asphalt breaks up the reflected signs. The straight approach remains wider and more orderly than the ruined street in the painting. These scripted views hold the duel at the same camera positions in both builds.</p>
+<div class="grid">
+<figure><a href="37_blue_hour/0_before.png"><img src="37_blue_hour/0_before.png" loading="lazy" alt="Before the update. The Manta approaches B / 01 between a striped platform and a shield pickup."></a>
+<figcaption><b>Before · B / 01.</b> The road reads as patches of grey under the dark ship.</figcaption></figure>
+<figure><a href="37_blue_hour/0_after.png"><img src="37_blue_hour/0_after.png" loading="lazy" alt="After the update. The Manta approaches B / 01 between a striped platform and a shield pickup."></a>
+<figcaption><b>After · B / 01.</b> Broken cyan and magenta reflections show the water film. Engine vanes catch the sky.</figcaption></figure>
+<figure><a href="37_blue_hour/1_before.png"><img src="37_blue_hour/1_before.png" loading="lazy" alt="Before the update. A chase view towards the Sentinel in the breached warehouse."></a>
+<figcaption><b>Before · B / 01.</b> The entrance and street have similar brightness.</figcaption></figure>
+<figure><a href="37_blue_hour/1_after.png"><img src="37_blue_hour/1_after.png" loading="lazy" alt="After the update. A chase view towards the Sentinel in the breached warehouse."></a>
+<figcaption><b>After · B / 01.</b> The amber interior stands out against the cool road and the roof shadow.</figcaption></figure>
+</div>
+</section>
+<section id="terminal_sunset">
+<small>38 &nbsp; / &nbsp; 27 Dec 2026 · arenas/terminal/terminal.tscn · Godot 4.8 Forward+ · 1920 × 1080</small>
+<h2>Low sun on the freight apron</h2>
+<p>Compared with <a href="../art_concept/16_leviathan.png">study 16</a>. A cloudy sunset and a dry apron bring back the warm horizon and long light in the painting. The chase camera remains much lower than the concept’s elevated viewpoint. The last pass softened glare on the Sentinel’s approach. These scripted views hold the duel at the same camera positions in both builds.</p>
+<div class="grid">
+<figure><a href="38_terminal_sunset/0_before.png"><img src="38_terminal_sunset/0_before.png" loading="lazy" alt="Before the update. The Manta faces the runway between the moored freighter and assembly hall."></a>
+<figcaption><b>Before · Terminal.</b> Dark patches of water dominate the runway.</figcaption></figure>
+<figure><a href="38_terminal_sunset/0_after.png"><img src="38_terminal_sunset/0_after.png" loading="lazy" alt="After the update. The Manta faces the runway between the moored freighter and assembly hall."></a>
+<figcaption><b>After · Terminal.</b> Slab joints, wheel marks and grazing sunlight make the runway depth easier to judge.</figcaption></figure>
+<figure><a href="38_terminal_sunset/3_before.png"><img src="38_terminal_sunset/3_before.png" loading="lazy" alt="Before the update. Cockpit view with the freighter on the left and a drone ahead."></a>
+<figcaption><b>Before · Terminal.</b> The skyline meets a smooth band of colour.</figcaption></figure>
+<figure><a href="38_terminal_sunset/3_after.png"><img src="38_terminal_sunset/3_after.png" loading="lazy" alt="After the update. Cockpit view with the freighter on the left and a drone ahead."></a>
+<figcaption><b>After · Terminal.</b> The low sun picks out the hull ribs and the dock lights separate the engine housings.</figcaption></figure>
+</div>
+</section>
+<section id="dock_light">
+<small>39 &nbsp; / &nbsp; 27 Dec 2026 · arenas/industrial_waterfront/waterfront.tscn · Godot 4.8 Forward+ · 1920 × 1080</small>
+<h2>Warm light under a cool sky</h2>
+<p>Compared with <a href="../art_concept/17_waterfront_dry.png">study 17</a>. Studies 17–19 show a darker sky and more machinery than the original hall. The new roof rises above the gate, with light on the steelwork and a cooler shadow line below. The first pass washed out the far opening, so the final pass reduces scattering. These scripted views hold the duel at the same camera positions in both builds.</p>
+<div class="grid">
+<figure><a href="39_dock_light/0_before.png"><img src="39_dock_light/0_before.png" loading="lazy" alt="Before the update. View from the exposed Waterfront apron toward the crane hall."></a>
+<figcaption><b>Before · Waterfront.</b> The outer walls merge into a single rectangle.</figcaption></figure>
+<figure><a href="39_dock_light/0_after.png"><img src="39_dock_light/0_after.png" loading="lazy" alt="After the update. View from the exposed Waterfront apron toward the crane hall."></a>
+<figcaption><b>After · Waterfront.</b> The roof monitors and illuminated piers outline the entrance.</figcaption></figure>
+<figure><a href="39_dock_light/2_before.png"><img src="39_dock_light/2_before.png" loading="lazy" alt="Before the update. First-person view looking through the industrial hall."></a>
+<figcaption><b>Before · Waterfront.</b> The right wall disappears into shadow.</figcaption></figure>
+<figure><a href="39_dock_light/2_after.png"><img src="39_dock_light/2_after.png" loading="lazy" alt="After the update. First-person view looking through the industrial hall."></a>
+<figcaption><b>After · Waterfront.</b> Upper windows, side platforms and angled work lights give the hall more depth.</figcaption></figure>
+<figure><a href="39_dock_light/rain.png"><img src="39_dock_light/rain.png" loading="lazy" alt="Amber windows reflected in the dark wet approach through rain."></a>
+<figcaption><b>Rain · Revised build.</b> At full wetness the overcast sky softens glare. Compare the dry starting view above.</figcaption></figure>
+<figure><a href="39_dock_light/crest.png"><img src="39_dock_light/crest.png" loading="lazy" alt="The Sentinel seen against wet lane markings at the crane hall entrance."></a>
+<figcaption><b>Rain · Crest approach.</b> The road carries amber light toward the Manta while the blue threshold lights remain visible.</figcaption></figure>
+</div>
+</section>
+<section id="freight_noon">
+<small>40 &nbsp; / &nbsp; 27 Dec 2026 · arenas/clear_skies/duel.tscn · Godot 4.8 Forward+ · 1920 × 1080</small>
+<h2>Hard shadows on the descent</h2>
+<p>Compared with <a href="../art_concept/04_clear_skies.png">study 04</a>. The painting balances pale, sunlit road dust against deep shade in the breach. A cloud panorama, sharper shadows and dirt at the edge of the road bring that contrast to the playable circuit. The symmetrical freight portal remains much more intact than the painted ruin. These scripted views hold the duel at the same camera positions in both builds.</p>
+<div class="grid">
+<figure><a href="40_freight_noon/0_before.png"><img src="40_freight_noon/0_before.png" loading="lazy" alt="Before the update. Looking downhill from the top of the freight circuit."></a>
+<figcaption><b>Before · Clear skies.</b> The skyline and road blend into nearly the same pale value.</figcaption></figure>
+<figure><a href="40_freight_noon/0_after.png"><img src="40_freight_noon/0_after.png" loading="lazy" alt="After the update. Looking downhill from the top of the freight circuit."></a>
+<figcaption><b>After · Clear skies.</b> Dark glass sits behind weathered retaining walls and the Manta casts a distinct shadow.</figcaption></figure>
+<figure><a href="40_freight_noon/2_before.png"><img src="40_freight_noon/2_before.png" loading="lazy" alt="Before the update. First-person view under the freight hall roof."></a>
+<figcaption><b>Before · Clear skies.</b> The shutters have an even blue fill.</figcaption></figure>
+<figure><a href="40_freight_noon/2_after.png"><img src="40_freight_noon/2_after.png" loading="lazy" alt="After the update. First-person view under the freight hall roof."></a>
+<figcaption><b>After · Clear skies.</b> Roof slots light the worn road and the exit remains visible through the dust.</figcaption></figure>
 </div>
 </section>
 </main>

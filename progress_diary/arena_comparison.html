@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arena lighting studies · GDTrexWarrior3D-AI</title>
+<style>
+*{box-sizing:border-box}
+body{background:#080e17;color:#edf6ff;font:16px/1.5 system-ui;margin:auto;max-width:1800px;padding:3vw}
+header,nav,.controls{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+header{justify-content:space-between}
+small,figcaption{font:600 .8rem/2 monospace;letter-spacing:.08em;text-transform:uppercase;color:#ffbe87}
+h1{font-size:clamp(2rem,4vw,4rem);line-height:1.1;margin:.5em 0}
+a{color:#76f6ea;text-underline-offset:.2em}
+button{color:inherit;background:#111e2c;border:1px solid #354657;padding:.6em .9em;font:inherit;border-radius:.3em;cursor:pointer}
+button[aria-pressed=true]{background:#76f6ea;color:#080e17}
+button:hover{border-color:#76f6ea}
+main{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:1.5rem}
+figure{margin:0;min-width:0}
+img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#03070b}
+#frame{position:relative;overflow:hidden}
+#before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#frame::after{content:"";position:absolute;top:0;bottom:0;left:var(--split);width:2px;background:#76f6ea}
+input{flex:1;min-width:4rem;accent-color:#76f6ea;cursor:ew-resize}
+.controls{margin-top:.7rem}
+p{max-width:78ch;color:#c1d3e2;font-size:1.1rem}
+@media(max-width:850px){main{grid-template-columns:1fr}nav{display:grid;grid-template-columns:1fr 1fr}button{padding:.5em;font-size:.92rem}body{padding:1rem}}
+</style>
+</head>
+<body>
+<header><small>Stages 37–40 / 27 Dec 2026</small><a id="diary">Open diary entry ↗</a></header>
+<h1>Arena lighting studies</h1>
+<nav aria-label="Arena"></nav>
+<main>
+<figure>
+<figcaption>Concept art</figcaption>
+<a id="study"><img id="concept" alt=""></a>
+<div class="controls" id="views" role="group" aria-label="Camera position"></div>
+</figure>
+<figure>
+<figcaption>Godot 4.8 / matched camera</figcaption>
+<div id="frame"><img id="after" alt=""><img id="before" alt=""></div>
+<div class="controls">
+<button id="old">Before</button>
+<input type="range" min="0" max="100" value="100" aria-label="Percentage of revised frame">
+<button id="new">After</button>
+</div>
+</figure>
+</main>
+<p aria-live="polite"></p>
+Full resolution · <a id="original">Before</a> / <a id="revised">After</a>
+<script>
+const arenas = [
+ ['B / 01 District','37_blue_hour',[[0,'Approach','03_blue_hour'],[1,'Warehouse','02_pursuit']],
+ 'Broken reflections carry the pink and blue signs down the road. Warm light draws the eye into the warehouse without washing out its exit. The straight, dry-weather approach still feels calmer than the rain and scattered debris in the pursuit study.'],
+ ['Terminal','38_terminal_sunset',[[0,'Apron','16_leviathan'],[3,'Cockpit','16_leviathan']],
+ 'Low sunlight catches the worn apron and leaves the freighter in silhouette. The flight camera sits much lower than the painting’s viewpoint, so open pavement fills more of the frame and the cranes have less presence.'],
+ ['Industrial Waterfront','39_dock_light',[[0,'Quayside','17_waterfront_dry'],[2,'Crane hall','19_crane_hall']],
+ 'Warm roof lights separate the trusses from the cool harbour sky. Softer haze keeps the route visible through the hall. The repeated bays and clear foreground still look more orderly than the working docks in the studies.'],
+ ['Clear skies','40_freight_noon',[[0,'Descent','04_clear_skies'],[2,'Interior','04_clear_skies']],
+ 'The ship casts a sharp shadow over flecked asphalt. Inside, bands of sunlight cross the floor and pick out the exit. The regular concrete opening lacks the jagged silhouette and loose rubble of the painted breach.']
+]
+const find = selector => document.querySelector(selector)
+function choices(container, labels, select) {
+ container.replaceChildren()
+ labels.forEach((label,i)=>{
+  const button=document.createElement('button')
+  button.textContent=label
+  button.onclick=()=>{
+   for(const item of container.children) item.setAttribute('aria-pressed',item===button)
+   select(i)
+  }
+  container.append(button)
+ })
+ container.firstChild.click()
+}
+const slider=find('input')
+function split(value){
+ slider.value=value
+ find('#frame').style.setProperty('--split',(100-value)+'%')
+}
+slider.oninput=()=>split(slider.value)
+find('#old').onclick=()=>split(0)
+find('#new').onclick=()=>split(100)
+split(100)
+choices(find('nav'), arenas.map(a=>a[0]), index=>{
+ const [name,folder,views,note]=arenas[index]
+ find('#diary').href='index.html#'+folder.slice(3)
+ find('p').textContent=note
+ choices(find('#views'),views.map(v=>v[1]),i=>{
+  const [pose,label,study]=views[i]
+  find('#concept').alt=name+' concept study '+study.slice(0,2)
+  find('#concept').src=find('#study').href='../art_concept/'+study+'.png'
+  for(const [stage,link] of [['before','original'],['after','revised']]){
+   const img=find('#'+stage)
+   img.alt=name+' / '+label+' '+stage+' lighting changes'
+   img.src=find('#'+link).href=folder+'/'+pose+'_'+stage+'.png'
+  }
+ })
+})
+</script>
+</body>
+</html>

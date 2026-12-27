@@ -2,15 +2,15 @@
 
 ## Resume here
 
-**27 December 2026 · Milestone 36 complete.** Open [service_bay.tscn](ui/title/service_bay.tscn) with F6 for the [standalone bay](progress_diary/index.html#standalone-bay). F5 opens [title.tscn](ui/title/title.tscn), which instances the same bay beneath the menu.
+**27 December 2026 · Milestones 37–40 complete.** Review [the four arena comparisons](progress_diary/arena_comparison.html) or open the [service bay](ui/title/service_bay.tscn) with F6. F5 opens [the menu](ui/title/title.tscn).
 
-**Next step** — All numbered milestones through 36 are complete. Proposed follow-up is to compare the rendered bay on a second GPU, especially reflections, fog and bright turbine detail. No known blockers.
+**Next proposed check** — Isolate the Waterfront particle shader warning at scripted capture shutdown. Recheck lighting on another GPU before tuning the port foreground and skyline density. No jobs pending.
 
 **Editor note** — If an open scene still shows the old road material or a `cell_metres` error, save work and use **Project → Reload Current Project**.
 
 The [work log](WORKLOG.md) records previous steps and checks. The milestones below are proposed work. Adjust them as playtests and user decisions change the design.
 
-**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–36. Both offline galleries passed desktop and phone checks on 27 December 2026. Add at least two distinct screenshots per new stage.
+**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–40. Both offline galleries passed desktop and phone checks on 27 December 2026. Add at least two distinct screenshots per new stage.
 
 ## First playable match
 
@@ -263,3 +263,11 @@ Keep the stage 22 blockout available for movement, combat and performance compar
 ### 36. Standalone service bay
 
 - [x] Extract the Manta, camera and service bay script into a reusable scene. Verify the standalone preview and the title screen with its menu.
+
+### 37–40. Arena lighting and materials
+
+- [x] 37. Compare B / 01 District with the blue hour and pursuit studies. Balance reflections and warehouse contrast.
+- [x] 38. Compare Terminal with the Leviathan study. Align sunlight, sky and apron highlights.
+- [x] 39. Check the Waterfront approach, hall and rain against studies 17–19.
+- [x] 40. Compare Clear skies with study 04. Check shadows and the transition indoors.
+- [x] Record matched gameplay views and route timings. Verify the offline comparison and diary on desktop and phone layouts.

@@ -17,15 +17,28 @@ func _ready() -> void:
 	prepare_grain()
 	var sky: WorldEnvironment = $"../Daylight"
 	sky.environment = sky.environment.duplicate(true)
-	var dusk := sky.environment.sky.sky_material as ProceduralSkyMaterial
-	dusk.sky_top_color = Color("1b3866")
-	dusk.sky_horizon_color = Color("ffc19c")
-	dusk.sky_curve = 0.065
-	sky.environment.fog_sky_affect = 0.1
-	sky.environment.fog_light_color = Color("3c547b")
-	sky.environment.ambient_light_energy = 0.85
-	sky.environment.fog_density = 0.00087
-	sky.environment.volumetric_fog_enabled = false
+	var env := sky.environment
+	var sunset := ShaderMaterial.new()
+	sunset.shader = preload("res://arenas/terminal/sunset.gdshader")
+	sunset.set_shader_parameter("clouds", preload("res://arenas/terminal/wasteland_clouds_puresky_2k.hdr"))
+	env.sky.sky_material = sunset
+	env.fog_sky_affect = 0.06
+	env.fog_light_color = Color("a49b9c")
+	env.ambient_light_energy = 0.85
+	env.fog_density = 0.00078
+	env.volumetric_fog_enabled = true
+	env.volumetric_fog_length = 220
+	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.tonemap_exposure = 0.78
+	env.ssao_enabled = true
+	env.ssao_radius = 2.4
+	env.ssao_intensity = 2.3
+	var sun: DirectionalLight3D = $"../Sun"
+	sun.rotation_degrees = Vector3(-8, 173, 0)
+	sun.light_color = Color("ffbe80")
+	sun.light_energy = 2.45
+	sunset.set_shader_parameter("sun_direction", sun.basis.z)
+	sun.directional_shadow_max_distance = 390
 	block(Vector3(0, -0.5, 0), Vector3(EXTENT.x * 2, 1, EXTENT.y * 2), ROAD)
 	for side in [-1, 1]:
 		block(Vector3((EXTENT.x + 1) * side, 4, 0), Vector3(2, 8, EXTENT.y * 2), CONCRETE)
@@ -41,9 +54,45 @@ func _ready() -> void:
 			support(x, z, 44, 45, 15)
 	# Keep the approach clear on the centerline and under the moored freighter.
 	freighter()
+	apron()
 	assembly_hall()
 	port_edge()
 	build_batches()
+
+
+func apron() -> void:
+	# Lamps below the keels cut through a shallow volume of suspended dust.
+	var haze := FogVolume.new()
+	haze.size = Vector3(172, 43, 456)
+	haze.position = Vector3(-139, 18, 0)
+	var mist := FogMaterial.new()
+	mist.density = 0.009
+	mist.edge_fade = 0.36
+	haze.material = mist
+	add_child(haze)
+	for z in [-153, -16, 144, 191]:
+		var spot := SpotLight3D.new()
+		spot.light_color = Color("ffbe70")
+		spot.light_energy = 140
+		spot.light_volumetric_fog_energy = 5
+		spot.spot_range = 82
+		spot.spot_angle = 19
+		add_child(spot)
+		spot.look_at_from_position(Vector3(-112, 33, z), Vector3(-86, 0, z + 15))
+	# Keep the apron flush and the three high-speed lanes clear.
+	for side in [-1, 1]:
+		for z in range(-544, 545, 16):
+			var x: float = 43.1 * side
+			box(Vector3(x, .024, z), Vector3(1.7,.04,4.7), IRON)
+			for i in 12:
+				box(Vector3(x,.054,z - 2.1 + i * .38),Vector3(1.6,.035,.095),STEEL)
+			box(Vector3(x,.08,z+2.42),Vector3(1.4,.05,.22),WORKLIGHT)
+	for i in range(-11, 12):
+		var z := i * 16
+		box(Vector3(-73, 37, z), Vector3(6, 2, 1.1), IRON)
+		box(Vector3(-71, 41, z), Vector3(0.7, 0.72, 15.9), WORKLIGHT)
+		for y in [46, 49, 53]:
+			box(Vector3(-70, y, z), Vector3(1.2, 0.7, 15.9), ALLOY)
 
 
 func support(x: int, z: int, width: int, depth: int, height: int) -> void:
@@ -64,6 +113,7 @@ func finish(color: Color) -> Material:
 		var plates := ShaderMaterial.new()
 		plates.shader = preload("res://arenas/terminal/shipyard.gdshader")
 		plates.set_shader_parameter("grain", grain)
+		bind_mineral(plates)
 		return plates
 	return super.finish(color)
 
@@ -123,8 +173,17 @@ func freighter() -> void:
 			barrel(at, 17.4, 17, IRON)
 			barrel(at + Vector3.BACK * 10, 15.9, 6, ALLOY)
 			barrel(at + Vector3.BACK * 13, 14.3, 1, IRON)
-			barrel(at + Vector3.BACK * 13.6, 9.8, 0.5, Color(0.18, 0.94, 1.32))
+			barrel(at + Vector3.BACK * 13.6, 9.8, 0.5, Color("bb6f39"))
 			barrel(at + Vector3.BACK * 14, 9.1, 0.7, IRON)
+			# Nested exhaust baffles give the idle nozzles depth at a distance.
+			barrel(at + Vector3.BACK * 14.5, 6.7, 0.65, ALLOY)
+			barrel(at + Vector3.BACK * 14.9, 6.0, 0.5, DARK)
+			for i in 36:
+				var phase := i * TAU / 36
+				box(at + Vector3(cos(phase)*11.5, sin(phase)*11.5, 14),
+					Vector3(4.3,.46,1.3), ALLOY, phase + .13)
+				if i % 6 == 0:
+					box(at + Vector3(cos(phase)*16.2,sin(phase)*16.2,14),Vector3(1,.54,1),WORKLIGHT,phase)
 			for i in 24:
 				var a := i * TAU / 24
 				box(at + Vector3(cos(a) * 15, sin(a) * 15, 13),
@@ -194,6 +253,29 @@ func port_edge() -> void:
 				barrel(at + Vector3.UP * 13, 20.25, 2, STRIPE, true)
 				barrel(at + Vector3.UP * 17, 20.4, 1, IRON, true)
 				box(at + Vector3.UP * 18, Vector3(1.5, 1.5, 1.5), BEACON)
+	# Piping and work platforms beneath the six exhausts.
+	for i in 31:
+		var x := -199 + i * 4
+		box(Vector3(x,39.7,212),Vector3(3.9,3,7),ALLOY)
+		box(Vector3(x,38.2,215.6),Vector3(3.1,.38,.45),WORKLIGHT)
+		box(Vector3(x,42.1,215.4),Vector3(.14,1.8,.14),STRIPE)
+	for y in [37.1, 41.4, 42.8]:
+		box(Vector3(-139,y,215.7),Vector3(124,.22,.24),STEEL)
+	# Service cranes on the far apron break the straight horizon.
+	for end in [-1, 1]:
+		for i in 4:
+			var x := -240 + i * 95
+			var z: float = end * (626 + 51 * (i % 3))
+			var high := 44 + 12 * (i % 3)
+			for offset in [-5, 5]:
+				box(Vector3(x + offset, high * .5, z), Vector3(3.2, high, 5), IRON)
+			truss(x + 13, high, z, 22)
+			beam_stay(Vector3(x,high+16,z),Vector3(x+51,high,z))
+			beam_stay(Vector3(x,high+16,z),Vector3(x-28,high,z))
+			box(Vector3(x, high+7, z), Vector3(2, 18, 3), IRON)
+			box(Vector3(x+39,high-10,z),Vector3(.58,21,.58),IRON)
+			box(Vector3(x+39,high-21,z),Vector3(10,4,5),OXIDE)
+			box(Vector3(x,high+16,z),Vector3(1.8,1.8,1.8),BEACON)
 	# A distant skyline gives a heading without closing the horizon.
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 2307
@@ -224,3 +306,7 @@ func port_edge() -> void:
 			barrel(base + Vector3.UP * y, 25, 2, STEEL, true)
 		for y in [262, 278, 334]:
 			barrel(base + Vector3.UP * y, 11 if y < 300 else 3, 3, BEACON, true)
+
+
+func beam_stay(a: Vector3, b: Vector3) -> void:
+	box((a+b)*.5, Vector3(a.distance_to(b),.7,.7), IRON, atan2(b.y-a.y,b.x-a.x))

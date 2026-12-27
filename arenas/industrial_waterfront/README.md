@@ -26,11 +26,11 @@ godot --path . --resolution 1920x1080 --fixed-fps 60 --script arenas/industrial_
 
 The [matched entrance replays](../../progress_diary/index.html#hall-lighting) compare the dry threshold and wet approach. Blue lights mark both ends of the hall. Warmer lights pick out the crane girders. The cyan pool at Bay 04 follows the pad charge and disappears during cooldown. The teal frame stays lit as a landmark.
 
-Waterfront uses its own copy of the environment with 64 screen-space reflection steps, slightly higher contrast, reduced saturation and less glow around lamps. Its [pavement](waterfront.gdshader) uses a nonmetallic surface. As water fills the gaps in the aggregate, reflected lights sharpen. The [shared pavement code](../shared/pavement.gdshaderinc) retains the previous finish in the other arenas.
+Waterfront uses its own copy of the environment with 64 screen-space reflection steps, slightly higher contrast, reduced saturation and less glow around lamps. Its [pavement](waterfront.gdshader) uses a nonmetallic surface. As water fills the gaps in the aggregate, reflected lights sharpen. The [shared pavement code](../shared/pavement.gdshaderinc) combines [scanned asphalt](../shared/materials/README.md) with the local water film and markings.
 
 ## Hall atmosphere
 
-The [hall inspection and combat passes](../../progress_diary/index.html#hall-air) show steam at the first two bays and dust under three work lights. The [local effect setup](hall_air.gd) places vents at Z = 230 and 186 m. The [particle shader](mist.gdshader) uses the bay grain texture for moving steam and small warm flecks for dust. The [light shafts](shaft.gdshader) use translucent cones under the lamps at Z = 192, 160 and 128 m. Global volumetric fog stays off.
+The [hall inspection and combat passes](../../progress_diary/index.html#hall-air) show steam at the first two bays and dust under three work lights. The [local effect setup](hall_air.gd) places vents at Z = 230 and 186 m. The [particle shader](mist.gdshader) uses the bay grain texture for moving steam and small warm flecks for dust. The [light shafts](shaft.gdshader) use translucent cones under the lamps at Z = 192, 160 and 128 m. The [revised hall](../../progress_diary/index.html#dock_light) adds a bounded fog volume under the rafters and light atmospheric haze outside.
 
 The [route test](tests/waterfront_test.gd) checks that the emitters sit outside the center lane and that a Sentinel bolt can hit the craft at the south entrance, more than 200 m from the world origin.
 

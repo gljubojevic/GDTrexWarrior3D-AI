@@ -61,7 +61,7 @@ func vent(at: Vector3) -> void:
 
 
 func work_light(at: Vector3) -> void:
-	# A translucent cone bounds the shaft without enabling global volumetric fog.
+	# A translucent cone bounds the shaft near the dust particles.
 	var shaft := MeshInstance3D.new()
 	shaft.name = "Shaft" + str(int(at.z))
 	var cone := CylinderMesh.new()

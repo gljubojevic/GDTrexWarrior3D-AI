@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://3tad1qel8awh"
-path="res://.godot/imported/metal_plate_02_arm_2k.jpg-f8d753dc3ac3bbbe8c6c39c68c6bc7dc.ctex"
+uid="uid://b7darpxh32my4"
+path="res://.godot/imported/belfast_sunset_puresky_2k.hdr-46fee65ef27cbb034f6298bf06378754.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ui/title/materials/metal_plate_02_arm_2k.jpg"
-dest_files=["res://.godot/imported/metal_plate_02_arm_2k.jpg-f8d753dc3ac3bbbe8c6c39c68c6bc7dc.ctex"]
+source_file="res://arenas/industrial_waterfront/belfast_sunset_puresky_2k.hdr"
+dest_files=["res://.godot/imported/belfast_sunset_puresky_2k.hdr-46fee65ef27cbb034f6298bf06378754.ctex"]
 
 [params]
 
@@ -24,7 +24,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 mipmaps/preserve_alpha_test_coverage=false
 mipmaps/alpha_test_threshold=0.5

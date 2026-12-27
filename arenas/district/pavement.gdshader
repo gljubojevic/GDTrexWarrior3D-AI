@@ -38,7 +38,23 @@ float lane_markings(vec2 road) {
 float pavement_film(vec2 pos, float wet, float wear) {
 	vec2 edge = abs(pos - vec2(-38., -14.));
 	float shed = (1. - smoothstep(13., 20., edge.x)) * (1. - smoothstep(23., 32., edge.y));
-	return max(wet, shed * smoothstep(.18, .63, wear) * .96);
+	return max(mix(.78, 1., wet), shed * smoothstep(.18, .63, wear) * .96);
+}
+
+#define LAMP_REFLECTIONS
+#include "res://arenas/shared/materials/reflection.gdshaderinc"
+vec3 lamp_reflections(vec3 p, vec3 eye) {
+	if (p.x > -16. || p.x < -60. || abs(p.z) > 61.) return vec3(0.);
+	vec3 light = vec3(0.);
+	for (int i = 0; i < 3; i++) {
+		float z = -32. + float(i) * 16.;
+		light += vec3(1.,.43,.094) * glint(p,eye,vec3(-36.,6.,z),.76);
+		light += vec3(.65,.23,.04) * glint(p,eye,vec3(-47.,7.,z),.38);
+	}
+	light += vec3(.7,.02,.51) * glint(p,eye,vec3(-58.,12.,32.),1.15);
+	light += vec3(.02,.4,.72) * glint(p,eye,vec3(-54.,12.,4.),.69);
+	light += vec3(.04,.31,.59) * glint(p,eye,vec3(-23.,10.,20.),.83);
+	return light * (1. - smoothstep(44.,61.,abs(p.z)));
 }
 
 #include "res://arenas/shared/pavement.gdshaderinc"

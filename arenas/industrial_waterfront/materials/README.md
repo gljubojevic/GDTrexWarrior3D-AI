@@ -22,3 +22,7 @@ The six unmodified JPEGs below are from Poly Haven, downloaded and verified on 2
 | [Rusty Metal 02](https://polyhaven.com/a/rusty_metal_02) | Rob Tuytel | 1 × 1 m | [Color](rusty_metal_02_diff_2k.jpg) · [OpenGL normal](rusty_metal_02_nor_gl_2k.jpg) · [ARM](rusty_metal_02_arm_2k.jpg) |
 
 Base color is sampled as sRGB. Normal and ARM maps use linear data. ARM packs ambient occlusion in red, roughness in green and metallic in blue. The steel shader tints the scan amber and raises metallic response where wear exposes bare steel. The concrete shader balances the warm scan against the existing slab color and shifts the pattern at the bay’s two-metre joints. Both use mipmaps and anisotropic filtering.
+
+## Harbour sky
+
+[Belfast Sunset (Pure Sky)](https://polyhaven.com/a/belfast_sunset_puresky) from [Poly Haven](https://polyhaven.com/license), CC0. The original verified 2K Radiance HDR panorama supplies cloud luminance for the cool dusk grade in harbour_sky.gdshader.

@@ -16,5 +16,13 @@ void fragment() {
 	float surface = mix(0.18 + stripes * 0.46, 1.0, smoothstep(-0.08, 0.16, -band));
 	float mark = max(orbit, disk * surface * smoothstep(0.025, 0.04, abs(band)));
 	float glow = 0.04 + 0.22 * exp(-3.0 * radius);
-	ALBEDO = vec3(0.012, 0.008, 0.035) + ink * (glow + 1.65 * mark);
+	// Dark joints between the LED modules and backlit service graphics.
+	vec2 grid = UV * vec2(12., 5.);
+	vec2 gap = min(fract(grid), 1.0 - fract(grid));
+	float joint = smoothstep(.0, .029, min(gap.x, gap.y));
+	float scan = 1.0 - 0.24 * smoothstep(.2,.8,sin(UV.y * 530.)) * (1.-smoothstep(.004,.012,fwidth(UV.y)));
+	float edge_print = step(.87,UV.x) * step(.63, UV.y) * step(.57,fract(UV.y * 32.));
+	float meter = step(UV.x,.08) * step(.29,UV.y) * step(UV.y,.7) * step(.64,fract(UV.y*24.));
+	vec3 diode = ink * (glow + 1.65 * mark + .36 * (meter + edge_print));
+	ALBEDO = vec3(.008,.009,.016) + diode * mix(.26, 1., joint) * scan;
 }

@@ -2,6 +2,8 @@
 
 An original 3D cyberpunk arena combat game in development with Godot. The design takes inspiration from the Amiga game [Trex Warrior](https://en.wikipedia.org/wiki/Trex_Warrior#Gameplay), particularly the way skimming over pads and firing at scenery can change the outcome of a fight.
 
+[Compare the four arenas with their concept art](progress_diary/arena_comparison.html) or browse [the gameplay captures](progress_diary/index.html#blue_hour).
+
 **Play a duel** — Press **F5** in Godot 4.8 to open the [service bay](progress_diary/index.html#turntable). Press **Enter** to launch the selected duel or use **← / →** to browse the four arenas. The first selection is [B / 01 District](arenas/district/duel.tscn). Click the pilot field or press **Tab** to edit the name. Press **Enter** to finish editing and focus Launch. The pilot name and arena stay selected until you quit.
 
 Open [service_bay.tscn](ui/title/service_bay.tscn) and press **F6** to preview the 3D bay without the menu. The [title screen](ui/title/title.tscn) instances this same scene behind the controls. The Manta hovers above a wet steel pad and turns once a minute. Adjust **Rotation Degrees Per Second** on the ServiceBay root to change speed or direction. Zero stops the rotation. The [camera drifts gently behind the translucent menu](progress_diary/index.html#bay-camera). Set **Camera Drift Metres** to zero to hold the camera still. The [surface maps](ui/title/materials/README.md), turbine glow and lighting are local to the bay.
@@ -309,3 +311,13 @@ Download the file listed for each task, place it in the indicated folder under `
 | Use an SDXL texture workflow or style LoRA | [sd_xl_base_1.0.safetensors](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/blob/main/sd_xl_base_1.0.safetensors) | `checkpoints/` | Open an SDXL workflow and select the base model in **Load Checkpoint**. Check any LoRA for SDXL compatibility. |
 
 Before using generated textures in Godot, check for seams on a tiled surface and prepare any roughness, metallic, and normal maps the material needs. Record asset sources, licenses, and required credits as described in [AGENTS.md](AGENTS.md).
+
+## Replaying the arena lighting studies
+
+Run the [capture script](tests/arena_comparison.gd) from the project root with a new absolute output directory.
+
+```sh
+godot --path . --resolution 1920x1080 --disable-vsync --script tests/arena_comparison.gd -- district /absolute/path/to/new-folder
+```
+
+Choose `district`, `terminal`, `industrial_waterfront` or `clear_skies`. Append `rain` after the directory to replay the wet Waterfront study. The script holds ship and duel physics, saves four camera views and reports median and 95th percentile frame times on a moving route. Compare runs on the same hardware with the same settings. See [shared surface credits](arenas/shared/materials/README.md) and sky sources for [Terminal](arenas/terminal/README.md), [Waterfront](arenas/industrial_waterfront/materials/README.md) and [Clear skies](arenas/clear_skies/README.md).

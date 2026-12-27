@@ -736,3 +736,27 @@ Recorded the request in AGENTS.md to propose a Git commit message after each fin
 1. Started from clean bf8c9ea. Extracted the ServiceBay root, script, Manta and camera from ui/title/title.tscn into [service_bay.tscn](ui/title/service_bay.tscn). The title instances the bay at the same node path and owns the separate menu. F5 remains unchanged. Documented F6 in README.md.
 2. Godot 4.8 headless import passed. Opened the bay scene in the editor and ran it independently in Forward+. Restored the editor’s rendering key reorder. The temporary /tmp/standalone36.gd checked the active camera and absence of Menu, then captured [rear and profile views](progress_diary/index.html#standalone-bay) 20 simulated seconds apart at 1920 × 1080 in progress_diary/36_standalone/. The title turntable_test.gd retained stage 35 bounds. Rendered menu_test.gd passed all four arena launches and returns, defeat, relaunch and victory.
 3. Inspected both captures. Playwright passed local gallery links, image enlargement, keyboard navigation and layout at 1440 and 390 pixels. Updated PLAN.md. No jobs or blockers remain.
+
+## 27 December 2026 · Stage 37 · B / 01 lighting and materials
+
+Started from clean 97d5c40. Recorded all four baseline routes at 1080p with /tmp/arena37.gd and VSync off. Compared studies 02 and 03. Verified Poly Haven CC0 scans, added shared material bindings and promoted the bay turbine shader and ARM texture to vehicles with UIDs intact. Added concrete weathering, plate wear, wet reflections, LED seams and drains. Fixed the missing masonry include and a typed drain coordinate after import and render failures. Reduced first-pass amber fog. Median / p95 changed from 8.04 / 10.93 to 8.33 / 11.11 ms on M4 Pro over 120 frames. Captured [matched views](progress_diary/index.html#blue_hour) in progress_diary/37_blue_hour/ from the running game.
+
+## 27 December 2026 · Stage 38 · Terminal lighting and materials
+
+Compared study 16 with the spawn, mid-apron and cockpit views. Brought in the verified CC0 Wasteland Clouds panorama and aligned its bright point with the directional light. The first pass clipped the sky and a second crushed the shadows. Split sky grading from sunlight, then reduced the apron specular response after checking the Sentinel against glare. Added engine baffles, runway grates, work lights and distant cranes. Median / p95 changed from 7.29 / 11.80 to 5.13 / 9.97 ms. Captured [matched views](progress_diary/index.html#terminal_sunset) in progress_diary/38_terminal_sunset/ from the running game.
+
+## 27 December 2026 · Stage 39 · Waterfront lighting and materials
+
+Compared studies 17, 18 and 19. Added a verified CC0 Belfast sky, layered piers, roof monitors, harbour water, road wear and wet reflections. Reduced overbright fog and direct glare in rain. Median / p95 changed from 8.22 / 10.51 to 5.90 / 10.86 ms. The standalone Waterfront capture logged a particle shader RID at shutdown in both baseline and revised builds. Captured [matched views](progress_diary/index.html#dock_light) in progress_diary/39_dock_light/ from the running game.
+
+## 27 December 2026 · Stage 40 · Clear skies lighting and materials
+
+Compared study 04 across the descent and interior. Added the verified Kloofendal sky, cracked asphalt, cladding, retaining wall scan, roof slot haze, curb plants and industrial signage. Reused the poster region of concept 12 in the left display. Replaced the duplicate on the right with a procedural skyline and moved both faces clear of the horizontal wall trim. Median / p95 changed from 8.04 / 13.24 to 4.21 / 12.53 ms. Captured [matched views](progress_diary/index.html#freight_noon) in progress_diary/40_freight_noon/ from the running game.
+
+## 27 December 2026 · Stages 37–40 verification
+
+Added [the offline comparison](progress_diary/arena_comparison.html) with eight matched pairs, art references and notes on remaining visual differences. The [diary](progress_diary/index.html#blue_hour) includes 18 full HD Godot frames including two rain views. Documented reproduction in README and retained [the camera script](tests/arena_comparison.gd) based on the temporary arena37.gd harness. Replayed all four routes with --resolution 1920x1080 --disable-vsync and checked the final approaches. Timings are short single-machine samples with combat and ship physics held, 24 warm-up frames and 120 moving samples. They do not predict live combat performance.
+
+Godot 4.8 --headless --path . --import passed after an approval limit cleared. Ran ten fixed-rate tests covering District flight, duel, radar, tactics and shield crossing, Terminal, Waterfront, and Clear skies lap, jump and duel. Checked the rendered menu and turntable. In a temporary copy without Waterfront the headless menu test reported null materials from the dummy renderer. Repeated with Metal Forward+ and all three remaining launches and returns, defeat confirmation, relaunch and victory passed cleanly. Waterfront still reports one ParticlesShaderRD leak at scripted capture exit even after delaying scene unload. Direct and menu launches closed cleanly.
+
+Playwright at 1440 and 390 px checked the comparison controls, decoded both views per arena, checked local links and verified diary enlargement and navigation for all 18 frames. Fixed a three-pixel phone overflow in the Waterfront source line with overflow-wrap and reran both galleries successfully. No pending jobs.

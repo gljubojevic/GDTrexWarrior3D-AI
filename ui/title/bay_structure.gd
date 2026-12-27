@@ -21,7 +21,7 @@ func build() -> void:
 	var steel := ShaderMaterial.new()
 	steel.shader = preload("res://ui/title/materials/steel.gdshader")
 	steel.set_shader_parameter("plates", preload("res://ui/title/materials/metal_plate_02_diff_2k.jpg"))
-	steel.set_shader_parameter("packed_map", preload("res://ui/title/materials/metal_plate_02_arm_2k.jpg"))
+	steel.set_shader_parameter("packed_map", preload("res://vehicles/metal_plate_02_arm_2k.jpg"))
 	steel.set_shader_parameter("relief", preload("res://ui/title/materials/metal_plate_02_nor_gl_2k.jpg"))
 	var deck := steel.duplicate() as ShaderMaterial
 	deck.set_shader_parameter("deck", true)

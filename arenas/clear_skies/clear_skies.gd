@@ -46,13 +46,31 @@ func _ready() -> void:
 			beacon(Vector3(x, 94, side * 275), side)
 	for z in [-118, -24, 90]:
 		tower(Vector3(0, 0, z), 84 + posmod(z, 47))
+	# A confined layer catches the light coming through the roof slots.
+	var air := FogVolume.new()
+	var dust := FogMaterial.new()
+	dust.density = .009
+	dust.edge_fade = .26
+	air.size = Vector3(36,16,104)
+	air.position = Vector3(-64,8,0)
+	air.material = dust
+	add_child(air)
+	for z in [-38,-10,24,43]:
+		pool(Vector3(-64,11,z),Color("ffd19c"),19,5)
 	build_hall()
+	streetscape()
 	build_batches()
 
 
 func finish(color: Color) -> Material:
 	if color == CONCRETE:
-		return surface_material(preload("res://arenas/clear_skies/retaining_wall.gdshader"))
+		var wall := ShaderMaterial.new()
+		wall.shader = preload("res://arenas/clear_skies/retaining_wall.gdshader")
+		wall.set_shader_parameter("grain", grain)
+		bind_mineral(wall)
+		return wall
+	if color in [BLUE, SHUTTER, CHALK]:
+		return plate_material(color)
 	if color == WALL or color == DARK:
 		var glazing := ShaderMaterial.new()
 		glazing.shader = preload("res://arenas/clear_skies/glazing.gdshader")
@@ -154,3 +172,94 @@ func build_portal(side: int) -> void:
 	sign.position = Vector3(-64, ROOF + 2, z + side * 0.6)
 	sign.rotation.y = PI if side < 0 else 0.0
 	add_child(sign)
+
+
+func streetscape() -> void:
+	# Utilities remain behind the racing line and above jump clearance.
+	for side: int in [-1, 1]:
+		for z in range(-246, 247, 12):
+			var x := 99.87 * side
+			var base := height_at(x, z)
+			box(Vector3(x,base+1.6,z),Vector3(.34,3.2,.46),IRON)
+			for y in [.42,1.8,3.2]:
+				box(Vector3(x,base+y,z),Vector3(.29,.12,11.8),STEEL)
+		hall_trim(side)
+		display(-99.28, side * 107, 1, Color("f250b8"))
+		display(-32.72, side * 98, -1, Color("48d5ff"))
+		# Low retaining wall pilasters and wind-blown clumps at the road edge.
+		for i in range(64, 164, 8):
+			var depth := i * side
+			var ground := height_at(-64,depth)
+			for wall_x: int in [-100,-32]:
+				var inward := 1 if wall_x == -100 else -1
+				var x := wall_x + inward * .14
+				box(Vector3(x,9,depth), Vector3(.36,18,.52),IRON)
+				box(Vector3(x,ground+1.23,depth),Vector3(.44,.16,7.99),STEEL)
+				box(Vector3(x,16.9,depth),Vector3(.82,.48,7.98),IRON)
+				for k in 3:
+					box(Vector3(x,13.3+k*.32,depth),Vector3(.26,.17,7.98),OXIDE)
+				if i%16 == 0:
+					box(Vector3(x,12.6,depth),Vector3(.76,.33,2),WORKLIGHT)
+				box(Vector3(x,ground+1.4,depth),Vector3(.48,.1,1.24),WORKLIGHT)
+				for k in 18:
+					var f := i*3.71+k*1.35
+					var tuft := Vector3(x+inward*(.62+sin(f)*.32),ground+.14,depth+sin(f*3)*1.3)
+					tuft.y = height_at(tuft.x,tuft.z)+.11
+					box(tuft,Vector3(.11,.34+cos(f)*.17,.085),Color("92804a") if k%2 else Color("69723b"),sin(f))
+		var z := side * 52
+		# A broken parapet and exposed reinforcing bars above the numbered portal.
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 781 + side
+		for i in 34:
+			var x := -99 + i * 2
+			var h := rng.randf_range(.2,1.45)
+			box(Vector3(x,20+h*.5,z),Vector3(1.99,h,1.12),CONCRETE,rng.randf_range(-.13,.13))
+			if i % 3:
+				box(Vector3(x,21,z+.41),Vector3(.08,h+1.7,.1),OXIDE,rng.randf_range(-.3,.3))
+		for x in [-98,-80,-48,-34]:
+			box(Vector3(x,22,z),Vector3(.62,6,.64),IRON)
+			box(Vector3(x,24.8,z),Vector3(.8,.21,1.16),WORKLIGHT)
+		for x in [-93,-38]:
+			for i in 42:
+				var width := rng.randf_range(.24,1.28)
+				var depth := rng.randf_range(1.,5.)
+				var y := (5.0-depth)*rng.randf_range(.09,.43)
+				box(Vector3(x+rng.randf_range(-4,4),y,z+side*depth),
+					Vector3(width*1.36,width*.82,width),CONCRETE,rng.randf_range(-.8,.8))
+
+
+func hall_trim(edge: int) -> void:
+	var x := -64. + 18. * edge
+	for i in 6:
+		var z := -40 + 16 * i
+		box(Vector3(x-edge*.2,11.85,z),Vector3(.7,.44,15.95),OXIDE)
+		for k in 9:
+			var window := Vector3(x-edge*.1,13.8,z-6.4+1.6*k)
+			box(window,Vector3(.2,2.85,1.5),DARK)
+			for h in [-.82,.82]:
+				box(window + Vector3(-edge*.13,h,0),Vector3(.09,.06,1.59),IRON)
+	for i in 7:
+		var brace := Vector3(x-edge*.37,8,-48+16*i)
+		box(brace,Vector3(.22,15.8,.72),OXIDE)
+		for h in range(1,16,3):
+			box(brace+Vector3(0,h-8,0),Vector3(.38,.23,.91),STEEL)
+
+
+func display(x: float, z: float, side: int, ink: Color) -> void:
+	var panel := MeshInstance3D.new()
+	var screen := QuadMesh.new()
+	screen.size = Vector2(26,12)
+	var film := ShaderMaterial.new()
+	film.shader = preload("res://arenas/clear_skies/display.gdshader")
+	film.set_shader_parameter("poster", preload("res://arenas/clear_skies/market_display.png"))
+	film.set_shader_parameter("ink", ink)
+	screen.material = film
+	panel.mesh = screen
+	panel.rotation.y = side * PI / 2
+	panel.position = Vector3(x,21,z)
+	add_child(panel)
+	box(panel.position - Vector3.RIGHT * side * .52, Vector3(.91,13,27), IRON)
+	for depth in [-12,0,12]:
+		box(Vector3(x-side*.51,16,z+depth), Vector3(.5,11,.4), STEEL)
+	for y in [14.2,27.7]:
+		box(Vector3(x,y,z),Vector3(.9,.2,27),OXIDE)

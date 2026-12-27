@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode world_vertex_coords;
 
+#include "res://arenas/shared/materials/mineral.gdshaderinc"
 uniform sampler2D grain : repeat_enable, filter_linear_mipmap;
 varying vec3 world;
 varying vec3 face;
@@ -24,5 +25,10 @@ void fragment() {
 	vec3 cement = mix(vec3(.115, .12, .128), vec3(.34, .31, .264), stain);
 	ALBEDO = cement * (.52 + chips * .52 + slab * .46) * (1. - runoff * .58)
 		* (.29 + .71 * joint) * (.34 + .66 * tie);
-	ROUGHNESS = .87;
+	vec2 tile = uv*.23;
+	ALBEDO *= .19 + masonry(tile)*3.95;
+	AO = texture(mineral_arm,tile).r;
+	NORMAL_MAP = texture(mineral_normal,tile).rgb;
+	NORMAL_MAP_DEPTH = .86;
+	ROUGHNESS = .65 + .24 * texture(mineral_arm,tile).g;
 }

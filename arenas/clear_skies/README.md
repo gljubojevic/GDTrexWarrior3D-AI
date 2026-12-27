@@ -89,3 +89,7 @@ The table compares the previous daylight duel (33a301b) with the revised surface
 | Duel descent | Chase | 8.344 / 8.642 | 8.331 / 8.719 |
 | Duel descent | First person | 8.336 / 8.627 | 8.295 / 8.661 |
 | Duel descent | Cockpit | 8.336 / 8.630 | 8.327 / 8.632 |
+
+## Daylight materials
+
+The [revised daylight pass](../../progress_diary/index.html#freight_noon) uses [Kloofendal 48d Partly Cloudy (Pure Sky)](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky) from [Poly Haven](https://polyhaven.com/license), CC0. The sky shader maps the verified 2K HDR panorama to the course sun. [Shared scans](../shared/materials/README.md) add surface detail to the freight loop. The magenta display samples a region of the project's [Rain Market study](../../art_concept/12_rain_market.png), starting at pixel (177, 0) and measuring 262 × 248 pixels. The opposite skyline is procedural.

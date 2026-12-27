@@ -1,7 +1,7 @@
 @tool
 extends StaticBody3D
 
-# Shared by the two independent arena generators. The grid dimensions stay
+# Shared by the independent arena generators. The grid dimensions stay
 # fixed while the world distance represented by a cell varies by arena.
 const HALF := Vector2i(96, 144)
 const CONCRETE := Color("928d84")
@@ -78,17 +78,45 @@ func surface_material(shader: Shader) -> ShaderMaterial:
 	var surface := ShaderMaterial.new()
 	surface.shader = shader
 	surface.set_shader_parameter("grain", grain)
+	bind_asphalt(surface)
 	return surface
+
+
+static func bind_asphalt(surface: ShaderMaterial) -> void:
+	surface.set_shader_parameter("asphalt_color", preload("res://arenas/shared/materials/asphalt_02_diff_2k.jpg"))
+	surface.set_shader_parameter("asphalt_arm", preload("res://arenas/shared/materials/asphalt_02_arm_2k.jpg"))
+	surface.set_shader_parameter("asphalt_normal", preload("res://arenas/shared/materials/asphalt_02_nor_gl_2k.jpg"))
+
+
+static func bind_mineral(surface: ShaderMaterial) -> void:
+	surface.set_shader_parameter("mineral", preload("res://arenas/shared/materials/concrete_wall_006_diff_1k.jpg"))
+	surface.set_shader_parameter("mineral_arm", preload("res://arenas/shared/materials/concrete_wall_006_arm_1k.jpg"))
+	surface.set_shader_parameter("mineral_normal", preload("res://arenas/shared/materials/concrete_wall_006_nor_gl_1k.jpg"))
+
+
+func plate_material(color: Color) -> ShaderMaterial:
+	var plate := ShaderMaterial.new()
+	plate.shader = preload("res://arenas/shared/materials/plate.gdshader")
+	plate.set_shader_parameter("tint", color)
+	bind_mineral(plate)
+	return plate
 
 
 func finish(color: Color) -> Material:
 	if color == CONCRETE:
-		return surface_material(preload("res://arenas/shared/concrete.gdshader"))
+		var concrete := ShaderMaterial.new()
+		concrete.shader = preload("res://arenas/shared/concrete.gdshader")
+		concrete.set_shader_parameter("grain", grain)
+		bind_mineral(concrete)
+		return concrete
 	if color == WALL or color == DARK:
 		var facade := ShaderMaterial.new()
 		facade.shader = preload("res://arenas/shared/facade.gdshader")
 		facade.set_shader_parameter("cladding", color)
+		bind_mineral(facade)
 		return facade
+	if color in [IRON, OXIDE, STEEL, ORANGE]:
+		return plate_material(color)
 	var material := StandardMaterial3D.new()
 	material.albedo_color = color
 	if color.v > 1:

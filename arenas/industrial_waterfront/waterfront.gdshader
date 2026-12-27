@@ -44,7 +44,39 @@ float lane_markings(vec2 road) {
 	float dash = step(lane, 0.26) * step(0.52, fract(z / 18.0));
 	float edge = step(abs(lane - 46.0), 0.35);
 	float bend = abs(length(vec2(x - 72.0, z - 256.0)) - 72.0);
-	return z < 256.0 ? max(edge, dash) : step(bend, 0.48);
+	float hatches = step(abs(lane - 34.), 2.5) * step(.6, fract((z + lane) / 5.));
+	float stripe = z < 256.0 ? max(edge, dash) : max(step(bend, 0.48),dash);
+	float turn = step(abs(lane - 14.),1.8) * step(.56,fract((z+lane)/4.5)) * step(275.,z)*step(z,375.);
+	return max(stripe,max(turn,hatches));
 }
 
+vec3 road_wear(vec3 base, vec2 road, float grit, float paint) {
+	float offset = min(abs(road.x),abs(abs(road.x)-144.));
+	float track = 1. - smoothstep(.2,1.26,abs(offset-3.1)+grit*.54);
+	float strip = 1. - smoothstep(.12,.22,abs(offset-10.2));
+	float metal = strip * step(.4,fract(road.y*3.5));
+	base *= (1. - .43*track) * (1.-.85*metal);
+	return mix(base,vec3(.76,.38,.064),smoothstep(.0,.8,paint)*step(11.,offset));
+}
+
+#define LAMP_REFLECTIONS
+#include "res://arenas/shared/materials/reflection.gdshaderinc"
+vec3 lamp_reflections(vec3 p, vec3 eye) {
+	if(abs(p.x) > 96.) return vec3(0.);
+	if(abs(p.z) > 256.) {
+		float z = sign(p.z) * 256.;
+		float gate = glint(p,eye,vec3(-51.,5.,z),1.85) + glint(p,eye,vec3(51.,5.,z),1.85);
+		vec3 glow = vec3(.065,.38,.76) * gate;
+		for(int i=-2; i<=2; i++) {
+			glow += vec3(.79,.34,.087) * glint(p,eye,vec3(float(i)*32.,39.,z),1.08);
+		}
+		return glow;
+	}
+	float light = 0.;
+	for (int i=-1; i<=1; i++) {
+		float z = clamp(round(p.z/32.) + float(i),-8.,8.)*32.;
+		light += glint(p,eye,vec3(36.,32.,z),1.3) + glint(p,eye,vec3(-36.,32.,z),1.3);
+	}
+	return vec3(1.,.51,.18) * light;
+}
 #include "res://arenas/shared/pavement.gdshaderinc"

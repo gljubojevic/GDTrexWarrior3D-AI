@@ -51,21 +51,7 @@ func _process(delta: float) -> void:
 
 
 func dress_ship() -> void:
-	# Override the showroom instance only. Retain the flight model's brighter jets.
-	for item: MeshInstance3D in manta.find_children("*", "MeshInstance3D", true, false):
-		item.layers = 2
-		for index in item.mesh.get_surface_count():
-			var base := item.get_active_material(index) as StandardMaterial3D
-			if not base or base.resource_name in ["Running lights", "Visor"]:
-				continue
-			var skin := ShaderMaterial.new()
-			skin.shader = preload("res://ui/title/materials/hull.gdshader")
-			skin.set_shader_parameter("steel", preload("res://ui/title/materials/metal_plate_02_arm_2k.jpg"))
-			skin.set_shader_parameter("paint", base.albedo_color)
-			skin.set_shader_parameter("metal", base.metallic)
-			skin.set_shader_parameter("finish", base.roughness + 0.08)
-			skin.set_shader_parameter("nozzle", base.resource_name in ["Ion", "Core"])
-			item.set_surface_override_material(index, skin)
+	preload("res://vehicles/hull.gd").apply_finish(manta, 2)
 	for side in [-1, 1]:
 		var wash := OmniLight3D.new()
 		wash.position = Vector3(0.84 * side, -0.44, 2.4)

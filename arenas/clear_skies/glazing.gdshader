@@ -18,7 +18,10 @@ void fragment() {
 	float sky = clamp(.35 + .5 * VIEW.y + world.y * .004, .12, 1.);
 	vec3 window = mix(tint * .13, vec3(.12,.29,.44), sky) * (.4 + .68 * shade);
 	ALBEDO = mix(mix(tint, window, glass), vec3(.05,.07,.092), spine);
-	ROUGHNESS = mix(.58, .24, glass);
-	METALLIC = .38;
-	EMISSION = vec3(.84,.6,.35) * step(.968, shade) * glass * (1. - spine);
+	float blinds = .6 + .4 * step(.37,fract(uv.y * 3.8));
+	float sill = smoothstep(.12,.19,local.y);
+	ALBEDO *= mix(1.,mix(.19,.62,shade)*blinds*sill,glass);
+	ROUGHNESS = mix(.58, .11 + shade*.09, glass);
+	METALLIC = .32 + .44 * glass;
+	EMISSION = vec3(.84,.6,.35) * step(.991, shade) * glass * (1. - spine);
 }

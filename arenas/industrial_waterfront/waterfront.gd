@@ -37,8 +37,24 @@ func _ready() -> void:
 	daylight.environment.adjustment_saturation = 0.96
 	daylight.environment.ssr_max_steps = 64
 	daylight.environment.fog_density = 0.00115
-	daylight.environment.volumetric_fog_enabled = false
-	daylight.environment.fog_sky_affect = 0.18
+	var clouds := ShaderMaterial.new()
+	clouds.shader = preload("res://arenas/industrial_waterfront/harbour_sky.gdshader")
+	clouds.set_shader_parameter("clouds", preload("res://arenas/industrial_waterfront/belfast_sunset_puresky_2k.hdr"))
+	daylight.environment.sky.sky_material = clouds
+	daylight.environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	daylight.environment.tonemap_exposure = .87
+	daylight.environment.ambient_light_energy = .78
+	daylight.environment.fog_light_color = Color("566583")
+	daylight.environment.ssao_enabled = true
+	daylight.environment.ssao_radius = 2.8
+	daylight.environment.volumetric_fog_enabled = true
+	daylight.environment.volumetric_fog_length = 194
+	daylight.environment.volumetric_fog_density = 0.0007
+	$"../Sun".rotation_degrees = Vector3(-22, 126, 0)
+	$"../Sun".light_color = Color("ffcbac")
+	$"../Sun".light_energy = 1.42
+	$"../Sun".directional_shadow_max_distance = 295
+	daylight.environment.fog_sky_affect = 0.05
 	var road := preload("res://arenas/industrial_waterfront/approach_road.gd").new()
 	add_child(road)
 	road.build(self, END, finish(ROAD))
@@ -56,6 +72,7 @@ func _ready() -> void:
 			if gate:
 				pool(Vector3(side * 50, 4, z + signi(z) * 2), Color("63afff"), 25, 9)
 	crane_hall()
+	freight_shed()
 	high_flank()
 	harbour()
 	build_batches()
@@ -69,6 +86,9 @@ func _physics_process(delta: float) -> void:
 	if not Engine.is_editor_hint():
 		wetness.advance(weather.raining, delta)
 		pad_light.visible = pad.remaining <= 0.0
+		# Fade direct glare as the cloud cover builds over the exposed apron.
+		$"../Sun".light_energy = lerpf(1.42, .24, wetness.water.x)
+		$"../Daylight".environment.background_energy_multiplier = lerpf(1.0, .54, wetness.water.x)
 
 
 func draw_map(canvas: Control, origin: Vector2) -> void:
@@ -84,6 +104,17 @@ func finish(color: Color) -> Material:
 		wetness.surfaces.append(asphalt)
 		wetness.pavement.append(asphalt)
 		return asphalt
+	if color == SEA:
+		var water := ShaderMaterial.new()
+		water.shader = preload("res://arenas/industrial_waterfront/harbour.gdshader")
+		water.set_shader_parameter("grain", grain)
+		return water
+	if color in [PLATE, AMBER]:
+		var finish_steel := preload("res://arenas/industrial_waterfront/materials/painted_steel.tres").duplicate() as ShaderMaterial
+		finish_steel.set_shader_parameter("tint", color)
+		finish_steel.set_shader_parameter("tile_metres", 4.0)
+		wetness.surfaces.append(finish_steel)
+		return finish_steel
 	var material := super.finish(color)
 	if color == CONCRETE:
 		wetness.surfaces.append(material as ShaderMaterial)
@@ -131,6 +162,15 @@ func crane_hall() -> void:
 	roof(Rect2i(-52, 26, 104, 230))
 	roof(Rect2i(-52, 6, 36, 20))
 	roof(Rect2i(16, 6, 36, 20))
+	for z in range(-248,257,16):
+		if abs(z) < 30:
+			continue
+		truss(0, 33, z, 26)
+		for h in [32,34]:
+			box(Vector3(0,h,z),Vector3(103,.16,.51),OXIDE)
+		for x in [-42,-16,16,42]:
+			box(Vector3(x,34,z),Vector3(.34,2,15.9),STEEL)
+			box(Vector3(x,32.96,z),Vector3(.18,.09,15.8),OXIDE)
 	for z in range(-256, 257, 32):
 		if z == BAY_Z:
 			continue
@@ -153,6 +193,104 @@ func crane_hall() -> void:
 	var air := preload("res://arenas/industrial_waterfront/hall_air.gd").new()
 	air.name = "HallAir"
 	add_child(air)
+
+
+func freight_shed() -> void:
+	# Keep the visual framing outside the existing route and roof cut-out.
+	for end in [-1, 1]:
+		var z: float = end * 256
+		for side in [-1, 1]:
+			var sign_face := Label3D.new()
+			sign_face.text = "B / 01" if side < 0 else "DOCK"
+			sign_face.modulate = Color("121722")
+			sign_face.outline_size = 0
+			sign_face.font_size = 128
+			sign_face.pixel_size = .056
+			sign_face.position = Vector3(side * 72,22,z+end*1.22)
+			sign_face.rotation.y = 0 if end > 0 else PI
+			add_child(sign_face)
+			box(Vector3(side * 72,22,z+end*.96),Vector3(26,10,.42),CONCRETE)
+			# Straps and flanges pick out the piers at oblique angles.
+			for h in [15,29,34]:
+				box(Vector3(side*72,h,z+end*1.22),Vector3(38,.16,.35),OXIDE)
+			for j in 7:
+				var p := Vector3(side*50,0,end*(250-j*32))
+				if side > 0 or end < 0:
+					box(p + Vector3.UP*2.7,Vector3(1.4,5.4,5.4),CONCRETE)
+					box(p + Vector3.UP*5.5,Vector3(1.6,.33,5.8),IRON)
+					for h in [10,23]:
+						box(p+Vector3.UP*h,Vector3(3.2,.39,31.9),IRON)
+						box(p+Vector3(-side*1.49,h+1.18,0),Vector3(.1,.12,31.9),AMBER)
+						for k in 8:
+							box(p+Vector3(-side*1.49,h+.57,k*4-14),Vector3(.16,1.21,.16),STEEL)
+		for j in range(-48,49,6):
+			box(Vector3(j,43,z+end*1.4),Vector3(.32,12,.45),IRON)
+			box(Vector3(j,48,z+end*1.4),Vector3(6,.17,.19),OXIDE)
+		# Fine sill lights pick out the recessed glazing above the crane.
+		for x in range(-44, 49, 8):
+			box(Vector3(x,37.6,z + end * 1.4),Vector3(7.7,.15,1.22),IRON)
+			box(Vector3(x,37.38,z + end * 1.6),Vector3(2,.085,.16),WORKLIGHT)
+		for i in range(-9, 10):
+			var x := i * 10
+			box(Vector3(x, 42, z), Vector3(9.95, 8, 1.2), PLATE)
+			box(Vector3(x, 46, z), Vector3(10, .45, 1.9), IRON)
+			for j in 5:
+				box(Vector3(x - 4 + j * 2,41,z + end * .66),Vector3(1.75,3.8,.2),IRON)
+				for k in 3:
+					var window := Vector3(x - 4 + j * 2,39.7 + k * 1.23,z + end * .82)
+					box(window,Vector3(1.55,1.08,.14),Color(1.09,.49,.21) if (i+j+k)%5 else DARK)
+			box(Vector3(x - 5,42,z + end), Vector3(.38, 9.4, .45), IRON)
+		for side in [-1, 1]:
+			var x: float = side * 72
+			for i in range(-4, 5):
+				box(Vector3(x + i * 4.6, 25, z + end * .6),Vector3(.34,24,.87),IRON)
+			for y in [14, 30, 35]:
+				box(Vector3(x,y,z + end),Vector3(40,.44,2),IRON)
+			for i in [-14, 0, 14]:
+				box(Vector3(x+i,30,z+end*2),Vector3(2,.35,1.1),WORKLIGHT)
+				pool(Vector3(x+i,28,z+end*4),Color("ffb45c"),20,14)
+			for j in range(0, 152, 8):
+				var depth: float = end * (252 - j)
+				var wall: float = side * 51.65
+				if side > 0 or end < 0:
+					box(Vector3(wall,16,depth), Vector3(.8,32,.64),IRON)
+					for h in [9,20,27]:
+						box(Vector3(wall,h,depth),Vector3(2,.38,8),OXIDE)
+						for k in 5:
+							var pane := Vector3(wall - side * .24,h-3,depth-3+k*1.5)
+							box(pane,Vector3(.2,4.6,1.35),Color("aa6844") if (k+j)%4 else DARK)
+							box(pane,Vector3(.34,.13,1.4),IRON)
+				box(Vector3(side * 50,32,depth),Vector3(3.2,1.2,7.8),IRON)
+		for i in range(5):
+			var depth: float = end * (245 - 32 * i)
+			var side := 1 if i%2 else -1
+			var key := SpotLight3D.new()
+			key.light_color = Color("ffb46d")
+			key.light_energy = 92
+			key.light_volumetric_fog_energy = 1.52
+			key.spot_angle = 13
+			key.spot_range = 76
+			key.spot_attenuation = .78
+			add_child(key)
+			key.look_at_from_position(Vector3(side * 36,31,depth), Vector3(side * 10,0,depth+6))
+			pool(Vector3(-side*40,7,depth), Color("ffa359"),32,16)
+	# Ribbed roof monitors and glazing over the side galleries.
+	for z in range(-240, 256, 32):
+		if abs(z) < 88:
+			continue
+		for x in range(-88,89,16):
+			box(Vector3(x,43,z),Vector3(.46,13,31),IRON)
+			box(Vector3(x+7.7,43.2,z),Vector3(19,.58,31),PLATE,-.63)
+			for k in 6:
+				box(Vector3(x,44,z - 13 + k * 5),Vector3(.52,9,.33),STEEL)
+	var haze := FogVolume.new()
+	haze.size = Vector3(104, 35, 510)
+	haze.position = Vector3(0,17,0)
+	var mist := FogMaterial.new()
+	mist.edge_fade = .14
+	mist.density = .0032
+	haze.material = mist
+	add_child(haze)
 
 
 func far_crane(z: int) -> void:
@@ -200,10 +338,20 @@ func harbour() -> void:
 		box(Vector3(360, level, 144), Vector3(4, 2, 30), IRON)
 	for z in range(-210, 224, 14):
 		box(Vector3(314, 28, z), Vector3(2, 1, 5), WORKLIGHT)
+	# Cargo lashings and lattice booms catch the last light behind the quay.
+	for z in range(-206,211,12):
+		box(Vector3(314,14,z),Vector3(.88,22,.55),IRON)
+		box(Vector3(313,26,z),Vector3(1,.21,11.8),AMBER)
+		for y in [29,32]:
+			box(Vector3(313,y,z),Vector3(.44,.21,12),STEEL)
 	for z in [-138, -10]:
 		box(Vector3(352, 62, z), Vector3(8, 64, 8), AMBER)
 		box(Vector3(352, 92, z - 22), Vector3(6, 5, 60), AMBER)
 		box(Vector3(352, 81, z - 46), Vector3(1, 20, 1), IRON)
+		for i in range(-3,4):
+			box(Vector3(352,62+i*7,z),Vector3(11,.66,11),STEEL)
+		box(Vector3(352,70,z-46),Vector3(11,5,16),OXIDE)
+		box(Vector3(352,96,z),Vector3(1.6,1.8,1.6),WORKLIGHT)
 	for z in range(-192, 100, 32):
 		box(Vector3(360, 42, z), Vector3(72, 18, 29), OXIDE if z % 64 else PLATE)
 	for x in [-96, 96]:
@@ -211,6 +359,6 @@ func harbour() -> void:
 		box(Vector3(x, 142, -654), Vector3(15, 3, 25), PINK)
 	box(Vector3(0, 58, -654), Vector3(820, 8, 24), IRON)
 	for i in range(-12, 13):
-		var height := 60 + posmod(i * 83, 180)
+		var height := 50 + posmod(i * 83, 124)
 		box(Vector3(i * 62, height * 0.5, -800), Vector3(48, height, 60), DARK)
-		box(Vector3(-270, height * 0.5, i * 58), Vector3(80, height, 48), WALL)
+		box(Vector3(-340 - posmod(i*43, 149), height * 0.5, i * 69), Vector3(56, height, 42), WALL)

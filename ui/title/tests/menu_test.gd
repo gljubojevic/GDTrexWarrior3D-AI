@@ -142,7 +142,9 @@ func check_defeat() -> void:
 	await physics_frame
 	duel = current_scene
 	check(duel.shields == 100 and duel.bolts.is_empty(), "Clean relaunch after defeat")
-	duel.damage_drone(duel.drone, 100)
+	for enemy in duel.drones:
+		check(duel.state != duel.State.WON, "Surviving drone keeps round open")
+		duel.damage_drone(enemy, enemy.max_shield)
 	await create_timer(1.8).timeout
 	check(current_scene == duel and duel.state == duel.State.WON, "Victory stays in arena")
 	key(KEY_R)

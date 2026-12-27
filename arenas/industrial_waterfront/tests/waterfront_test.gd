@@ -244,7 +244,7 @@ func run() -> void:
 	check(duel.bolts.size() == 1, "Incoming bolt survives outside the central district")
 	for i in 40:
 		await physics_frame
-	check(duel.shields == 75 and duel.bolts.is_empty(), "Bolt hits at the hall entrance")
+	check(duel.shields == 95 and duel.bolts.is_empty(), "Bolt hits at the hall entrance")
 	reset()
 	duel.drone.position = Vector3(0, 4.05, 100)
 	duel.launch_bolt()
@@ -388,6 +388,10 @@ func run() -> void:
 		for lane in [-144, 0, 144]:
 			reset()
 			pilot.view = mode as Duel.Flight.View
+			# Isolate pursuit while the stationary pilot waits for the trailing drone.
+			for enemy in duel.drones:
+				if enemy != duel.drone:
+					enemy.cooldown = 45.0
 			pilot.position = Vector3(lane, 2.4, 460)
 			duel.drone.position = Vector3(lane, 4.05, 540)
 			pilot.velocity = Vector3.FORWARD * pilot.top_speed
@@ -442,7 +446,9 @@ func run() -> void:
 	check(duel.state == Duel.State.LOST, "Defeat")
 	reset()
 	check(duel.shields == 100 and duel.bolts.is_empty() and duel.cooldown == 0, "Reset")
-	duel.damage_drone(duel.drone, 100)
+	for enemy in duel.drones:
+		check(duel.state != duel.State.WON, "Surviving drone keeps round open")
+		duel.damage_drone(enemy, enemy.max_shield)
 	check(duel.state == Duel.State.WON, "Victory")
 	reset()
 	check(duel.drone.shield == 100 and duel.effects.get_child_count() == 0, "Clean restart")

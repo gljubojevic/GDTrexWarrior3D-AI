@@ -24,7 +24,7 @@ The two straights run at X = −64 and +64 m. The road drops from 12 to 0 m betw
 
 ## Duel
 
-The Sentinel starts just inside the freight hall, 6 m right of your firing line. Track it as it climbs the ramp. The amber cell on the left inside the hall can hit either craft within 16 m. For a recharge, follow the north bend onto the high street and move 14 m toward the outside wall. The cyan pad is halfway along that straight.
+One of the three Sentinels starts just inside the freight hall, 6 m right of your firing line. Track it as it climbs the ramp. The amber cell on the left inside the hall can hit either craft within 16 m. For a recharge, follow the north bend onto the high street and move 14 m toward the outside wall. One cyan pad sits halfway along that straight. The others are on the north bend and just right of center inside the hall when approaching from spawn.
 
 The [arena generator](clear_skies.gd) supplies its road profile to the Sentinel. It flies 4.05 m above the local surface through the hall and over both grades. The [duel checks](tests/duel_test.gd) cover pursuit, the shield pad, a cell blast, uphill and downhill shots, win, loss and restart.
 

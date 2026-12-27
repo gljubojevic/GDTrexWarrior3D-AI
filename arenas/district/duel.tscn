@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" path="res://arenas/shared/duel_base.tscn" id="1"]
 [ext_resource type="Script" uid="uid://wtyb0yen1ojn" path="res://arenas/district/district.gd" id="2"]
+[ext_resource type="PackedScene" path="res://combat/sentinel.tscn" id="Drone"]
+[ext_resource type="Script" path="res://combat/shield_pad.gd" id="Pad"]
 
 [node name="Duel" instance=ExtResource("1")]
 
@@ -15,8 +17,15 @@ position = Vector3(-38, 2.4, 55)
 position = Vector3(-32, 4.05, -18)
 
 [node name="ShieldPad" parent="." index="7"]
-position = Vector3(-24, -1.5, 29)
+position = Vector3(-23, -1.5, 29)
 radius = 6.0
 
 [node name="PowerCell" parent="." index="8"]
 position = Vector3(-45, 3.05, -12)
+
+[node name="Sentinel2" parent="." instance=ExtResource("Drone")]
+position = Vector3(78, 4.05, -65)
+
+[node name="ShieldPad2" type="Node3D" parent="."]
+position = Vector3(38, 0, 65)
+script = ExtResource("Pad")

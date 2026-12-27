@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" path="res://arenas/shared/duel_base.tscn" id="1"]
 [ext_resource type="Script" path="res://arenas/clear_skies/clear_skies.gd" id="2"]
 [ext_resource type="Environment" path="res://arenas/clear_skies/daylight.tres" id="3"]
+[ext_resource type="PackedScene" path="res://combat/sentinel.tscn" id="Drone"]
+[ext_resource type="Script" path="res://combat/shield_pad.gd" id="Pad"]
 
 [node name="ClearSkiesDuel" instance=ExtResource("1")]
 
@@ -30,3 +32,19 @@ radius = 7.0
 
 [node name="PowerCell" parent="." index="8"]
 position = Vector3(-74, 3.05, -18)
+
+[node name="Sentinel2" parent="." instance=ExtResource("Drone")]
+position = Vector3(65, 16.05, -123)
+
+[node name="Sentinel3" parent="." instance=ExtResource("Drone")]
+position = Vector3(36, 16.05, 217)
+
+[node name="ShieldPad2" type="Node3D" parent="."]
+position = Vector3(-56, 0, 9)
+script = ExtResource("Pad")
+radius = 7.0
+
+[node name="ShieldPad3" type="Node3D" parent="."]
+position = Vector3(0, 12, -223)
+script = ExtResource("Pad")
+radius = 7.0

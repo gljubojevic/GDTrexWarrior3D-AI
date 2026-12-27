@@ -79,12 +79,15 @@ func run() -> void:
 		"Hall blast reaches the Sentinel alone")
 	restart()
 	duel.state = Duel.State.ACTIVE
-	for i in 900:
+	for i in 2700:
 		await physics_frame
 		if duel.state == Duel.State.LOST:
 			break
 	check(duel.state == Duel.State.LOST, "Uphill bolts reach spawn")
 	restart()
+	for enemy in duel.drones:
+		if enemy != duel.drone:
+			duel.damage_drone(enemy, enemy.max_shield)
 	Input.action_press("fire")
 	for i in 360:
 		var aim := duel.drone.position

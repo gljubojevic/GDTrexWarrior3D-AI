@@ -52,7 +52,7 @@ func run() -> void:
 	duel.set_physics_process(false)
 	hud = duel.get_node("DuelHUD")
 	var lead := duel.drone
-	var wing: Duel.Sentinel = duel.get_node("Wing")
+	var wing: Duel.Sentinel = duel.get_node("Sentinel2")
 	await advance(8)
 	for view in Duel.Flight.View.size():
 		var prefix: String = Duel.Flight.View.keys()[view].to_lower() + "_"

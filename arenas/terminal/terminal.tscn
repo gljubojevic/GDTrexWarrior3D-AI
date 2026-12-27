@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" path="res://arenas/shared/duel_base.tscn" id="1"]
 [ext_resource type="Script" uid="uid://lmallbephjw1" path="res://arenas/terminal/terminal.gd" id="2"]
+[ext_resource type="PackedScene" path="res://combat/sentinel.tscn" id="Drone"]
+[ext_resource type="Script" path="res://combat/shield_pad.gd" id="Pad"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vsr1x"]
 sky_top_color = Color(0.105882354, 0.21960784, 0.4, 1)
@@ -52,3 +54,51 @@ radius = 7.0
 
 [node name="PowerCell" parent="." index="10"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 3.05, 298)
+
+[node name="Sentinel2" parent="." instance=ExtResource("Drone")]
+position = Vector3(-139, 4.05, 144)
+
+[node name="Sentinel3" parent="." instance=ExtResource("Drone")]
+position = Vector3(148, 4.05, 56)
+
+[node name="Sentinel4" parent="." instance=ExtResource("Drone")]
+position = Vector3(-245, 4.05, -125)
+
+[node name="Sentinel5" parent="." instance=ExtResource("Drone")]
+position = Vector3(305, 4.05, 244)
+
+[node name="Sentinel6" parent="." instance=ExtResource("Drone")]
+position = Vector3(-110, 4.05, -426)
+
+[node name="Sentinel7" parent="." instance=ExtResource("Drone")]
+position = Vector3(229, 4.05, -370)
+
+[node name="ShieldPad2" type="Node3D" parent="."]
+position = Vector3(185, 0, 372)
+script = ExtResource("Pad")
+radius = 7.0
+
+[node name="ShieldPad3" type="Node3D" parent="."]
+position = Vector3(-250, 0, 210)
+script = ExtResource("Pad")
+radius = 7.0
+
+[node name="ShieldPad4" type="Node3D" parent="."]
+position = Vector3(147, 0, -48)
+script = ExtResource("Pad")
+radius = 7.0
+
+[node name="ShieldPad5" type="Node3D" parent="."]
+position = Vector3(-139, 0, -138)
+script = ExtResource("Pad")
+radius = 7.0
+
+[node name="ShieldPad6" type="Node3D" parent="."]
+position = Vector3(-240, 0, -412)
+script = ExtResource("Pad")
+radius = 7.0
+
+[node name="ShieldPad7" type="Node3D" parent="."]
+position = Vector3(183, 0, -401)
+script = ExtResource("Pad")
+radius = 7.0

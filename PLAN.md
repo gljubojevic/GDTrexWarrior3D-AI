@@ -2,15 +2,15 @@
 
 ## Resume here
 
-**27 December 2026 · Stage 41 complete.** Review [the four skyline and structure comparisons](progress_diary/arena_comparison.html#structures) and [the diary](progress_diary/index.html#structures). F5 opens [the menu](ui/title/title.tscn).
+**27 December 2026 · Stage 42 complete.** Review [Sentinel crossfire and shield pickups](progress_diary/index.html#squads) or press F5 and launch a duel. The [squad test](tests/squad_test.gd) checks all installed layouts.
 
-**Next proposed check** — Profile the new tower batches during live duels on a second GPU. Isolate the existing Waterfront particle shader warning at scripted capture shutdown. No jobs pending.
+**Next proposed check** — Playtest squad convergence and pickup spacing in extended Terminal and Waterfront matches. Prior follow-ups include profiling skylines on a second GPU and isolating the Waterfront capture shutdown warning. No jobs pending.
 
 **Editor note** — If an open scene still shows the old road material or a `cell_metres` error, save work and use **Project → Reload Current Project**.
 
 The [work log](WORKLOG.md) records previous steps and checks. The milestones below are proposed work. Adjust them as playtests and user decisions change the design.
 
-**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–41. Both offline galleries passed desktop and phone checks on 27 December 2026. Add at least two distinct screenshots per new stage.
+**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–42. Both offline galleries passed desktop and phone checks on 27 December 2026. Add at least two distinct screenshots per new stage.
 
 ## First playable match
 
@@ -276,3 +276,9 @@ Keep the stage 22 blockout available for movement, combat and performance compar
 
 - [x] Add varied tower silhouettes, window depth and structural detailing to the four arenas.
 - [x] Check two angled views per arena against the previous build and concept art. Verify flight routes and document the capture option.
+
+### 42. Sentinel squads and recharge routes
+
+- [x] Replace enemy projectile boxes with luminous traveling beams and reduce shield loss to five points per hit.
+- [x] Place 2, 3, 5 and 7 drones and the same number of independent shield pads in District, Clear skies, Waterfront and Terminal respectively.
+- [x] Show remaining drones and pickup cooldowns. Verify routes, all 20 hits, defeat, last-drone victory, restart and four gameplay captures.

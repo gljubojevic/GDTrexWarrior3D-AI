@@ -1,0 +1,13 @@
+[gd_resource type="SphereMesh" load_steps=3 format=3]
+
+[ext_resource type="Shader" path="res://combat/energy_beam.gdshader" id="1"]
+
+[sub_resource type="ShaderMaterial" id="Beam"]
+shader = ExtResource("1")
+
+[resource]
+material = SubResource("Beam")
+radius = 1.0
+height = 2.0
+radial_segments = 24
+rings = 20

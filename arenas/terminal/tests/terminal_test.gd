@@ -59,7 +59,9 @@ func run() -> void:
 	check(duel.state == Duel.State.LOST, "Defeat")
 	reset()
 	check(duel.shields == 100 and duel.bolts.is_empty() and duel.cooldown == 0, "Round reset")
-	duel.damage_drone(duel.drone, 100)
+	for enemy in duel.drones:
+		check(duel.state != duel.State.WON, "Surviving drone keeps round open")
+		duel.damage_drone(enemy, enemy.max_shield)
 	check(duel.state == Duel.State.WON, "Victory")
 	reset()
 	check(duel.drone.shield == 100 and duel.effects.get_child_count() == 0, "Clean terminal restart")

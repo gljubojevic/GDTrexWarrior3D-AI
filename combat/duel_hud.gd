@@ -80,7 +80,7 @@ func reset() -> void:
 func finish(won: bool) -> void:
 	instruments.show_help = false
 	instruments.show_reticle = false
-	outcome = "SENTINEL DOWN" if won else "GAME OVER"
+	outcome = "ARENA CLEAR" if won else "GAME OVER"
 
 
 func _physics_process(_delta: float) -> void:
@@ -151,6 +151,12 @@ func _draw() -> void:
 		if session and session.in_duel:
 			message(session.pilot + "    /    ESC   MENU", 148, Color.WHITE, 18)
 		message("MOVE TO ENGAGE     /     F OR LEFT CLICK TO FIRE", 107, CYAN, 16)
+	var alive := 0
+	for enemy in duel.drones:
+		if enemy.shield > 0:
+			alive += 1
+	draw_rect(Rect2(28, 110, 164, 34), INK)
+	draw_string(ThemeDB.fallback_font, Vector2(40, 133), "DRONES   %d / %d" % [alive, duel.drones.size()], 0, -1, 16, CYAN)
 	draw_tactics(center)
 	var camera := duel.craft.camera
 	for marker: DroneMarker in markers.values():
@@ -205,13 +211,13 @@ func draw_contacts(canvas: Control) -> void:
 	if not outcome.is_empty():
 		return
 	var radar := instruments.radar
-	var pad := duel.pad
-	var pad_point := radar.project(pad.position)
-	if radar.covers(pad_point):
-		var tint := CYAN if pad.remaining <= 0 else Color("94a1b3")
-		canvas.draw_circle(pad_point, maxf(6.0, pad.radius * radar.PX_PER_M), INK)
-		for axis in [Vector2.RIGHT, Vector2.UP]:
-			canvas.draw_line(pad_point - axis * 5, pad_point + axis * 5, tint, 2)
+	for pad in duel.pads:
+		var pad_point := radar.project(pad.position)
+		if radar.covers(pad_point):
+			var tint := CYAN if pad.remaining <= 0 else Color("94a1b3")
+			canvas.draw_circle(pad_point, maxf(6.0, pad.radius * radar.PX_PER_M), INK)
+			for axis in [Vector2.RIGHT, Vector2.UP]:
+				canvas.draw_line(pad_point - axis * 5, pad_point + axis * 5, tint, 2)
 	var cell := duel.cell
 	if cell.phase != Duel.Cell.Phase.SPENT:
 		var point := radar.project(cell.position)
@@ -226,9 +232,9 @@ func draw_contacts(canvas: Control) -> void:
 
 
 func draw_tactics(center: Vector2) -> void:
-	var pad := duel.pad
+	var pad := duel.last_pad
 	var cell := duel.cell
-	if pad.remaining > 0 or charge_time > 0:
+	if pad and (pad.remaining > 0 or charge_time > 0):
 		var status := "PAD   %02ds" % ceili(pad.remaining)
 		if charge_time > 0:
 			status = "+%d SHIELD  %02ds" % [gained, ceili(pad.remaining)]

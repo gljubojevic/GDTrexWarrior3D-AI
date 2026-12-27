@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" path="res://arenas/shared/duel_base.tscn" id="1"]
 [ext_resource type="Script" path="res://arenas/industrial_waterfront/waterfront.gd" id="2"]
 [ext_resource type="Script" path="res://arenas/industrial_waterfront/flight_blur.gd" id="3"]
+[ext_resource type="PackedScene" path="res://combat/sentinel.tscn" id="Drone"]
+[ext_resource type="Script" path="res://combat/shield_pad.gd" id="Pad"]
 
 [node name="IndustrialWaterfront" instance=ExtResource("1")]
 
@@ -32,3 +34,35 @@ position = Vector3(106, 3.05, -84)
 
 [node name="FlightBlur" type="Node" parent="."]
 script = ExtResource("3")
+
+[node name="Sentinel2" parent="." instance=ExtResource("Drone")]
+position = Vector3(135, 4.05, 167)
+
+[node name="Sentinel3" parent="." instance=ExtResource("Drone")]
+position = Vector3(-16, 4.05, 36)
+
+[node name="Sentinel4" parent="." instance=ExtResource("Drone")]
+position = Vector3(112, 4.05, -318)
+
+[node name="Sentinel5" parent="." instance=ExtResource("Drone")]
+position = Vector3(-32, 4.05, -452)
+
+[node name="ShieldPad2" type="Node3D" parent="."]
+position = Vector3(142, 0, 445)
+script = ExtResource("Pad")
+radius = 7.0
+
+[node name="ShieldPad3" type="Node3D" parent="."]
+position = Vector3(138, 0, 18)
+script = ExtResource("Pad")
+radius = 7.0
+
+[node name="ShieldPad4" type="Node3D" parent="."]
+position = Vector3(26, 0, -184)
+script = ExtResource("Pad")
+radius = 7.0
+
+[node name="ShieldPad5" type="Node3D" parent="."]
+position = Vector3(-64, 0, -395)
+script = ExtResource("Pad")
+radius = 7.0

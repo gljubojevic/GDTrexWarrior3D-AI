@@ -16,12 +16,13 @@ const Impact = preload("res://combat/pulse_impact.gd")
 const BURST := preload("res://combat/sentinel_burst.tscn")
 const PULSE := Color(0.1, 3.0, 4.0)
 const BOLT_RANGE := 200.0
-const BOLT := Color(5.0, 0.18, 0.04)
+const BEAM := preload("res://combat/energy_beam.tres")
+const TRAIL_LENGTH := 12.0
 
 @export var player_shield := 100
 @export var pulse_damage := 20
 @export var pulse_interval := 0.21
-@export var bolt_damage := 25
+@export var bolt_damage := 5
 @export var bolt_speed := 48.0
 
 @onready var craft: Flight = $Craft
@@ -34,6 +35,8 @@ var next_muzzle := 0
 var state := State.READY
 var shields: int
 var drones: Array[Sentinel] = []
+var pads: Array[Pad] = []
+var last_pad: Pad
 var target: Sentinel
 var cooldown := 0.0
 var targeted: bool:
@@ -51,6 +54,8 @@ func _ready() -> void:
 		if child is Sentinel:
 			drones.append(child)
 			child.build_route_map($District)
+		elif child is Pad:
+			pads.append(child)
 	craft.flight_reset.connect(restart)
 	restart()
 
@@ -63,7 +68,9 @@ func restart() -> void:
 	target = null
 	next_muzzle = 0
 	trigger = false
-	pad.reset()
+	last_pad = null
+	for pickup in pads:
+		pickup.reset()
 	cell.reset()
 	cell_targeted = false
 	in_blast = false
@@ -95,7 +102,12 @@ func _physics_process(delta: float) -> void:
 	if state == State.READY and (firing or craft.velocity.length() > 0.5):
 		state = State.ACTIVE
 	if state == State.ACTIVE:
-		var gained := pad.collect(craft.position, player_shield - shields, delta)
+		var gained := 0
+		for pickup in pads:
+			var charge := pickup.collect(craft.position, player_shield - shields - gained, delta)
+			if charge > 0:
+				last_pad = pickup
+				gained += charge
 		if gained > 0:
 			shields += gained
 			player_shield_changed.emit(shields)
@@ -201,7 +213,11 @@ func pulse() -> void:
 
 
 func launch_bolt(source: Sentinel = drone) -> void:
-	var bolt := light_mesh(BOLT, Vector3(0.65, 0.65, 2.4))
+	var bolt := MeshInstance3D.new()
+	bolt.mesh = BEAM
+	bolt.custom_aabb = AABB(Vector3(-.85, -.85, 0), Vector3(1.7, 1.7, TRAIL_LENGTH))
+	bolt.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	effects.add_child(bolt)
 	bolt.position = source.position
 	bolt.set_meta("launch_position", bolt.position)
 	if source.position.is_equal_approx(craft.position):
@@ -225,6 +241,8 @@ func step_bolts(delta: float) -> void:
 		var hit := get_world_3d().direct_space_state.intersect_ray(ray)
 		if hit.is_empty() and travel < remaining:
 			bolt.position = end
+			if remaining > BOLT_RANGE - TRAIL_LENGTH:
+				bolt.set_instance_shader_parameter("trail_length", clampf(launch.distance_to(end), .1, TRAIL_LENGTH))
 			continue
 		bolts.remove_at(i)
 		bolt.queue_free()

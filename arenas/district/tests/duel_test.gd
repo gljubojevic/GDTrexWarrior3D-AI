@@ -195,7 +195,7 @@ func run() -> void:
 	var display = duel.get_node("Instruments").display
 	var previous_color: Color = display.shield_tint
 	var previous_charge: int = duel.shields
-	for i in 600:
+	for i in 2700:
 		await physics_frame
 		if duel.shields != previous_charge:
 			check_projection()
@@ -211,6 +211,8 @@ func run() -> void:
 	reset_round()
 	check_projection()
 	check(display.shield_tint == display.LIGHT, "Reset restores cyan")
+	duel.damage_drone(duel.drones[1], 100)
+	check(duel.state != Duel.State.WON, "First kill keeps the duel open")
 	Input.action_press("fire")
 	for i in 240:
 		var target := duel.drone.position
@@ -222,7 +224,7 @@ func run() -> void:
 	Input.action_release("fire")
 	check(duel.state == Duel.State.WON and not duel.drone.visible, "Victory")
 	check(not hud.markers[duel.drone].is_visible(), "Destroyed Sentinel loses shield readout")
-	check(duel.get_node("DuelHUD").outcome == "SENTINEL DOWN" and not duel.get_node("Instruments").show_reticle,
+	check(duel.get_node("DuelHUD").outcome == "ARENA CLEAR" and not duel.get_node("Instruments").show_reticle,
 		"Victory clears the sight line")
 	check(duel.drone.collision_layer == 0 and duel.bolts.is_empty(), "Victory stops combat")
 	var burst := duel.effects.get_node("SentinelBurst") as Node3D

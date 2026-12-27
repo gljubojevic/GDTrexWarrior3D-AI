@@ -58,8 +58,8 @@ func run() -> void:
 	duel.craft.position.x = pad.position.x
 	duel.state = Duel.State.ACTIVE
 	await advance(153)
-	check(duel.shields == 75, "Incoming bolt")
-	check(is_equal_approx(display.shield_fraction, 0.75), "Shield dial after incoming bolt")
+	check(duel.shields == 95, "Incoming bolt")
+	check(is_equal_approx(display.shield_fraction, 0.95), "Shield dial after incoming bolt")
 	Input.action_press("thrust")
 	await advance(71)
 	Input.action_release("thrust")
@@ -100,6 +100,7 @@ func run() -> void:
 	check(duel.shields == 20 and duel.drone.shield == 20, "Blast hits both")
 	check(is_equal_approx(display.shield_fraction, 0.2), "Shield dial after blast hits both")
 	reset_round()
+	duel.damage_drone(duel.drones[1], 100)
 	duel.damage_drone(duel.drone, 20)
 	duel.detonate()
 	check(duel.state == Duel.State.WON, "Blast victory")

@@ -8,11 +8,11 @@ An original 3D cyberpunk arena combat game in development with Godot. The design
 
 Open [service_bay.tscn](ui/title/service_bay.tscn) and press **F6** to preview the 3D bay without the menu. The [title screen](ui/title/title.tscn) instances this same scene behind the controls. The Manta hovers above a wet steel pad and turns once a minute. Adjust **Rotation Degrees Per Second** on the ServiceBay root to change speed or direction. Zero stops the rotation. The [camera drifts gently behind the translucent menu](progress_diary/index.html#bay-camera). Set **Camera Drift Metres** to zero to hold the camera still. The [surface maps](ui/title/materials/README.md), turbine glow and lighting are local to the bay.
 
-Move or fire to engage the Sentinel. Press **Esc** to release a captured mouse and **Esc** with a free pointer to return to the bay. For flight practice without an opponent, open [flight_loop.tscn](arenas/district/flight_loop.tscn) and press **F6**.
+Move or fire to engage the Sentinel squad. The **DRONES** counter shows survivors and the original squad size. Press **Esc** to release a captured mouse and **Esc** with a free pointer to return to the bay. For flight practice without an opponent, open [flight_loop.tscn](arenas/district/flight_loop.tscn) and press **F6**.
 
 Turn toward the red drone marker. When its brackets turn cyan, hold **F** to fire. Shots alternate between the left and right wing pods, starting on the left each round. Both aim at the same reticle and adjust vertically for jumps and raised platforms. Cover can block an individual pod. A [cyan ripple](progress_diary/index.html#impacts) spreads across the Sentinel’s shield on a hit. Amber sparks mark a pulse that hits scenery. Each hit removes 20 points from the drone’s 100 shields. Watch for its sideways dodge after two hits.
 
-During the last half-second before a shot, the Sentinel’s red lens expands and a red warning ring closes around its targeting brackets. Strafe as the drone fires or put a wall between you. Sentinel bolts travel up to 200 m from their launch point. Four hits drain a full shield without recharging. When the Sentinel loses its last shield point, its [armor breaks apart](progress_diary/index.html#finish). The result appears above the action. At zero player shields, [**GAME OVER**](progress_diary/index.html#game-over) stays on screen until you press a key, click the mouse or press a controller button to return to the service bay. Press **R** during flight or after victory to restart.
+During the last half-second before a shot, the Sentinel’s red lens expands and a red warning ring closes around its targeting brackets. Strafe as the drone fires or put a wall between you. Each [energy beam](progress_diary/index.html#squads) travels at 48 m/s for up to 200 m. A hit costs 5% of the full 100-point shield. Without recharging, it takes 20 hits to bring the Manta down. When the Sentinel loses its last shield point, its [armor breaks apart](progress_diary/index.html#finish). Defeat every Sentinel to see **ARENA CLEAR**. At zero player shields, [**GAME OVER**](progress_diary/index.html#game-over) stays on screen until you press a key, click the mouse or press a controller button to return to the service bay. Press **R** during flight or after victory to restart.
 
 The craft reaches 220 km/h, coasts after thrust, drifts through turns, and rebounds from obstacles. Short jumps let you land on raised surfaces. The [Armored Manta](progress_diary/index.html#visuals) now flies through a blue-hour district with wet pavement, neon signs and a [warehouse lit through gaps in the roof](progress_diary/index.html#roof-light). During a [close pass](progress_diary/index.html#close-pass), the Sentinel fades when it crosses between the chase camera and the Manta. Its radar marker disappears when it passes behind you. Press **V** twice from chase view to try the [3D cockpit](progress_diary/index.html#cabin).
 
@@ -20,12 +20,14 @@ The craft reaches 220 km/h, coasts after thrust, drifts through turns, and rebou
 
 Work on the current branch. Each arena owns its scenes, scripts, local shaders, assets and tests in one folder.
 
-| Arena | Entry point | Status |
-|---|---|---|
-| B / 01 district | [duel.tscn](arenas/district/duel.tscn) and [flight_loop.tscn](arenas/district/flight_loop.tscn) | Default duel and practice |
-| Terminal | [terminal.tscn](arenas/terminal/terminal.tscn) | Playable scale test |
-| Industrial Waterfront | [waterfront.tscn](arenas/industrial_waterfront/waterfront.tscn) and [route guide](arenas/industrial_waterfront/README.md) | Playable duel blockout |
-| Clear skies | [duel.tscn](arenas/clear_skies/duel.tscn), [flight_loop.tscn](arenas/clear_skies/flight_loop.tscn) and [route guide](arenas/clear_skies/README.md) | Daylight duel and solo practice · open either scene and press **F6** |
+| Arena | Entry point | Status | Drones | Shield pads |
+|---|---|---|---:|---:|
+| B / 01 district | [duel.tscn](arenas/district/duel.tscn) and [flight_loop.tscn](arenas/district/flight_loop.tscn) | Default duel and practice | 2 | 2 |
+| Terminal | [terminal.tscn](arenas/terminal/terminal.tscn) | Playable scale test | 7 | 7 |
+| Industrial Waterfront | [waterfront.tscn](arenas/industrial_waterfront/waterfront.tscn) and [route guide](arenas/industrial_waterfront/README.md) | Playable duel blockout | 5 | 5 |
+| Clear skies | [duel.tscn](arenas/clear_skies/duel.tscn), [flight_loop.tscn](arenas/clear_skies/flight_loop.tscn) and [route guide](arenas/clear_skies/README.md) | Daylight duel and solo practice · open either scene and press **F6** | 3 | 3 |
+
+Counts apply to duels. Run `godot --headless --path . --fixed-fps 60 --script tests/squad_test.gd` to check spawn routes, beam damage, pickups and round resets across installed arenas.
 
 Start a new arena by inheriting [duel_base.tscn](arenas/shared/duel_base.tscn) or [flight_base.tscn](arenas/shared/flight_base.tscn) in its own folder. Assign a local [arena generator](arenas/shared/arena_base.gd) subclass to District and place the spawns and pickups there. Keep editable sources in the arena’s `art_source/` with a `.gdignore`. Only shared code and resources belong in `arenas/shared/`.
 
@@ -43,7 +45,7 @@ Compare the [same four positions in three weather conditions](progress_diary/ind
 
 ## Terminal scale test
 
-Open [terminal.tscn](arenas/terminal/terminal.tscn) in Godot and press **F6** to fight the Sentinel in a separate **768 × 1,152 m** arena. Alternatively, press **F5** and choose Terminal. The [terminal prototype](progress_diary/index.html#terminal) keeps the Manta, camera positions and speed unchanged. At 220 km/h the long axis takes about 19 seconds to cross, compared with 4.7 seconds in the original district.
+Open [terminal.tscn](arenas/terminal/terminal.tscn) in Godot and press **F6** to fight seven Sentinels in a separate **768 × 1,152 m** arena. Alternatively, press **F5** and choose Terminal. The [terminal prototype](progress_diary/index.html#terminal) keeps the Manta, camera positions and speed unchanged. At 220 km/h the long axis takes about 19 seconds to cross, compared with 4.7 seconds in the original district.
 
 - **Left** — Line up with the freighter engines. The shield pad is on the approach and the piers provide cover.
 - **Center** — Hold W across the open apron. Watch for the power cell on the right.
@@ -101,7 +103,7 @@ Open the [progress diary](progress_diary/index.html) locally to browse dated scr
 
 ## Arena tactics
 
-- **Shield pad** — Fly over the cyan chevrons under the loading canopy. Stay low to recover up to 50 missing shield points. A full shield leaves the charge intact. After use the pad goes dark for 12 seconds. Leave and cross again to recharge.
+- **Shield pad** — Fly over the cyan chevrons under the loading canopy. Stay low to recover up to 50 missing shield points. A full shield leaves the charge intact. Each pad has its own 12-second cooldown. The timer on the HUD tracks the last pad used. Leave and cross again to recharge.
 - **Power cell** — Look left inside the warehouse. Fire at the amber cylinder when the amber circle appears on the reticle. The floor ring and the amber radar arc mark its 16 m radius. One second later the blast deals 80 damage to each exposed craft in range, including yours. Break line of sight behind a wall or column to escape. The cell can explode once per round.
 - **Restart** — Press **R** to restore the pad and cell, even during the countdown. Losing your last shield point ends the round in defeat even if the same blast destroys the drone.
 
@@ -155,7 +157,7 @@ Steering banks the first-person camera up to 8° and the cockpit camera up to 13
 
 Press **V** to cycle through the [three layouts](progress_diary/index.html#shared-hud) without changing velocity or heading. The [shared display](ui/flight_display.gd) keeps the flat gauges level and anchored in the lower corners. Their diameter is about 1.5× the apparent size of the curved cockpit gauges. All three views share the amber reticle and [translucent forward radar](progress_diary/index.html#radar-size).
 
-The white arrow at the bottom of the radar points straight ahead, even when you strafe or reverse. The inner arc marks 50 m. The outer arc marks 100 m and spans 60° to either side of the nose. Look for a red dot for the Sentinel, a cyan cross for a ready shield pad and an amber square for the power cell. The radar shows any part of the blast ring inside the sector. The countdown and **EVADE** warning still work when the cell is behind you.
+The white arrow at the bottom of the radar points straight ahead, even when you strafe or reverse. The inner arc marks 50 m. The outer arc marks 100 m and spans 60° to either side of the nose. Each Sentinel shows as a red dot. Shield pads appear as cyan crosses when ready and grey crosses while cooling. The amber square marks the power cell. The radar shows any part of the blast ring inside the sector. The countdown and **EVADE** warning still work when the cell is behind you.
 
 The [cockpit](ui/cockpit.gd) attaches a [3D cabin](vehicles/cockpit.glb) to the pilot camera. A curved transparent surface with [compact dials](progress_diary/index.html#dials) carries the [head-up display](ui/hologram.gdshader). It adjusts the tint over bright signs and lets red bolts show through.
 

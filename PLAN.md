@@ -2,15 +2,15 @@
 
 ## Resume here
 
-**27 December 2026 · Stage 44 complete.** Compare [beam impacts at full and low charge](progress_diary/index.html#momentum) or launch a duel with F5. The [Terminal replay](arenas/terminal/tests/beam_momentum_test.gd) checks velocity, collision and reset.
+**27 December 2026 · Stage 45 complete.** [Listen to the Terminal combat replay](progress_diary/index.html#combat-audio) or launch a duel with F5. The [sound guide](README.md#combat-sound-effects) covers regeneration and capture.
 
-**Next proposed check** — Playtest recovery from simultaneous hits in large squads. Prior follow-ups include fog performance on a second GPU and the existing Waterfront capture shutdown warning. No jobs pending.
+**Next proposed check** — Compare spatial cues in extended squad play on speakers and headphones. Prior follow-ups include fog performance on a second GPU and the existing Waterfront particle warning during scripted shutdown. No jobs pending.
 
 **Editor note** — If an open scene still shows the old road material or a `cell_metres` error, save work and use **Project → Reload Current Project**.
 
 The [work log](WORKLOG.md) records previous steps and checks. The milestones below are proposed work. Adjust them as playtests and user decisions change the design.
 
-**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–44. Both offline galleries passed desktop and phone checks on 27 December 2026. Add at least two distinct screenshots per new stage.
+**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–45. Both offline galleries passed desktop and phone checks on 27 December 2026. Add at least two distinct screenshots per new stage.
 
 ## First playable match
 
@@ -292,3 +292,9 @@ Keep the stage 22 blockout available for movement, combat and performance compar
 
 - [x] Apply incoming beam velocity in proportion to points lost, with a larger response at lower starting charge.
 - [x] Verify directional hits in all four arenas, wall rebound, shield pickup after a hit, game over and restart. Capture matched side hits.
+
+### 45. Combat sound effects
+
+- [x] Synthesize original cannon, beam, shield, armour, scenery and explosion sounds.
+- [x] Connect combat signals, position external sources in 3D and clear voices on restart.
+- [x] Check simultaneous hits and seven-drone fire, record the game mix and verify the diary player.

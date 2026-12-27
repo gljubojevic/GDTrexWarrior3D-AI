@@ -8,6 +8,8 @@
 [ext_resource type="Script" path="res://combat/shield_pad.gd" id="5"]
 [ext_resource type="Script" path="res://combat/power_cell.gd" id="6"]
 
+[ext_resource type="Script" path="res://combat/audio/combat_audio.gd" id="Audio"]
+
 [sub_resource type="CylinderShape3D" id="CellShape"]
 radius = 1.55
 height = 3.46
@@ -41,3 +43,6 @@ script = ExtResource("6")
 
 [node name="Target" type="CollisionShape3D" parent="PowerCell"]
 shape = SubResource("CellShape")
+
+[node name="CombatAudio" type="Node3D" parent="."]
+script = ExtResource("Audio")

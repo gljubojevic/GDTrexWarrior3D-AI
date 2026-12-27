@@ -41,7 +41,7 @@ func update_shields(player: int) -> void:
 	hull_glow.set_shader_parameter("tint", instruments.display.shield_tint)
 
 
-func on_impact(player_hit: bool) -> void:
+func on_impact(player_hit: bool, _at: Vector3) -> void:
 	if player_hit:
 		flash = HIT_SECONDS
 		for part in hull_parts:

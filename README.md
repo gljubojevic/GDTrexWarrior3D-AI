@@ -14,6 +14,8 @@ Turn toward the red drone marker. When its brackets turn cyan, hold **F** to fir
 
 During the last half-second before a shot, the Sentinel’s red lens expands and a red warning ring closes around its targeting brackets. Strafe as the drone fires or put a wall between you. Each [energy beam](progress_diary/index.html#squads) travels at 48 m/s for up to 200 m. A hit costs 5% of the full 100-point shield. Without recharging, it takes 20 hits to bring the Manta down. When the Sentinel loses its last shield point, its [armor breaks apart](progress_diary/index.html#finish). Defeat every Sentinel to see **ARENA CLEAR**. At zero player shields, [**GAME OVER**](progress_diary/index.html#game-over) stays on screen until you press a key, click the mouse or press a controller button to return to the service bay. Press **R** during flight or after victory to restart.
 
+[Listen to combat in Terminal](progress_diary/index.html#combat-audio). The wing cannon and player shield stay centered in all three views. Sentinel fire, drone hits, strikes on scenery and explosions come from their positions in the arena. Tune **Mix Db** on the CombatAudio node in [duel_base.tscn](arenas/shared/duel_base.tscn) to adjust the overall level.
+
 [Beam impacts](progress_diary/index.html#momentum) push the Manta along the incoming shot’s path. The push scales with points lost and increases as the shield weakens. A five-point hit adds 4 m/s at full charge or 10.4 m/s at 20% charge. Brake or countersteer to recover. Recharging reduces the next push.
 
 The craft reaches 220 km/h, coasts after thrust, drifts through turns, and rebounds from obstacles. Short jumps let you land on raised surfaces. The [Armored Manta](progress_diary/index.html#visuals) now flies through a blue-hour district with wet pavement, neon signs and a [warehouse lit through gaps in the roof](progress_diary/index.html#roof-light). During a [close pass](progress_diary/index.html#close-pass), the Sentinel fades when it crosses between the chase camera and the Manta. Its radar marker disappears when it passes behind you. Press **V** twice from chase view to try the [3D cockpit](progress_diary/index.html#cabin).
@@ -332,4 +334,14 @@ For the fixed-camera fog replay use a fresh folder and the simulation rate below
 
 ```sh
 godot --path . --resolution 1920x1080 --disable-vsync --fixed-fps 10 --script tests/arena_comparison.gd -- industrial_waterfront /absolute/path/to/new-folder fog
+```
+
+## Combat sound effects
+
+Run `python3 art_source/combat_sounds.py` from the project root to regenerate the six original mono WAV files in [combat/audio](combat/audio/) from deterministic synthesis. The [generator](art_source/combat_sounds.py) uses the Python standard library. Reimport the files in Godot after editing.
+
+Run the [combat audio test](arenas/terminal/tests/combat_audio_test.gd) with an active sound driver at normal speed. Supply a new absolute folder to capture a stereo recording from the game and three screenshots. Omit the arguments after the script for checks alone.
+
+```sh
+godot --path . --resolution 1920x1080 --script arenas/terminal/tests/combat_audio_test.gd -- /absolute/path/to/new-folder
 ```

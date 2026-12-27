@@ -1,7 +1,10 @@
 extends Node3D
 
 signal player_shield_changed(player: int)
-signal impact(player_hit: bool)
+signal weapon_fired(player: bool, at: Vector3)
+signal impact(player_hit: bool, at: Vector3)
+signal surface_hit(at: Vector3)
+signal exploded(at: Vector3)
 signal round_finished(won: bool)
 signal round_started
 signal recharged(amount: int)
@@ -136,14 +139,15 @@ func _physics_process(delta: float) -> void:
 
 
 func detonate() -> void:
+	exploded.emit(cell.global_position)
 	# Resolve all targets together. A lethal self-hit loses the round.
 	if cell.reaches(craft.position):
 		shields = maxi(0, shields - cell.damage)
-		impact.emit(true)
+		impact.emit(true, craft.global_position)
 	for enemy in drones:
 		if enemy.shield > 0 and cell.reaches(enemy.position):
 			enemy.take_damage(cell.damage, false)
-			impact.emit(false)
+			impact.emit(false, enemy.global_position)
 	resolve_damage()
 
 
@@ -194,6 +198,7 @@ func pulse() -> void:
 	next_muzzle = (next_muzzle + 1) % muzzles.size()
 	if start.is_equal_approx(aim_point):
 		return
+	weapon_fired.emit(true, start)
 	if targeted or not cover_normal.is_zero_approx():
 		var flash := Impact.new()
 		effects.add_child(flash)
@@ -201,6 +206,7 @@ func pulse() -> void:
 			flash.ripple(target, aim_point)
 		else:
 			flash.sparks(aim_point, cover_normal)
+			surface_hit.emit(aim_point)
 	var length := start.distance_to(aim_point)
 	var beam := light_mesh(PULSE, Vector3(0.085, 0.085, length))
 	beam.position = start.lerp(aim_point, 0.5)
@@ -209,12 +215,14 @@ func pulse() -> void:
 	fade.tween_property(beam, "transparency", 1.0, 0.11)
 	fade.tween_callback(beam.queue_free)
 	if cell_targeted:
+		surface_hit.emit(aim_point)
 		cell.arm()
 	elif targeted:
 		damage_drone(target, pulse_damage)
 
 
 func launch_bolt(source: Sentinel = drone) -> void:
+	weapon_fired.emit(false, source.global_position)
 	var bolt := MeshInstance3D.new()
 	bolt.mesh = BEAM
 	bolt.custom_aabb = AABB(Vector3(-.85, -.85, 0), Vector3(1.7, 1.7, TRAIL_LENGTH))
@@ -252,6 +260,8 @@ func step_bolts(delta: float) -> void:
 			damage_player(bolt_damage, -bolt.basis.z)
 			if state == State.LOST:
 				return
+		elif not hit.is_empty():
+			surface_hit.emit(hit.position)
 
 
 func damage_player(amount: int, incoming := Vector3.ZERO) -> void:
@@ -262,13 +272,13 @@ func damage_player(amount: int, incoming := Vector3.ZERO) -> void:
 		var depleted := 1.0 - float(before) / maxi(1, player_shield)
 		var kick := (before - shields) * kick_per_shield_point
 		craft.velocity += incoming.normalized() * kick * lerpf(1.0, depleted_shield_multiplier, depleted)
-	impact.emit(true)
+	impact.emit(true, craft.global_position)
 	resolve_damage()
 
 
 func damage_drone(victim: Sentinel, amount: int) -> void:
 	victim.take_damage(amount, true)
-	impact.emit(false)
+	impact.emit(false, victim.global_position)
 	resolve_damage()
 
 
@@ -289,6 +299,7 @@ func resolve_damage() -> void:
 		if finished or enemy.shield == 0:
 			enemy.collision_layer = 0
 		if enemy.shield == 0 and enemy.visible:
+			exploded.emit(enemy.global_position)
 			enemy.hide()
 			if target == enemy:
 				target = null

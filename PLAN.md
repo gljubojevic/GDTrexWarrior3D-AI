@@ -2,7 +2,7 @@
 
 ## Resume here
 
-**28 December 2026 · Stage 46 audio update.** Squelching_Acid loops at −8 dB during arena play. The Manta engine trim is −10 dB. [Listen to the revised jet engine in Terminal](progress_diary/index.html#flight-audio) or launch a duel with F5. The [flight sound guide](README.md#flight-sound-effects) covers regeneration and capture.
+**28 December 2026 · Stage 46 audio update.** Squelching_Acid_Drive loops in the title menu and Squelching_Acid loops in arenas. Both default to −8 dB. The Manta engine trim is −10 dB. [Listen to the revised jet engine in Terminal](progress_diary/index.html#flight-audio) or launch a duel with F5. The [flight sound guide](README.md#flight-sound-effects) covers regeneration and capture.
 
 **Next proposed check** — Compare music, sustained engine levels and directional drone cues on headphones and speakers during longer duels. Prior follow-ups include fog performance on a second GPU and the existing Waterfront particle warning during scripted shutdown. No jobs pending.
 
@@ -306,3 +306,4 @@ Keep the stage 22 blockout available for movement, combat and performance compar
 - [x] Test braking, both impact sounds, shutdown and reset. Record the mix and verify the diary.
 - [x] Refine the jet compressor and exhaust roar and compare both recordings on the same route.
 - [x] Loop the supplied music in practice and duels, verify playback across the end and stop on menu return.
+- [x] Loop the title track and verify the switch to and from all four arenas.

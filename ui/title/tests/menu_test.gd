@@ -48,12 +48,21 @@ func capture(label: String) -> void:
 	image.save_png(OS.get_temp_dir().path_join(label + ".png"))
 
 
+func check_title_music() -> void:
+	var player: AudioStreamPlayer = current_scene.get_node("TitleMusic")
+	check(player.stream.resource_path == "res://music/Squelching_Acid_Drive.mp3", "Title track")
+	check(player.stream.loop, "Looping title music")
+	if DisplayServer.get_name() != "headless":
+		check(player.playing, "Title music playing")
+
+
 func run() -> void:
 	create_timer(45).timeout.connect(_timeout)
 	change_scene_to_file(TITLE)
 	await scene_changed
 	await process_frame
 	var menu = current_scene
+	check_title_music()
 	check(menu.launch.has_focus(), "Launch focus")
 	await capture("bay31")
 	key(KEY_TAB)
@@ -78,6 +87,7 @@ func run() -> void:
 	var count: int = menu.levels.size()
 	for i in count:
 		menu = current_scene
+		var title_music: AudioStreamPlayer = menu.get_node("TitleMusic")
 		if i > 0:
 			click(menu.column.get_node("Next"))
 		check(menu.index == i and menu.preview.texture != null, "Preview %d" % i)
@@ -89,7 +99,9 @@ func run() -> void:
 		await scene_changed
 		await physics_frame
 		check(current_scene.scene_file_path == path, "Launch " + path)
+		check(not is_instance_valid(title_music), "Title music released")
 		var music: AudioStreamPlayer = current_scene.get_node("ArenaMusic")
+		check(music.stream.resource_path == "res://music/Squelching_Acid.mp3", "Arena track")
 		check(music.stream.loop, "Looping arena music")
 		if DisplayServer.get_name() != "headless":
 			check(music.playing, "Music starts on launch")
@@ -104,6 +116,7 @@ func run() -> void:
 		await scene_changed
 		await process_frame
 		check(current_scene.scene_file_path == TITLE and current_scene.index == i, "Return")
+		check_title_music()
 		check(not is_instance_valid(music), "Arena music released")
 		check(current_scene.pilot.text == "Skylark", "Remember name")
 		print("Returned from ", path)

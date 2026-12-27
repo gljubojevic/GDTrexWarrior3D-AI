@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" path="res://ui/title/title.gd" id="1"]
 [ext_resource type="PackedScene" path="res://ui/title/service_bay.tscn" id="2"]
+[ext_resource type="Script" uid="uid://dntxpjioxt1qs" path="res://music/arena_music.gd" id="MusicScript"]
+[ext_resource type="AudioStreamMP3" uid="uid://lcctf4lt4wag" path="res://music/Squelching_Acid_Drive.mp3" id="Music"]
 
 [node name="Title" type="Node3D"]
 script = ExtResource("1")
@@ -9,3 +11,8 @@ script = ExtResource("1")
 [node name="ServiceBay" parent="." instance=ExtResource("2")]
 
 [node name="Menu" type="CanvasLayer" parent="."]
+
+[node name="TitleMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("Music")
+volume_db = -8.0
+script = ExtResource("MusicScript")

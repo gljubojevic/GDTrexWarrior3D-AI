@@ -834,3 +834,7 @@ Lowered FlightAudio engine_db from −4 to −12 dB and raised ArenaMusic in fli
 ### 28 December 2026 · Stage 46 engine trim
 
 Raised engine_db in vehicles/audio/flight_audio.gd by 2 dB to −10 dB. Updated README and PLAN. Godot headless import and Terminal flight audio checks passed with music still at −8 dB and impact trim at 0 dB. Peak −4.74 dBFS. No jobs pending.
+
+### 28 December 2026 · Stage 46 title music
+
+Added the supplied [Squelching_Acid_Drive](music/Squelching_Acid_Drive.mp3) to ui/title/title.tscn at −8 dB using the existing music script and MP3 looping from zero. The menu owns the player so it stops on launch and starts fresh on return. Updated README and PLAN. Godot 4.8 headless import and editor open passed. Reverted the editor’s unrelated rendering setting reorder. A rendered title check observed playback go from 257.77 to 0.57 seconds across the loop. Extended ui/title/tests/menu_test.gd and verified both track paths, playback and player cleanup across all four arenas. Game over, relaunch and victory checks passed. No visual changes or pending jobs.

@@ -2,15 +2,15 @@
 
 ## Resume here
 
-**27 December 2026 · Stage 45 complete.** [Listen to the Terminal combat replay](progress_diary/index.html#combat-audio) or launch a duel with F5. The [sound guide](README.md#combat-sound-effects) covers regeneration and capture.
+**28 December 2026 · Stage 46 complete.** [Listen to the revised jet engine in Terminal](progress_diary/index.html#flight-audio) or launch a duel with F5. The [flight sound guide](README.md#flight-sound-effects) covers regeneration and capture.
 
-**Next proposed check** — Compare spatial cues in extended squad play on speakers and headphones. Prior follow-ups include fog performance on a second GPU and the existing Waterfront particle warning during scripted shutdown. No jobs pending.
+**Next proposed check** — Compare sustained engine levels and directional drone cues on headphones and speakers during longer duels. Prior follow-ups include fog performance on a second GPU and the existing Waterfront particle warning during scripted shutdown. No jobs pending.
 
 **Editor note** — If an open scene still shows the old road material or a `cell_metres` error, save work and use **Project → Reload Current Project**.
 
 The [work log](WORKLOG.md) records previous steps and checks. The milestones below are proposed work. Adjust them as playtests and user decisions change the design.
 
-**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–45. Both offline galleries passed desktop and phone checks on 27 December 2026. Add at least two distinct screenshots per new stage.
+**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–46. Both offline galleries passed desktop and phone checks on 28 December 2026. Add at least two distinct screenshots per new stage.
 
 ## First playable match
 
@@ -298,3 +298,10 @@ Keep the stage 22 blockout available for movement, combat and performance compar
 - [x] Synthesize original cannon, beam, shield, armour, scenery and explosion sounds.
 - [x] Connect combat signals, position external sources in 3D and clear voices on restart.
 - [x] Check simultaneous hits and seven-drone fire, record the game mix and verify the diary player.
+
+### 46. Manta flight audio
+
+- [x] Drive turbine and exhaust loops from speed and thrust in duels and practice.
+- [x] Scale wall and ceiling impacts by closing speed and suppress resting contact.
+- [x] Test braking, both impact sounds, shutdown and reset. Record the mix and verify the diary.
+- [x] Refine the jet compressor and exhaust roar and compare both recordings on the same route.

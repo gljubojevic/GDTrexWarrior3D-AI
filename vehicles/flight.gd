@@ -1,6 +1,7 @@
 extends CharacterBody3D
 
 signal flight_reset
+signal obstacle_hit(closing_speed: float)
 
 enum View { CHASE, FIRST_PERSON, COCKPIT }
 
@@ -29,6 +30,7 @@ enum View { CHASE, FIRST_PERSON, COCKPIT }
 var view := View.CHASE
 var mouse_turn := 0.0
 var turn_bank := 0.0
+var thrust_load := 0.0
 var chase_fraction := 1.0
 var clearance := PhysicsShapeQueryParameters3D.new()
 
@@ -51,6 +53,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		hull.rotation = Vector3.ZERO
 		mouse_turn = 0
 		turn_bank = 0.0
+		thrust_load = 0.0
 		chase_fraction = 1.0
 		flight_reset.emit()
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
@@ -74,7 +77,9 @@ func _physics_process(delta: float) -> void:
 	mouse_turn = 0.0
 	rotate_y(-yaw)
 	var stick := Input.get_vector("strafe_left", "strafe_right", "thrust", "reverse")
-	if Input.is_action_pressed("brake"):
+	var braking_now := Input.is_action_pressed("brake")
+	thrust_load = 0.0 if braking_now else stick.length()
+	if braking_now:
 		planar = planar.move_toward(Vector3.ZERO, braking * delta)
 	elif stick.is_zero_approx():
 		planar = planar.move_toward(Vector3.ZERO, coast_drag * delta)
@@ -89,8 +94,17 @@ func _physics_process(delta: float) -> void:
 	var climb := velocity.y - fall_acceleration * delta
 	if is_on_floor() and Input.is_action_just_pressed("hop"):
 		climb = jump_speed
-	velocity = planar + Vector3.UP * climb
+	var incoming := planar + Vector3.UP * climb
+	velocity = incoming
 	move_and_slide()
+	if is_on_wall() or is_on_ceiling():
+		var closing := 0.0
+		for i in get_slide_collision_count():
+			var normal := get_slide_collision(i).get_normal()
+			if normal.dot(up_direction) < cos(floor_max_angle):
+				closing = maxf(closing, -incoming.dot(normal))
+		if closing > 0.0:
+			obstacle_hit.emit(closing)
 	if is_on_wall():
 		rebound(planar)
 	var lean := clampf(stick.x * 0.22 + yaw / delta * 0.13, -0.4, 0.4)

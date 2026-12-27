@@ -1,22 +1,11 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://ui/title/title.gd" id="1"]
-[ext_resource type="Script" path="res://ui/title/service_bay.gd" id="2"]
-[ext_resource type="PackedScene" path="res://vehicles/manta.glb" id="3"]
+[ext_resource type="PackedScene" path="res://ui/title/service_bay.tscn" id="2"]
 
 [node name="Title" type="Node3D"]
 script = ExtResource("1")
 
-[node name="ServiceBay" type="Node3D" parent="."]
-script = ExtResource("2")
-
-[node name="Manta" parent="ServiceBay" instance=ExtResource("3")]
-position = Vector3(0, 1.53, 0)
-rotation_degrees = Vector3(0, -32, 0)
-
-[node name="Camera3D" type="Camera3D" parent="ServiceBay"]
-position = Vector3(-2.24, 2.85, 13)
-rotation_degrees = Vector3(-4.96, 0, 0)
-fov = 36.0
+[node name="ServiceBay" parent="." instance=ExtResource("2")]
 
 [node name="Menu" type="CanvasLayer" parent="."]

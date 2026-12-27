@@ -2,15 +2,15 @@
 
 ## Resume here
 
-**27 December 2026 · Milestone 35 complete.** The [service bay camera](progress_diary/index.html#bay-camera) glides behind a more transparent, stationary menu. Adjust Camera Drift Metres on ServiceBay or set it to zero to disable the movement.
+**27 December 2026 · Milestone 36 complete.** Open [service_bay.tscn](ui/title/service_bay.tscn) with F6 for the [standalone bay](progress_diary/index.html#standalone-bay). F5 opens [title.tscn](ui/title/title.tscn), which instances the same bay beneath the menu.
 
-**Next step** — All numbered milestones through 35 are complete. Proposed follow-up is to compare the rendered bay on a second GPU, especially reflections, fog and bright turbine detail. No known blockers.
+**Next step** — All numbered milestones through 36 are complete. Proposed follow-up is to compare the rendered bay on a second GPU, especially reflections, fog and bright turbine detail. No known blockers.
 
 **Editor note** — If an open scene still shows the old road material or a `cell_metres` error, save work and use **Project → Reload Current Project**.
 
 The [work log](WORKLOG.md) records previous steps and checks. The milestones below are proposed work. Adjust them as playtests and user decisions change the design.
 
-**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–35. Both offline galleries passed desktop and phone checks on 27 December 2026. Add at least two distinct screenshots per new stage.
+**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–36. Both offline galleries passed desktop and phone checks on 27 December 2026. Add at least two distinct screenshots per new stage.
 
 ## First playable match
 
@@ -259,3 +259,7 @@ Keep the stage 22 blockout available for movement, combat and performance compar
 ### 35. Service bay menu and camera
 
 - [x] Make the menu more transparent, add subtle camera motion and verify that the ship stays clear of the controls throughout the turn.
+
+### 36. Standalone service bay
+
+- [x] Extract the Manta, camera and service bay script into a reusable scene. Verify the standalone preview and the title screen with its menu.

@@ -1,0 +1,20 @@
+# Title screen studies · 27 December 2026
+
+OpenAI Image Generation, built-in tool. Each study used one independent generation with the same two references in this order. The tool did not return seeds. The PNGs are the original outputs. The [layout preview](title_preview.html) layers HTML and CSS over them at 16:9. The [diary](../progress_diary/index.html#title-studies) contains browser screenshots of the layout.
+
+1. [Armored Manta](06_armored_manta.png) supplies the silhouette, engine pair, canopy and gun pods.
+2. [Blue hour](03_blue_hour.png) supplies the rain, neon district and light contrast.
+
+## [22 service bay](22_service_bay.png)
+
+Produce a single cinematic photoreal original game title screen background plate, wide landscape exactly 16:9. Use the first provided study as the spacecraft model reference, the second for the atmospheric lighting and city only. One Armored Manta hovering one meter above a marked service pad, rear three quarter view from slightly above engine height, huge twin circular cyan engine cores idling without long trails, dark bubble canopy, silver ceramic plating with orange racing stripes, swept crescent upturned wingtips and paired underwing gun pods as in the first image. No wheels. Critical composition: put the whole craft on the RIGHT, centered at 69% across, from x=39% to x=96%, both wingtips fully in frame. Keep left 36% quiet, very dark midnight-blue negative space with subdued architectural detail for a future menu. Bottom 14% quiet dark floor. Scene flows continuously across canvas. No lettering, no typography, no UI, no overlays, no watermarks, no people, no enemies. An enclosed industrial service hangar with ribbed steel structure, amber and white work lights, articulated orange overhead maintenance arms and suspended cables reaching down toward the ship but leaving its silhouette clear. A narrow distant doorway behind the ship reveals a sliver of rainy cobalt city. A circular recessed dark metal landing pad with amber outline markings, subtle condensation vapor. Warm rim light carves out the hull against steel blue shadow.
+
+## [23 open pit](23_open_pit.png)
+
+Produce a single cinematic photoreal original game title screen background plate, wide landscape exactly 16:9. Use the first provided study as the spacecraft model reference, the second for the atmospheric lighting and city only. One Armored Manta hovering one meter above a marked service pad, rear three quarter view from slightly above engine height, huge twin circular cyan engine cores idling without long trails, dark bubble canopy, silver ceramic plating with orange racing stripes, swept crescent upturned wingtips and paired underwing gun pods as in the first image. No wheels. Critical composition: put the whole craft on the RIGHT, centered at 69% across, from x=39% to x=96%, both wingtips fully in frame. Keep left 36% quiet, very dark midnight-blue negative space with subdued architectural detail for a future menu. Bottom 14% quiet dark floor. Scene flows continuously across canvas. No lettering, no typography, no UI, no overlays, no watermarks, no people, no enemies. A windswept, exposed rooftop pit stop at blue hour in light rain with a vast neon city canyon visible past the ship, layered monorail bridges, magenta and cyan abstract billboards without text, glittering towers in mist. Low inset runway work lights reflect off rain-slick graphite landing deck and illuminate the hull. A shadowed structural pillar framing far left fades to near black. Emphasize openness, skyline depth, cool violet city light.
+
+## Composition decision
+
+Build the sheltered service bay first. The work arms frame the canopy and the door gives the pilot a glimpse of the district. The left wall keeps the title legible without masking either wingtip. In the open study the magenta billboard draws attention away from the title and the rail bridge competes with the canopy. Keep that city depth as a reference for the view through the door.
+
+The larger wing sweep in the studies comes from the concept reference. Check the framing against the actual Manta mesh when building the 3D bay.

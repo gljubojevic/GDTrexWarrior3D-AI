@@ -2,15 +2,15 @@
 
 ## Resume here
 
-**26 December 2026 · Milestone 29 complete.** The [Clear skies freight circuit](arenas/clear_skies/README.md) has a daylight duel, solo practice, a [revised hall and skyline](progress_diary/index.html#freight-light) and 42 passing centerline jump checks. Open either scene with F6. Blue hour remains the F5 default. In-game level selection is planned for milestone 31.
+**27 December 2026 · Milestone 30 complete.** Selected [service bay 22](art_concept/index.html#service-bay) after comparing [both menu layouts](progress_diary/index.html#title-studies) at 1920 × 1080. The dark wall keeps the title legible and the doorway shows the neon district. The [browser preview](art_concept/title_preview.html) is nonplayable. Blue hour remains the F5 default.
 
-**Next step** — Start milestone 30. Review the [Armored Manta](art_concept/06_armored_manta.png) and [Blue hour](art_concept/03_blue_hour.png) references, then create the sheltered garage and open pit stop title screen studies. Compare both with menu text at 1920 × 1080 before choosing a composition. No known blockers.
+**Next step** — Start milestone 31. Block out the sheltered bay in Godot with the hovering [Manta](vehicles/manta.glb) on the right, service arms overhead and space on the left for the 2D menu. Check the framing before wiring up pilot entry, arena selection and launch. No known blockers.
 
 **Editor note** — If an open scene still shows the old road material or a `cell_metres` error, save work and use **Project → Reload Current Project**.
 
 The [work log](WORKLOG.md) records previous steps and checks. The milestones below are proposed work. Adjust them as playtests and user decisions change the design.
 
-**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–29b. Both offline galleries passed desktop and phone checks on 26 December 2026. Add at least two distinct screenshots per new stage.
+**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–30. Both offline galleries passed desktop and phone checks on 27 December 2026. Add at least two distinct screenshots per new stage.
 
 ## First playable match
 
@@ -233,9 +233,9 @@ Keep the stage 22 blockout available for movement, combat and performance compar
 
 ### 30. Title screen concept art
 
-- [ ] Create two cinematic 16:9 studies for a hybrid 3D and 2D title screen. Explore a sheltered hovercraft garage with overhead service arms and an open pit stop overlooking the neon district. Use the [Armored Manta](art_concept/06_armored_manta.png) and [Blue hour](art_concept/03_blue_hour.png) as visual references.
-- [ ] Frame the hovering ship in a three-quarter view. Use work lights to pick out the reflective hull, swept wings and weapon pods. Leave space beside the ship for the game title, player name, level selector and launch button, with a readable controls guide along the bottom.
-- [ ] Compare both layouts at gameplay resolution with the menu text in place. Archive the numbered studies in the [concept gallery](art_concept/index.html) and select a composition before modeling the bay.
+- [x] Create two cinematic 16:9 studies for a hybrid 3D and 2D title screen. Explore a sheltered hovercraft garage with overhead service arms and an open pit stop overlooking the neon district. Use the [Armored Manta](art_concept/06_armored_manta.png) and [Blue hour](art_concept/03_blue_hour.png) as visual references.
+- [x] Frame the hovering ship in a three-quarter view. Use work lights to pick out the reflective hull, swept wings and weapon pods. Leave space beside the ship for the game title, player name, level selector and launch button, with a readable controls guide along the bottom.
+- [x] Compare both layouts at gameplay resolution with the menu text in place. Archive the numbered studies in the [concept gallery](art_concept/index.html) and select a composition before modeling the bay.
 
 ### 31. Playable title screen
 

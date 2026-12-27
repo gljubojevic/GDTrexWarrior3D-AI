@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GDTrexWarrior3D-AI · Title screen comparison</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; color:#f5fbff; background:#090e16; font:16px system-ui,sans-serif }
+header { display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:16px 3% }
+header a { color:#8ef8fa; margin-right:auto }
+header button { font:inherit; color:inherit; padding:8px 14px; background:#151f2d; border:1px solid #53677d; cursor:pointer }
+header button[aria-pressed=true] { color:#071520; background:#74eee7 }
+p { margin:16px 3%; color:#bdcad7 }
+main { position:relative; isolation:isolate; container-type:inline-size; width:100%; aspect-ratio:16/9; overflow:hidden; background:#05101c }
+.backdrop,main::before { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2 }
+main::before { content:""; z-index:-1; background:linear-gradient(90deg,#020b16da,#030d1a90 21%,transparent 40%),linear-gradient(0deg,#020911c9,transparent 23%) }
+aside { position:absolute; left:5.25%; top:16%; width:24.6% }
+h1 { margin:0 0 3.2cqw; font:1000 5.85cqw/.83 system-ui,sans-serif; font-style:italic; letter-spacing:-.39cqw; transform:skew(-6deg); color:#f2f7fa }
+h1 span { color:#ff873b }
+h1 b { display:block; margin-top:.4cqw; font-size:4.85cqw; letter-spacing:-.32cqw; font-weight:1000 }
+h1 small { font:800 1.15cqw monospace; letter-spacing:.03cqw; color:#061124; background:#71faff; padding:.13cqw .38cqw; display:block; width:fit-content; margin-top:.8cqw }
+label, .tag { display:block; margin-bottom:.58cqw; font:700 1cqw monospace; color:#a0e9f4; letter-spacing:.15cqw }
+input, .selection { display:flex; width:100%; align-items:center; border:1px solid #a7deef6e; background:#071624d9; color:white; border-left:.18cqw solid #79ecf7 }
+input { font:600 1.5cqw system-ui; padding:.78cqw 1cqw; margin-bottom:1.55cqw; border-radius:0 }
+.selection { height:5.3cqw }
+.selection button { padding:0; font:400 2.2cqw system-ui; width:2.55cqw; height:100%; cursor:pointer; color:#8bfbff; border:0; background:none }
+.selection button:hover { background:#71faff25 }
+.selection img { width:6.4cqw; height:3.75cqw; object-fit:cover }
+output { padding:0 .3cqw 0 .85cqw; font:700 1.22cqw/1.1 system-ui; flex:1 }
+output small { display:block; color:#adc0d3; font:600 .85cqw monospace; margin-bottom:.28cqw; letter-spacing:.08cqw }
+.launch { display:flex; margin-top:1.9cqw; background:#ff863d; color:#08131c; align-items:center; justify-content:space-between; padding:1cqw 1.3cqw; font:900 1.45cqw system-ui; letter-spacing:.16cqw; clip-path:polygon(0 0,100% 0,100% 75%,96% 100%,0 100%) }
+.launch span { font:bold 2.1cqw/.8 monospace; letter-spacing:-.28cqw }
+footer { position:absolute; left:5.25%; right:5.25%; bottom:4.5%; display:flex; justify-content:space-between; border-top:1px solid #8eacbf85; padding-top:1.35cqw }
+footer div { display:flex; align-items:center; gap:.3cqw }
+kbd { font:700 1cqw monospace; padding:.36cqw .48cqw; background:#0b1c2bc9; border:1px solid #8fa9ba; border-radius:.22cqw; color:#bcfaff }
+footer span { font:600 1.04cqw system-ui; margin-left:.23cqw }
+:focus-visible { outline:3px solid #ffab5c }
+</style>
+</head>
+<body>
+<header>
+<a href="index.html#service-bay">← Concept archive</a>
+<button id="bay" data-study="bay">22 · Service bay</button>
+<button id="pit" data-study="pit">23 · Open pit</button>
+</header>
+<main aria-label="Title composition">
+<img class="backdrop" alt="">
+<aside>
+<h1 aria-label="GDTrexWarrior3D-AI"><span>GD</span>TREX<b>WARRIOR</b><small>3D-AI</small></h1>
+<label for="pilot">PILOT NAME</label>
+<input id="pilot" value="Rook" maxlength="16" spellcheck="false">
+<div class="tag">ARENA</div>
+<div class="selection">
+<button aria-label="Previous arena">‹</button>
+<img alt="">
+<output aria-live="polite"></output>
+<button aria-label="Next arena">›</button>
+</div>
+<div class="launch" role="button" aria-disabled="true">LAUNCH<span>›››</span></div>
+</aside>
+<footer>
+<div><kbd>W</kbd><kbd>S</kbd><span>Thrust</span></div>
+<div><kbd>A</kbd><kbd>D</kbd><span>Strafe</span></div>
+<div><kbd>Q</kbd><kbd>E</kbd><span>Turn</span></div>
+<div><kbd>SHIFT</kbd><span>Jump</span></div>
+<div><kbd>SPACE</kbd><span>Brake</span></div>
+<div><kbd>F</kbd><span>Fire</span></div>
+<div><kbd>V</kbd><span>View</span></div>
+<div><kbd>R</kbd><span>Reset</span></div>
+</footer>
+</main>
+<p>Nonplayable layout study · Switch backgrounds to compare the same menu. Try a pilot name and cycle the four arenas. Launch is a visual placeholder.</p>
+<script>
+const studies = {bay:'22_service_bay.png', pit:'23_open_pit.png'};
+const buttons = document.querySelectorAll('[data-study]');
+function showStudy() {
+  const id = location.hash === '#pit' ? 'pit' : 'bay';
+  document.querySelector('.backdrop').src = studies[id];
+  buttons.forEach(button => button.setAttribute('aria-pressed', button.dataset.study === id));
+}
+buttons.forEach(button => button.onclick = () => location.hash = button.dataset.study);
+window.addEventListener('hashchange', showStudy);
+showStudy();
+
+const arenas = [
+  ['B / 01 District', '26_skyline/approach_after.png'],
+  ['Terminal', '23_terminal/chase.png'],
+  ['Industrial Waterfront', '24_waterfront/bay.png'],
+  ['Clear skies', '29b_freight/entry.png']
+];
+let index = 0;
+function selectArena(step) {
+  index = (index + step + arenas.length) % arenas.length;
+  const [name, frame] = arenas[index];
+  document.querySelector('.selection img').src = '../progress_diary/' + frame;
+  const label = document.querySelector('output');
+  const count = document.createElement('small');
+  count.textContent = '0' + (index + 1) + ' / 04';
+  label.replaceChildren(count, name);
+}
+document.querySelectorAll('.selection button').forEach((button,i) => button.onclick = () => selectArena(i ? 1 : -1));
+selectArena(0);
+</script>
+</body>
+</html>

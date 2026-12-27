@@ -6,7 +6,7 @@ const EXHAUST := preload("res://vehicles/audio/exhaust.wav")
 const CLANG := preload("res://vehicles/audio/hull_clang.wav")
 const SLAM := preload("res://vehicles/audio/hull_slam.wav")
 
-@export_range(-40, 6, 1, "suffix:dB") var engine_db := 0.0
+@export_range(-40, 6, 1, "suffix:dB") var engine_db := -10.0
 @export_range(-40, 6, 1, "suffix:dB") var impact_db := 0.0
 
 @onready var craft: Flight = get_parent()

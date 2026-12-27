@@ -89,6 +89,10 @@ func run() -> void:
 		await scene_changed
 		await physics_frame
 		check(current_scene.scene_file_path == path, "Launch " + path)
+		var music: AudioStreamPlayer = current_scene.get_node("ArenaMusic")
+		check(music.stream.loop, "Looping arena music")
+		if DisplayServer.get_name() != "headless":
+			check(music.playing, "Music starts on launch")
 		check(current_scene.shields == 100 and current_scene.bolts.is_empty(), "Fresh duel")
 		if i == 0:
 			await capture("pilot31")
@@ -100,9 +104,12 @@ func run() -> void:
 		await scene_changed
 		await process_frame
 		check(current_scene.scene_file_path == TITLE and current_scene.index == i, "Return")
+		check(not is_instance_valid(music), "Arena music released")
 		check(current_scene.pilot.text == "Skylark", "Remember name")
 		print("Returned from ", path)
 	await check_defeat()
+	current_scene.queue_free()
+	await create_timer(.3).timeout
 	quit(1 if failed else 0)
 
 

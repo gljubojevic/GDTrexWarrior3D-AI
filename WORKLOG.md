@@ -816,3 +816,21 @@ Godot 4.8 --headless --path . --import and ten arena regression scripts passed. 
 ### 28 December 2026 · Stage 46 jet engine revision
 
 Reworked art_source/flight_sounds.py and vehicles/audio/flight_audio.gd with filtered compressor bands, rising blade tones and a deeper exhaust layer. Regenerated the loops, verified both hull WAV checksums were unchanged and ran Godot 4.8 headless import. The first Terminal replay lost sustained thrust. Updated the flight audio test to reassert held input each physics tick. The rerun passed both impacts, reset and shutdown. Listened to the 7.48 s mix (−4.44 dBFS peak) and checked the thrust and rebound frames. Added [the revised recording](progress_diary/46_flight_audio/jet.wav) beside the original in stage 46, retaining its screenshots for the same route. Updated README and PLAN. Playwright checked both gallery layouts at 1440 and 390 px, links, enlarged views and jet playback. No jobs pending.
+
+### 28 December 2026 · Stage 46 arena music
+
+Enabled native MP3 looping from zero for the user-supplied [Squelching_Acid](music/Squelching_Acid.mp3). No separate credits or license were supplied. ArenaMusic in arenas/shared/flight_base.tscn plays at −18 dB in practice and duels. The two Terminal sound-effect tests clear the stream before entering the tree to keep isolated recordings. Updated README and PLAN.
+
+Godot 4.8 headless import passed. Opened District practice in the editor and reverted its incidental project settings reorder. A rendered practice check sought near the 226.824 s end and observed playback advance from 226.59 to 0.60 s while still playing. Extended ui/title/tests/menu_test.gd to check music on launch and release on return. The rendered run passed all four arenas, defeat, relaunch and victory. A variable-rate District test failed its cockpit rain timing check and was stopped. The normal --fixed-fps 60 run passed but reported unfinished audio on exit. Disabling autoplay during tree entry was too late. Started playback in _ready outside headless Dummy tests and freed the final menu test arena before exit. Both final runs passed cleanly. No visual changes or pending jobs.
+
+### 28 December 2026 · Stage 46 mix adjustment
+
+Reduced both jet layers by 4 dB in vehicles/audio/flight_audio.gd and raised ArenaMusic from −18 to −14 dB in arenas/shared/flight_base.tscn. Weapon and impact levels are unchanged. Updated README and PLAN. Godot 4.8 headless import passed. Ran a temporary copy of the Terminal flight audio test on Metal with music enabled at 65 seconds into the track. Checked live levels, thrust, cannon and hull impacts. The replay peaked at −4.91 dBFS without clipping. No jobs pending.
+
+### 28 December 2026 · Stage 46 second mix adjustment
+
+Lowered FlightAudio engine_db from −4 to −12 dB and raised ArenaMusic in flight_base.tscn from −14 to −8 dB. Updated README and PLAN. Godot 4.8 headless import passed. Temporary Terminal tests with music at 65 and 95 seconds passed without clipping. Flight peaked at −5.23 dBFS. The first combat test exited with active audio resources. Freed the arena and waited 400 ms in the temporary test before exit. The clean rerun peaked at −8.78 dBFS. No jobs pending.
+
+### 28 December 2026 · Stage 46 engine trim
+
+Raised engine_db in vehicles/audio/flight_audio.gd by 2 dB to −10 dB. Updated README and PLAN. Godot headless import and Terminal flight audio checks passed with music still at −8 dB and impact trim at 0 dB. Peak −4.74 dBFS. No jobs pending.

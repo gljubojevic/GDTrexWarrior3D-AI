@@ -51,6 +51,7 @@ func run() -> void:
 			quit(1)
 			return
 	var duel := preload("res://arenas/terminal/terminal.tscn").instantiate() as Duel
+	duel.get_node("ArenaMusic").stream = null
 	root.add_child(duel)
 	duel.set_physics_process(false)
 	duel.state = Duel.State.ACTIVE

@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" uid="uid://dntxpjioxt1qs" path="res://music/arena_music.gd" id="MusicScript"]
+[ext_resource type="AudioStreamMP3" uid="uid://by08jia3162gh" path="res://music/Squelching_Acid.mp3" id="Music"]
 [ext_resource type="PackedScene" path="res://vehicles/attack_craft.tscn" id="2"]
 [ext_resource type="Script" uid="uid://b62uwvrrcx3bh" path="res://ui/instruments.gd" id="3"]
 
@@ -62,3 +64,8 @@ script = ExtResource("3")
 
 [node name="Weather" type="Node3D" parent="."]
 script = ExtResource("4")
+
+[node name="ArenaMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("Music")
+volume_db = -8.0
+script = ExtResource("MusicScript")

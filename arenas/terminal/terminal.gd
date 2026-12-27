@@ -54,6 +54,7 @@ func _ready() -> void:
 			support(x, z, 44, 45, 15)
 	# Keep the approach clear on the centerline and under the moored freighter.
 	freighter()
+	dry_dock()
 	apron()
 	assembly_hall()
 	port_edge()
@@ -287,11 +288,7 @@ func port_edge() -> void:
 			continue
 		var h := rng.randf_range(50, 315)
 		var w := rng.randf_range(32, 73)
-		box(Vector3(x, h / 2, z), Vector3(w, h, w), WALL)
-		box(Vector3(x, h, z), Vector3(w * 0.6, 20, w * 0.66), IRON)
-		box(Vector3(x, h + 18, z), Vector3(1.2, 32, 1.2), STEEL)
-		box(Vector3(x, h + 35, z), Vector3(2.4, 2.4, 2.4), BEACON)
-		box(Vector3(x, h * 0.85, z), Vector3(w + 1, 1.8, w + 1), PINK if i % 3 else LIGHT)
+		city_block(Vector3(x, 0, z), Vector2(w, w), h, WALL, BEACON)
 	# A navigation tower lines up with the long axis of the apron.
 	for side in [-1, 1]:
 		var base := Vector3(-122 * side, 0, -690 * side)
@@ -310,3 +307,46 @@ func port_edge() -> void:
 
 func beam_stay(a: Vector3, b: Vector3) -> void:
 	box((a+b)*.5, Vector3(a.distance_to(b),.7,.7), IRON, atan2(b.y-a.y,b.x-a.x))
+
+
+func dry_dock() -> void:
+	# Projection beyond the stern gives the six exhausts a scalloped silhouette.
+	for x in [-181, -139, -97]:
+		for y in [61, 97]:
+			var center := Vector3(x, y, 211)
+			for k in 32:
+				var a := k * TAU / 32
+				var radial := Vector3(cos(a), sin(a), 0)
+				box(center + radial * 16.8 + Vector3.BACK * 10, Vector3(1.5, 3.19, 17), ALLOY, a)
+				box(center + radial * 16.7 + Vector3.BACK * 18.6,
+					Vector3(1.7, 3.15, .65), STRIPE if k % 8 == 0 else STEEL, a)
+				if k % 4 == 0:
+					box(center + radial * 17.8 + Vector3.BACK * 7, Vector3(1, 1.3, 10), IRON, a)
+	for side: int in [-1, 1]:
+		var x := -139 + side * 68
+		for z in range(-176, 120, 32):
+			# Projecting armour panels above a recessed pair of maintenance decks.
+			var bay := Vector3(x, 0, z)
+			box(bay + Vector3(side * 1.8, 77, 0), Vector3(4, 14, 29), ALLOY)
+			for h in [58, 65, 85]:
+				box(bay + Vector3(side * 2.4, h, 0), Vector3(6, .76, 31.7), STEEL)
+			for i in range(-14, 16, 4):
+				box(bay + Vector3(side * 4, 76, i), Vector3(.9, 12, .68), IRON)
+				box(bay + Vector3(side * 5, 59.4, i), Vector3(.3, 2.2, .28), STRIPE)
+			for h in [59, 60.5]:
+				box(bay + Vector3(side * 5, h, 0), Vector3(.22, .21, 32), STRIPE)
+			brace(bay + Vector3(side * 4, 58, 0), bay + Vector3(-side * 18, 35, 0), 2.2, ALLOY)
+	# Rail crane on the starboard shoulder. Hoist terminates above flight clearance.
+	for z in [-93, 82]:
+		var pivot := Vector3(-83, 129, z)
+		box(pivot + Vector3.DOWN * 9, Vector3(11, 34, 13), ALLOY)
+		box(pivot + Vector3.RIGHT * 18, Vector3(90, 2, 6), STRIPE)
+		box(pivot + Vector3.LEFT * 22, Vector3(11, 10, 10), IRON)
+		for face: int in [-1, 1]:
+			var edge := pivot + Vector3.BACK * face * 3
+			truss(-65, 131, edge.z, 22)
+			brace(edge + Vector3.UP * 21, edge + Vector3.RIGHT * 58, .54, STEEL)
+			brace(edge + Vector3.UP * 21, edge + Vector3.LEFT * 22, .54, STEEL)
+			box(edge + Vector3.UP * 10, Vector3(1.4, 22, 1.4), STRIPE)
+			box(edge + Vector3(46, -16, 0), Vector3(.35, 32, .35), IRON)
+		box(pivot + Vector3(46, -35, 0), Vector3(13, 7, 9), OXIDE)

@@ -2,7 +2,7 @@
 
 An original 3D cyberpunk arena combat game in development with Godot. The design takes inspiration from the Amiga game [Trex Warrior](https://en.wikipedia.org/wiki/Trex_Warrior#Gameplay), particularly the way skimming over pads and firing at scenery can change the outcome of a fight.
 
-[Compare the four arenas with their concept art](progress_diary/arena_comparison.html) or browse [the gameplay captures](progress_diary/index.html#blue_hour).
+[Compare arena structures with the concept art](progress_diary/arena_comparison.html#structures) or browse [the gameplay captures](progress_diary/index.html#blue_hour).
 
 **Play a duel** — Press **F5** in Godot 4.8 to open the [service bay](progress_diary/index.html#turntable). Press **Enter** to launch the selected duel or use **← / →** to browse the four arenas. The first selection is [B / 01 District](arenas/district/duel.tscn). Click the pilot field or press **Tab** to edit the name. Press **Enter** to finish editing and focus Launch. The pilot name and arena stay selected until you quit.
 
@@ -320,4 +320,4 @@ Run the [capture script](tests/arena_comparison.gd) from the project root with a
 godot --path . --resolution 1920x1080 --disable-vsync --script tests/arena_comparison.gd -- district /absolute/path/to/new-folder
 ```
 
-Choose `district`, `terminal`, `industrial_waterfront` or `clear_skies`. Append `rain` after the directory to replay the wet Waterfront study. The script holds ship and duel physics, saves four camera views and reports median and 95th percentile frame times on a moving route. Compare runs on the same hardware with the same settings. See [shared surface credits](arenas/shared/materials/README.md) and sky sources for [Terminal](arenas/terminal/README.md), [Waterfront](arenas/industrial_waterfront/materials/README.md) and [Clear skies](arenas/clear_skies/README.md).
+Choose `district`, `terminal`, `industrial_waterfront` or `clear_skies`. Append `structures` after the directory to save two additional angled inspection views without instruments. Append `rain` to replay the wet Waterfront study. The script holds ship and duel physics, saves four camera views and reports median and 95th percentile frame times on a moving route. Compare runs on the same hardware with the same settings. See [shared surface credits](arenas/shared/materials/README.md) and sky sources for [Terminal](arenas/terminal/README.md), [Waterfront](arenas/industrial_waterfront/materials/README.md) and [Clear skies](arenas/clear_skies/README.md).

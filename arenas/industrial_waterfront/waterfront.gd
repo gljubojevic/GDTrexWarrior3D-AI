@@ -75,6 +75,7 @@ func _ready() -> void:
 	freight_shed()
 	high_flank()
 	harbour()
+	dock_fittings()
 	build_batches()
 	wetness.runoff(-50, 256, 200)
 	wetness.prepare()
@@ -360,5 +361,80 @@ func harbour() -> void:
 	box(Vector3(0, 58, -654), Vector3(820, 8, 24), IRON)
 	for i in range(-12, 13):
 		var height := 50 + posmod(i * 83, 124)
-		box(Vector3(i * 62, height * 0.5, -800), Vector3(48, height, 60), DARK)
-		box(Vector3(-340 - posmod(i*43, 149), height * 0.5, i * 69), Vector3(56, height, 42), WALL)
+		city_block(Vector3(i * 62, 0, -800), Vector2(48, 60), height, DARK, GOLD)
+		var base := Vector3(-340 - posmod(i * 43, 149), 0, i * 69)
+		city_block(base, Vector2(56, 42), height, WALL, LIGHT)
+
+
+func dock_fittings() -> void:
+	# Project the stern gallery past the hull and step it in towards the waterline.
+	for level in 4:
+		var y := 6 + level * 7
+		box(Vector3(360, y, 223 + level * 2), Vector3(66 + level * 7, 7, 11),
+			OXIDE if level < 2 else PLATE)
+		for x in range(-28, 29, 7):
+			box(Vector3(360 + x, y, 229 + level * 2), Vector3(1, 7, 1.8), IRON)
+	box(Vector3(360, 32, 229), Vector3(93, 2, 15), STEEL)
+	for j in range(-7, 8):
+		var x := 360 + j * 6
+		box(Vector3(x, 34, 236), Vector3(.26, 2, .28), IRON)
+		if j % 3 == 0:
+			box(Vector3(x, 31, 237), Vector3(3.2, .7, .45), WORKLIGHT)
+	box(Vector3(360, 35, 236), Vector3(85, .3, .3), AMBER)
+	# Deckhouses, projecting bridge wings and an aft funnel.
+	for level in [39, 50, 61, 72]:
+		var station := Vector3(360, level, 144)
+		box(station, Vector3(89, 1, 68), PLATE)
+		for j in range(-5, 6):
+			var window := station + Vector3(-39.4, -3.2, j * 5)
+			box(window, Vector3(1, 3.6, 4.7), IRON)
+			box(window + Vector3.LEFT * .6, Vector3(.28, 2, 3.6),
+				WORKLIGHT if (j + level) % 4 == 0 else GATE_LIGHT)
+			box(window + Vector3(-4.7, 4.1, 0), Vector3(.18, 1.8, .18), STEEL)
+		for side: int in [-1, 1]:
+			box(station + Vector3(0, -3, side * 30.2), Vector3(77, 3.7, 1), IRON)
+			for i in range(-8, 9):
+				box(station + Vector3(i * 4.4, -3, side * 30.8), Vector3(3.6, 2.4, .38),
+					GATE_LIGHT if i % 3 else WORKLIGHT)
+		box(station + Vector3(-44.1, 1.7, 0), Vector3(.22, .22, 65), STEEL)
+	box(Vector3(357, 58, 194), Vector3(34, 52, 23), PLATE)
+	for x in [347, 367]:
+		box(Vector3(x, 81, 194), Vector3(13, 30, 18), OXIDE, -.12)
+		for y in [88, 95]:
+			box(Vector3(x + 1.5, y, 194), Vector3(14, 3, 19), IRON)
+	for z in [-138, -10]:
+		for side: int in [-1, 1]:
+			var peak := Vector3(352 + side * 3, 110, z)
+			brace(peak, Vector3(peak.x, 90, z), 1.4, AMBER)
+			brace(peak, Vector3(peak.x, 92, z - 50), .6, STEEL)
+			brace(peak, Vector3(peak.x, 92, z + 8), .6, STEEL)
+	# Corrugated cargo ends with different stack heights behind the bulwark.
+	for z in range(-192, 100, 32):
+		for j in [-1, 0, 1]:
+			var stack := Vector3(324, 51, z + j * 9)
+			for tier in 1 + posmod(z + j, 3):
+				var center := stack + Vector3(-2, 4 + tier * 8, 0)
+				var paint := OXIDE if (j + tier) % 2 else PLATE
+				box(center, Vector3(19, 7.8, 8.7), paint)
+				for k in range(-3, 4):
+					box(center + Vector3(-9.57, 0, k), Vector3(.29, 7.4, .32), IRON)
+	# Exposed lattice at the shed ridge and braced lighting towers at either side.
+	for end: int in [-1, 1]:
+		var z := 258.0 * end
+		truss(0, 47, z, 46)
+		for x in range(-80, 81, 20):
+			var peak := Vector3(x - 9, 54, z)
+			brace(Vector3(x - 9, 47, z), peak, .68, IRON)
+			brace(peak, Vector3(x + 9, 47, z), .72, OXIDE)
+			brace(peak, Vector3(x - 9, 49, z - end * 17), .56, IRON)
+			for k in range(1, 5):
+				box(Vector3(x - 9 + k * 3, 50 - k * .54, z), Vector3(.24, 6 - k * 1.06, .3), STEEL)
+		for side: int in [-1, 1]:
+			var x := 91 * side
+			for dx in [-2, 2]:
+				box(Vector3(x + dx, 35, z), Vector3(.7, 48, .7), IRON)
+			for i in range(11, 59, 4):
+				brace(Vector3(x - 2, i, z), Vector3(x + 2, i + 4, z), .39, STEEL)
+			box(Vector3(x, 60, z), Vector3(7, 2, 3), PLATE)
+			for k in [-2, 0, 2]:
+				box(Vector3(x + k, 60, z + end * 1.6), Vector3(1.4, 1.1, .32), WORKLIGHT)

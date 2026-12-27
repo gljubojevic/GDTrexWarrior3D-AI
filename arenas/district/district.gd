@@ -113,6 +113,14 @@ func freight_loop() -> void:
 				label("C   /   02", Vector3(center.x, 5, edge + side * 0.16), side)
 			var x: float = center.x + side * lot.size.x * 0.5
 			box(Vector3(x, 2, center.y), Vector3(0.35, 0.18, lot.size.y), accent)
+			for y in [10, 15, height]:
+				box(Vector3(x, y, center.y), Vector3(.9, .34, lot.size.y), IRON)
+			for i in range(3, int(lot.size.y) - 2, 6):
+				var vent := Vector3(x, 12.5, lot.position.y + i)
+				box(vent, Vector3(.46, 4.5, 5.2), IRON)
+				for k in range(-3, 4):
+					box(vent + Vector3(side * .32, k * .49, 0), Vector3(.24, .16, 5), STEEL)
+				box(vent + Vector3(side * .36, 1.99, 0), Vector3(.21, .1, 3), accent)
 			for i in range(2, int(lot.size.y), 6):
 				box(Vector3(x, 5, lot.position.y + i), Vector3(0.55, 10, 0.65), DARK)
 	for side in [-1, 1]:
@@ -358,13 +366,32 @@ func skyline() -> void:
 					h = 22 + h * 0.18
 				elif z == -156:
 					h *= 0.56
-			box(Vector3(x, h / 2, z), Vector3(22, h, 22), WALL if x % 3 else DARK)
-			box(Vector3(x, h, z), Vector3(16, 9, 16), DARK)
 			var neon := PINK if z % 3 else LIGHT
-			for y in range(18, int(h), 5):
-				box(Vector3(x, y, z), Vector3(22.2, 1.4, 22.2), DARK)
-			box(Vector3(x, h * 0.7, z), Vector3(22.4, 0.24, 22.4), neon)
-			box(Vector3(x, h * 0.72, z), Vector3(0.52, h * 0.46, 22.5), neon)
+			city_block(Vector3(x, 0, z), Vector2(22, 22), h, WALL if x % 3 else DARK, neon)
+			if h > 45 and z % 3 == 0:
+				box(Vector3(x, h * .71, z), Vector3(22.5, .33, 22.5), neon)
+	# Enclosed pedestrian links between the upper floors behind the perimeter.
+	for side: int in [-1, 1]:
+		var crossing := Vector3(13, 21, side * 182)
+		box(crossing, Vector3(30, 4, 5), IRON)
+		truss(13, 21, side * 179.1, 7)
+		for x in range(1, 26, 2):
+			box(Vector3(x, 21, side * 179.46), Vector3(1.7, 1.65, .12), GOLD if x % 5 else DARK)
+	# Service galleries and illuminated plant along the central exchange.
+	for face: int in [-1, 1]:
+		var z := 42.45 * face
+		for floor_y in [15, 24, 28]:
+			box(Vector3(0, floor_y, z), Vector3(32, .48, 1.5), IRON)
+			for k in range(-15, 16, 3):
+				box(Vector3(k, floor_y + .72, z + face * .68), Vector3(.1, 1.5, .12), STEEL)
+			box(Vector3(0, floor_y + 1.42, z + face * .68), Vector3(30, .11, .13), STEEL)
+		for x in [-14, -7, 7, 14]:
+			box(Vector3(x, 20, z), Vector3(.85, 16, .96), IRON)
+			box(Vector3(x, 21, z + face * .52), Vector3(.19, 12, .12), LIGHT)
+		for x in [-11, 6]:
+			box(Vector3(x, 30, face * 35), Vector3(8, 4, 12), IRON)
+			for y in range(6):
+				box(Vector3(x, 29 + y * .44, face * 41.1), Vector3(7, .13, .32), STEEL)
 
 
 func beacon_tower(base: Vector3) -> void:

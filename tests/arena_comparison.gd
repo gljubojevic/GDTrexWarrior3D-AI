@@ -1,13 +1,25 @@
 extends SceneTree
 
 # Usage: godot --path . --resolution 1920x1080 --disable-vsync --script
-# tests/arena_comparison.gd -- district /absolute/path/to/new-folder [rain]
+# tests/arena_comparison.gd -- district /absolute/path/to/new-folder [rain] [structures]
 const Duel = preload("res://combat/duel.gd")
 const ROUTES := {
 	"district": ["duel", 55, 23, -7, 34],
 	"terminal": ["terminal", 500, 409, 330, 430],
 	"industrial_waterfront": ["waterfront", 460, 355, 238, 394],
 	"clear_skies": ["duel", 166, 80, 5, 106],
+}
+# Inspection cameras sit above the route and look up at large structures.
+# Each pair contains the camera and its target in world space.
+const STRUCTURES := {
+	"district": [[Vector3(-38, 6, 90), Vector3(-23, 24, 10)],
+		[Vector3(-38, 7, -67), Vector3(-12, 38, -180)]],
+	"terminal": [[Vector3(0, 9, 372), Vector3(-127, 66, 207)],
+		[Vector3(9, 9, 149), Vector3(-92, 63, 54)]],
+	"industrial_waterfront": [[Vector3(24, 9, 385), Vector3(-12, 29, 256)],
+		[Vector3(166, 11, 316), Vector3(339, 50, 95)]],
+	"clear_skies": [[Vector3(-64, 18, 165), Vector3(-50, 42, 62)],
+		[Vector3(-62, 7, 113), Vector3(-66, 24, 48)]],
 }
 const VIEWS := [0, 0, 1, 2]
 
@@ -68,6 +80,21 @@ func run() -> void:
 		last = now
 	samples.sort()
 	print(arena, " median ms ", samples[60], " p95 ms ", samples[114])
+	if args.has("structures"):
+		duel.get_node("DuelHUD").hide()
+		duel.get_node("Instruments").hide()
+		duel.get_node("Instruments").display.hide()
+		ship.view = Duel.Flight.View.FIRST_PERSON
+		ship.update_camera(0.016)
+		for index in STRUCTURES[arena].size():
+			var shot: Array = STRUCTURES[arena][index]
+			ship.camera.look_at_from_position(shot[0], shot[1])
+			for frame in 16:
+				await RenderingServer.frame_post_draw
+			var file := folder.path_join("structure%d.png" % index)
+			if root.get_texture().get_image().save_png(file) != OK:
+				quit(1)
+				return
 	# Leave the render callback before releasing the running scene.
 	await process_frame
 	unload_current_scene()

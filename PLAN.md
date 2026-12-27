@@ -2,15 +2,15 @@
 
 ## Resume here
 
-**27 December 2026 · Milestones 37–40 complete.** Review [the four arena comparisons](progress_diary/arena_comparison.html) or open the [service bay](ui/title/service_bay.tscn) with F6. F5 opens [the menu](ui/title/title.tscn).
+**27 December 2026 · Stage 41 complete.** Review [the four skyline and structure comparisons](progress_diary/arena_comparison.html#structures) and [the diary](progress_diary/index.html#structures). F5 opens [the menu](ui/title/title.tscn).
 
-**Next proposed check** — Isolate the Waterfront particle shader warning at scripted capture shutdown. Recheck lighting on another GPU before tuning the port foreground and skyline density. No jobs pending.
+**Next proposed check** — Profile the new tower batches during live duels on a second GPU. Isolate the existing Waterfront particle shader warning at scripted capture shutdown. No jobs pending.
 
 **Editor note** — If an open scene still shows the old road material or a `cell_metres` error, save work and use **Project → Reload Current Project**.
 
 The [work log](WORKLOG.md) records previous steps and checks. The milestones below are proposed work. Adjust them as playtests and user decisions change the design.
 
-**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–40. Both offline galleries passed desktop and phone checks on 27 December 2026. Add at least two distinct screenshots per new stage.
+**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–41. Both offline galleries passed desktop and phone checks on 27 December 2026. Add at least two distinct screenshots per new stage.
 
 ## First playable match
 
@@ -271,3 +271,8 @@ Keep the stage 22 blockout available for movement, combat and performance compar
 - [x] 39. Check the Waterfront approach, hall and rain against studies 17–19.
 - [x] 40. Compare Clear skies with study 04. Check shadows and the transition indoors.
 - [x] Record matched gameplay views and route timings. Verify the offline comparison and diary on desktop and phone layouts.
+
+### 41. Distant architecture and large structures
+
+- [x] Add varied tower silhouettes, window depth and structural detailing to the four arenas.
+- [x] Check two angled views per arena against the previous build and concept art. Verify flight routes and document the capture option.

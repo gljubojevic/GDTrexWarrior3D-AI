@@ -59,6 +59,7 @@ func _ready() -> void:
 		pool(Vector3(-64,11,z),Color("ffd19c"),19,5)
 	build_hall()
 	streetscape()
+	elevated_transit()
 	build_batches()
 
 
@@ -82,17 +83,14 @@ func finish(color: Color) -> Material:
 func tower(at: Vector3, height: int) -> void:
 	var width := 21 + height % 10
 	var glass := WALL if height % 3 else DARK
-	box(at + Vector3.UP * height * 0.5, Vector3(width, height, 28), glass)
-	box(at + Vector3.UP * (height + 4), Vector3(width - 6, 8, 21), BLUE)
+	city_block(at, Vector2(width, 28), height, glass, LIGHT if height % 2 else PINK)
+	# Reflective fins project beyond the glazing on the long faces.
 	for side: int in [-1, 1]:
-		var rib := at + Vector3(side * (width * 0.5 - 1), height * 0.5, 0)
-		box(rib, Vector3(1.3, height + 4, 29), STEEL)
-		box(rib + Vector3.UP * (height * 0.5 - 6), Vector3(1.5, 10, 29.2), LIGHT if height % 2 else PINK)
-	for level in range(25, height, 28):
-		box(at + Vector3.UP * level, Vector3(width + 0.5, 1.4, 28.5), IRON)
-	if height % 2:
-		box(at + Vector3.UP * (height + 14), Vector3(0.7, 16, 0.7), STEEL)
-		box(at + Vector3.UP * (height + 22), Vector3(1, 1, 1), PINK)
+		for z in [-12, -6, 0, 6, 12]:
+			var rib := at + Vector3(side * (width * .5 + .32), height * .5, z)
+			box(rib, Vector3(.84, height + 1, .32), STEEL)
+			if z == 0:
+				box(rib + Vector3(side * .48, height * .35, 0), Vector3(.2, height * .3, .48), LIGHT)
 
 
 func beacon(at: Vector3, side: int) -> void:
@@ -263,3 +261,35 @@ func display(x: float, z: float, side: int, ink: Color) -> void:
 		box(Vector3(x-side*.51,16,z+depth), Vector3(.5,11,.4), STEEL)
 	for y in [14.2,27.7]:
 		box(Vector3(x,y,z),Vector3(.9,.2,27),OXIDE)
+
+
+func elevated_transit() -> void:
+	# A viaduct runs along the outside of the trench. The inner route stays clear.
+	for side: int in [-1, 1]:
+		var x := side * 119
+		for z in range(-240, 241, 48):
+			box(Vector3(x, 17, z), Vector3(4, 34, 5), CONCRETE)
+			for edge: int in [-1, 1]:
+				brace(Vector3(x, 23, z), Vector3(x + edge * 6, 34, z), 1.7, STEEL)
+			box(Vector3(x, 34, z), Vector3(14, 2, 6), CONCRETE)
+		box(Vector3(x, 36, 0), Vector3(13, 2, 492), IRON)
+		for y in [35, 38, 40]:
+			box(Vector3(x - 6 * side, y, 0), Vector3(1.4, .37, 492), STEEL)
+		for z in range(-244, 245, 4):
+			box(Vector3(x - 6 * side, 38, z), Vector3(.26, 4, .21), IRON)
+			if z % 16 == 0:
+				box(Vector3(x - 6.7 * side, 36, z), Vector3(.23, .42, 4), LIGHT)
+		# A second, taller layer breaks up the gaps behind the near office towers.
+		for i in range(-4, 5):
+			var at := Vector3(i * 59 + 13, 0, side * 392)
+			city_block(at, Vector2(39, 43), 130 + posmod(i * 51 + side * 23, 106), DARK, PINK)
+		var front := side * (HALL + 1.0)
+		truss(-64, ROOF + 5.3, front, 16)
+		for edge: int in [-1, 1]:
+			var pier := Vector3(-64 + edge * 21, 0, front)
+			for offset in [-1, 1]:
+				box(pier + Vector3(offset, 11, 0), Vector3(.36, 22, .58), STEEL)
+			for i in range(1, 21, 3):
+				brace(pier + Vector3(-1, i, 0), pier + Vector3(1, i + 3, 0), .21, IRON)
+			box(pier + Vector3(0, 23, 0), Vector3(.32, 6, .32), IRON)
+			box(pier + Vector3(0, 26, 0), Vector3(.46, .54, .46), WORKLIGHT)

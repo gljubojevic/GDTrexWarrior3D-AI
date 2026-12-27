@@ -29,8 +29,9 @@ p{max-width:78ch;color:#c1d3e2;font-size:1.1rem}
 </head>
 <body>
 <header><small>Stages 37–40 / 27 Dec 2026</small><a id="diary">Open diary entry ↗</a></header>
-<h1>Arena lighting studies</h1>
-<nav aria-label="Arena"></nav>
+<h1 id="structures">Arena lighting studies</h1>
+<div class="controls" id="series" role="group" aria-label="Study"></div>
+<nav style="margin-top:1rem" aria-label="Arena"></nav>
 <main>
 <figure>
 <figcaption>Concept art</figcaption>
@@ -60,8 +61,14 @@ const arenas = [
  ['Clear skies','40_freight_noon',[[0,'Descent','04_clear_skies'],[2,'Interior','04_clear_skies']],
  'The ship casts a sharp shadow over flecked asphalt. Inside, bands of sunlight cross the floor and pick out the exit. The regular concrete opening lacks the jagged silhouette and loose rubble of the painted breach.']
 ]
+const structures = [
+ ['district','Exchange','North turn','03_blue_hour','Recessed windows and broken rooflines give the city more depth. The warehouse approach has more open sky than the street in the painting.'],
+ ['terminal','Stern','Maintenance deck','16_leviathan','Projecting exhaust collars, hull ribs and hoists catch the sunset. The painted dock still has denser ground equipment and stronger shafts of light.'],
+ ['industrial_waterfront','Crane hall','Ship','17_waterfront_dry','A sawtooth roof frames the approach. Across the water the deck lights separate the bridge from the stacks. The ship is a cargo vessel with a lower profile than the concept’s engine bank.'],
+ ['clear_skies','Viaduct','Freight portal','04_clear_skies','A raised line and staggered roof heights help separate the towers. The office blocks remain more regular than the mixed streetscape around the breach.']
+]
 const find = selector => document.querySelector(selector)
-function choices(container, labels, select) {
+function choices(container, labels, select, initial=0) {
  container.replaceChildren()
  labels.forEach((label,i)=>{
   const button=document.createElement('button')
@@ -72,7 +79,7 @@ function choices(container, labels, select) {
   }
   container.append(button)
  })
- container.firstChild.click()
+ container.children[initial].click()
 }
 const slider=find('input')
 function split(value){
@@ -83,8 +90,16 @@ slider.oninput=()=>split(slider.value)
 find('#old').onclick=()=>split(0)
 find('#new').onclick=()=>split(100)
 split(100)
-choices(find('nav'), arenas.map(a=>a[0]), index=>{
- const [name,folder,views,note]=arenas[index]
+let activeArena=0
+choices(find('#series'),['Lighting','Structures'],mode=>{
+ document.title=find('h1').textContent=mode?'Arena structures':'Arena lighting studies'
+ find('small').textContent=(mode?'Stage 41':'Stages 37–40')+' / 27 Dec 2026'
+ choices(find('nav'), arenas.map(a=>a[0]), index=>{
+ activeArena=index
+ const [key,first,second,art,description]=structures[index]
+ const [name,folder,views,note]=mode
+   ? [arenas[index][0],'41_structures',[[key+'0',first,art],[key+'1',second,art]],description]
+   : arenas[index]
  find('#diary').href='index.html#'+folder.slice(3)
  find('p').textContent=note
  choices(find('#views'),views.map(v=>v[1]),i=>{
@@ -93,11 +108,12 @@ choices(find('nav'), arenas.map(a=>a[0]), index=>{
   find('#concept').src=find('#study').href='../art_concept/'+study+'.png'
   for(const [stage,link] of [['before','original'],['after','revised']]){
    const img=find('#'+stage)
-   img.alt=name+' / '+label+' '+stage+' lighting changes'
+   img.alt=name+' / '+label+' '+stage+' '+(mode?'structure':'lighting')+' changes'
    img.src=find('#'+link).href=folder+'/'+pose+'_'+stage+'.png'
   }
  })
-})
+ },activeArena)
+},location.hash==='#structures'?1:0)
 </script>
 </body>
 </html>

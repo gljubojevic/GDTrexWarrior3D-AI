@@ -143,3 +143,48 @@ func truss(x: float, y: float, z: float, bays: int) -> void:
 		box(Vector3(mid, y, z), Vector3(0.18, 2, 0.3), IRON)
 		for side in [-1, 1]:
 			box(Vector3(mid + side, y, z), Vector3(0.16, 2.85, 0.2), IRON, side * PI / 4)
+
+
+# Uncollided structural members for distant scenery. Use the existing material batches.
+func brace(a: Vector3, b: Vector3, gauge: float, color: Color) -> void:
+	var direction := b - a
+	var size := Vector3(gauge, direction.length(), gauge)
+	box((a + b) * 0.5, size, color)
+	var rotation := Basis(Quaternion(Vector3.UP, direction.normalized()))
+	batches[color][-1] = Transform3D(rotation.scaled_local(size), (a + b) * 0.5)
+
+
+func city_block(at: Vector3, span: Vector2, height: float, glass: Color, accent: Color) -> void:
+	# Stable variations in elevation, roof plant and service cores at each address.
+	var address := absi(hash(Vector2i(roundi(at.x), roundi(at.z))))
+	var w := span.x
+	var d := span.y
+	var flank := -1.0 if address % 2 else 1.0
+	var roof := at + Vector3.UP * height
+	box(at + Vector3.UP * height * .5, Vector3(w, height, d), glass)
+	var core := Vector3(flank * w * .34, 0, 0)
+	var rise := minf(height * .21, w * (.24 + .18 * (address % 4)))
+	box(at + core + Vector3.UP * (height + rise) * .5,
+		Vector3(w * .21, height + rise, d + 1.4), IRON)
+	box(roof + core + Vector3.UP * rise, Vector3(w * .225, .65, d + 1.6), STEEL)
+	for face: int in [-1, 1]:
+		var edge := core + Vector3(0, 0, face * (d * .5 + .81))
+		box(at + edge + Vector3.UP * height * .62, Vector3(w * .12, height * .76, .25), STEEL)
+		box(roof + edge, Vector3(.48, rise * 1.78, .45), accent)
+		var rib := Vector3(face * (.5 * w + .18), height * .5, flank * d * .24)
+		box(at + rib, Vector3(.62, height, d * .095), IRON)
+	# Set-back mechanical storeys and louvred transfer floors.
+	box(roof + Vector3(-flank * w * .09, rise * .28, 0),
+		Vector3(w * .57, rise * .56, d * .79), glass)
+	for level in range(24 + address % 14, int(height) - 3, 26 + address % 12):
+		var floor_at := at + Vector3.UP * level
+		box(floor_at, Vector3(w + .8, 2.8, d + .8), IRON)
+		for y in [-1.4, 0, 1.4]:
+			box(floor_at + Vector3.UP * y, Vector3(w + 1.2, .22, d + 1.2), STEEL)
+	if address % 3 == 0:
+		var mast := roof + core + Vector3.UP * rise
+		var length := w * .82
+		box(mast + Vector3.UP * length * .5, Vector3(.62, length, .62), STEEL)
+		for side: int in [-1, 1]:
+			brace(mast + Vector3(0, 0, side * d * .39), mast + Vector3.UP * length * .68, .21, IRON)
+		box(mast + Vector3.UP * length, Vector3.ONE * 1.1, accent)

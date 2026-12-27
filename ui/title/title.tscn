@@ -11,12 +11,12 @@ script = ExtResource("1")
 script = ExtResource("2")
 
 [node name="Manta" parent="ServiceBay" instance=ExtResource("3")]
-position = Vector3(0, 2, 0)
-rotation_degrees = Vector3(0, -22, 0)
+position = Vector3(0, 1.53, 0)
+rotation_degrees = Vector3(0, -32, 0)
 
 [node name="Camera3D" type="Camera3D" parent="ServiceBay"]
-position = Vector3(-3, 4, 14)
-rotation_degrees = Vector3(-9, 0, 0)
+position = Vector3(-2.24, 2.85, 13)
+rotation_degrees = Vector3(-4.96, 0, 0)
 fov = 36.0
 
 [node name="Menu" type="CanvasLayer" parent="."]

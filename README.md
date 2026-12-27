@@ -2,7 +2,9 @@
 
 An original 3D cyberpunk arena combat game in development with Godot. The design takes inspiration from the Amiga game [Trex Warrior](https://en.wikipedia.org/wiki/Trex_Warrior#Gameplay), particularly the way skimming over pads and firing at scenery can change the outcome of a fight.
 
-**Play a duel** — Press **F5** in Godot 4.8 to open the [service bay](progress_diary/index.html#service-bay). Press **Enter** to launch the selected duel or use **← / →** to browse the four arenas. The first selection is [B / 01 District](arenas/district/duel.tscn). Click the pilot field or press **Tab** to edit the name. Press **Enter** to finish editing and focus Launch. The pilot name and arena stay selected until you quit.
+**Play a duel** — Press **F5** in Godot 4.8 to open the [service bay](progress_diary/index.html#turntable). Press **Enter** to launch the selected duel or use **← / →** to browse the four arenas. The first selection is [B / 01 District](arenas/district/duel.tscn). Click the pilot field or press **Tab** to edit the name. Press **Enter** to finish editing and focus Launch. The pilot name and arena stay selected until you quit.
+
+The Manta hovers above a wet steel pad and turns once a minute. Adjust **Rotation Degrees Per Second** on ServiceBay in [title.tscn](ui/title/title.tscn) to change speed or direction. Zero stops the rotation. The [surface maps](ui/title/materials/README.md), turbine glow and lighting are local to the menu.
 
 Move or fire to engage the Sentinel. Press **Esc** to release a captured mouse and **Esc** with a free pointer to return to the bay. For flight practice without an opponent, open [flight_loop.tscn](arenas/district/flight_loop.tscn) and press **F6**.
 
@@ -219,6 +221,7 @@ To repeat the flight and combat checks, run these commands from the project root
 godot --headless --path . --import
 godot --headless --path . --fixed-fps 60 --script arenas/district/tests/flight_test.gd
 godot --headless --path . --script ui/title/tests/menu_test.gd
+godot --path . --resolution 1920x1080 --script ui/title/tests/turntable_test.gd
 godot --headless --path . --fixed-fps 60 --script arenas/district/tests/duel_test.gd
 godot --headless --path . --fixed-fps 60 --script arenas/district/tests/shield_crossing_test.gd
 godot --headless --path . --fixed-fps 60 --script arenas/district/tests/tactics_test.gd

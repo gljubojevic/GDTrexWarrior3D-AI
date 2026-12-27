@@ -1,6 +1,6 @@
 # Clear skies · Freight loop
 
-Open [duel.tscn](duel.tscn) for combat or [flight_loop.tscn](flight_loop.tscn) for solo practice in Godot 4.8 and press **F6**. **F5** still starts the Blue hour duel. The [daylight study](../../art_concept/04_clear_skies.png) inspired the dry pavement, visible ship shadow and contrast between open streets and a roofed industrial hall.
+Open [duel.tscn](duel.tscn) for combat or [flight_loop.tscn](flight_loop.tscn) for solo practice in Godot 4.8 and press **F6**. You can also press **F5** and choose Clear skies in the service bay. The [daylight study](../../art_concept/04_clear_skies.png) inspired the dry pavement, visible ship shadow and contrast between open streets and a roofed industrial hall.
 
 ## Clockwise route
 

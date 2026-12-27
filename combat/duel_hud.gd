@@ -139,6 +139,9 @@ func _draw() -> void:
 		return
 	if duel.state == Duel.State.READY:
 		draw_rect(Rect2(center.x - 242, 80, 484, 42), INK)
+		var session := get_node_or_null("/root/FlightSession")
+		if session and session.in_duel:
+			message(session.pilot + "    /    ESC   MENU", 148, Color.WHITE, 18)
 		message("MOVE TO ENGAGE     /     F OR LEFT CLICK TO FIRE", 107, CYAN, 16)
 	draw_tactics(center)
 	var camera := duel.craft.camera

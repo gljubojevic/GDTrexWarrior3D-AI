@@ -2,7 +2,9 @@
 
 An original 3D cyberpunk arena combat game in development with Godot. The design takes inspiration from the Amiga game [Trex Warrior](https://en.wikipedia.org/wiki/Trex_Warrior#Gameplay), particularly the way skimming over pads and firing at scenery can change the outcome of a fight.
 
-**Playable duel** — Press **F5** in Godot 4.8 to fight one Sentinel in the [urban arena](arenas/district/duel.tscn). Move or fire to start. For flight practice without an opponent, open [flight_loop.tscn](arenas/district/flight_loop.tscn) and press **F6**.
+**Play a duel** — Press **F5** in Godot 4.8 to open the [service bay](progress_diary/index.html#service-bay). Press **Enter** to launch the selected duel or use **← / →** to browse the four arenas. The first selection is [B / 01 District](arenas/district/duel.tscn). Click the pilot field or press **Tab** to edit the name. Press **Enter** to finish editing and focus Launch. The pilot name and arena stay selected until you quit.
+
+Move or fire to engage the Sentinel. Press **Esc** to release a captured mouse and **Esc** with a free pointer to return to the bay. For flight practice without an opponent, open [flight_loop.tscn](arenas/district/flight_loop.tscn) and press **F6**.
 
 Turn toward the red drone marker. When its brackets turn cyan, hold **F** to fire. Shots alternate between the left and right wing pods, starting on the left each round. Both aim at the same reticle and adjust vertically for jumps and raised platforms. Cover can block an individual pod. A [cyan ripple](progress_diary/index.html#impacts) spreads across the Sentinel’s shield on a hit. Amber sparks mark a pulse that hits scenery. Each hit removes 20 points from the drone’s 100 shields. Watch for its sideways dodge after two hits.
 
@@ -23,7 +25,7 @@ Work on the current branch. Each arena owns its scenes, scripts, local shaders, 
 
 Start a new arena by inheriting [duel_base.tscn](arenas/shared/duel_base.tscn) or [flight_base.tscn](arenas/shared/flight_base.tscn) in its own folder. Assign a local [arena generator](arenas/shared/arena_base.gd) subclass to District and place the spawns and pickups there. Keep editable sources in the arena’s `art_source/` with a `.gdignore`. Only shared code and resources belong in `arenas/shared/`.
 
-To retire an optional arena, close its scenes and remove its folder. If it is the default, first set another playable scene as the main scene. Update documentation links and rerun the remaining tests. Keep concept studies and diary entries for comparison.
+The [menu](ui/title/title.gd) skips missing duel scenes. Each listed arena owns a preview.png thumbnail from the progress diary. To retire an optional arena, close its scenes and remove its folder. If it is the default, first set another playable scene as the main scene. Update documentation links and rerun the remaining tests. Keep concept studies and diary entries for comparison.
 
 ## Industrial Waterfront
 
@@ -37,7 +39,7 @@ Compare the [same four positions in three weather conditions](progress_diary/ind
 
 ## Terminal scale test
 
-Open [terminal.tscn](arenas/terminal/terminal.tscn) in Godot and press **F6** to fight the Sentinel in a separate **768 × 1,152 m** arena. **F5** still starts B / 01. The [terminal prototype](progress_diary/index.html#terminal) keeps the Manta, camera positions and speed unchanged. At 220 km/h the long axis takes about 19 seconds to cross, compared with 4.7 seconds in the original district.
+Open [terminal.tscn](arenas/terminal/terminal.tscn) in Godot and press **F6** to fight the Sentinel in a separate **768 × 1,152 m** arena. Alternatively, press **F5** and choose Terminal. The [terminal prototype](progress_diary/index.html#terminal) keeps the Manta, camera positions and speed unchanged. At 220 km/h the long axis takes about 19 seconds to cross, compared with 4.7 seconds in the original district.
 
 - **Left** — Line up with the freighter engines. The shield pad is on the approach and the piers provide cover.
 - **Center** — Hold W across the open apron. Watch for the power cell on the right.
@@ -110,7 +112,7 @@ See [the stage 03 captures](progress_diary/index.html#tactics) for both routes. 
 | Q / E or left / right arrows | Turn left / right |
 | F or left mouse button | Hold to fire the pulse cannon in a duel |
 | Left click, then move mouse horizontally | Capture the pointer and steer. The click also fires in a duel. |
-| Esc | Release the pointer |
+| Esc | Release the pointer. With a free pointer, return to the bay from a menu-launched duel. |
 | Space | Brake, including while airborne |
 | Shift | Short jump from the road or a deck |
 | V | Cycle chase → first person → cockpit |
@@ -216,6 +218,7 @@ To repeat the flight and combat checks, run these commands from the project root
 ```sh
 godot --headless --path . --import
 godot --headless --path . --fixed-fps 60 --script arenas/district/tests/flight_test.gd
+godot --headless --path . --script ui/title/tests/menu_test.gd
 godot --headless --path . --fixed-fps 60 --script arenas/district/tests/duel_test.gd
 godot --headless --path . --fixed-fps 60 --script arenas/district/tests/shield_crossing_test.gd
 godot --headless --path . --fixed-fps 60 --script arenas/district/tests/tactics_test.gd

@@ -206,7 +206,7 @@ func run() -> void:
 			break
 	check(duel.state == Duel.State.LOST and duel.shields == 0, "Defeat")
 	check(duel.drone.visible and duel.effects.get_child_count() == 0, "Surviving drone stays intact")
-	check(duel.get_node("DuelHUD").outcome == "SHIELD LOST", "Defeat banner")
+	check(duel.get_node("DuelHUD").outcome == "GAME OVER", "Defeat banner")
 	check(duel.get_node("Instruments").display.shield_fraction == 0.0, "Empty shield dial")
 	reset_round()
 	check_projection()

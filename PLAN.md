@@ -2,15 +2,15 @@
 
 ## Resume here
 
-**27 December 2026 · Milestone 31 complete.** F5 opens the [service bay](ui/title/title.tscn). Enter launches the selected duel. Escape with a free pointer returns to the menu. The pilot name and arena survive that trip for the current run. [Stage 31](progress_diary/index.html#service-bay) shows the default menu, Clear skies selection and district launch.
+**27 December 2026 · Milestone 33 complete.** At zero shields, [Game Over](progress_diary/index.html#game-over) waits for a new key, mouse click, controller button or mapped command before returning to the bay. This supersedes stage 32’s timer. The menu retains the pilot and arena. R still restarts after victory.
 
-**Next step** — All numbered milestones through 31 are complete. Proposed follow-up for review is to refine the service bay materials and lighting against [study 22](art_concept/22_service_bay.png), starting with the floor and skyline. Keep the current menu and camera framing. No known blockers.
+**Next step** — All numbered milestones through 33 are complete. Proposed follow-up for review is to refine the service bay materials and lighting against [study 22](art_concept/22_service_bay.png), starting with the floor and skyline. Keep the current menu and camera framing. No known blockers.
 
 **Editor note** — If an open scene still shows the old road material or a `cell_metres` error, save work and use **Project → Reload Current Project**.
 
 The [work log](WORKLOG.md) records previous steps and checks. The milestones below are proposed work. Adjust them as playtests and user decisions change the design.
 
-**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–31. Both offline galleries passed desktop and phone checks on 27 December 2026. Add at least two distinct screenshots per new stage.
+**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–33. Both offline galleries passed desktop and phone checks on 27 December 2026. Add at least two distinct screenshots per new stage.
 
 ## First playable match
 
@@ -242,3 +242,11 @@ Keep the stage 22 blockout available for movement, combat and performance compar
 - [x] Build the chosen bay in Godot with the [3D Manta](vehicles/manta.glb) hovering at idle. Layer a 2D menu over the scene so the ship stays visible while the player sets up a flight.
 - [x] Show the game title and [flight controls](README.md#controls). Let the player enter a pilot name, select a playable level by name and preview image, then launch into that arena.
 - [x] Verify keyboard and mouse navigation, name entry without triggering flight controls, loading the selected level and returning to the title screen. Check the layout at multiple aspect ratios and capture the menu and level selection in the progress diary.
+
+### 32. Return after defeat
+
+- [x] Return to the service bay when the player loses all shields. Release mouse capture, preserve the current menu selection and verify a clean relaunch and unchanged victory restart.
+
+### 33. Confirm Game Over
+
+- [x] Replace the timed return with a centered Game Over prompt. Ignore key repeats, releases and pointer movement. Verify input confirmation, pilot and arena retention, relaunch and victory restart.

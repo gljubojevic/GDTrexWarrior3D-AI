@@ -8,7 +8,7 @@ Move or fire to engage the Sentinel. Press **Esc** to release a captured mouse a
 
 Turn toward the red drone marker. When its brackets turn cyan, hold **F** to fire. Shots alternate between the left and right wing pods, starting on the left each round. Both aim at the same reticle and adjust vertically for jumps and raised platforms. Cover can block an individual pod. A [cyan ripple](progress_diary/index.html#impacts) spreads across the Sentinel’s shield on a hit. Amber sparks mark a pulse that hits scenery. Each hit removes 20 points from the drone’s 100 shields. Watch for its sideways dodge after two hits.
 
-During the last half-second before a shot, the Sentinel’s red lens expands and a red warning ring closes around its targeting brackets. Strafe as the drone fires or put a wall between you. Sentinel bolts travel up to 200 m from their launch point. Four hits drain a full shield without recharging. When the Sentinel loses its last shield point, its [armor breaks apart](progress_diary/index.html#finish). The result appears above the action. Press **R** to restart at any time, even while the debris is flying.
+During the last half-second before a shot, the Sentinel’s red lens expands and a red warning ring closes around its targeting brackets. Strafe as the drone fires or put a wall between you. Sentinel bolts travel up to 200 m from their launch point. Four hits drain a full shield without recharging. When the Sentinel loses its last shield point, its [armor breaks apart](progress_diary/index.html#finish). The result appears above the action. At zero player shields, [**GAME OVER**](progress_diary/index.html#game-over) stays on screen until you press a key, click the mouse or press a controller button to return to the service bay. Press **R** during flight or after victory to restart.
 
 The craft reaches 220 km/h, coasts after thrust, drifts through turns, and rebounds from obstacles. Short jumps let you land on raised surfaces. The [Armored Manta](progress_diary/index.html#visuals) now flies through a blue-hour district with wet pavement, neon signs and a [warehouse lit through gaps in the roof](progress_diary/index.html#roof-light). During a [close pass](progress_diary/index.html#close-pass), the Sentinel fades when it crosses between the chase camera and the Manta. Its radar marker disappears when it passes behind you. Press **V** twice from chase view to try the [3D cockpit](progress_diary/index.html#cabin).
 
@@ -118,7 +118,7 @@ See [the stage 03 captures](progress_diary/index.html#tactics) for both routes. 
 | V | Cycle chase → first person → cockpit |
 | M | Cycle motion blur in Waterfront only (Off → Low → High) |
 | T | Toggle rain in practice or the duel (off by default) |
-| R | Restart the duel or reset flight practice |
+| R | Restart during a duel or after victory, or reset flight practice |
 
 Steering stays at its base sensitivity through 66 km/h, then increases smoothly to 1.4× at 220 km/h. Keyboard turning rises from 145°/s to 203°/s. Forward thrust also gives more grip at speed. Set **High Speed Turn Multiplier** to 1 in the Craft Inspector for constant steering.
 

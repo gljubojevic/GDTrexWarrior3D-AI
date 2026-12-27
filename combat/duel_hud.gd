@@ -80,7 +80,7 @@ func reset() -> void:
 func finish(won: bool) -> void:
 	instruments.show_help = false
 	instruments.show_reticle = false
-	outcome = "SENTINEL DOWN" if won else "SHIELD LOST"
+	outcome = "SENTINEL DOWN" if won else "GAME OVER"
 
 
 func _physics_process(_delta: float) -> void:
@@ -129,8 +129,16 @@ func _draw() -> void:
 	var center := size / 2
 	if flash > 0:
 		draw_rect(Rect2(Vector2.ZERO, size), Color(1, 0.04, 0.1, flash * 2), false, 24)
+	if duel.state == Duel.State.LOST:
+		draw_rect(Rect2(Vector2.ZERO, size), Color("03091666"))
+		var banner := Rect2(center - Vector2(360, 92), Vector2(720, 184))
+		draw_rect(banner, INK)
+		draw_rect(Rect2(banner.position, Vector2(banner.size.x, 4)), RED)
+		message(outcome, center.y + 2, RED, 64)
+		message("Press any key or button to return to the menu", center.y + 54, Color.WHITE, 25)
+		return
 	if not outcome.is_empty():
-		var tint := CYAN if shields > 0 else RED
+		var tint := CYAN
 		var panel := Rect2(center.x - 206, size.y * 0.09, 412, 108)
 		draw_rect(panel, INK)
 		draw_rect(Rect2(panel.position, Vector2(panel.size.x, 3)), tint)

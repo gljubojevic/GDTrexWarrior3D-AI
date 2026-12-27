@@ -23,6 +23,7 @@ func key(code: Key, unicode: int = 0) -> void:
 	for down in [true, false]:
 		var event := InputEventKey.new()
 		event.keycode = code
+		event.physical_keycode = code
 		event.unicode = unicode
 		event.pressed = down
 		root.push_input(event, true)
@@ -101,4 +102,66 @@ func run() -> void:
 		check(current_scene.scene_file_path == TITLE and current_scene.index == i, "Return")
 		check(current_scene.pilot.text == "Skylark", "Remember name")
 		print("Returned from ", path)
+	await check_defeat()
 	quit(1 if failed else 0)
+
+
+func check_defeat() -> void:
+	var selected: int = current_scene.index
+	key(KEY_ENTER)
+	await scene_changed
+	await physics_frame
+	var duel = current_scene
+	duel.damage_player(99)
+	check(duel.shields == 1 and duel.state != duel.State.LOST, "Survive at one shield")
+	if DisplayServer.get_name() != "headless":
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	duel.damage_player(25)
+	check(duel.shields == 0 and duel.state == duel.State.LOST, "Lethal hit")
+	var repeat := InputEventKey.new()
+	repeat.keycode = KEY_F
+	repeat.pressed = true
+	repeat.echo = true
+	root.push_input(repeat, true)
+	var release := InputEventKey.new()
+	release.keycode = KEY_F
+	root.push_input(release, true)
+	root.push_input(InputEventMouseMotion.new(), true)
+	await create_timer(2.0).timeout
+	check(current_scene == duel and duel.get_node("DuelHUD").outcome == "GAME OVER", "Wait for a new press")
+	await capture("game_over33")
+	key(KEY_R)
+	await scene_changed
+	await process_frame
+	check(current_scene.scene_file_path == TITLE, "R confirms defeat")
+	check(Input.mouse_mode == Input.MOUSE_MODE_VISIBLE, "Free pointer after defeat")
+	check(current_scene.pilot.text == "Skylark" and current_scene.index == selected, "Retain setup")
+	await capture("return33")
+	key(KEY_ENTER)
+	await scene_changed
+	await physics_frame
+	duel = current_scene
+	check(duel.shields == 100 and duel.bolts.is_empty(), "Clean relaunch after defeat")
+	duel.damage_drone(duel.drone, 100)
+	await create_timer(1.8).timeout
+	check(current_scene == duel and duel.state == duel.State.WON, "Victory stays in arena")
+	key(KEY_R)
+	check(duel.shields == 100 and duel.drone.shield == 100, "Victory restart")
+	var mouse := InputEventMouseButton.new()
+	mouse.button_index = MOUSE_BUTTON_LEFT
+	var pad := InputEventJoypadButton.new()
+	pad.button_index = JOY_BUTTON_A
+	var command := InputEventAction.new()
+	command.action = "ui_accept"
+	for event: InputEvent in [mouse, pad, command]:
+		duel.damage_player(100)
+		event.pressed = true
+		root.push_input(event, true)
+		await scene_changed
+		await process_frame
+		check(current_scene.scene_file_path == TITLE, "Return with " + event.get_class())
+		key(KEY_ENTER)
+		await scene_changed
+		await physics_frame
+		duel = current_scene
+	print("Game over, input confirmation, relaunch and victory checked")

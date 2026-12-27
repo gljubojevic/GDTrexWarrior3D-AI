@@ -121,7 +121,7 @@ func run() -> void:
 	await advance(62)
 	check(duel.shields == 0 and duel.drone.shield == 0 and duel.state == Duel.State.LOST,
 		"Simultaneous lethal blast counts as defeat")
-	check(duel.get_node("DuelHUD").outcome == "SHIELD LOST" and not duel.drone.visible,
+	check(duel.get_node("DuelHUD").outcome == "GAME OVER" and not duel.drone.visible,
 		"Mutual destruction shows defeat")
 	check(duel.cell.shock.visible and duel.effects.has_node("SentinelBurst"), "Both bursts play")
 	reset_round()

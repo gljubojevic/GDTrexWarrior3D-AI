@@ -1,7 +1,7 @@
 extends SceneTree
 
 # Usage: godot --path . --resolution 1920x1080 --disable-vsync --script
-# tests/arena_comparison.gd -- district /absolute/path/to/new-folder [rain] [structures]
+# tests/arena_comparison.gd -- district /absolute/path/to/new-folder [rain] [structures] [fog]
 const Duel = preload("res://combat/duel.gd")
 const ROUTES := {
 	"district": ["duel", 55, 23, -7, 34],
@@ -80,7 +80,7 @@ func run() -> void:
 		last = now
 	samples.sort()
 	print(arena, " median ms ", samples[60], " p95 ms ", samples[114])
-	if args.has("structures"):
+	if args.has("structures") or args.has("fog"):
 		duel.get_node("DuelHUD").hide()
 		duel.get_node("Instruments").hide()
 		duel.get_node("Instruments").display.hide()
@@ -89,6 +89,10 @@ func run() -> void:
 		for index in STRUCTURES[arena].size():
 			var shot: Array = STRUCTURES[arena][index]
 			ship.camera.look_at_from_position(shot[0], shot[1])
+			if args.has("fog") and index == (1 if arena == "industrial_waterfront" else 0):
+				if not await record_drift(folder):
+					quit(1)
+					return
 			for frame in 16:
 				await RenderingServer.frame_post_draw
 			var file := folder.path_join("structure%d.png" % index)
@@ -107,3 +111,22 @@ func station(arena: String, x: float, z: float) -> Vector3:
 	# Waterfront uses a level inspection pass over the depression.
 	var deck := 12.0 * smoothstep(52, 166, z) if arena == "clear_skies" else 0.0
 	return Vector3(x, deck + 2.4, z)
+
+
+# Run with --fixed-fps 10. Sample a stationary view twice a second for 24 seconds.
+func record_drift(folder: String) -> bool:
+	var sheet := Image.create_empty(3840, 2880, false, Image.FORMAT_RGB8)
+	for frame in 24:
+		await RenderingServer.frame_post_draw
+	for i in 48:
+		for frame in 5:
+			await RenderingServer.frame_post_draw
+		var shot := root.get_texture().get_image()
+		if i == 0 or i == 24:
+			if shot.save_png(folder.path_join("fog%d.png" % i)) != OK:
+				return false
+		shot.resize(640, 360, Image.INTERPOLATE_LANCZOS)
+		shot.convert(Image.FORMAT_RGB8)
+		var origin := Vector2i(i % 6, floori(i / 6.0)) * Vector2i(640, 360)
+		sheet.blit_rect(shot, Rect2i(Vector2i.ZERO, shot.get_size()), origin)
+	return sheet.save_webp(folder.path_join("drift.webp"), true, .86) == OK

@@ -2,15 +2,15 @@
 
 ## Resume here
 
-**27 December 2026 · Stage 42 complete.** Review [Sentinel crossfire and shield pickups](progress_diary/index.html#squads) or press F5 and launch a duel. The [squad test](tests/squad_test.gd) checks all installed layouts.
+**27 December 2026 · Stage 43 complete.** [Watch the four fog replays](progress_diary/index.html#mist) or launch a duel with F5. The [capture instructions](README.md#replaying-the-arena-lighting-studies) cover both route timings and fixed-camera time-lapses.
 
-**Next proposed check** — Playtest squad convergence and pickup spacing in extended Terminal and Waterfront matches. Prior follow-ups include profiling skylines on a second GPU and isolating the Waterfront capture shutdown warning. No jobs pending.
+**Next proposed check** — Profile fog during live combat on a second GPU. Prior follow-ups include extended squad playtests and the existing Waterfront particle shader warning at scripted shutdown. No jobs pending.
 
 **Editor note** — If an open scene still shows the old road material or a `cell_metres` error, save work and use **Project → Reload Current Project**.
 
 The [work log](WORKLOG.md) records previous steps and checks. The milestones below are proposed work. Adjust them as playtests and user decisions change the design.
 
-**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–42. Both offline galleries passed desktop and phone checks on 27 December 2026. Add at least two distinct screenshots per new stage.
+**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–43. Both offline galleries passed desktop and phone checks on 27 December 2026. Add at least two distinct screenshots per new stage.
 
 ## First playable match
 
@@ -282,3 +282,8 @@ Keep the stage 22 blockout available for movement, combat and performance compar
 - [x] Replace enemy projectile boxes with luminous traveling beams and reduce shield loss to five points per hit.
 - [x] Place 2, 3, 5 and 7 drones and the same number of independent shield pads in District, Clear skies, Waterfront and Terminal respectively.
 - [x] Show remaining drones and pickup cooldowns. Verify routes, all 20 hits, defeat, last-drone victory, restart and four gameplay captures.
+
+### 43. Animated volumetric fog
+
+- [x] Add moving layers to all four arenas and a bounded sea bank on Waterfront.
+- [x] Review chase, interior and skyline views, compare route frame times and verify time-lapse playback.

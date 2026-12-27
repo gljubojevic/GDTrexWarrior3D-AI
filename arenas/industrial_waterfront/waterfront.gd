@@ -36,7 +36,7 @@ func _ready() -> void:
 	daylight.environment.adjustment_contrast = 1.035
 	daylight.environment.adjustment_saturation = 0.96
 	daylight.environment.ssr_max_steps = 64
-	daylight.environment.fog_density = 0.00115
+	daylight.environment.fog_density = 0.00082
 	var clouds := ShaderMaterial.new()
 	clouds.shader = preload("res://arenas/industrial_waterfront/harbour_sky.gdshader")
 	clouds.set_shader_parameter("clouds", preload("res://arenas/industrial_waterfront/belfast_sunset_puresky_2k.hdr"))
@@ -48,8 +48,14 @@ func _ready() -> void:
 	daylight.environment.ssao_enabled = true
 	daylight.environment.ssao_radius = 2.8
 	daylight.environment.volumetric_fog_enabled = true
-	daylight.environment.volumetric_fog_length = 194
-	daylight.environment.volumetric_fog_density = 0.0007
+	daylight.environment.volumetric_fog_length = 465
+	daylight.environment.volumetric_fog_density = 0.00022
+	drifting_fog(17, 17, 92, .0043, Vector2(-2.2, .75), Color("bed9ec"))
+	drifting_fog(56, 30, 138, .0046, Vector2(-3.4, 1.8), Color("adbfdf"))
+	# Sea mist rises past the hull and dissipates at the quay wall.
+	var sea_mist := drifting_fog(14, 20, 74, .024, Vector2(-2.2, 1.4), Color("9ed5ff"), .28)
+	sea_mist.size.x = 660
+	sea_mist.position.x = 501
 	$"../Sun".rotation_degrees = Vector3(-22, 126, 0)
 	$"../Sun".light_color = Color("ffcbac")
 	$"../Sun".light_energy = 1.42

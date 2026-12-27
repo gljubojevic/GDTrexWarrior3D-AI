@@ -47,6 +47,7 @@ func run() -> void:
 		environment.ssr_enabled = false
 		environment.glow_enabled = false
 		environment.fog_enabled = false
+		environment.volumetric_fog_enabled = false
 		environment.adjustment_enabled = false
 	for i in 45:
 		await physics_frame

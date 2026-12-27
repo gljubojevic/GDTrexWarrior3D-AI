@@ -316,6 +316,8 @@ Before using generated textures in Godot, check for seams on a tiled surface and
 
 ## Replaying the arena lighting studies
 
+[Watch fog drift across the four arenas](progress_diary/index.html#mist). The [volumetric fog shader](arenas/shared/drifting_fog.gdshader) moves broad banks and finer wisps at different speeds in world space. Each arena sets its own wind, tint, elevation and density. Waterfront adds a low bank over the harbour. The local warehouse and freighter volumes still catch the work lights.
+
 Run the [capture script](tests/arena_comparison.gd) from the project root with a new absolute output directory.
 
 ```sh
@@ -323,3 +325,9 @@ godot --path . --resolution 1920x1080 --disable-vsync --script tests/arena_compa
 ```
 
 Choose `district`, `terminal`, `industrial_waterfront` or `clear_skies`. Append `structures` after the directory to save two additional angled inspection views without instruments. Append `rain` to replay the wet Waterfront study. The script holds ship and duel physics, saves four camera views and reports median and 95th percentile frame times on a moving route. Compare runs on the same hardware with the same settings. See [shared surface credits](arenas/shared/materials/README.md) and sky sources for [Terminal](arenas/terminal/README.md), [Waterfront](arenas/industrial_waterfront/materials/README.md) and [Clear skies](arenas/clear_skies/README.md).
+
+For the fixed-camera fog replay use a fresh folder and the simulation rate below. The extra captures include two full-resolution stills twelve seconds apart and a 6 × 8 WebP sheet for the diary. Use the regular route above for performance comparisons.
+
+```sh
+godot --path . --resolution 1920x1080 --disable-vsync --fixed-fps 10 --script tests/arena_comparison.gd -- industrial_waterfront /absolute/path/to/new-folder fog
+```

@@ -25,9 +25,11 @@ func _ready() -> void:
 	env.fog_sky_affect = 0.06
 	env.fog_light_color = Color("a49b9c")
 	env.ambient_light_energy = 0.85
-	env.fog_density = 0.00078
+	env.fog_density = 0.00053
 	env.volumetric_fog_enabled = true
-	env.volumetric_fog_length = 220
+	env.volumetric_fog_length = 585
+	drifting_fog(18, 18, 122, .0041, Vector2(2.7, .85), Color("ffe0c5"))
+	drifting_fog(91, 45, 205, .0032, Vector2(4.6, -.4), Color("ffd8ce"))
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	env.tonemap_exposure = 0.78
 	env.ssao_enabled = true

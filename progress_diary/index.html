@@ -41,11 +41,15 @@ button{color:white;background:#18222e;cursor:pointer;border:1px solid #465365;pa
 #weather-run .grid{margin-top:12px}
 @media(min-width:781px){#weather-run .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:780px){.grid{grid-template-columns:1fr}nav{gap:12px}.controls{gap:5px}button{padding:6px}}
+#mist select{font:inherit;padding:5px;max-width:100%}
+#mist .controls{justify-content:flex-start;margin:18px 0}
+#mist input{flex:1;min-width:72px;accent-color:var(--cyan)}
+#mist output{width:7ch}
 </style>
 </head>
 <body>
 <header id="top">GDTrexWarrior3D-AI
-<nav><a href="#concepts">00 Concepts</a><a href="#flight">01 Flight</a><a href="#duel">02 Duel</a><a href="#tactics">03 Tactics</a><a href="#visuals">04 Blue hour</a><a href="#express">05 Express</a><a href="#sentinel">06 Sentinel</a><a href="#cockpit">07 Cockpit</a><a href="#impacts">08 Impacts</a><a href="#holograms">09 Head-up display</a><a href="#forward">10 Forward seat</a><a href="#cabin">11 Cabin</a><a href="#dials">12 Dials</a><a href="#projection">13 Manta</a><a href="#flash">14 Hit flash</a><a href="#finish">15 Round finish</a><a href="#flipbook">16 Fire &amp; smoke</a><a href="#plume">17 Larger burst</a><a href="#shared-hud">18 Shared HUD</a><a href="#chase-close">19 Close chase</a><a href="#low-chase">20 Low chase</a><a href="#shield-dial">21 Shield dial</a><a href="#boulevard">22 Boulevard</a><a href="#terminal">23 Terminal</a><a href="#waterfront">23b Waterfront</a><a href="#waterfront-flight">24 First flight</a><a href="#crane-bay">24b Crane bay</a><a href="#overhead-crane">24c Roof truss</a><a href="#curb">24d Curb</a><a href="#bay-finishes">24e Welds and lamps</a><a href="#pbr">24f Materials</a><a href="#emission">24g Signs</a><a href="#approach">25 Approach</a><a href="#bay-row">25a Bays</a><a href="#wetness">25b Wetness</a><a href="#ripples">25c Ripples</a><a href="#hall-air">25d Hall air</a><a href="#hall-lighting">25e Lighting</a><a href="#focus">25f Focus</a><a href="#weather-run">25g Weather run</a><a href="#skyline">26 Skyline</a><a href="#roof-light">26a Roof light</a><a href="#express-gates">26b Express</a><a href="#fallen-floors">26c Ruins</a><a href="#depot-turn">26d Depot turn</a><a href="#banked-turn">26e Bank</a><a href="#collapsed-road">26f Road dip</a><a href="#close-pass">26g Close pass</a><a href="#circuit-run">26h Laps</a><a href="#visibility">26i Visibility</a><a href="#radar">27 Radar</a><a href="#radar-size">27a Radar size</a><a href="#radar-blur">27b Sharp radar</a><a href="#sentinel-shield">28 Sentinel shield</a><a href="#shield-size">28a Larger bar</a><a href="#shield-crossing">28b Crossing</a><a href="#clear-loop">29 Clear skies</a><a href="#clear-duel">29a Daylight duel</a><a href="#freight-light">29b Freight hall</a><a href="#title-studies">30 Title studies</a><a href="#service-bay">31 Service bay</a><a href="#defeat">32 Defeat</a><a href="#game-over">33 Game over</a><a href="#turntable">34 Rotating Manta</a><a href="#bay-camera">35 Bay camera</a><a href="#standalone-bay">36 Standalone bay</a><a href="#blue_hour">37 B / 01</a><a href="#terminal_sunset">38 Terminal</a><a href="#dock_light">39 Waterfront</a><a href="#freight_noon">40 Clear skies</a><a href="#structures">41 Structures</a><a href="#squads">42 Squads</a></nav>
+<nav><a href="#concepts">00 Concepts</a><a href="#flight">01 Flight</a><a href="#duel">02 Duel</a><a href="#tactics">03 Tactics</a><a href="#visuals">04 Blue hour</a><a href="#express">05 Express</a><a href="#sentinel">06 Sentinel</a><a href="#cockpit">07 Cockpit</a><a href="#impacts">08 Impacts</a><a href="#holograms">09 Head-up display</a><a href="#forward">10 Forward seat</a><a href="#cabin">11 Cabin</a><a href="#dials">12 Dials</a><a href="#projection">13 Manta</a><a href="#flash">14 Hit flash</a><a href="#finish">15 Round finish</a><a href="#flipbook">16 Fire &amp; smoke</a><a href="#plume">17 Larger burst</a><a href="#shared-hud">18 Shared HUD</a><a href="#chase-close">19 Close chase</a><a href="#low-chase">20 Low chase</a><a href="#shield-dial">21 Shield dial</a><a href="#boulevard">22 Boulevard</a><a href="#terminal">23 Terminal</a><a href="#waterfront">23b Waterfront</a><a href="#waterfront-flight">24 First flight</a><a href="#crane-bay">24b Crane bay</a><a href="#overhead-crane">24c Roof truss</a><a href="#curb">24d Curb</a><a href="#bay-finishes">24e Welds and lamps</a><a href="#pbr">24f Materials</a><a href="#emission">24g Signs</a><a href="#approach">25 Approach</a><a href="#bay-row">25a Bays</a><a href="#wetness">25b Wetness</a><a href="#ripples">25c Ripples</a><a href="#hall-air">25d Hall air</a><a href="#hall-lighting">25e Lighting</a><a href="#focus">25f Focus</a><a href="#weather-run">25g Weather run</a><a href="#skyline">26 Skyline</a><a href="#roof-light">26a Roof light</a><a href="#express-gates">26b Express</a><a href="#fallen-floors">26c Ruins</a><a href="#depot-turn">26d Depot turn</a><a href="#banked-turn">26e Bank</a><a href="#collapsed-road">26f Road dip</a><a href="#close-pass">26g Close pass</a><a href="#circuit-run">26h Laps</a><a href="#visibility">26i Visibility</a><a href="#radar">27 Radar</a><a href="#radar-size">27a Radar size</a><a href="#radar-blur">27b Sharp radar</a><a href="#sentinel-shield">28 Sentinel shield</a><a href="#shield-size">28a Larger bar</a><a href="#shield-crossing">28b Crossing</a><a href="#clear-loop">29 Clear skies</a><a href="#clear-duel">29a Daylight duel</a><a href="#freight-light">29b Freight hall</a><a href="#title-studies">30 Title studies</a><a href="#service-bay">31 Service bay</a><a href="#defeat">32 Defeat</a><a href="#game-over">33 Game over</a><a href="#turntable">34 Rotating Manta</a><a href="#bay-camera">35 Bay camera</a><a href="#standalone-bay">36 Standalone bay</a><a href="#blue_hour">37 B / 01</a><a href="#terminal_sunset">38 Terminal</a><a href="#dock_light">39 Waterfront</a><a href="#freight_noon">40 Clear skies</a><a href="#structures">41 Structures</a><a href="#squads">42 Squads</a><a href="#mist">43 Fog</a></nav>
 </header>
 <main>
 <div class="intro">
@@ -1451,6 +1455,46 @@ button{color:white;background:#18222e;cursor:pointer;border:1px solid #465365;pa
 <figcaption><b>Clear skies · full shield.</b> The gauge returns to 100%. The upper left readout shows the 45 points collected and the pad cooldown.</figcaption></figure>
 </div>
 </section>
+<section id="mist">
+<small>43 &nbsp; / &nbsp; 27 Dec 2026 · Godot 4.8 Forward+ · fixed camera replays</small>
+<h2>Drifting fog over the arenas</h2>
+<p>Watch the distant windows, the ship’s waterline and the light underneath the freighter. The time-lapse plays 24 seconds of game time in six seconds. The full-resolution frames below show the same views twelve seconds apart.</p>
+<div class="grid">
+<canvas width="640" height="360" aria-label="Fog time-lapse" style="width:100%;height:auto"></canvas>
+<div>
+<label>Arena <select id="fog-arena">
+<option value="district">B / 01 District</option>
+<option value="terminal">Terminal</option>
+<option value="industrial_waterfront">Industrial Waterfront</option>
+<option value="clear_skies">Clear skies</option>
+</select></label>
+<div class="controls">
+<button id="play-fog">Play 4×</button>
+<input type="range" min="0" max="47" value="0" aria-label="Fog replay frame">
+<output>0.0 s</output>
+</div>
+<p id="fog-caption"></p>
+</div>
+</div>
+<div class="grid">
+<figure><a href="43_fog/district0.png"><img src="43_fog/district0.png" loading="lazy" alt="B / 01 District, start. Blue mist passes between the upper galleries and the taller towers."></a>
+<figcaption><b>B / 01 District · Start.</b> Blue mist passes between the upper galleries and the taller towers.</figcaption></figure>
+<figure><a href="43_fog/district24.png"><img src="43_fog/district24.png" loading="lazy" alt="B / 01 District, 12 seconds later. Blue mist passes between the upper galleries and the taller towers."></a>
+<figcaption><b>B / 01 District · 12 seconds later.</b> Scene · arenas/district/duel.tscn</figcaption></figure>
+<figure><a href="43_fog/terminal0.png"><img src="43_fog/terminal0.png" loading="lazy" alt="Terminal, start. Warm haze moves across the freighter’s supports and the skyline behind its exhausts."></a>
+<figcaption><b>Terminal · Start.</b> Warm haze moves across the freighter’s supports and the skyline behind its exhausts.</figcaption></figure>
+<figure><a href="43_fog/terminal24.png"><img src="43_fog/terminal24.png" loading="lazy" alt="Terminal, 12 seconds later. Warm haze moves across the freighter’s supports and the skyline behind its exhausts."></a>
+<figcaption><b>Terminal · 12 seconds later.</b> Scene · arenas/terminal/terminal.tscn</figcaption></figure>
+<figure><a href="43_fog/industrial_waterfront0.png"><img src="43_fog/industrial_waterfront0.png" loading="lazy" alt="Industrial Waterfront, start. A low bank of sea mist drifts across the hull beneath the bridge lights."></a>
+<figcaption><b>Industrial Waterfront · Start.</b> A low bank of sea mist drifts across the hull beneath the bridge lights.</figcaption></figure>
+<figure><a href="43_fog/industrial_waterfront24.png"><img src="43_fog/industrial_waterfront24.png" loading="lazy" alt="Industrial Waterfront, 12 seconds later. A low bank of sea mist drifts across the hull beneath the bridge lights."></a>
+<figcaption><b>Industrial Waterfront · 12 seconds later.</b> Scene · arenas/industrial_waterfront/waterfront.tscn</figcaption></figure>
+<figure><a href="43_fog/clear_skies0.png"><img src="43_fog/clear_skies0.png" loading="lazy" alt="Clear skies, start. Thin high layers soften the distant towers above the sunlit trench."></a>
+<figcaption><b>Clear skies · Start.</b> Thin high layers soften the distant towers above the sunlit trench.</figcaption></figure>
+<figure><a href="43_fog/clear_skies24.png"><img src="43_fog/clear_skies24.png" loading="lazy" alt="Clear skies, 12 seconds later. Thin high layers soften the distant towers above the sunlit trench."></a>
+<figcaption><b>Clear skies · 12 seconds later.</b> Scene · arenas/clear_skies/duel.tscn</figcaption></figure>
+</div>
+</section>
 </main>
 <footer><a href="../art_concept/index.html">Concept gallery ↗</a><a href="#top">Back to top ↑</a></footer>
 <dialog aria-label="Screenshot viewer">
@@ -1484,6 +1528,55 @@ viewer.onkeydown = event => {
   if (event.key === 'ArrowLeft') show(index - 1);
   if (event.key === 'ArrowRight') show(index + 1);
 };
+</script>
+<script>
+const fog = document.querySelector('#mist');
+const arena = fog.querySelector('select');
+const slider = fog.querySelector('input');
+const play = fog.querySelector('button');
+const context = fog.querySelector('canvas').getContext('2d');
+const sheet = new Image();
+let timer;
+function drawFog() {
+  const frame = Number(slider.value);
+  context.drawImage(sheet, frame%6*640, Math.floor(frame/6)*360, 640, 360, 0, 0, 640, 360);
+  fog.querySelector('output').value = (frame/2).toFixed(1)+' s';
+}
+function pauseFog() {
+  clearInterval(timer);
+  timer = null;
+  play.textContent = 'Play 4×';
+}
+function loadFog() {
+  pauseFog();
+  slider.value = 0;
+  play.disabled = slider.disabled = true;
+  fog.querySelector('#fog-caption').textContent = fog.querySelectorAll('figcaption')[arena.selectedIndex*2].lastChild.textContent;
+  sheet.src = '43_fog/'+arena.value+'.webp';
+}
+sheet.onload = () => {
+  play.disabled = slider.disabled = false;
+  drawFog();
+};
+arena.onchange = loadFog;
+slider.oninput = () => { pauseFog(); drawFog(); };
+play.onclick = () => {
+  if (timer) return pauseFog();
+  if (slider.value === slider.max) { slider.value = 0; drawFog(); }
+  play.textContent = 'Pause';
+  timer = setInterval(() => {
+    slider.stepUp();
+    drawFog();
+    if (slider.value === slider.max) pauseFog();
+  }, 125);
+};
+const observer = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting) {
+    loadFog();
+    observer.disconnect();
+  }
+});
+observer.observe(fog);
 </script>
 </body>
 </html>

@@ -73,8 +73,11 @@ func blue_hour() -> void:
 	env.ssr_max_steps = 84
 	env.glow_intensity = 0.28
 	env.fog_light_color = Color("476183")
-	env.fog_density = 0.004
-	env.volumetric_fog_density = 0.002
+	env.fog_density = 0.0028
+	env.volumetric_fog_length = 232
+	env.volumetric_fog_density = 0.00055
+	drifting_fog(27, 24, 53, .014, Vector2(1.7, -.5), Color("93bef9"), .36)
+	drifting_fog(68, 34, 98, .005, Vector2(2.6, .3), Color("c1c6ec"), .13)
 	env.adjustment_enabled = true
 	env.adjustment_contrast = 1.12
 	env.adjustment_saturation = 0.84

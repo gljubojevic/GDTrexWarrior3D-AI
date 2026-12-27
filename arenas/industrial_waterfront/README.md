@@ -30,7 +30,7 @@ Waterfront uses its own copy of the environment with 64 screen-space reflection 
 
 ## Hall atmosphere
 
-The [hall inspection and combat passes](../../progress_diary/index.html#hall-air) show steam at the first two bays and dust under three work lights. The [local effect setup](hall_air.gd) places vents at Z = 230 and 186 m. The [particle shader](mist.gdshader) uses the bay grain texture for moving steam and small warm flecks for dust. The [light shafts](shaft.gdshader) use translucent cones under the lamps at Z = 192, 160 and 128 m. The [revised hall](../../progress_diary/index.html#dock_light) adds a bounded fog volume under the rafters and light atmospheric haze outside.
+The [hall inspection and combat passes](../../progress_diary/index.html#hall-air) show steam at the first two bays and dust under three work lights. The [local effect setup](hall_air.gd) places vents at Z = 230 and 186 m. The [particle shader](mist.gdshader) uses the bay grain texture for moving steam and small warm flecks for dust. The [light shafts](shaft.gdshader) use translucent cones under the lamps at Z = 192, 160 and 128 m. The [revised hall](../../progress_diary/index.html#dock_light) adds a bounded fog volume under the rafters and [moving layers outside](../../progress_diary/index.html#mist). A separate low bank drifts across the hull and thins at the quay.
 
 The [route test](tests/waterfront_test.gd) checks that the emitters sit outside the center lane and that a Sentinel bolt can hit the craft at the south entrance, more than 200 m from the world origin.
 
@@ -113,7 +113,7 @@ godot --path . --resolution 1920x1080 --fixed-fps 60 --disable-vsync --script ar
 godot --path . --resolution 1920x1080 --fixed-fps 60 --disable-vsync --script arenas/industrial_waterfront/tests/weather_run.gd -- benchmark rain
 ```
 
-Replace `rain` with `dry`, `drying` or `off`. The control disables the shower, spray, wetting, hall particles and shafts including their spotlights, fog, screen-space reflections, glow and color adjustments. The route, base lighting, materials, duel and HUD stay in place.
+Replace `rain` with `dry`, `drying` or `off`. From stage 43, `off` also disables volumetric fog. Earlier timings used the original control. The control disables the shower, spray, wetting, hall particles and shafts including their spotlights, fog, screen-space reflections, glow and color adjustments. The route, base lighting, materials, duel and HUD stay in place.
 
 ### 1080p results
 

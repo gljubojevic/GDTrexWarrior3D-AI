@@ -24,6 +24,8 @@ static func height_at(x: float, z: float) -> float:
 
 func _ready() -> void:
 	prepare_grain()
+	drifting_fog(51, 24, 92, .0027, Vector2(2.4, -.75), Color("dfedff"))
+	drifting_fog(112, 32, 132, .0014, Vector2(4.2, .6), Color("d3e6ff"))
 	var road := Road.new()
 	add_child(road)
 	road.build_surface(self, surface_material(preload("res://arenas/clear_skies/asphalt.gdshader")),

@@ -188,3 +188,22 @@ func city_block(at: Vector3, span: Vector2, height: float, glass: Color, accent:
 		for side: int in [-1, 1]:
 			brace(mast + Vector3(0, 0, side * d * .39), mast + Vector3.UP * length * .68, .21, IRON)
 		box(mast + Vector3.UP * length, Vector3.ONE * 1.1, accent)
+
+
+# Centre and half-height are in world metres. Keep the edges beyond the camera's fog range.
+func drifting_fog(elevation: float, half_height: float, width: float, density: float,
+		wind: Vector2, tint: Color, airglow := 0.0) -> FogVolume:
+	var material := ShaderMaterial.new()
+	material.shader = preload("res://arenas/shared/drifting_fog.gdshader")
+	material.set_shader_parameter("tint", tint)
+	material.set_shader_parameter("bank_width", width)
+	material.set_shader_parameter("peak_density", density)
+	material.set_shader_parameter("wind", wind)
+	material.set_shader_parameter("airglow", airglow)
+	var volume := FogVolume.new()
+	volume.name = "DriftingFog"
+	volume.size = Vector3(960 * cell_metres, half_height * 2, 960 * cell_metres)
+	volume.position.y = elevation
+	volume.material = material
+	add_child(volume, true)
+	return volume

@@ -9,7 +9,7 @@ const ARENAS := {
 const CYAN := Color("78f5ff")
 const ORANGE := Color("ff873b")
 const INK := Color("061221")
-const PANEL := Color("0b2035ef")
+const PANEL := Color("0b203596")
 
 @onready var session := get_node("/root/FlightSession")
 var levels: Array[String] = []
@@ -75,13 +75,14 @@ func button(node: Button, value: String, rect: Rect2, action: Callable) -> void:
 	var primary := node == launch
 	if not primary:
 		node.name = "Next" if value == "›" else "Previous"
-	var bg := ORANGE if primary else PANEL
+	var bg := Color(ORANGE, 0.9) if primary else PANEL
 	node.text = value
 	place(node, rect, 32, INK if primary else CYAN)
 	node.add_theme_stylebox_override("normal", style(bg, bg))
 	node.add_theme_stylebox_override("hover", style(bg.lightened(0.2), CYAN))
 	node.add_theme_stylebox_override("pressed", style(CYAN, CYAN))
 	node.add_theme_stylebox_override("focus", style(Color.TRANSPARENT, Color.WHITE))
+	node.add_theme_color_override("font_focus_color", INK if primary else Color.WHITE)
 	node.add_theme_color_override("font_hover_color", INK if primary else Color.WHITE)
 	node.add_theme_color_override("font_pressed_color", INK)
 	node.pressed.connect(action)
@@ -90,8 +91,8 @@ func button(node: Button, value: String, rect: Rect2, action: Callable) -> void:
 func build_menu() -> void:
 	var gradient := GradientTexture2D.new()
 	gradient.gradient = Gradient.new()
-	gradient.gradient.colors = PackedColorArray([Color("030b17"), Color("030b17ed"), Color("030b1700")])
-	gradient.gradient.offsets = PackedFloat32Array([0, 0.28, 0.48])
+	gradient.gradient.colors = PackedColorArray([Color("030b17b8"), Color("030b178c"), Color("030b1700")])
+	gradient.gradient.offsets = PackedFloat32Array([0, 0.26, 0.43])
 	var veil := TextureRect.new()
 	veil.texture = gradient
 	veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -132,8 +133,9 @@ func build_menu() -> void:
 	$Menu.add_child(guide)
 	guide.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	guide.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	guide.add_theme_color_override("font_shadow_color", INK)
 	guide.add_theme_font_size_override("font_size", 22)
-	guide.add_theme_stylebox_override("normal", style(Color("030c19ed"), INK))
+	guide.add_theme_stylebox_override("normal", style(Color("030c199c"), INK))
 	guide.text = "W S   Thrust       A D   Strafe       Q E   Turn       SHIFT   Jump       SPACE   Brake       F   Fire       V   View       R   Reset       ESC   Menu"
 
 

@@ -2,9 +2,11 @@ extends Node3D
 
 const Structure = preload("res://ui/title/bay_structure.gd")
 @export_range(-15, 15, 0.1) var rotation_degrees_per_second := 6.0
+@export_range(0.0, 1.0, 0.01) var camera_drift_metres := 0.38
 @onready var manta: Node3D = $Manta
 @onready var hover_height := manta.position.y
 @onready var camera: Camera3D = $Camera3D
+@onready var camera_home := camera.position
 var elapsed := 0.0
 
 
@@ -22,13 +24,27 @@ func _ready() -> void:
 func frame_ship() -> void:
 	var size := get_viewport().get_visible_rect().size
 	var aspect := size.x / size.y
-	camera.position.z = 13.0 * maxf(1, (16.0 / 9) / aspect)
-	camera.position.x = -0.085 * aspect * camera.position.z
-	camera.rotation.x = -atan(1.13 / camera.position.z)
+	var distance := 13.0 * maxf(1, (16.0 / 9) / aspect)
+	camera_home.x = -0.085 * aspect * distance
+	camera_home.z = distance
+	update_camera()
+
+
+func update_camera() -> void:
+	# The three paths repeat together once per minute. Partially track the
+	# pad so the gantries shift more than the ship and the menu stays still.
+	var phase := elapsed * TAU / 60.0
+	var offset := camera_drift_metres * Vector3(
+		sin(phase * 3.0), 0.25 * sin(phase * 5.0), 0.4 * sin(phase * 4.0)
+	)
+	camera.position = camera_home + offset
+	camera.rotation.x = -atan((1.13 + offset.y * 0.45) / camera.position.z)
+	camera.rotation.y = atan(offset.x * 0.55 / camera.position.z)
 
 
 func _process(delta: float) -> void:
 	elapsed += delta
+	update_camera()
 	manta.rotation.y += deg_to_rad(rotation_degrees_per_second * delta)
 	manta.position.y = hover_height + sin(elapsed * 1.6) * 0.068
 	manta.rotation.z = sin(elapsed) * 0.016

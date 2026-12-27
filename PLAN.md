@@ -2,15 +2,15 @@
 
 ## Resume here
 
-**27 December 2026 · Milestone 34 complete.** The [service bay](progress_diary/index.html#turntable) now frames a slow, adjustable one-minute rotation of the Manta. The wet deck, work lights, gantries and rainy doorway follow [study 22](art_concept/22_service_bay.png). The flight model is unchanged.
+**27 December 2026 · Milestone 35 complete.** The [service bay camera](progress_diary/index.html#bay-camera) glides behind a more transparent, stationary menu. Adjust Camera Drift Metres on ServiceBay or set it to zero to disable the movement.
 
-**Next step** — All numbered milestones through 34 are complete. Proposed follow-up is to compare the rendered bay on a second GPU, especially reflections, fog and bright turbine detail. No known blockers.
+**Next step** — All numbered milestones through 35 are complete. Proposed follow-up is to compare the rendered bay on a second GPU, especially reflections, fog and bright turbine detail. No known blockers.
 
 **Editor note** — If an open scene still shows the old road material or a `cell_metres` error, save work and use **Project → Reload Current Project**.
 
 The [work log](WORKLOG.md) records previous steps and checks. The milestones below are proposed work. Adjust them as playtests and user decisions change the design.
 
-**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–34. Both offline galleries passed desktop and phone checks on 27 December 2026. Add at least two distinct screenshots per new stage.
+**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–35. Both offline galleries passed desktop and phone checks on 27 December 2026. Add at least two distinct screenshots per new stage.
 
 ## First playable match
 
@@ -255,3 +255,7 @@ Keep the stage 22 blockout available for movement, combat and performance compar
 
 - [x] Add slow rotation with idle hover and verify the ship clears the menu through a full revolution.
 - [x] Rebuild the bay with textured steel, hanging service tools, city rain, reflected lighting and low mist. Compare the same camera route and capture two angles.
+
+### 35. Service bay menu and camera
+
+- [x] Make the menu more transparent, add subtle camera motion and verify that the ship stays clear of the controls throughout the turn.

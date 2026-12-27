@@ -61,7 +61,11 @@ func run() -> void:
 	check(duel.shields == 95, "Incoming bolt")
 	check(is_equal_approx(display.shield_fraction, 0.95), "Shield dial after incoming bolt")
 	Input.action_press("thrust")
-	await advance(71)
+	# A beam pushes us back before thrust can carry us across the pad.
+	for tick in 95:
+		await physics_frame
+		if pad.remaining > 0:
+			break
 	Input.action_release("thrust")
 	check(duel.shields == 100 and pad.remaining > 11, "Drive-through recharge")
 	check(is_equal_approx(display.shield_fraction, 1.0), "Shield dial after drive-through recharge")

@@ -50,9 +50,19 @@ func run() -> void:
 		# Fire down the clear lane at spawn. Damage must come from the swept ray.
 		duel.state = Duel.State.ACTIVE
 		duel.drone.position = duel.craft.position + Vector3(0, 1.65, -12)
+		var previous_kick := 0.0
+		var forward := duel.drone.position.direction_to(duel.craft.position)
 		for count in range(1, 21):
+			var previous_velocity := duel.craft.velocity
 			duel.launch_bolt()
 			duel.step_bolts(.3)
+			if count < 20:
+				var kick := duel.craft.velocity - previous_velocity
+				check(kick.length() > previous_kick, arena + " stronger push as shields fall")
+				check(kick.normalized().dot(forward) > .9999, arena + " beam direction")
+				previous_kick = kick.length()
+			else:
+				check(duel.craft.velocity.is_zero_approx(), arena + " stop at defeat")
 			check(duel.shields == 100 - count * 5, arena + " hit %d" % count)
 			check((duel.state == Duel.State.LOST) == (count == 20), "Defeat on hit 20")
 		duel.restart()

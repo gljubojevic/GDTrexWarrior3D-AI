@@ -24,6 +24,8 @@ const TRAIL_LENGTH := 12.0
 @export var pulse_interval := 0.21
 @export var bolt_damage := 5
 @export var bolt_speed := 48.0
+@export_range(0, 5, 0.05, "suffix:m/s") var kick_per_shield_point := 0.8
+@export_range(1, 5, 0.1) var depleted_shield_multiplier := 3.0
 
 @onready var craft: Flight = $Craft
 @onready var drone: Sentinel = $Sentinel
@@ -222,7 +224,7 @@ func launch_bolt(source: Sentinel = drone) -> void:
 	bolt.set_meta("launch_position", bolt.position)
 	if source.position.is_equal_approx(craft.position):
 		bolt.queue_free()
-		damage_player(bolt_damage)
+		damage_player(bolt_damage, -source.basis.z)
 		return
 	var direction := source.position.direction_to(craft.position)
 	bolt.look_at(craft.position, Vector3.UP if absf(direction.y) < 0.99 else Vector3.RIGHT)
@@ -247,13 +249,19 @@ func step_bolts(delta: float) -> void:
 		bolts.remove_at(i)
 		bolt.queue_free()
 		if hit.get("collider") == craft:
-			damage_player(bolt_damage)
+			damage_player(bolt_damage, -bolt.basis.z)
 			if state == State.LOST:
 				return
 
 
-func damage_player(amount: int) -> void:
-	shields = maxi(0, shields - amount)
+func damage_player(amount: int, incoming := Vector3.ZERO) -> void:
+	var before := shields
+	shields = maxi(0, before - amount)
+	if shields > 0 and not incoming.is_zero_approx():
+		# Use the charge before impact so doubling damage doubles the impulse.
+		var depleted := 1.0 - float(before) / maxi(1, player_shield)
+		var kick := (before - shields) * kick_per_shield_point
+		craft.velocity += incoming.normalized() * kick * lerpf(1.0, depleted_shield_multiplier, depleted)
 	impact.emit(true)
 	resolve_damage()
 

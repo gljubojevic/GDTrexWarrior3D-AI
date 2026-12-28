@@ -4,16 +4,15 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ca8q7bmduwkrh"
 path.bptc="res://.godot/imported/kloofendal_48d_partly_cloudy_puresky_2k.hdr-2c16d3d8c9bbdbb8f7d7350813ff760d.bptc.ctex"
-path.astc="res://.godot/imported/kloofendal_48d_partly_cloudy_puresky_2k.hdr-2c16d3d8c9bbdbb8f7d7350813ff760d.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://arenas/clear_skies/kloofendal_48d_partly_cloudy_puresky_2k.hdr"
-dest_files=["res://.godot/imported/kloofendal_48d_partly_cloudy_puresky_2k.hdr-2c16d3d8c9bbdbb8f7d7350813ff760d.bptc.ctex", "res://.godot/imported/kloofendal_48d_partly_cloudy_puresky_2k.hdr-2c16d3d8c9bbdbb8f7d7350813ff760d.astc.ctex"]
+dest_files=["res://.godot/imported/kloofendal_48d_partly_cloudy_puresky_2k.hdr-2c16d3d8c9bbdbb8f7d7350813ff760d.bptc.ctex"]
 
 [params]
 

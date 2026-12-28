@@ -32,6 +32,8 @@ The [release workflow](.github/workflows/release.yml) runs on every tag push. It
 
 Before the first tag, choose **GitHub Actions** in **Settings → Pages → Build and deployment → Source**. If the **github-pages** environment restricts deployments, allow the intended tags in its deployment rules. See [GitHub Pages configuration](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). The workflow uses the built-in GitHub token. Only push tags for commits intended for publication.
 
+If deployment fails with a 404 asking whether Pages is enabled, a repository administrator should check those Pages settings, then rerun the failed Pages job while its uploaded artifact is still available. If the artifact has expired, publish a new tag after correcting the settings.
+
 After committing the workflow and game files, publish a version using a fresh tag, for example
 
 ```sh

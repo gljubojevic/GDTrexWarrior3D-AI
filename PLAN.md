@@ -2,9 +2,9 @@
 
 ## Resume here
 
-**28 December 2026 · Stage 47 local checks complete.** The [tag workflow](.github/workflows/release.yml) packages macOS ARM64 and Windows x64 downloads and deploys the web game, progress diary and concept art to GitHub Pages. [Browser captures](progress_diary/index.html#web-release) show local playback.
+**28 December 2026 · Stage 47 deployment blocked.** The [tag workflow](.github/workflows/release.yml) built the macOS ARM64, Windows x64 and web exports and published the desktop release for v0.1.0, but its Pages deployment returned 404. [Browser captures](progress_diary/index.html#web-release) show local playback, not a hosted deployment.
 
-**Next release check** — Confirm [Pages deployment settings](README.md#tagged-releases) before the first intended tag. Verify all four README shortcuts, the hosted game and release downloads after publication and launch the Windows package on x64 hardware. No tag pushed or jobs pending. Earlier follow-ups include extended audio tests, second-GPU fog performance and the Waterfront particle warning.
+**Next release check** — An administrator must check [Pages deployment settings](README.md#tagged-releases), then rerun the failed Pages job while its artifact is available or publish a fresh tag. Verify all four README shortcuts, the hosted game and release downloads after publication and launch the Windows package on x64 hardware. No jobs pending. Earlier follow-ups include extended audio tests, second-GPU fog performance and the Waterfront particle warning.
 
 **Editor note** — If an open scene still shows the old road material or a `cell_metres` error, save work and use **Project → Reload Current Project**.
 

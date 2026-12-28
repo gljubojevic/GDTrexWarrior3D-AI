@@ -852,3 +852,9 @@ Served the single-threaded web build locally beneath /GDTrexWarrior3D-AI/ and la
 Updated [the tag workflow](.github/workflows/release.yml) to check out art_concept and progress_diary and copy both into the Pages artifact alongside the web export. Included three arena files linked from the diary and added a site size summary and warning above 950 MB. Added links for browser play, latest desktop downloads, the diary and concept art under the README heading. Updated PLAN.
 
 Actionlint and git diff --check passed. A local copy of the complete Pages site measured 966,891,484 bytes. Verified the three Pages paths against the staged files. Playwright served the project path on localhost and checked both galleries at 1440 and 390 px, local references, navigation and enlarged images. No deployment or tag pushed. No jobs pending.
+
+### 28 December 2026 · Stage 47 Pages deployment investigation
+
+The v0.1.0 tagged run 52194549235 built the exports, uploaded the Pages artifact and published the desktop release. Pages job 161403343420 failed creating the deployment with HTTP 404 and a message to ensure GitHub Pages is enabled. Its Pages and OIDC permissions were present. The workflow already documents choosing GitHub Actions as the Pages source; enabling Pages requires administrator configuration, and configure-pages cannot enable it with the built-in token. Added recovery guidance to README and updated PLAN. An administrator must check the settings and retry the failed job before the artifact expires, or publish a fresh tag. Hosted deployment remains unverified. No jobs pending.
+
+Checked the referenced local files, `git diff --check` and secret scan; all passed. Proposed commit: `Document Pages deployment recovery`.

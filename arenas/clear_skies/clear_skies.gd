@@ -49,14 +49,7 @@ func _ready() -> void:
 	for z in [-118, -24, 90]:
 		tower(Vector3(0, 0, z), 84 + posmod(z, 47))
 	# A confined layer catches the light coming through the roof slots.
-	var air := FogVolume.new()
-	var dust := FogMaterial.new()
-	dust.density = .009
-	dust.edge_fade = .26
-	air.size = Vector3(36,16,104)
-	air.position = Vector3(-64,8,0)
-	air.material = dust
-	add_child(air)
+	local_haze(Vector3(-64, 8, 0), Vector3(36, 16, 104), .009, .26)
 	for z in [-38,-10,24,43]:
 		pool(Vector3(-64,11,z),Color("ffd19c"),19,5)
 	build_hall()

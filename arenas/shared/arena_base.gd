@@ -190,11 +190,26 @@ func city_block(at: Vector3, span: Vector2, height: float, glass: Color, accent:
 		box(mast + Vector3.UP * length, Vector3.ONE * 1.1, accent)
 
 
+func local_haze(center: Vector3, size: Vector3, density: float, edge_fade: float) -> void:
+	if RenderingServer.get_current_rendering_method() != "forward_plus":
+		return
+	var haze := FogVolume.new()
+	haze.size = size
+	haze.position = center
+	var mist := FogMaterial.new()
+	mist.density = density
+	mist.edge_fade = edge_fade
+	haze.material = mist
+	add_child(haze)
+
+
 # Centre and half-height are in world metres. Keep the edges beyond the camera's fog range.
 func drifting_fog(elevation: float, half_height: float, width: float, density: float,
 		wind: Vector2, tint: Color, airglow := 0.0) -> FogVolume:
+	if RenderingServer.get_current_rendering_method() != "forward_plus":
+		return null
 	var material := ShaderMaterial.new()
-	material.shader = preload("res://arenas/shared/drifting_fog.gdshader")
+	material.shader = load("res://arenas/shared/drifting_fog.gdshader")
 	material.set_shader_parameter("tint", tint)
 	material.set_shader_parameter("bank_width", width)
 	material.set_shader_parameter("peak_density", density)

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://de00g1b3rnoi6"
 path.s3tc="res://.godot/imported/rusty_metal_02_nor_gl_2k.jpg-294fe43a038f27144d7c773b15275dfa.s3tc.ctex"
+path.etc2="res://.godot/imported/rusty_metal_02_nor_gl_2k.jpg-294fe43a038f27144d7c773b15275dfa.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://arenas/industrial_waterfront/materials/rusty_metal_02_nor_gl_2k.jpg"
-dest_files=["res://.godot/imported/rusty_metal_02_nor_gl_2k.jpg-294fe43a038f27144d7c773b15275dfa.s3tc.ctex"]
+dest_files=["res://.godot/imported/rusty_metal_02_nor_gl_2k.jpg-294fe43a038f27144d7c773b15275dfa.s3tc.ctex", "res://.godot/imported/rusty_metal_02_nor_gl_2k.jpg-294fe43a038f27144d7c773b15275dfa.etc2.ctex"]
 
 [params]
 

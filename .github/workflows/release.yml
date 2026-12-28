@@ -1,0 +1,116 @@
+name: Tagged game release
+
+on:
+  push:
+    tags: ['**']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            addons
+            arenas
+            art_concept
+            progress_diary
+            combat
+            music
+            ui
+            vehicles
+
+      - name: Install Godot 4.8 and matching export templates
+        working-directory: ${{ runner.temp }}
+        run: |
+          base=https://github.com/godotengine/godot-builds/releases/download/4.8-stable
+          curl -fSL --retry 3 "$base/Godot_v4.8-stable_linux.x86_64.zip" -o editor.zip
+          curl -fSL --retry 3 "$base/Godot_v4.8-stable_export_templates.tpz" -o templates.tpz
+          sha256sum --check <<'SUMS'
+          df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893  editor.zip
+          b8469c093e25fab3b78c8e3e12474cd962550116ba363eac7bb83adc9c730c78  templates.tpz
+          SUMS
+          unzip -q editor.zip
+          install -Dm755 Godot_v4.8-stable_linux.x86_64 "$RUNNER_TEMP/bin/godot"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          unzip -q templates.tpz
+          mkdir -p "$HOME/.local/share/godot/export_templates"
+          mv templates "$HOME/.local/share/godot/export_templates/4.8.stable"
+
+      - name: Import and export release builds
+        run: |
+          out="$RUNNER_TEMP/game"
+          mkdir -p "$out"/{desktop,windows,web}
+          godot --headless --path . --import
+          godot --headless --path . --export-release "macOS ARM64" "$out/desktop/GDTrexWarrior3D-macOS-arm64.zip"
+          godot --headless --path . --export-release "Windows x64" "$out/windows/GDTrexWarrior3D.exe"
+          godot --headless --path . --export-release Web "$out/web/index.html"
+          unzip -tq "$out/desktop/GDTrexWarrior3D-macOS-arm64.zip"
+          test -s "$out/windows/GDTrexWarrior3D.exe"
+          test -s "$out/windows/GDTrexWarrior3D.pck"
+          for ext in html js wasm pck; do test -s "$out/web/index.$ext"; done
+          cd "$out/windows"
+          zip -qr ../desktop/GDTrexWarrior3D-Windows-x64.zip .
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: desktop
+          path: ${{ runner.temp }}/game/desktop/*.zip
+          compression-level: 0
+          if-no-files-found: error
+
+      - name: Add galleries and linked arena notes to Pages
+        run: |
+          site="$RUNNER_TEMP/game/web"
+          cp -R art_concept progress_diary "$site/"
+          cp --parents arenas/clear_skies/README.md \
+            arenas/district/tests/circuit_run.md \
+            arenas/district/tests/shield_crossing_test.gd "$site/"
+          for gallery in art_concept progress_diary; do test -s "$site/$gallery/index.html"; done
+          bytes=$(du -sb "$site" | cut -f1)
+          echo "Pages site size: $bytes bytes" >> "$GITHUB_STEP_SUMMARY"
+          if (( bytes > 950000000 )); then
+            echo "::warning::The site is close to the GitHub Pages 1 GB limit ($bytes bytes)."
+          fi
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ runner.temp }}/game/web
+
+  release:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: desktop
+          path: desktop
+      - name: Publish desktop downloads on the pushed tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release create --verify-tag --generate-notes -- "$GITHUB_REF_NAME" desktop/*.zip
+
+  pages:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Deploy game and galleries
+        id: deploy
+        uses: actions/deploy-pages@v5

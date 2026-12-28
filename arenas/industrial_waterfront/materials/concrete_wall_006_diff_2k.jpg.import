@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cpgbadr5pnotc"
 path.s3tc="res://.godot/imported/concrete_wall_006_diff_2k.jpg-9feb5a628cff0e90e6e4a5c5e0ed60cc.s3tc.ctex"
+path.etc2="res://.godot/imported/concrete_wall_006_diff_2k.jpg-9feb5a628cff0e90e6e4a5c5e0ed60cc.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://arenas/industrial_waterfront/materials/concrete_wall_006_diff_2k.jpg"
-dest_files=["res://.godot/imported/concrete_wall_006_diff_2k.jpg-9feb5a628cff0e90e6e4a5c5e0ed60cc.s3tc.ctex"]
+dest_files=["res://.godot/imported/concrete_wall_006_diff_2k.jpg-9feb5a628cff0e90e6e4a5c5e0ed60cc.s3tc.ctex", "res://.godot/imported/concrete_wall_006_diff_2k.jpg-9feb5a628cff0e90e6e4a5c5e0ed60cc.etc2.ctex"]
 
 [params]
 

@@ -65,14 +65,7 @@ func _ready() -> void:
 
 func apron() -> void:
 	# Lamps below the keels cut through a shallow volume of suspended dust.
-	var haze := FogVolume.new()
-	haze.size = Vector3(172, 43, 456)
-	haze.position = Vector3(-139, 18, 0)
-	var mist := FogMaterial.new()
-	mist.density = 0.009
-	mist.edge_fade = 0.36
-	haze.material = mist
-	add_child(haze)
+	local_haze(Vector3(-139, 18, 0), Vector3(172, 43, 456), .009, .36)
 	for z in [-153, -16, 144, 191]:
 		var spot := SpotLight3D.new()
 		spot.light_color = Color("ffbe70")

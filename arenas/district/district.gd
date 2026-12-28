@@ -541,14 +541,7 @@ func gantry() -> void:
 
 func warehouse_light() -> void:
 	# Confine the haze to the shed so the street and HUD stay crisp.
-	var haze := FogVolume.new()
-	haze.size = Vector3(44, 18, 44)
-	haze.position = Vector3(-38, 9, -18)
-	var dust := FogMaterial.new()
-	dust.density = 0.014
-	dust.edge_fade = 0.18
-	haze.material = dust
-	add_child(haze)
+	local_haze(Vector3(-38, 9, -18), Vector3(44, 18, 44), .014, .18)
 	# Follow the open seams between the six-metre roof bays.
 	for z: int in [-33, -21, -3]:
 		var shaft := SpotLight3D.new()

@@ -54,8 +54,9 @@ func _ready() -> void:
 	drifting_fog(56, 30, 138, .0046, Vector2(-3.4, 1.8), Color("adbfdf"))
 	# Sea mist rises past the hull and dissipates at the quay wall.
 	var sea_mist := drifting_fog(14, 20, 74, .024, Vector2(-2.2, 1.4), Color("9ed5ff"), .28)
-	sea_mist.size.x = 660
-	sea_mist.position.x = 501
+	if sea_mist:
+		sea_mist.size.x = 660
+		sea_mist.position.x = 501
 	$"../Sun".rotation_degrees = Vector3(-22, 126, 0)
 	$"../Sun".light_color = Color("ffcbac")
 	$"../Sun".light_energy = 1.42
@@ -290,14 +291,7 @@ func freight_shed() -> void:
 			box(Vector3(x+7.7,43.2,z),Vector3(19,.58,31),PLATE,-.63)
 			for k in 6:
 				box(Vector3(x,44,z - 13 + k * 5),Vector3(.52,9,.33),STEEL)
-	var haze := FogVolume.new()
-	haze.size = Vector3(104, 35, 510)
-	haze.position = Vector3(0,17,0)
-	var mist := FogMaterial.new()
-	mist.edge_fade = .14
-	mist.density = .0032
-	haze.material = mist
-	add_child(haze)
+	local_haze(Vector3(0, 17, 0), Vector3(104, 35, 510), .0032, .14)
 
 
 func far_crane(z: int) -> void:

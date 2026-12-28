@@ -838,3 +838,17 @@ Raised engine_db in vehicles/audio/flight_audio.gd by 2 dB to −10 dB. Updated 
 ### 28 December 2026 · Stage 46 title music
 
 Added the supplied [Squelching_Acid_Drive](music/Squelching_Acid_Drive.mp3) to ui/title/title.tscn at −8 dB using the existing music script and MP3 looping from zero. The menu owns the player so it stops on launch and starts fresh on return. Updated README and PLAN. Godot 4.8 headless import and editor open passed. Reverted the editor’s unrelated rendering setting reorder. A rendered title check observed playback go from 257.77 to 0.57 seconds across the loop. Extended ui/title/tests/menu_test.gd and verified both track paths, playback and player cleanup across all four arenas. Game over, relaunch and victory checks passed. No visual changes or pending jobs.
+
+### 28 December 2026 · Stage 47 tagged releases
+
+Created [release.yml](.github/workflows/release.yml) and [export presets](export_presets.cfg). A tag push builds with checksum-verified Godot 4.8 tools. Independent publication jobs use scoped permissions for the two desktop ZIPs and the Pages artifact. Enabled ETC2/ASTC alongside desktop compression in project.godot. Godot --headless --path . --import refreshed 13 texture metadata files without changing UIDs or import parameters. The initial Go cache was blocked by the sandbox. Installed actionlint in a temporary directory and validated the workflow.
+
+Downloaded the official 4.8 template archive, verified SHA-256 and used temporary custom template paths in an isolated project copy. All three --export-release commands passed. The first Chromium run reached District but reported unsupported fog shaders and screen-space AA. Limited fog volumes in arena_base.gd and the four arena scripts to Forward+, delayed loading the fog shader and disabled screen-space AA on Web. Exported again. The sandbox denied moving an older temporary Mac ZIP to Trash, so repeated the build at a fresh path. Verified the ad hoc signature and ARM64 Mach-O, launched the app on Metal and opened District in the editor. Verified the Windows PE32+ x86-64 executable, data pack and ZIP integrity. All ten fixed-rate arena tests passed.
+
+Served the single-threaded web build locally beneath /GDTrexWarrior3D-AI/ and launched District from the menu in Chromium. The second run logged only browser readback performance warnings. Saved title.png and district.png in [stage 47](progress_diary/index.html#web-release). Playwright checked the galleries, local links, enlarged views and navigation at 1440 and 390 px. Updated README and PLAN. No tag pushed and no public deployment. Windows execution and the live GitHub jobs remain unverified. No jobs pending.
+
+### 28 December 2026 · Stage 47 Pages galleries
+
+Updated [the tag workflow](.github/workflows/release.yml) to check out art_concept and progress_diary and copy both into the Pages artifact alongside the web export. Included three arena files linked from the diary and added a site size summary and warning above 950 MB. Added links for browser play, latest desktop downloads, the diary and concept art under the README heading. Updated PLAN.
+
+Actionlint and git diff --check passed. A local copy of the complete Pages site measured 966,891,484 bytes. Verified the three Pages paths against the staged files. Playwright served the project path on localhost and checked both galleries at 1440 and 390 px, local references, navigation and enlarged images. No deployment or tag pushed. No jobs pending.

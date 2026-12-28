@@ -2,15 +2,15 @@
 
 ## Resume here
 
-**28 December 2026 · Stage 46 audio update.** Squelching_Acid_Drive loops in the title menu and Squelching_Acid loops in arenas. Both default to −8 dB. The Manta engine trim is −10 dB. [Listen to the revised jet engine in Terminal](progress_diary/index.html#flight-audio) or launch a duel with F5. The [flight sound guide](README.md#flight-sound-effects) covers regeneration and capture.
+**28 December 2026 · Stage 47 local checks complete.** The [tag workflow](.github/workflows/release.yml) packages macOS ARM64 and Windows x64 downloads and deploys the web game, progress diary and concept art to GitHub Pages. [Browser captures](progress_diary/index.html#web-release) show local playback.
 
-**Next proposed check** — Compare music, sustained engine levels and directional drone cues on headphones and speakers during longer duels. Prior follow-ups include fog performance on a second GPU and the existing Waterfront particle warning during scripted shutdown. No jobs pending.
+**Next release check** — Confirm [Pages deployment settings](README.md#tagged-releases) before the first intended tag. Verify all four README shortcuts, the hosted game and release downloads after publication and launch the Windows package on x64 hardware. No tag pushed or jobs pending. Earlier follow-ups include extended audio tests, second-GPU fog performance and the Waterfront particle warning.
 
 **Editor note** — If an open scene still shows the old road material or a `cell_metres` error, save work and use **Project → Reload Current Project**.
 
 The [work log](WORKLOG.md) records previous steps and checks. The milestones below are proposed work. Adjust them as playtests and user decisions change the design.
 
-**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–46. Both offline galleries passed desktop and phone checks on 28 December 2026. Add at least two distinct screenshots per new stage.
+**Visual record** — The [progress diary](progress_diary/index.html) covers stages 00–47. Both offline galleries passed desktop and phone checks on 28 December 2026. Add at least two distinct screenshots per new stage.
 
 ## First playable match
 
@@ -307,3 +307,10 @@ Keep the stage 22 blockout available for movement, combat and performance compar
 - [x] Refine the jet compressor and exhaust roar and compare both recordings on the same route.
 - [x] Loop the supplied music in practice and duels, verify playback across the end and stop on menu return.
 - [x] Loop the title track and verify the switch to and from all four arenas.
+
+### 47. Tagged desktop and browser releases
+
+- [x] Add Godot 4.8 presets and a tag-only workflow with separate release and Pages jobs.
+- [x] Export all three targets locally, verify architectures, launch macOS and check the WebGL menu and District.
+- [x] Include both galleries and the three linked arena files. Verify the README paths against a local site copy. Monitor the combined size (967 MB).
+- [ ] Verify the first hosted deployment and run the Windows build on Windows.

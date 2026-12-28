@@ -1,5 +1,7 @@
 # GDTrexWarrior3D-AI
 
+**[Play in browser](https://gljubojevic.github.io/GDTrexWarrior3D-AI/)** · [Download for macOS and Windows](https://github.com/gljubojevic/GDTrexWarrior3D-AI/releases/latest) · [Progress diary](https://gljubojevic.github.io/GDTrexWarrior3D-AI/progress_diary/) · [Concept art](https://gljubojevic.github.io/GDTrexWarrior3D-AI/art_concept/)
+
 An original 3D cyberpunk arena combat game in development with Godot. The design takes inspiration from the Amiga game [Trex Warrior](https://en.wikipedia.org/wiki/Trex_Warrior#Gameplay), particularly the way skimming over pads and firing at scenery can change the outcome of a fight.
 
 [Compare arena structures with the concept art](progress_diary/arena_comparison.html#structures) or browse [the gameplay captures](progress_diary/index.html#blue_hour).
@@ -23,6 +25,23 @@ During the last half-second before a shot, the Sentinel’s red lens expands and
 [Beam impacts](progress_diary/index.html#momentum) push the Manta along the incoming shot’s path. The push scales with points lost and increases as the shield weakens. A five-point hit adds 4 m/s at full charge or 10.4 m/s at 20% charge. Brake or countersteer to recover. Recharging reduces the next push.
 
 The craft reaches 220 km/h, coasts after thrust, drifts through turns, and rebounds from obstacles. Short jumps let you land on raised surfaces. The [Armored Manta](progress_diary/index.html#visuals) now flies through a blue-hour district with wet pavement, neon signs and a [warehouse lit through gaps in the roof](progress_diary/index.html#roof-light). During a [close pass](progress_diary/index.html#close-pass), the Sentinel fades when it crosses between the chase camera and the Manta. Its radar marker disappears when it passes behind you. Press **V** twice from chase view to try the [3D cockpit](progress_diary/index.html#cabin).
+
+## Tagged releases
+
+The [release workflow](.github/workflows/release.yml) runs on every tag push. It uses Godot 4.8 and the [export presets](export_presets.cfg) to publish two ZIP files to a GitHub Release and deploy the playable web export at the root of the repository’s GitHub Pages site. The same deployment publishes the progress diary under `/progress_diary/` and concept art under `/art_concept/` relative to the game. The workflow reports the combined size against the [GitHub Pages limit](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits).
+
+Before the first tag, choose **GitHub Actions** in **Settings → Pages → Build and deployment → Source**. If the **github-pages** environment restricts deployments, allow the intended tags in its deployment rules. See [GitHub Pages configuration](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). The workflow uses the built-in GitHub token. Only push tags for commits intended for publication.
+
+After committing the workflow and game files, publish a version using a fresh tag, for example
+
+```sh
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+- **macOS ARM64** includes an Apple Silicon app with an ad hoc signature. It has no Apple notarization and Gatekeeper may block it.
+- **Windows x64** includes the executable and its data pack. Extract the full ZIP before launching.
+- **Web** uses single-threaded WebGL 2 with the Compatibility renderer. It keeps distance fog and skips volumetric fog and screen-space anti-aliasing. The two desktop builds retain Forward+. See [Godot web export](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html).
 
 ## Arena folders
 
